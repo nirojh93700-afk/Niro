@@ -1,11 +1,13 @@
 ## 🥃 MARIE-AGNÈS BERTHET : DEVIS DEV-1572 ENVOYÉ LE 28/11/2026 À 20 H 12
 - marieagnes_mac@yahoo.fr (signe aussi « Collin »). Verre à whisky 30 cl, face = son dessin tel quel À TAILLE RÉELLE 61 × 62,5 mm (confirmé par elle le 28/11), fond = « De la part de ta nièce préférée ». Sans la contrainte du trait « RÉEL » à 1,9 cm (abandonnée par elle).
 - Prix du gérant : verre 19,90 + face 12 € − 3 € (1re gravure offerte) + fond 7 € = **35,90 €**. https://nivcreation.fr/document/RU04jbEJ88FRYgqWaaqd (DEV-1570 et DEV-1571 annulés, jamais envoyés). Aucun aperçu promis.
+- ✅ **COMMANDÉ LE 28/11 (0LMVYQYP, 40,80 €, Mondial Relay Locker Intermarché Les Épenottes, Dole)** : fichiers copiés dans `docs/commandes/0LMVYQYP/`.
 - Fichiers à graver PRÊTS : `docs/clients/marie-agnes-berthet/gravure-face-61x62.5mm.svg` (61 × 62,4 mm) et `gravure-fond-40mm.svg` (EB Garamond italique ; à retourner en miroir si la machine grave le fond par-dessous). À sa commande : les copier dans `docs/commandes/<RÉF>/`.
 
 ## 🥃 FLORENCE LE GENTILHOMME : VERRE « JOSEPH WHISKY EST. 1963 » — DEVIS DEV-1569 (28/11/2026)
 - flegentilhomme@yahoo.fr, Châtillon (92320). Refaire à l'identique son verre fissuré (photos `/api/img/FMxypuIB7BgFWileLG7x`, `/api/img/AtR8SlSrgWv0GxvafYb9`) : verre à whisky 30 cl, 5 lignes centrées « Joseph » (caractères épais) / « WHISKY » (grandes capitales) / « EST. » (petit, au-dessus de 1963) / « 1963 » / « Original Taste » (cursive). Polices d'origine inconnues : on choisit les plus proches.
 - Prix accepté 28,90 € (verre 19,90 + 4 textes, 1er offert, 3 × 3 €). DEV-1569 https://nivcreation.fr/document/2tzVyxaFSM64unl7CNdn (livraison au choix au paiement). ⛔ Gérant : ne pas parler de livraison, ne PAS promettre d'aperçu.
+- ✅ **COMMANDÉ LE 28/11 (0AV6PBQA, 34,40 €, Colissimo point retrait Soleil du Portugal, Châtillon)** : fichier `docs/commandes/0AV6PBQA/gravure-0AV6PBQA-verre-whisky-55mm.svg` (55 × 47,8 mm, tracés : Coustard Black pour Joseph / WHISKY / EST., Bodoni Moda 700 pour 1963, Damion pour Original Taste ; proportions et écarts relevés sur sa photo), contrôle `controle-rendu.png`.
 - ⏰ **DÈS QU'ELLE A PAYÉ (gérant, 28/11 : « dès qu'il a commandé, il faut que tu me travailles le fichier avec la police qui correspond le plus »)** : préparer le fichier SVG à graver (lettres en tracés, polices les plus proches de sa photo, même disposition et mêmes rapports de taille), le vérifier en capture, l'envoyer au gérant, le ranger dans `docs/commandes/<RÉF>/` et aider à préparer la commande.
 
 ## 💾 SAUVEGARDES DE GESTION — 28/11/2026 (gérant : « est-ce que c'est possible qu'un jour tout soit effacé… il y a un secours ? » → « fais les deux, est-ce que c'est possible de sauvegarder aussi sur mon Mac ») — PRÉPARÉ, À POUSSER SUR SON « POUSSE »
