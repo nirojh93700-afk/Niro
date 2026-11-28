@@ -1,6 +1,7 @@
 import sys
 exec(open(__file__.replace('plaque-monuments.py','plaque-helpers.py')).read())
 MODE=sys.argv[3] if len(sys.argv)>3 else 'grave'
+MOTIF=sys.argv[4] if len(sys.argv)>4 else 'taches'
 E_=lambda mm:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(max(3,int(mm*PX))|1,)*2)
 def charger(nom,h_mm):
     s=np.load(f'mon/{nom}_sil.npy'); i=np.load(f'mon/{nom}_ink.npy')
@@ -141,7 +142,7 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{PW}mm" height="{PH:.1f}m
 <path id="piece-3-prenom-gravure" fill="#000000" stroke="none" fill-rule="evenodd" d="{chemins(grav,xn,y3)}"/>
 <path id="piece-3-prenom-decoupe" {R} d="{chemins(nom,xn,y3)}"/>
 </svg>'''
-slug=NOM.lower(); open(f'{OUT}/plaque-monuments-{MODE}-{slug}-decoupe.svg','w').write(svg)
+slug=NOM.lower(); open(f'{OUT}/plaque-monuments-{MODE}-{slug}{'-fleurs' if MOTIF=='fleurs' else ''}-decoupe.svg','w').write(svg)
 
 # ---- aperçu monté ----
 S2=6; pad=14; AH=HAUT+VIDE+EP_BARRE+2*pad; AW=W_MM+2*pad
@@ -161,7 +162,7 @@ BOIS=(170,214,236)
 couche(haut,pad,pad,BOIS,True,gravH); couche(bas,pad,pad+HAUT+VIDE,BOIS)
 yn=pad+HAUT-EP_BARRE/2+ (VIDE+EP_BARRE)/2 - nom.shape[0]/PX/2
 couche(nom,pad+(W_MM-nom.shape[1]/PX)/2,yn,(178,220,240),True,grav)
-cv2.imwrite(f'{OUT}/plaque-monuments-{MODE}-{slug}-apercu.png',img)
+cv2.imwrite(f'{OUT}/plaque-monuments-{MODE}-{slug}{'-fleurs' if MOTIF=='fleurs' else ''}-apercu.png',img)
 # planche en image, pour contrôle
 import subprocess
 print("planche %.0f x %.0f mm · prénom %.0f x %.0f mm · monté %.0f x %.0f mm"%(PW,PH,nom.shape[1]/PX,nom.shape[0]/PX,W_MM,HAUT+VIDE+EP_BARRE))

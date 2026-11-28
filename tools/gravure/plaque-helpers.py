@@ -118,7 +118,35 @@ def prenom(txt,h_mm,larg_max=150):
         ang=rnd.uniform(0,math.pi); poly=[(x+r*rnd.uniform(0.75,1.15)*math.cos(ang+t), y+r*rnd.uniform(0.6,1.0)*math.sin(ang+t)) for t in np.linspace(0,2*math.pi,7,endpoint=False)]
         cv2.fillPoly(g,[np.array(spline(poly,True,6)).astype(np.int32).reshape(-1,1,2)],1)
     g&=dedans; g=cv2.morphologyEx(g,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(0.7*PX),int(0.7*PX))))
+    if globals().get('MOTIF')=='fleurs': g=fleurs(a,dedans)
     return a,g
+
+def fleurs(a,dedans):
+    """Petites fleurs gravées dans le prénom : 5 pétales pleins, coeur réservé en bois, petites feuilles et points."""
+    rnd=random.Random(5); g=np.zeros_like(a); pts=[]; H,Wd=a.shape
+    # zone utile : là où une fleur entière tient dans la lettre
+    for essai in range(20000):
+        r=rnd.uniform(1.6,2.8)*PX; x=rnd.uniform(0,Wd); y=rnd.uniform(0,H)
+        xi,yi=int(x),int(y)
+        if not dedans[min(H-1,yi),min(Wd-1,xi)]: continue
+        if any((x-px)**2+(y-py)**2<(r+pr+0.5*PX)**2 for px,py,pr in pts): continue
+        pts.append((x,y,r))
+    zone=dedans.copy()
+    for (x,y,r) in pts:
+        f=np.zeros_like(a); rot=rnd.uniform(0,72)
+        for k in range(5):
+            t=math.radians(rot+72*k); cx=x+0.52*r*math.cos(t); cy=y+0.52*r*math.sin(t)
+            cv2.ellipse(f,(int(cx),int(cy)),(int(0.5*r),int(0.3*r)),math.degrees(t),0,360,1,-1,cv2.LINE_AA)
+        cv2.circle(f,(int(x),int(y)),int(0.24*r),0,-1,cv2.LINE_AA)               # coeur de la fleur en bois
+        cv2.circle(f,(int(x),int(y)),max(2,int(0.09*r)),1,-1,cv2.LINE_AA)        # petit point au centre
+        g|=f
+    # petits points dans les vides
+    for essai in range(6000):
+        x=rnd.uniform(0,Wd); y=rnd.uniform(0,H); rr=rnd.uniform(0.25,0.4)*PX
+        if not dedans[min(H-1,int(y)),min(Wd-1,int(x))]: continue
+        if any((x-px)**2+(y-py)**2<(rr+pr+0.45*PX)**2 for px,py,pr in pts): continue
+        pts.append((x,y,rr)); cv2.circle(g,(int(x),int(y)),int(rr),1,-1,cv2.LINE_AA)
+    return g&zone
 
 def chemins(a, ox_mm, oy_mm):
     cs,h=cv2.findContours(a.astype(np.uint8),cv2.RETR_CCOMP,cv2.CHAIN_APPROX_NONE); d=[]
