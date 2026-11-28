@@ -123,6 +123,8 @@ const SECTIONS = [
     { id: "journal", t: "Journal d'activité", href: "/gestion/journal" },
     { id: "etat", t: "État du système", href: "/gestion/etat" },
     { id: "gardien", t: "Gardien du site", href: "/gestion/gardien" },
+    // 28/11/2026 : copie complète de Gestion chaque nuit (Storage) + récupération sur le Mac du gérant.
+    { id: "sauvegardes", t: "Sauvegardes", href: "/gestion/sauvegardes" },
     // 15/11/2026 (maquette « Niv Admin ») : Face ID et facture électronique.
     { id: "appareils", t: "Appareils connectés", href: "/gestion/appareils" },
     // 19/11/2026 : mot de passe de l'assistant (droits limités) + feu vert du gérant.

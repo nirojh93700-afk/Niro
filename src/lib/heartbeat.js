@@ -16,6 +16,8 @@ import { runResumeMatin } from "@/lib/resumeMatin";
 import { runIndexNow } from "@/lib/indexNow";
 import { runGardien } from "@/lib/gardien";
 import { syncRemboursementsStripe } from "@/lib/remboursementsStripe";
+import { faireSauvegarde, heureDeLaSauvegarde } from "@/lib/sauvegarde";
+import { setJobNote } from "@/lib/stock";
 
 const MIN = 60000;
 
@@ -117,5 +119,18 @@ export async function maybeRunJobs() {
   try {
     if (await claimJob("remboursementsStripe", 60 * MIN)) out.remboursementsStripe = (await syncRemboursementsStripe()).corrigees;
   } catch (e) { out.remboursementsStripeError = e.message; }
+  // 💾 Sauvegarde de Gestion (28/11/2026) : une copie complète par nuit dans Firebase Storage (30 gardées),
+  // faite au 1er passage après 3 h (Paris) ; les passages suivants recopient les photos des clientes
+  // pas encore sauvegardées. Lecture seule sur la base. Le Mac du gérant récupère la copie chaque soir.
+  try {
+    if (heureDeLaSauvegarde() && await claimJob("sauvegarde", 60 * MIN)) {
+      const r = await faireSauvegarde();
+      out.sauvegarde = r.fichier ? r.fichier.nom : "déjà faite";
+      if (r.fichier) await setJobNote("sauvegarde", { at: Date.now(), ...r.fichier, photos: r.photos });
+    }
+  } catch (e) {
+    out.sauvegardeError = e.message;
+    try { await setJobNote("sauvegarde", { at: Date.now(), erreur: e.message }); } catch {}
+  }
   return out;
 }

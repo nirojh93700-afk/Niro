@@ -28,6 +28,7 @@ export function decisionAssistant(chemin, methode, corps) {
 
   // Réservé au gérant, même en lecture.
   if (r === "export") return gerant("exporter toutes les données");
+  if (r === "sauvegarde") return gerant("les sauvegardes de Gestion");
   if (r === "acces-assistant") return gerant("régler l'accès de l'assistant");
   if (r === "password" && !lecture) return gerant("changer le mot de passe");
   if (r === "appareils" && !lecture) return gerant("gérer les appareils Face ID");
