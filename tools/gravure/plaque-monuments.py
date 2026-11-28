@@ -92,7 +92,7 @@ def trous(nom,s,i):
 
 # ---- placement (mm) : de l'arrière vers l'avant ----
 HAUT=108; EP_BARRE=5.5; SOL=HAUT-EP_BARRE+1.6
-PLAN=[('pyramide',60,'c',87),('colisee',44,'g',2),('parthenon',40,'d',174),('eiffel',100,'c',88)] if MODE=='grave' else \
+PLAN=[('pyramide',60,'g',22),('colisee',44,'g',2),('parthenon',40,'d',174),('eiffel',100,'c',104)] if MODE=='grave' else \
      [('colisee',40,'g',2),('pyramide',36,'g',47),('eiffel',100,'c',96),('parthenon',36,'d',174)]
 haut=np.zeros((int(HAUT*PX),int(W_MM*PX)),np.uint8); gravH=np.zeros_like(haut); boisH=np.zeros_like(haut)
 for nom,h,ali,x in PLAN:
