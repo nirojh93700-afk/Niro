@@ -172,6 +172,7 @@ a.bt{display:inline-flex;align-items:center;text-decoration:none}a.bt[hidden]{di
   {id:'prenom',t:'Décoration à prénom',d:'Grande initiale, renne, bonnet, oreilles, cornes.',page:'prenom/index.html',e:'Créateur · planches en bas de la page',ev:['noel']},
   {id:'suspension',t:'Suspension à prénoms',d:'Une forme par prénom, empilées.',page:'suspension.html',e:'Créateur · planches en bas de la page'},
   {id:'fleur',t:'Fleur à prénom',d:'26 fleurs, la tige porte le prénom.',page:'fleur.html',e:'Créateur · planches en bas de la page'},
+  {id:'porte',t:'Plaque de porte à prénom',d:'Dessins (dinosaures, monuments ou le vôtre) sur une barre, prénom gravé de fleurs, traces de pattes…',page:'plaque-porte.html',e:'Fichiers dans l’outil · suit « Ma machine »',machine:true},
   {id:'maison',t:'Maisonnette en bois',d:'8 pièces à tenons, suspendue ou sur guirlande.',page:'maison.html',e:'Créateur · planches en bas de la page',ev:['noel']}];
  /* ce qui se voit sur le site : évènements, créations masquées, étiquette « Nouveau » (gardé sur cet appareil ; dans Gestion le jour où les créations sont en vente) */
  var V={ev:[['noel','Noël'],['valentin','Saint-Valentin'],['paques','Pâques'],['meres','Fête des mères'],['peres','Fête des pères'],['naissance','Naissance']].map(function(e){return {id:e[0],nom:e[1]}}),tags:{},masque:{},nouveau:{}},filtre='tout',commeSite=false,gerer=false;
