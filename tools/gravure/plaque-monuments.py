@@ -105,6 +105,14 @@ for nom,h,ali,x in PLAN:
     S_=np.zeros_like(haut); I_=np.zeros_like(haut); T_=np.zeros_like(haut)
     poser(S_,s,x0,SOL); poser(I_,i,x0,SOL)
     if MODE=='decoupe': poser(T_,trous(nom,s,i),x0,SOL)
+    elif nom=='eiffel':
+        # version gravée : le grand vide sans aucun trait au milieu de la tour est découpé (on voit le mur)
+        vide=s&(1-cv2.dilate(i,E_(0.4))); n,lab,st,_=cv2.connectedComponentsWithStats(vide)
+        dt=cv2.distanceTransform(vide,cv2.DIST_L2,5); vt=np.zeros_like(s)
+        for j in range(1,n):
+            m=lab==j
+            if st[j,cv2.CC_STAT_AREA]>12*PX*PX and dt[m].max()>1.5*PX: vt[m]=1
+        poser(T_,vt,x0,SOL)
     boisH=(boisH&(1-S_))|(S_&(1-T_))
     gravH=(gravH&(1-S_))|(I_&S_)
     print(nom,"%.1f x %.1f mm à x=%.1f"%(w,h,x0))
