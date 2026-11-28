@@ -293,7 +293,8 @@ function svg(r){var P=planche(r),R=r.R,Wm=(P.W/R).toFixed(1),Hm=(P.H/R).toFixed(
   out.push('<path id="'+p.id+'" fill="none" stroke="#FF0000" stroke-width="0.1" d="'+chemin(p.m,p.x,p.y,R)+'"/>')});
  out.push('</svg>');return {texte:out.join('\n'),W:P.W/R,H:P.H/R}}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/-->/g,'')}
-function enregistrer(nom,texte){
+async function enregistrer(nom,texte){
+ try{if(window.claude&&window.claude.use){var dl=await window.claude.use('downloads');if(dl){await dl.save({filename:nom,data:new Blob([texte],{type:'image/svg+xml'})});return}}}catch(e){if(e&&e.code==='declined')return}
  if(window.parent!==window){window.parent.postMessage({type:'niv-enregistrer',nom:nom,texte:texte,mime:'image/svg+xml'},'*');return}
  var u=URL.createObjectURL(new Blob([texte],{type:'image/svg+xml'})),a=document.createElement('a');a.href=u;a.download=nom;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},2000)}
 
