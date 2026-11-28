@@ -16,16 +16,49 @@ def socle(s):
         if len(ys) and ys.max()>h-0.18*h: s[ys.max():,x]=1
     return s
 def pyramide(h_mm):
-    H=int(h_mm*PX); W=int(H*1.97); s=np.zeros((H,W),np.uint8)
-    cv2.fillPoly(s,[np.array([[W//2,0],[0,H-1],[W-1,H-1]],np.int32)],1)
-    i=np.zeros_like(s); t=max(2,int(0.3*PX))
-    cv2.line(i,(W//2,0),(int(W*0.53),H-1),1,t)                      # arête
-    for k,y in enumerate(np.arange(0.16,0.99,0.085)*H):              # assises de pierres
-        y=int(y); xl=int(W/2-(W/2)*y/H); xr=int(W/2+(W/2)*y/H); xm=int(W/2+0.03*W*y/H)
-        cv2.line(i,(xl,y),(xr,y),1,t)
-        pas=int(3.2*PX); dec=pas//2 if k%2 else 0
-        for x in range(xl+dec+pas//2,xr,pas):
-            cv2.line(i,(x,y),(x,min(H-1,int(y+0.085*H))),1,t)
+    """Pyramide de Gizeh dessinée comme une vraie : assises de blocs irréguliers, arête, face au soleil claire,
+    face à l'ombre hachurée, bords en escalier, sommet un peu tronqué, quelques blocs abîmés."""
+    rnd=random.Random(11)
+    H=int(h_mm*PX); W=int(H*1.6); ax=int(W*0.47)            # sommet un peu à gauche, comme vu de trois quarts
+    rx=int(W*0.56)                                          # pied de l'arête
+    s=np.zeros((H,W),np.uint8); i=np.zeros_like(s); t=max(2,int(0.16*PX))
+    top=int(0.035*H)                                        # sommet tronqué (le pyramidion a disparu)
+    # assises : plus fines en haut, plus hautes en bas
+    ys=[top]; y=top
+    while y<H-1:
+        y+=max(int(0.9*PX),int((0.9+1.0*y/H)*PX*rnd.uniform(0.9,1.1))); ys.append(min(y,H-1))
+    gx=lambda y:int(ax-(ax)*(y)/H)                           # bord gauche
+    dx=lambda y:int(ax+(W-1-ax)*(y)/H)                       # bord droit
+    rid=lambda y:int(ax+(rx-ax)*(y)/H)                       # arête
+    # silhouette en escalier : chaque assise dépasse un peu
+    for y0,y1 in zip(ys,ys[1:]):
+        cv2.rectangle(s,(gx(y1),y0),(dx(y1),y1),1,-1)
+    cv2.rectangle(s,(gx(top)-int(0.6*PX),0),(dx(top)+int(0.6*PX),top),0,-1)
+    for y0,y1 in zip(ys,ys[1:]):
+        # ligne d'assise, avec de petites interruptions (blocs usés)
+        x=gx(y0)
+        while x<dx(y0):
+            l=int(rnd.uniform(4,11)*PX)
+            if rnd.random()<0.88: cv2.line(i,(x,y0),(min(x+l,dx(y0)),y0),1,t)
+            x+=l+int(rnd.uniform(0.2,0.6)*PX)
+        # joints verticaux entre blocs, décalés d'une assise à l'autre
+        x=gx(y1)+int(rnd.uniform(0.5,2.5)*PX)
+        while x<dx(y1)-int(0.8*PX):
+            if abs(x-rid(y0))>int(0.5*PX): cv2.line(i,(x,y0),(x,y1),1,t)
+            x+=int(rnd.uniform(1.6,3.4)*PX)
+        # quelques blocs abîmés : petit éclat noir
+        if rnd.random()<0.5:
+            xc=int(rnd.uniform(gx(y1),dx(y1))); cv2.ellipse(i,(xc,(y0+y1)//2),(int(0.5*PX),max(2,(y1-y0)//3)),0,0,360,1,-1)
+    # arête
+    cv2.line(i,(ax,top),(rx,H-1),1,int(0.28*PX))
+    # face à l'ombre (à droite de l'arête) : hachures fines en biais
+    ombre=np.zeros_like(s); cv2.fillPoly(ombre,[np.array([[ax,top],[rx,H-1],[W-1,H-1],[dx(top),top]],np.int32)],1)
+    hach=np.zeros_like(s); pas=int(0.6*PX)
+    for k in range(-H,W,pas): cv2.line(hach,(k,0),(k+H//2,H),1,max(2,int(0.14*PX)))
+    i|=hach&ombre
+    # sable au pied
+    for k in range(14):
+        xc=int(rnd.uniform(0.05,0.95)*W); cv2.ellipse(i,(xc,H-int(0.5*PX)),(int(rnd.uniform(1,2.5)*PX),int(0.25*PX)),0,180,360,1,t)
     return s,i&s
 def trous(nom,s,i):
     """Version découpe : ce qui devient un trou dans chaque monument."""
