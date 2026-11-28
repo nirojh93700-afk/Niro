@@ -81,3 +81,11 @@
 .mx .fan.fan4 .fan-3{left:4%;right:auto;top:200px;transform:rotate(-4deg);z-index:2}
 .mx .fan.fan4 .fan-d{left:42%;top:170px;transform:rotate(4deg);z-index:3}
 @media (max-width:640px){.mx .fan.fan4{height:auto;aspect-ratio:1/1.02}.mx .fan.fan4 img{width:47%}.mx .fan.fan4 .fan-3{top:46%}.mx .fan.fan4 .fan-d{left:44%;top:40%}}
+
+/* Un seul toucher pour ouvrir une fiche (28/11/2026, gérant : « je dois cliquer deux fois »).
+   Sur iPhone, un élément qui apparaît au survol (le bandeau « Personnaliser ») prend le premier
+   toucher : la fiche ne s'ouvrait qu'au deuxième. Sur écran tactile, rien ne change au survol. */
+@media (hover:none){
+  .mx .uc-cta{display:none}
+  .mx .uc:hover .uc-ph{transform:none}
+}
