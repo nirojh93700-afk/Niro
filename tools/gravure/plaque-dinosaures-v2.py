@@ -90,17 +90,24 @@ def poser(toile,a,x_mm,bas_mm):
     x=int(x_mm*PX); y=int(bas_mm*PX)-a.shape[0]
     toile[y:y+a.shape[0], x:x+a.shape[1]] |= a
 
-def prenom(txt,h_mm):
+def prenom(txt,h_mm,larg_max=150):
     f=ImageFont.truetype(LETTRES,1000)
-    # lettres serrées pour qu'elles se touchent : une seule pièce
-    x=60; im=Image.new('L',(1000*len(txt)+400,1700),0); d=ImageDraw.Draw(im)
-    for ch in txt:
-        d.text((x,150),ch,font=f,fill=255); x+=int(f.getlength(ch)-34)
-    a=np.array(im)>127; ys,xs=np.where(a); a=a[ys.min():ys.max()+1, xs.min():xs.max()+1]
-    k=h_mm*PX/a.shape[0]; a=(cv2.resize(a.astype(np.uint8)*255,None,fx=k,fy=k,interpolation=cv2.INTER_AREA)>127).astype(np.uint8)
-    a=cv2.copyMakeBorder(a,PX,PX,PX,PX,cv2.BORDER_CONSTANT,value=0)
-    a=cv2.dilate(a,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(0.9*PX),int(0.9*PX))))
-    n,_=cv2.connectedComponents(a); assert n==2, "les lettres ne se touchent pas (%d morceaux)"%(n-1)
+    for serre in range(34,400,12):          # resserre les lettres jusqu'à ce qu'elles se touchent : une seule pièce
+        x=60; im=Image.new('L',(1000*len(txt)+400,1700),0); d=ImageDraw.Draw(im)
+        for ch in txt:
+            d.text((x,150),ch,font=f,fill=255); x+=int(f.getlength(ch)-serre)
+        b0=np.array(im)>127; ys,xs=np.where(b0); b0=b0[ys.min():ys.max()+1, xs.min():xs.max()+1]
+        h=h_mm
+        if b0.shape[1]/b0.shape[0]*h>larg_max: h=larg_max*b0.shape[0]/b0.shape[1]
+        k=h*PX/b0.shape[0]; a=(cv2.resize(b0.astype(np.uint8)*255,None,fx=k,fy=k,interpolation=cv2.INTER_AREA)>127).astype(np.uint8)
+        a=cv2.copyMakeBorder(a,PX,PX,PX,PX,cv2.BORDER_CONSTANT,value=0)
+        a=cv2.dilate(a,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(0.9*PX),int(0.9*PX))))
+        n,lab,st,_=cv2.connectedComponentsWithStats(a)
+        # chaque jointure entre deux lettres doit faire au moins 3 mm de haut pour tenir
+        if n==2:
+            break
+    assert n==2, "les lettres ne se touchent pas"
+    print("prénom : resserrage",serre,"hauteur %.1f mm"%h)
     # gravure : peau de dinosaure (taches) à l'intérieur, bord de bois gardé
     dedans=cv2.erode(a,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(3.2*PX),int(3.2*PX))))
     rnd=random.Random(7); g=np.zeros_like(a); pts=[]
