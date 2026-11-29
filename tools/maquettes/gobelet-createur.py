@@ -240,7 +240,7 @@ MAIN = f"""
 
     <div class="gcr-carte gcr-encadre"><span class="gcr-pastille">remplace « Personnalisez votre gobelet »</span>
       <h2>Créez votre gobelet</h2>
-      <p class="sous">Composez-le vous-même et voyez-le gravé tout de suite. Chaque chose gravée compte : le 1er élément est compris, chaque élément en plus +3 € (un dessin, un cadre avec son nom, une lettre fleurie avec son nom, un texte, un texte tout autour), une photo en plus +6 €.</p>
+      <p class="sous">Composez-le vous-même et voyez-le gravé tout de suite. Chaque chose gravée compte : le 1er élément est compris, chaque élément en plus +3 € (un dessin, un cadre, le nom dans le cadre, une lettre fleurie, le nom dans la lettre, un texte, un texte tout autour), une photo en plus +6 €.</p>
 
       <div class="gcr-etape"><b>1</b> Composez votre gobelet : ajoutez sur le côté affiché</div>
       <div class="gcr-ajouts">
@@ -345,10 +345,24 @@ const ANGLE = {face: 0, droite: Math.PI / 2, gauche: -Math.PI / 2}, RAYON = 107;
 const estVu = (e, vue) => e.cote === vue || e.cote === "tour";
 let uid = 1;
 
-function prixEls() {
-  // 1er élément compris, puis +3 € ; une photo en plus : +6 € (règles d'aujourd'hui).
-  return st.els.map((e, i) => i === 0 ? 0 : (e.k === "photo" ? 6 : 3));
+// Chaque chose gravée compte (gérant, 29/11/2026 : « choisir un cadre et le nom, c'est deux choses différentes ») :
+// un cadre + son nom = 2 éléments, une lettre fleurie + son nom = 2 éléments. Le 1er élément est compris,
+// chaque élément en plus +3 €, une photo en plus +6 €.
+function morceaux(e) {
+  if (e.k === "cadre") return e.nom && e.nom.trim() ? [["le cadre", 3], ["le nom", 3]] : [["le cadre", 3]];
+  if (e.k === "lettre") return e.nom && e.nom.trim() ? [["la lettre", 3], ["le nom", 3]] : [["la lettre", 3]];
+  if (e.k === "photo") return [["la photo", 6]];
+  return [["", 3]];
 }
+function prixEls() {
+  let premier = true;
+  return st.els.map((e) => {
+    let s = 0; const det = [];
+    for (const [nom, px] of morceaux(e)) { if (premier) { premier = false; det.push(nom ? `${nom} compris` : "compris"); } else { s += px; det.push(nom ? `${nom} +${eur(px)}` : `+${eur(px)}`); } }
+    const P = new Number(s); P.det = det; P.n = morceaux(e).length; return P;
+  });
+}
+const nbMorceaux = () => st.els.reduce((a, e) => a + morceaux(e).length, 0);
 const eur = (n) => n.toFixed(2).replace(".", ",") + " €";
 
 function quoi(e) {
@@ -495,10 +509,10 @@ function liste() {
   if (!st.els.length) L.innerHTML = `<div class="gcr-vide">Rien pour l'instant : partez d'un modèle ou touchez « Un dessin », « Mon texte »… au-dessus.</div>`;
   else L.innerHTML = st.els.map((e, i) => `<div class="gcr-el${e.id === st.sel ? " on" : ""}" data-id="${e.id}"><span class="mini">${mini(e)}</span>
     <span style="min-width:0"><div class="t">${quoi(e)}</div><div class="o">${ouDe(e)}${e.pol && e.k !== "dessin" && e.k !== "photo" ? " · " + POL_NOM[e.pol] : ""}</div></span>
-    <span class="p${P[i] ? "" : " c"}">${P[i] ? "+" + eur(P[i]) : "compris"}</span></div>`).join("");
-  const sup = P.reduce((a, b) => a + b, 0);
+    <span class="p${+P[i] ? "" : " c"}">${+P[i] ? "+" + eur(+P[i]) : "compris"}${P[i].n > 1 ? `<br><span style="font-weight:500;font-size:.7rem;color:var(--ink-soft)">${P[i].det.join(" · ")}</span>` : ""}</span></div>`).join("");
+  const sup = P.reduce((a, b) => a + +b, 0);
   document.getElementById("total").textContent = eur(47.9 + sup);
-  document.getElementById("detail-prix").textContent = st.els.length ? `Gobelet 47,90 € · ${st.els.length} élément${st.els.length > 1 ? "s" : ""}${sup ? " · gravure +" + eur(sup) : " · gravure comprise"}` : "Gobelet 47,90 €";
+  document.getElementById("detail-prix").textContent = st.els.length ? `Gobelet 47,90 € · ${nbMorceaux()} élément${nbMorceaux() > 1 ? "s" : ""} gravé${nbMorceaux() > 1 ? "s" : ""}${sup ? " · gravure +" + eur(sup) : " · gravure comprise"}` : "Gobelet 47,90 €";
   const o = document.getElementById("outils"), s = st.els.find((e) => e.id === st.sel);
   editeur(s);
   o.hidden = !s; if (s) document.getElementById("taille").value = Math.round(s.h);
@@ -722,7 +736,7 @@ document.getElementById("panier").onclick = () => {
     fics.insertAdjacentHTML("beforeend", `<figure style="grid-column:1/-1"><img alt="" src="${url}" style="background:#fff"><figcaption>Fichier à graver — texte tout autour, déroulé (${placeDe(e)})<br><a class="btn btn-gold" style="margin-top:6px;display:inline-block;padding:6px 12px;font-size:.78rem" href="${url}" download="gobelet-tout-autour-${i + 1}.png">Télécharger</a></figcaption></figure>`);
   });
   const P = prixEls();
-  document.getElementById("recap-liste").innerHTML = st.els.map((e, i) => `<li>${quoi(e)} — ${ouDe(e)}${e.pol && e.k !== "dessin" && e.k !== "photo" ? ", écriture " + POL_NOM[e.pol] : ""} (${P[i] ? "+" + eur(P[i]) : "compris"})</li>`).join("");
+  document.getElementById("recap-liste").innerHTML = st.els.map((e, i) => `<li>${quoi(e)} — ${ouDe(e)}${e.pol && e.k !== "dessin" && e.k !== "photo" ? ", écriture " + POL_NOM[e.pol] : ""} (${P[i].det.join(" · ")})</li>`).join("");
   document.getElementById("fond").hidden = false;
 };
 document.getElementById("vierge").onclick = (ev) => {
