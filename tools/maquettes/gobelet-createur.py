@@ -305,8 +305,8 @@ MAIN = f"""
       <p class="gcr-note">À l'ajout au panier, l'image de chaque côté gravé est enregistrée avec la commande : l'atelier grave exactement ce que vous voyez.</p>
     </div>
 
-    <div class="gcr-mq"><b>Maquette.</b> Zone gravable dessinée en pointillés quand on déplace un élément : environ <b>8 × 13 cm par côté</b>
-      (mesure à confirmer par le gérant). La gravure prend la couleur de la bande du haut : dorée sur crème et rose, irisée sur blanc et bleu marine.</div>
+    <div class="gcr-mq"><b>Maquette.</b> Zone gravable (en pointillés quand on déplace un élément) : <b>seulement la partie droite du gobelet</b>, du haut jusqu'au début du rétrécissement — jamais sur la partie qui se rétrécit en bas.
+      La gravure prend la couleur de la bande du haut : dorée sur crème et rose, irisée sur blanc et bleu marine.</div>
     <p style="font-size:.86rem;color:var(--ink-soft);line-height:1.5">La suite de la fiche (paiement en plusieurs fois, délai, description, Taille &amp; Matériaux…) reste comme aujourd'hui.</p>
   </div>
 </div></div></main>
@@ -314,6 +314,9 @@ MAIN = f"""
   <h3>Ce que l'atelier recevra avec la commande</h3>
   <p>Dans le vrai site, ces images sont enregistrées avec la commande et s'affichent dans Gestion (fiche de la commande), avec la liste ci-dessous.</p>
   <div class="imgs" id="recap-imgs"></div><ol id="recap-liste"></ol>
+  <h3 style="font-size:1.05rem;margin-top:14px">Dans Gestion : le fichier à graver de chaque côté</h3>
+  <p>L'encre seule, en noir sur blanc, cadrée sur la partie gravable, à télécharger pour la machine. (Dans cette maquette, le bouton peut ne pas télécharger : dans Gestion, il téléchargera.)</p>
+  <div class="imgs" id="recap-fichiers"></div>
   <button type="button" class="btn btn-gold" id="fermer">Fermer</button>
 </div></div>
 """
@@ -553,7 +556,7 @@ const TAILLE = {dessin: 165, cadre: 92, lettre: 150, texte: 46, photo: 190, tour
 function ajouter(e) {
   e.id = uid++; e.cote = e.cote || st.vue; e.dx = e.dx || 0; e.h = e.h || TAILLE[e.k];
   if (!e.y) {
-    const pl = e.cote === "tour" ? {y: 440, h: e.h} : libre(e.cote, e.h);
+    const pl = e.cote === "tour" ? {y: YB - e.h, h: e.h} : libre(e.cote, e.h);
     if (pl) { e.y = pl.y; e.h = pl.h; }
     else {
       // Pas de place libre : on range tout ce côté de haut en bas, chaque élément réduit d'autant, sans chevauchement.
@@ -587,7 +590,7 @@ document.querySelectorAll("[data-cadre]").forEach((b) => b.onclick = () => essay
 document.querySelectorAll("[data-lettre]").forEach((b) => b.onclick = () => essayer({k: "lettre", L: b.dataset.lettre, nom: document.getElementById("lettre-nom").value.trim(), pol: st.police.lettre}));
 document.querySelectorAll("[data-autre]").forEach((b) => b.onclick = () => finirEssai());
 document.getElementById("tour-ok").onclick = () => { const t = document.getElementById("tour-val").value.trim(); if (!t) return;
-  const bas = !st.els.some((e) => e.cote === "tour" && e.y > 350); ajouter({k: "tour", t, pol: st.police.tour, cote: "tour", y: bas ? 440 : 182}); };
+  const bas = !st.els.some((e) => e.cote === "tour" && e.y > 350); ajouter({k: "tour", t, pol: st.police.tour, cote: "tour", y: bas ? YB - 26 : YH + 24}); };
 document.getElementById("texte-ok").onclick = () => { const t = document.getElementById("texte-val").value.trim(); if (t) ajouter({k: "texte", t, pol: st.police.texte}); };
 document.querySelectorAll(".gcr-pol").forEach((b) => b.onclick = () => {
   const g = b.dataset.grp; st.police[g] = b.dataset.police;
@@ -634,7 +637,7 @@ cv.addEventListener("pointermove", (ev) => {
   else {
     let dx = e.cote === "tour" ? 0 : p.x - g.ox - AXE[st.vue], y = p.y - g.oy;
     const hb = (st.boites[e.id] || {h: e.h}).h / 2, wb = (st.boites[e.id] || {w: 0}).w / 2;
-    if (e.cote !== "tour") dx = Math.max(-DEMI + wb, Math.min(DEMI - wb, dx)); y = Math.max((e.cote === "tour" ? 150 : YH) + hb, Math.min((e.cote === "tour" ? 470 : YB) - hb, y));
+    if (e.cote !== "tour") dx = Math.max(-DEMI + wb, Math.min(DEMI - wb, dx)); y = Math.max(YH + hb, Math.min(YB - hb, y));
     if (Math.abs(dx) < 10) dx = 0;                                       // aimant : centré
     for (const a of Object.values(AIMANT)) if (Math.abs(y - a) < 12) y = a; // aimant : haut / milieu / bas
     e.dx = dx; e.y = y;
@@ -670,7 +673,7 @@ const MODELES = [
   {nom: "Rose · Léa", coul: "rose", els: [{k: "dessin", n: 22, y: 262, h: 165}, {k: "texte", t: "Léa", pol: "great-vibes", y: 392, h: 66}]},
   {nom: "Colibri · Inès", coul: "blanc", els: [{k: "dessin", n: 71, y: 262, h: 175}, {k: "texte", t: "Inès", pol: "allura", y: 394, h: 66}]},
   {nom: "Lettre · Jade", coul: "rose", els: [{k: "lettre", L: "J", nom: "Jade", pol: "great-vibes", y: 300, h: 190}, {k: "dessin", n: 13, y: 196, h: 40, cote: "gauche"}]},
-  {nom: "Tour · Camille", coul: "blanc", els: [{k: "dessin", n: 9, y: 290, h: 160}, {k: "tour", t: "Joyeux anniversaire Camille ✦ 12.06.2026", pol: "great-vibes", y: 440, h: 30, cote: "tour"}]},
+  {nom: "Tour · Camille", coul: "blanc", els: [{k: "dessin", n: 9, y: 290, h: 160}, {k: "tour", t: "Joyeux anniversaire Camille ✦ 12.06.2026", pol: "great-vibes", y: 424, h: 30, cote: "tour"}]},
   {nom: "Super Papy", coul: "marine", els: [{k: "texte", t: "Super Papy", pol: "great-vibes", y: 262, h: 62}, {k: "texte", t: "DEPUIS 2026", pol: "cinzel", y: 318, h: 24}, {k: "cadre", n: 89, nom: "Papy", pol: "great-vibes", y: 300, h: 80, cote: "droite"}]},
 ];
 document.getElementById("modeles").innerHTML = MODELES.map((m, i) => `<button type="button" class="gcr-modele" data-m="${i}"><canvas width="360" height="360" style="width:100%;aspect-ratio:1;border-radius:8px;display:block;margin-bottom:3px;background:#fff"></canvas>${m.nom}</button>`).join("");
@@ -697,8 +700,27 @@ document.getElementById("panier").onclick = () => {
   const tmp = document.createElement("canvas"); tmp.width = tmp.height = 720; const tx = tmp.getContext("2d");
   const tour = st.els.some((e) => e.cote === "tour");
   const cotes = ["face", "gauche", "droite"].filter((c) => tour || st.els.some((e) => e.cote === c));
+  const cotesFic = ["face", "gauche", "droite"].filter((c) => st.els.some((e) => e.cote === c));
   if (!cotes.length) { imgs.innerHTML = `<p>Rien à graver pour l'instant : ajoutez au moins un élément.</p>`; }
   for (const c of cotes) { rendre(c, {cible: tx}); imgs.insertAdjacentHTML("beforeend", `<figure><img alt="" src="${tmp.toDataURL("image/jpeg", .85)}"><figcaption>${COTES[c]} · ${COUL[st.coul].nom}</figcaption></figure>`); }
+  // Fichier à graver de chaque côté : l'encre seule, en noir sur blanc, cadrée sur la zone gravable (comme dans Gestion).
+  const fics = document.getElementById("recap-fichiers"); fics.innerHTML = "";
+  const zone = document.createElement("canvas"); zone.width = DEMI * 2 * 3; zone.height = (YB - YH) * 3; const zc = zone.getContext("2d");
+  for (const c of cotesFic) {
+    mc.clearRect(0, 0, 720, 720); for (const e of st.els) if (e.cote === c) encre(mc, e, AXE[c]);
+    zc.fillStyle = "#fff"; zc.fillRect(0, 0, zone.width, zone.height); zc.imageSmoothingQuality = "high";
+    zc.drawImage(masque, AXE[c] - DEMI, YH, DEMI * 2, YB - YH, 0, 0, zone.width, zone.height);
+    const url = zone.toDataURL("image/png");
+    fics.insertAdjacentHTML("beforeend", `<figure><img alt="" src="${url}" style="background:#fff"><figcaption>Fichier à graver — ${COTES[c]}<br><a class="btn btn-gold" style="margin-top:6px;display:inline-block;padding:6px 12px;font-size:.78rem" href="${url}" download="gobelet-${c}.png">Télécharger</a></figcaption></figure>`);
+  }
+  // Texte tout autour : UN fichier déroulé sur tout le tour (le début à gauche, la fin à droite), pour graver en rotation.
+  st.els.filter((e) => e.cote === "tour").forEach((e, i) => {
+    const C = 2 * Math.PI * RAYON, k = 3, d = document.createElement("canvas"); d.width = Math.ceil(C * k); d.height = Math.ceil(e.h * 1.7 * k);
+    const g = d.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, d.width, d.height); g.fillStyle = "#000"; g.textAlign = "center"; g.textBaseline = "middle";
+    fitTexte(g, e.t, POL[e.pol], e.h * k, C * k * 0.92); g.fillText(e.t, d.width / 2, d.height / 2);
+    const url = d.toDataURL("image/png");
+    fics.insertAdjacentHTML("beforeend", `<figure style="grid-column:1/-1"><img alt="" src="${url}" style="background:#fff"><figcaption>Fichier à graver — texte tout autour, déroulé (${placeDe(e)})<br><a class="btn btn-gold" style="margin-top:6px;display:inline-block;padding:6px 12px;font-size:.78rem" href="${url}" download="gobelet-tout-autour-${i + 1}.png">Télécharger</a></figcaption></figure>`);
+  });
   const P = prixEls();
   document.getElementById("recap-liste").innerHTML = st.els.map((e, i) => `<li>${quoi(e)} — ${ouDe(e)}${e.pol && e.k !== "dessin" && e.k !== "photo" ? ", écriture " + POL_NOM[e.pol] : ""} (${P[i] ? "+" + eur(P[i]) : "compris"})</li>`).join("");
   document.getElementById("fond").hidden = false;
