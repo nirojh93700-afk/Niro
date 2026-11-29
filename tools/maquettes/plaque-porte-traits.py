@@ -29,13 +29,27 @@ def relier(a):
                 for (y0,x0) in list(zip(ey,ex))[:2]:
                     d=dt[y0,x0];k=idx[lab[y0,x0]];q=(k%main.shape[1],k//main.shape[1])
                     trait(wood,(x0,y0),q,ep*0.8)
-            else:   # œil, petite tache : le plus court trait vers le dessin
+            else:   # œil, petite tache : un trait fin vers le dessin, l'œil garde sa forme ronde
                 j=np.argmin(dt[zy,zx]);y0,x0=zy[j],zx[j];k=idx[lab[y0,x0]];q=(k%main.shape[1],k//main.shape[1])
-                trait(wood,(x0,y0),q,ep*0.8)
+                trait(wood,(x0,y0),q,max(1.0*PX,ep*0.5))
     return sil,wood
 def rendu(sil,wood,coul=(38,60,92)):
     h,w=sil.shape;img=np.full((h+80,w+80,3),(214,175,150),np.uint8);m=np.zeros((h+80,w+80),np.uint8);m[40:40+h,40:40+w]=wood
     sh=cv2.GaussianBlur(np.roll(np.roll(m,10,0),8,1).astype(np.float32),(0,0),6);img=(img*(1-.4*sh[...,None])).astype(np.uint8);img[m>0]=coul;return img
+def finir(a):
+    sil,wood=relier(a)
+    sm=(cv2.GaussianBlur(wood.astype(np.float32),(0,0),0.45*PX)>0.5).astype(np.uint8)   # bords lissés
+    if cv2.connectedComponents(sm)[0]-1>1: sm|=wood
+    return sil|sm,sm
+def ecrire(a,dossier):
+    # réécrit les fichiers de l'animal : silhouette, trous, plus de gravure, vignette
+    sil,wood=finir(a);trous=sil&(1-wood);h,w=sil.shape
+    for suf,x in (('sil',sil),('grav',np.zeros_like(sil)),('trous-d',trous),('trous-g',trous)): cv2.imwrite(f'{dossier}/{a}-{suf}.png',(1-x)*255)
+    vig=np.zeros((h,w,4),np.uint8);vig[wood>0]=(150,196,228,255);cv2.imwrite(f'{dossier}/{a}-vignette.png',vig)
+    return cv2.connectedComponents(wood)[0]-1
+if __name__=='__main__' and sys.argv[1]=='--ecrire':
+    for a in sys.argv[3:]: print(a,'morceaux',ecrire(a,sys.argv[2]))
+    sys.exit()
 if __name__=='__main__':
     out=sys.argv[1]
     for a in sys.argv[2:]:
