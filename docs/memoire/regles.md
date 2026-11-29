@@ -426,3 +426,7 @@ manquant, produit sans photo, fiche détaillée manquante, produits masqués) ·
   pour qui / ce qu'on y grave + sa carte (lien, photo du site, prix), puis `node tools/generer-guides.mjs`, build, et le pousser AVEC le produit.
   Ne jamais écrire un nombre de modèles (« des quatre ») : la grille grandit. Fait le 02/11 : Collier Quatre Mots (« Que graver sur un bijou ? »,
   « Idées cadeaux femme »), Gourmette à plaque gravée (« Bijoux homme »).
+
+
+## 🖼️ IMAGE DANS UN MAIL CLIENT : TOUJOURS L'ADRESSE COMPLÈTE — 29/11/2026 (Aurélie Fournier, aperçu non affiché)
+- `/api/admin/send-client-email` met `imageUrl` TEL QUEL dans le mail : toujours `https://nivcreation.fr/api/img/<id>`, jamais `/api/img/<id>` (image cassée chez la cliente). Mail d'excuses + aperçu renvoyé le 29/11 à 18 h 33.
