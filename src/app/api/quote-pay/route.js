@@ -61,6 +61,7 @@ export async function POST(req) {
   }
   let discounts, promoMeta = {};
   const promoCode = String(body?.promoCode || "").trim().toUpperCase();
+  if (promoCode && q0.sansCodePromo === true) return Response.json({ error: "Ce devis ne peut pas être cumulé avec un code promo." }, { status: 400 });
   if (promoCode && rajout) return Response.json({ error: "Ce code promo n'est pas valable pour ce devis." }, { status: 400 });
   if (promoCode && q.type !== "facture") {
     const promoEmail = String(body?.promoEmail || q.client?.email || "").trim().toLowerCase();

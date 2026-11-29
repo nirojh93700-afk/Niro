@@ -65,6 +65,8 @@ export default function QuotesAdmin({ adminKey }) {
   const [qte, setQte] = useState({ modifiable: false, min: 1, max: 12 });
   // Devis de rajout (27/11/2026) : articles ajoutés à une commande déjà passée + frais de livraison en plus.
   const [rajout, setRajout] = useState(false);
+  // Devis sans code promo (29/11/2026) : la remise est déjà dans le devis.
+  const [sansCode, setSansCode] = useState(false);
   const [frais, setFrais] = useState("");
   const [edQte, setEdQte] = useState(null); // { id, qte, lignes } : réglage d'un devis existant
 
@@ -114,6 +116,14 @@ export default function QuotesAdmin({ adminKey }) {
   const fraisNum = estRajoutForm ? Math.max(0, parseFloat(String(frais).replace(",", ".")) || 0) : 0;
   const total = items.reduce((s, it) => s + (parseInt(it.qty, 10) || 0) * (parseFloat(it.price) || 0), 0) + fraisNum;
 
+  async function basculerSansCode(q, on) {
+    try {
+      const res = await fetch("/api/admin/quotes", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-key": adminKey }, body: JSON.stringify({ action: "sansCode", id: q.id, on }) });
+      const d = await res.json();
+      if (d.ok) setQuotes((prev) => prev.map((x) => (x.id === q.id ? { ...x, sansCodePromo: on } : x)));
+    } catch {}
+  }
+
   async function basculerRajout(q, on) {
     try {
       const res = await fetch("/api/admin/quotes", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-key": adminKey }, body: JSON.stringify({ action: "rajout", id: q.id, on }) });
@@ -138,7 +148,7 @@ export default function QuotesAdmin({ adminKey }) {
     const res = await fetch("/api/admin/quotes", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-admin-key": adminKey },
-      body: JSON.stringify({ type, client, items, note, qte, commandeLiee, ...(estRajoutForm ? { rajout: true, fraisLivraison: fraisNum } : {}) }),
+      body: JSON.stringify({ type, client, items, note, qte, commandeLiee, ...(estRajoutForm ? { rajout: true, fraisLivraison: fraisNum } : {}), ...(type === "devis" && sansCode ? { sansCodePromo: true } : {}) }),
     });
     const d = await res.json();
     if (d.ok) {
@@ -147,7 +157,7 @@ export default function QuotesAdmin({ adminKey }) {
       setItems([{ desc: "", qty: 1, price: "" }]);
       setNote("");
       setCommandeLiee("");
-      setRajout(false); setFrais("");
+      setRajout(false); setFrais(""); setSansCode(false);
       setQte({ modifiable: false, min: 1, max: 12 });
       setShowForm(false);
       load();
@@ -196,6 +206,11 @@ export default function QuotesAdmin({ adminKey }) {
                 <input type="checkbox" checked={rajout} onChange={(e) => setRajout(e.target.checked)} style={{ marginTop: 3 }} />
                 <span><strong>Rajout à une commande déjà passée</strong><br />
                   <small style={{ color: "var(--ink-soft)" }}>Le client ajoute un article à sa commande : il voit les articles, les frais de livraison en plus, le total et le bouton Payer. Pas de choix de livraison, pas de code promo, pas d&apos;emballage. Une fois payé, le rajout se range sous la commande.</small></span>
+              </label>
+              <label style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: "0.9rem" }}>
+                <input type="checkbox" checked={sansCode} onChange={(e) => setSansCode(e.target.checked)} style={{ marginTop: 3 }} />
+                <span><strong>Pas de code promo</strong><br />
+                  <small style={{ color: "var(--ink-soft)" }}>Pour un devis déjà remisé : le client ne peut ajouter aucun code promo (ni code de 1re commande), ni sur le lien du devis ni au panier.</small></span>
               </label>
               {rajout && (
                 <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", fontSize: "0.88rem" }}>
@@ -324,6 +339,13 @@ export default function QuotesAdmin({ adminKey }) {
                 title="Devis de rajout : pas de choix de livraison, pas de code promo, pas d'emballage sur la page du devis">
                 <input type="checkbox" checked={q.rajout === true} onChange={(e) => basculerRajout(q, e.target.checked)} />
                 Rajout (sans livraison ni code promo)
+              </label>
+            ) : null}
+            {q.type !== "facture" && q.status !== "paye" ? (
+              <label style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "0.85rem", padding: "4px 6px" }}
+                title="Le client ne peut ajouter aucun code promo à ce devis (ni sur le lien, ni au panier)">
+                <input type="checkbox" checked={q.sansCodePromo === true} onChange={(e) => basculerSansCode(q, e.target.checked)} />
+                Pas de code promo
               </label>
             ) : null}
             <button className="btn btn-outline" onClick={() => removeQuote(q)}

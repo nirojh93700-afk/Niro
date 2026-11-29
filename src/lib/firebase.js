@@ -671,6 +671,21 @@ export async function updateQuoteRajout(id, on) {
   }
 }
 
+// Devis « sans code promo » (29/11/2026, gérant : remise déjà faite dans le devis, pas de code 10 % en plus).
+export async function updateQuoteSansCode(id, on) {
+  const a = getApp();
+  if (!a || !id) return false;
+  try {
+    const r = admin.firestore().collection("siteQuotes").doc(id);
+    if (!(await r.get()).exists) return false;
+    await r.update({ sansCodePromo: on === true });
+    return true;
+  } catch (e) {
+    console.error("updateQuoteSansCode:", e.message);
+    return false;
+  }
+}
+
 // « Complète la commande n° … » d'un devis (18/11/2026). Vide = retiré.
 export async function updateQuoteLien(id, ref) {
   const a = getApp();

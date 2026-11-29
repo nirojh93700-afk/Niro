@@ -94,6 +94,7 @@
 - 13. À FAIRE PAR L'UTILISATRICE — liste consolidée (maj 24/06/2026)
 
 ### `docs/memoire/gestion.md` — Gestion (admin) : écrans, fonctions, API
+- 🚫 DEVIS « PAS DE CODE PROMO » — ✅ EN LIGNE LE 29/11/2026
 - 💾 SAUVEGARDES DE GESTION — 28/11/2026  — PRÉPARÉ, À POUSSER SUR SON « POUSSE »
 - 📊 VENTES PAR PRODUIT DANS GESTION — ✅ EN LIGNE LE 25/11/2026 (« applique », maquette https:/…
 - 🧾 FACTURE ÉLECTRONIQUE : PLATEFORME DE RÉCEPTION = INDY — 24/11/2026 (mail DGFiP du 17/11 «…

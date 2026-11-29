@@ -1,5 +1,5 @@
 import { isAdmin } from "@/lib/stock";
-import { createQuote, listQuotes, updateQuoteStatus, getQuote, deleteQuote, setQuoteCounter, updateQuoteQuantite, updateQuotePanier, updateQuoteLien, updateQuoteRajout } from "@/lib/firebase";
+import { createQuote, listQuotes, updateQuoteStatus, getQuote, deleteQuote, setQuoteCounter, updateQuoteQuantite, updateQuotePanier, updateQuoteLien, updateQuoteRajout, updateQuoteSansCode } from "@/lib/firebase";
 import { quoteEmail } from "@/lib/email";
 import { sendClientMail } from "@/lib/clientMail";
 import { nettoyerRef } from "@/lib/commandeLiee";
@@ -82,6 +82,12 @@ export async function POST(req) {
     return Response.json({ ok, rajout: body.on === true });
   }
 
+  // Devis sans code promo (29/11/2026) : aucun code promo accepté, ni sur le lien ni au panier.
+  if (body.action === "sansCode") {
+    const ok = await updateQuoteSansCode(body.id, body.on === true);
+    return Response.json({ ok, sansCodePromo: body.on === true });
+  }
+
   if (body.action === "delete") {
     if (!body.id) return Response.json({ error: "Identifiant manquant." }, { status: 400 });
     const ok = await deleteQuote(body.id);
@@ -138,6 +144,7 @@ export async function POST(req) {
     note: String(body.note || "").slice(0, 500),
     // « Complète la commande n° … » (18/11/2026) : une fois payé, ce devis se range sous cette commande.
     ...(nettoyerRef(body.commandeLiee) ? { commandeLiee: nettoyerRef(body.commandeLiee) } : {}),
+    ...(type === "devis" && body.sansCodePromo === true ? { sansCodePromo: true } : {}),
     ...(rajout ? { rajout: true } : {}),
     ...(!rajout && nettoyerQte(body.qte) && items.some((it) => it.suit) ? { qte: nettoyerQte(body.qte) } : {}),
   };

@@ -41,7 +41,7 @@ export default async function DocumentPage({ params }) {
   const panier = rajout ? null : donneesPanier(q, index, await getCatalog().catch(() => []));
   // Options à cocher (socle, texte) sur un devis de cristal à nombre fixe (06/11/2026).
   const opts = cfg || rajout ? null : optionsDisponibles(q, index);
-  const actions = <DocumentActions id={q.id} type={q.type} status={q.status} clientEmail={q.client?.email || ""} totalArticles={q.total} livraison={avecChoix} options={Boolean(opts)} rajout={rajout} />;
+  const actions = <DocumentActions id={q.id} type={q.type} status={q.status} clientEmail={q.client?.email || ""} totalArticles={q.total} livraison={avecChoix} options={Boolean(opts)} rajout={rajout} sansCode={q.sansCodePromo === true} />;
 
   return (
     <section className="section">

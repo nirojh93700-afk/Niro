@@ -1231,3 +1231,7 @@
   `estUnLieu` / `pasUnNomDePersonne` (`nomLivraison.js` : résidence, EHPAD, hôtel, société, école…) → même alerte rouge (motif « lieu », `texteNomManquant`),
   payeur PayPal / carte relevé aussi ; le lieu passe sur la ligne « Société » (Boxtal) / sous le nom (étiquette La Poste, `nomLivraison().lieu`). 0FUPET23 corrigée
   à la main : Halid Ibouroi · Résidence fond Vert · Rue des Cédrats (SANS numéro). Étiquettes (`etiquettes.js`, page, CSS) NON touchées depuis le 06/11 (48/48 tests).
+
+## 🚫 DEVIS « PAS DE CODE PROMO » — ✅ EN LIGNE LE 29/11/2026 (gérant, devis remisé de 15 % de Lucas Rual : « il faut pas qu'il utilise le code 10 %… pour d'autres clients aussi… appliquer »)
+- Case « Pas de code promo » dans Gestion → Devis (à la création ET sur chaque devis non payé). Champ `sansCodePromo` du devis (`updateQuoteSansCode`, action `sansCode` de `/api/admin/quotes`).
+- Effet : champ code promo caché sur `/document/<id>` (`DocumentActions` `sansCode`), refus dans `/api/quote-promo` et `/api/quote-pay`, et dans `/api/checkout` quand ce devis est au panier (tout code sauf carte cadeau `kind:"cadeau"`).

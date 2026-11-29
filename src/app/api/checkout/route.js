@@ -179,6 +179,7 @@ export async function POST(req) {
   let gravureOfferte = 0;
   // Devis payé avec le panier (02/11/2026) : un seul par commande (le webhook le marque « payé »).
   let devisMeta = null;
+  let devisSansCode = false; // devis « sans code promo » dans le panier (29/11/2026)
 
   for (const item of items) {
     // DEVIS DANS LE PANIER : prix, lignes, poids et stock RELUS dans le devis (jamais ceux du navigateur) ;
@@ -228,6 +229,7 @@ export async function POST(req) {
           },
         });
       }
+      if (q0.sansCodePromo === true) devisSansCode = true;
       devisMeta = {
         quoteId: q0.id || String(item.devis.id),
         quoteNumber: q.number || "",
@@ -519,6 +521,14 @@ export async function POST(req) {
   // Ce que le code retire du panier : la livraison offerte se compare au montant
   // APRÈS la remise (28/10/2026, tous les codes promo ; pas la carte cadeau).
   let remisePort = 0;
+  // Devis « sans code promo » dans le panier : aucun code de réduction (la carte cadeau reste possible).
+  if (devisSansCode && promoCode) {
+    const codesSC = await getPromoCodes();
+    const tous = [promoCode, promoCode2].filter(Boolean);
+    if (tous.some((c) => codesSC[c] && codesSC[c].kind !== "cadeau")) {
+      return Response.json({ error: "Le devis de votre panier ne peut pas être cumulé avec un code promo : retirez le code pour continuer." }, { status: 400 });
+    }
+  }
   if (promoCode) {
     try {
       const codes = await getPromoCodes();
