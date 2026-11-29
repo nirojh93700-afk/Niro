@@ -125,6 +125,7 @@ CSS = r"""
 .gcr .gcr-az button img{width:100%;height:100%;object-fit:contain}
 .gcr .gcr-az button.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,161,78,.25)}
 .gcr .gcr-ok{margin-top:10px;width:100%}
+.gcr .gcr-autre{display:block;width:100%;margin:8px 0 2px;font:inherit;font-size:.82rem;font-weight:600;border:1.5px dashed var(--gold);background:#fffaf0;color:#5a4318;border-radius:10px;padding:8px 10px;cursor:pointer}
 .gcr .gcr-liste{display:flex;flex-direction:column;gap:6px}
 .gcr .gcr-el{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:6px 8px;cursor:pointer}
 .gcr .gcr-el.on{border-color:var(--gold);background:#fffaf0}
@@ -242,17 +243,20 @@ MAIN = f"""
         <button type="button" class="gcr-aj" data-aj="tour"><span class="ic" style="font-family:Inter,sans-serif;font-size:1.3rem">⟳</span>Tout autour</button>
       </div>
 
-      <div class="gcr-panneau" data-pan="dessin" hidden><div style="font-size:.84rem;font-weight:600">Touchez un dessin : il se pose sur le gobelet.</div><div class="gcr-dessins">{fam_html}</div></div>
+      <div class="gcr-panneau" data-pan="dessin" hidden><div style="font-size:.84rem;font-weight:600">Touchez un dessin pour l'essayer sur le gobelet ; touchez-en un autre pour le changer.</div>
+        <button type="button" class="gcr-autre" data-autre>＋ Garder ce dessin et en ajouter un autre</button><div class="gcr-dessins">{fam_html}</div></div>
       <div class="gcr-panneau" data-pan="cadre" hidden>
         <label class="gcr-champ">Le nom dans le cadre<input id="cadre-nom" maxlength="20" value="Jessica"></label>
         <div class="gcr-polices">{pol_html("cadre")}</div>
-        <div class="gcr-fam">Choisissez le cadre</div><div class="gcr-grille">{cadres_html}</div>
+        <div class="gcr-fam">Choisissez le cadre (touchez-en un autre pour le changer)</div>
+        <button type="button" class="gcr-autre" data-autre>＋ Garder ce cadre et en ajouter un autre</button><div class="gcr-grille">{cadres_html}</div>
         <p class="gcr-note">Maquette : les cadres n° 75 à 87 et 95 sont encore à découper un par un dans leurs planches.</p>
       </div>
       <div class="gcr-panneau" data-pan="lettre" hidden>
         <label class="gcr-champ">Le nom dans la lettre<input id="lettre-nom" maxlength="16" value="Camille"></label>
         <div class="gcr-polices">{pol_html("lettre")}</div>
-        <div class="gcr-fam">Touchez l'initiale</div><div class="gcr-az">{az_html}</div>
+        <div class="gcr-fam">Touchez l'initiale (touchez-en une autre pour la changer)</div>
+        <button type="button" class="gcr-autre" data-autre>＋ Garder cette lettre et en ajouter une autre</button><div class="gcr-az">{az_html}</div>
       </div>
       <div class="gcr-panneau" data-pan="texte" hidden>
         <label class="gcr-champ">Votre texte<input id="texte-val" maxlength="30" value="Super Maman"></label>
@@ -484,23 +488,57 @@ function liste() {
 }
 
 // ── ajout / modification ───────────────────────────────────────────────────────────────────
-function libre(cote) {
-  const pris = st.els.filter((e) => e.cote === cote).map((e) => e.y);
-  for (const y of [AIMANT.milieu, AIMANT.bas, AIMANT.haut]) if (!pris.some((p) => Math.abs(p - y) < 50)) return y;
-  return AIMANT.milieu;
+// Place libre sur le côté : jamais par-dessus un autre élément. Plus de place → on réduit, puis on prévient.
+function libre(cote, h) {
+  const autres = st.els.filter((e) => e.cote === cote);
+  const ok = (y, hh) => y - hh / 2 >= YH - 4 && y + hh / 2 <= YB + 4 && autres.every((e) => Math.abs(e.y - y) >= (e.h + hh) / 2 + 4);
+  for (let hh = h; hh >= h * 0.45; hh *= 0.85)
+    for (let y = YH + hh / 2; y <= YB - hh / 2; y += 6) if (ok(y, hh) && (!autres.length || true)) {
+      // on préfère le milieu, puis le plus près du milieu
+      let meilleur = null;
+      for (let yy = YH + hh / 2; yy <= YB - hh / 2; yy += 6) if (ok(yy, hh) && (meilleur === null || Math.abs(yy - AIMANT.milieu) < Math.abs(meilleur - AIMANT.milieu))) meilleur = yy;
+      return {y: meilleur, h: hh};
+    }
+  return null;
 }
+function prevenir(msg) { const a = document.getElementById("aide"); a.textContent = msg; a.hidden = false; a.style.display = "block"; clearTimeout(prevenir.t); prevenir.t = setTimeout(() => { a.hidden = true; }, 4000); }
 const TAILLE = {dessin: 165, cadre: 92, lettre: 150, texte: 46, photo: 190, tour: 30};
-function ajouter(e) { e.id = uid++; e.cote = e.cote || st.vue; e.dx = e.dx || 0; e.y = e.y || libre(e.cote); e.h = e.h || TAILLE[e.k]; st.els.push(e); st.sel = e.id; tout(); setTimeout(tout, 60); }
+function ajouter(e) {
+  e.id = uid++; e.cote = e.cote || st.vue; e.dx = e.dx || 0; e.h = e.h || TAILLE[e.k];
+  if (!e.y) {
+    const pl = e.cote === "tour" ? {y: 440, h: e.h} : libre(e.cote, e.h);
+    if (pl) { e.y = pl.y; e.h = pl.h; }
+    else {
+      // Pas de place libre : on range tout ce côté de haut en bas, chaque élément réduit d'autant, sans chevauchement.
+      const meme = st.els.filter((x) => x.cote === e.cote).sort((u, v) => u.y - v.y).concat([e]);
+      const dispo = (YB - YH) - 8 * (meme.length + 1), total = meme.reduce((s, x) => s + x.h, 0);
+      if (dispo / total < 0.28) { prevenir(`Plus de place sur « ${COTES[e.cote]} » : touchez un autre côté sous le gobelet.`); return; }
+      const r = Math.min(1, dispo / total); let y = YH + 8;
+      for (const x of meme) { x.h = x.h * r; x.y = y + x.h / 2; x.dx = 0; y += x.h + 8; }
+      prevenir("Les éléments de ce côté ont été rangés et réduits pour tenir sans se chevaucher.");
+    }
+  }
+  e.essai = true; st.els.push(e); st.sel = e.id; tout(); setTimeout(tout, 60);
+}
+// Toucher un autre dessin (cadre, lettre) pendant l'essai = le changer, au même endroit ; « Ajouter un autre » = en mettre un de plus.
+function essayer(e) {
+  const s = st.els.find((x) => x.id === st.sel && x.essai && x.k === e.k && x.cote === st.vue);
+  if (s) { Object.assign(s, e); tout(); setTimeout(tout, 60); return; }
+  ajouter(e);
+}
+function finirEssai() { st.els.forEach((e) => { e.essai = false; }); st.sel = null; tout(); }
 
 document.querySelectorAll(".gcr-aj").forEach((b) => b.onclick = () => {
   const p = b.dataset.aj, deja = b.classList.contains("on");
   document.querySelectorAll(".gcr-aj").forEach((x) => x.classList.remove("on"));
   document.querySelectorAll(".gcr-panneau").forEach((x) => x.hidden = true);
+  st.els.forEach((x) => { x.essai = false; });
   if (!deja) { b.classList.add("on"); document.querySelector(`[data-pan="${p}"]`).hidden = false; }
 });
-document.querySelectorAll("[data-dessin]").forEach((b) => b.onclick = () => ajouter({k: "dessin", n: +b.dataset.dessin}));
-document.querySelectorAll("[data-cadre]").forEach((b) => b.onclick = () => ajouter({k: "cadre", n: +b.dataset.cadre, nom: document.getElementById("cadre-nom").value.trim() || "Prénom", pol: st.police.cadre}));
-document.querySelectorAll("[data-lettre]").forEach((b) => b.onclick = () => ajouter({k: "lettre", L: b.dataset.lettre, nom: document.getElementById("lettre-nom").value.trim(), pol: st.police.lettre}));
+document.querySelectorAll("[data-dessin]").forEach((b) => b.onclick = () => essayer({k: "dessin", n: +b.dataset.dessin}));
+document.querySelectorAll("[data-cadre]").forEach((b) => b.onclick = () => essayer({k: "cadre", n: +b.dataset.cadre, nom: document.getElementById("cadre-nom").value.trim() || "Prénom", pol: st.police.cadre}));
+document.querySelectorAll("[data-lettre]").forEach((b) => b.onclick = () => essayer({k: "lettre", L: b.dataset.lettre, nom: document.getElementById("lettre-nom").value.trim(), pol: st.police.lettre}));
+document.querySelectorAll("[data-autre]").forEach((b) => b.onclick = () => finirEssai());
 document.getElementById("tour-ok").onclick = () => { const t = document.getElementById("tour-val").value.trim(); if (!t) return;
   const bas = !st.els.some((e) => e.cote === "tour" && e.y > 350); ajouter({k: "tour", t, pol: st.police.tour, cote: "tour", y: bas ? 440 : 182}); };
 document.getElementById("texte-ok").onclick = () => { const t = document.getElementById("texte-val").value.trim(); if (t) ajouter({k: "texte", t, pol: st.police.texte}); };
@@ -535,7 +573,7 @@ cv.addEventListener("pointerdown", (ev) => {
   if (s && B[s.id]) { const b = B[s.id]; if (Math.hypot(p.x - (b.x + b.w + 6), p.y - (b.y + b.h + 6)) < 26) { st.glisse = {mode: "taille", e: s, y0: p.y, x0: p.x, h0: s.h}; cv.setPointerCapture(ev.pointerId); return; } }
   const vis = st.els.filter((e) => estVu(e, st.vue)).reverse();
   const hit = vis.find((e) => { const b = B[e.id]; return b && p.x >= b.x - 8 && p.x <= b.x + b.w + 8 && p.y >= b.y - 8 && p.y <= b.y + b.h + 8; });
-  if (hit) { st.sel = hit.id; st.glisse = {mode: "bouge", e: hit, ox: p.x - (AXE[st.vue] + hit.dx), oy: p.y - hit.y}; cv.setPointerCapture(ev.pointerId); document.getElementById("aide").hidden = true; tout(); }
+  if (hit) { st.els.forEach((x) => { if (x !== hit) x.essai = false; }); st.sel = hit.id; st.glisse = {mode: "bouge", e: hit, ox: p.x - (AXE[st.vue] + hit.dx), oy: p.y - hit.y}; cv.setPointerCapture(ev.pointerId); document.getElementById("aide").hidden = true; tout(); }
   else { st.sel = null; tout(); }
 });
 cv.addEventListener("pointermove", (ev) => {
@@ -623,7 +661,7 @@ Promise.allSettled([...Object.values(POL).map((f) => document.fonts.load(`40px '
   new Promise((r) => { const i = imC(89); i.complete ? r() : (i.onload = i.onerror = r); }),
   new Promise((r) => { const i = imL("J"); i.complete ? r() : (i.onload = i.onerror = r); }),
   ...Object.values(IM.vues).flatMap((v) => [v.face, v.cote]).map((i) => new Promise((r) => { i.complete ? r() : (i.onload = i.onerror = r); }))
-]).then(() => { vignettesModeles(); appliquer(MODELES[0]); window.__pret = true; });
+]).then(() => { vignettesModeles(); st.els = []; st.sel = null; vue("face"); window.__pret = true; });
 """
 
 page = f"""<title>Créez votre gobelet</title>
