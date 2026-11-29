@@ -82,7 +82,7 @@ res=[]
 a,k=animaux(P+'IMG_6330.png',['Zèbre','Girafe','Singe']); res+=a; print('savane',k)
 a,k=animaux(U+'photo-foret-renard-cerf-herisson.jpg',['Renard','Cerf','Hérisson']); res+=a; print('foret',k)
 # éléphant, lion, hibou, ours : ensemble, ils se chevauchent
-a,k=animaux(P+'IMG_6324.png',['Éléphant, lion, hibou et ours'],box=(370,250,900,560)); res+=a; print('groupe',k)
+# le groupe éléphant, lion, hibou et ours est retiré (gérant, 29/11/2026)
 ids={'Zèbre':'zebre','Girafe':'girafe','Singe':'singe','Renard':'renard','Cerf':'cerf','Hérisson':'herisson','Éléphant, lion, hibou et ours':'savane-groupe'}
 bib={'themes':[{'id':'photos','nom':'Nos animaux','dessins':[sauver(ids[n],n,m,GRAV.get(n)) for n,m in res]}]}
 json.dump(bib,open(OUT+'/bibliotheque.json','w'),ensure_ascii=False,indent=1); print(json.dumps(bib,ensure_ascii=False))
