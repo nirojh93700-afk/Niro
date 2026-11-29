@@ -182,11 +182,13 @@ function liste(){return (S.choix[S.theme]||[]).filter(function(c){return c.on})}
 function masquesDessin(c,R){var s=SRC[c.id],k=c.h/s.h,w=Math.round(s.w*k*R),h=Math.round(c.h*R);
  return {sil:redim(s.sil,w,h),grav:redim(s.grav,w,h),td:redim(s.td,w,h),tg:redim(s.tg,w,h),w:w,h:h}}
 function profils(m){var L=new Int32Array(m.h).fill(-1),Rt=new Int32Array(m.h).fill(-1);for(var y=0;y<m.h;y++){var r=m.h-1-y;for(var x=0;x<m.w;x++)if(m.a[y*m.w+x]){if(L[r]<0)L[r]=x;Rt[r]=x}}return {L:L,R:Rt}}
-function relierPoints(g,R){ // les points des i et j, les accents : reliés à la lettre juste dessous par un petit pont
+function relierPoints(g,R){ // les points des i et j, les accents : descendus jusqu'à se coller à la lettre dessous (pas de tige)
  var mc=morceaux(g);if(mc.n<=1)return mc.n;var big=Math.max.apply(null,mc.t),grands=mc.t.filter(function(t){return t>=0.25*big}).length;if(grands>1)return mc.n;
- for(var c=1;c<=mc.n;c++){if(mc.t[c-1]>=0.25*big)continue;var xs=0,n=0,yb=0;for(var k=0;k<g.a.length;k++)if(mc.L[k]===c){var x=k%g.w,y=(k-x)/g.w;xs+=x;n++;if(y>yb)yb=y}
-  var cx=Math.round(xs/n),hw=Math.max(2,Math.round(0.6*R)),y2=-1;for(var y=yb+1;y<g.h;y++){var k2=y*g.w+cx;if(g.a[k2]&&mc.L[k2]!==c){y2=y;break}}
-  if(y2<0)return mc.n;for(y=yb-1;y<=y2;y++)for(var x=cx-hw;x<=cx+hw;x++)if(x>=0&&x<g.w)g.a[y*g.w+x]=1}
+ var colle=Math.max(2,Math.round(0.7*R));
+ for(var c=1;c<=mc.n;c++){if(mc.t[c-1]>=0.25*big)continue;var px=[],yb=0;for(var k=0;k<g.a.length;k++)if(mc.L[k]===c){px.push(k);var y=(k/g.w)|0;if(y>yb)yb=y}
+  // distance verticale jusqu'à la lettre, colonne par colonne : on descend du plus petit écart
+  var dmin=1e9;px.forEach(function(k){var x=k%g.w,y=(k-x)/g.w;for(var yy=y+1;yy<g.h;yy++){var q=yy*g.w+x;if(g.a[q]&&mc.L[q]!==c){dmin=Math.min(dmin,yy-y-1);break}}});
+  if(dmin>=1e9)return mc.n;var dy=dmin+colle;px.forEach(function(k){g.a[k]=0});px.forEach(function(k){var x=k%g.w,y=(k-x)/g.w+dy;if(y<g.h)g.a[y*g.w+x]=1})}
  return morceaux(g).n}
 function nomMasque(R){
  var p=POLICES.filter(function(q){return q.id===S.police})[0]||POLICES[0],txt=(S.prenom||'').trim();if(!txt)return null;

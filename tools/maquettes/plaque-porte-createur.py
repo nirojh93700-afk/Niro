@@ -40,8 +40,10 @@ moteur = moteur.replace(",[240,220,178])}", ",FIN().nom)}")
 moteur = moteur.replace("im.data[o]=g?128:coul[0];im.data[o+1]=g?82:coul[1];im.data[o+2]=g?45:coul[2]",
                         "var gc=coul===FIN().nom?FIN().gravNom:FIN().grav;im.data[o]=g?gc[0]:coul[0];im.data[o+1]=g?gc[1]:coul[1];im.data[o+2]=g?gc[2]:coul[2]")
 moteur = moteur.replace("x.fillStyle='#93afd6';x.fillRect(0,0,cv.width,cv.height);", "porte(x,cv.width,cv.height);")
+moteur = moteur.replace("function composer(R){", "function composer(R){PLACES=[];", 1)
+moteur = moteur.replace("var x0=Math.round(xs[i]+dec+(d.c.dx||0)*R),y0=SOL-d.m.h;", "var x0=Math.round(xs[i]+dec+(d.c.dx||0)*R),y0=SOL-d.m.h;PLACES.push({c:d.c,x0:x0,y0:y0,m:d.m,R:R});", 1)
 moteur = moteur.replace("g=dilater(g,0.45*R);", "g=dilater(g,(EPAIS[S.police]||0.45)*R);")
-for cle in ("CIBLE||$('cv')", "EPAIS[S.police]", "FIN().bois", "FIN().nom)}", "gc=coul===FIN()", "porte(x,cv.width"):
+for cle in ("PLACES.push(", "composer(R){PLACES=[];", "CIBLE||$('cv')", "EPAIS[S.police]", "FIN().bois", "FIN().nom)}", "gc=coul===FIN()", "porte(x,cv.width"):
     assert cle in moteur, cle
 
 # ---------- fichiers publiés à côté ----------
@@ -108,12 +110,13 @@ CREATEUR = '''
   <div class="crp-styles" id="styles"></div></div>
  <div class="crp-etape"><h3><span>4</span>Le motif gravé dans les lettres</h3>
   <div class="crp-puces" id="motifs"></div></div>
- <div class="crp-etape"><h3><span>5</span>La finition</h3>
-  <div class="crp-fins" id="fins"></div></div>
+ <div class="crp-etape"><h3><span>5</span>Les couleurs</h3>
+  <p class="crp-coul-l">__DES__ et les barres : <b id="nomCoulDes"></b></p><div class="crp-couls" id="coulDes"></div>
+  <p class="crp-coul-l">Le prénom : <b id="nomCoulNom"></b></p><div class="crp-couls" id="coulNom"></div></div>
  <div class="crp-resume" id="resume"></div>
 </div>
 '''
-CREATEUR = CREATEUR.replace('__ETAPE1__', CFG.get('etape1', 'Les animaux')).replace('__MAX__', str(CFG.get('max', 4))).replace('value="Lina"', 'value="%s"' % CFG.get('prenom', 'Lina'))
+CREATEUR = CREATEUR.replace('__DES__', CFG.get('des','animaux').capitalize()).replace('__ETAPE1__', CFG.get('etape1', 'Les animaux')).replace('__MAX__', str(CFG.get('max', 4))).replace('value="Lina"', 'value="%s"' % CFG.get('prenom', 'Lina'))
 s = s[:debut] + CREATEUR + s[fin:]
 
 # la partie atelier, sous la fiche
@@ -163,6 +166,15 @@ CSS = '''
 .crp-puce{border:1.5px solid var(--line,#e4d6b8);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.85rem;cursor:pointer;min-height:40px;color:inherit}
 .crp-puce.on{background:var(--ink,#1a1206);border-color:var(--ink,#1a1206);color:#fff}
 .crp-fins{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.crp-coul-l{font-size:.85rem;margin:4px 0 6px;color:var(--ink-soft,#6b5d48)}.crp-coul-l b{color:var(--ink,#1a1206);font-weight:600}
+.crp-couls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.crp-coul{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line,#e4d6b8);cursor:pointer;padding:0}
+.crp-coul.on{box-shadow:0 0 0 2px var(--gold,#c9a24b)}
+#crp-photo[hidden]{display:none!important}
+.crp-galerie canvas{touch-action:pan-y}
+.crp-galerie canvas.prise{cursor:grabbing}
+.crp-glisse{font-size:.8rem;color:var(--ink-soft,#6b5d48);margin:6px 0 0}
+.crp-replacer{background:none;border:0;padding:0;color:var(--gold-dark,#a98935);text-decoration:underline;font:inherit;font-size:.8rem;cursor:pointer;margin-left:6px}
 .crp-fin{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line,#e4d6b8);border-radius:12px;background:#fff;padding:10px;font:inherit;font-size:.88rem;cursor:pointer;color:inherit;text-align:left}
 .crp-fin i{width:30px;height:30px;border-radius:8px;flex:none;border:1px solid rgba(0,0,0,.1)}
 .crp-fin.on{border-color:var(--gold,#c9a24b);box-shadow:0 0 0 2px rgba(201,162,75,.25)}
@@ -193,13 +205,16 @@ var POLICES=[
  {id:'artdeco',nom:'Art déco',f:'Limelight.ttf',ser:0.04,img:'lettering/art-deco.jpeg'},
  {id:'elegant',nom:'Élégant',f:'Cinzel.ttf',ser:0.04,img:'lettering/elegant.jpeg'},
  {id:'arrondi',nom:'Arrondi',f:'VarelaRound.ttf',ser:0.04,img:'lettering/arrondi.jpeg'}];
-var FINITIONS=[{id:'brut',nom:'Bois brut (naturel)',bois:[236,214,170],nom_:[240,222,182],grav:[128,82,45],gravNom:[128,82,45],ech:'#e6cfa2'},
- {id:'fonce',nom:'Marron foncé (teinté)',bois:[92,60,38],nom_:[226,196,140],grav:[52,32,18],gravNom:[110,70,38],ech:'#5c3c26'}];
-function FIN(){var f=FINITIONS.filter(function(x){return x.id===S.fin})[0]||FINITIONS[0];return {bois:f.bois,nom:f.nom_,grav:f.grav,gravNom:f.gravNom}}
+var COULEURS=[{id:'naturel',nom:'Bois naturel',c:[236,214,170]},{id:'fonce',nom:'Marron foncé',c:[92,60,38]},{id:'blanc',nom:'Blanc',c:[245,243,238]},{id:'noir',nom:'Noir',c:[44,40,38]},
+ {id:'rose',nom:'Rose poudré',c:[231,190,188]},{id:'sauge',nom:'Vert sauge',c:[168,188,150]},{id:'bleu',nom:'Bleu nuit',c:[46,60,94]},{id:'or',nom:'Doré',c:[214,178,96]}];
+COULEURS.forEach(function(k){var clair=k.c[0]+k.c[1]+k.c[2]>330;k.g=clair?k.c.map(function(v){return Math.round(v*0.5)}):[168,128,84]});
+function coul(id){return COULEURS.filter(function(k){return k.id===id})[0]||COULEURS[0]}
+function FIN(){var d=coul(S.cDes),n=coul(S.cNom);return {bois:d.c,nom:n.c,grav:d.g,gravNom:n.g}}
+var PLACES=[];
 var MOTIFS=__MOTIFS__;
 var EPAIS={fleuri:0.55,celtique:0.5,artdeco:0.5,elegant:0.8,arrondi:1.1}; // épaisseur ajoutée autour des lettres (mm) pour un prénom bien plein
 var MACH={zw:180,zh:180};var BIB=null,SRC={},CIBLE=null;
-var S={theme:__THEME__,choix:{},mode:'grave',gap:__GAP__,prenom:__PRENOM__,police:'arrondi',hn:30,motif:__MOTIF__,graine:7,larg:176,ep:5.5,vide:20,vue:'monte',fin:'brut',sel:__SEL__,photo:null};
+var S={theme:__THEME__,choix:{},mode:'grave',gap:__GAP__,prenom:__PRENOM__,police:'arrondi',hn:30,motif:__MOTIF__,graine:7,larg:176,ep:5.5,vide:20,vue:'monte',cDes:'naturel',cNom:'naturel',sel:__SEL__,photo:null};
 var $=function(id){return document.getElementById(id)};
 var POIDS=__POIDS__,MAX=__MAX__,UN='__UN__',DES='__DES__';
 function porte(x,w,h){var g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#9db7dc');g.addColorStop(1,'#88a6d0');x.fillStyle=g;x.fillRect(0,0,w,h);
@@ -219,12 +234,13 @@ function ui(){
   var plein=nbAnimaux()+(POIDS[d.id]||1)>MAX;if(!on&&plein)b.disabled=true;
   b.innerHTML='<span class="ord">'+(on?S.sel.indexOf(d.id)+1:'')+'</span><img alt="" src="'+DOS+d.id+'-vignette.png"><span></span>';b.lastChild.textContent=d.nom;
   b.onclick=function(){var i=S.sel.indexOf(d.id);if(i>=0)S.sel.splice(i,1);else S.sel.push(d.id);majChoix();ajusterLargeur();ui()};za.appendChild(b)});
- var n=nbAnimaux();$('note-animaux').textContent=n?(n+' '+(n>1?DES:UN)+' sur '+MAX+'. Touchez-les dans l’ordre où vous les voulez, de gauche à droite.'):'Choisissez au moins un '+UN+'.';
+ var n=nbAnimaux();$('note-animaux').textContent=n?(n+' '+(n>1?DES:UN)+' sur '+MAX+'. Touchez-les dans l’ordre où vous les voulez, puis faites-les glisser sur l’aperçu pour les placer.'):'Choisissez au moins un '+UN+'.';
+ var bouge=liste().some(function(c){return c.dx});if(bouge){var rb=document.createElement('button');rb.type='button';rb.className='crp-replacer';rb.textContent='Remettre en place';rb.onclick=function(){liste().forEach(function(c){c.dx=0});ui()};$('note-animaux').appendChild(rb)}
  var zs=$('styles');zs.innerHTML='';POLICES.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='crp-sty'+(S.police===p.id?' on':'');b.innerHTML='<img alt="" src="'+p.img+'"><span></span>';b.lastChild.textContent=p.nom;b.onclick=function(){S.police=p.id;ui()};zs.appendChild(b)});
  var zm=$('motifs');zm.innerHTML='';MOTIFS.forEach(function(m){var b=document.createElement('button');b.type='button';b.className='crp-puce'+(S.motif===m.id?' on':'');b.textContent=m.nom;b.onclick=function(){S.motif=m.id;ui()};zm.appendChild(b)});
- var zf=$('fins');zf.innerHTML='';FINITIONS.forEach(function(f){var b=document.createElement('button');b.type='button';b.className='crp-fin'+(S.fin===f.id?' on':'');b.innerHTML='<i style="background:'+f.ech+'"></i><span></span>';b.lastChild.textContent=f.nom;b.onclick=function(){S.fin=f.id;ui()};zf.appendChild(b)});
+ ['Des','Nom'].forEach(function(q){var z=$('coul'+q);z.innerHTML='';COULEURS.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='crp-coul'+(S['c'+q]===k.id?' on':'');b.title=k.nom;b.setAttribute('aria-label',k.nom);b.style.background='rgb('+k.c.join(',')+')';b.onclick=function(){S['c'+q]=k.id;ui()};z.appendChild(b)});$('nomCoul'+q).textContent=coul(S['c'+q]).nom});
  var noms=S.sel.map(function(id){return BIB.themes[0].dessins.filter(function(d){return d.id===id})[0].nom});
- $('resume').innerHTML='';[[DES.charAt(0).toUpperCase()+DES.slice(1),noms.join(', ')||'aucun'],['Prénom',S.prenom||'—'],['Écriture',POLICES.filter(function(p){return p.id===S.police})[0].nom],['Motif',MOTIFS.filter(function(m){return m.id===S.motif})[0].nom],['Finition',FINITIONS.filter(function(f){return f.id===S.fin})[0].nom],['Taille','17,6 cm de large']].forEach(function(l){var p=document.createElement('div');p.innerHTML='<b></b> : <span></span>';p.firstChild.textContent=l[0];p.lastChild.textContent=l[1];$('resume').appendChild(p)});
+ $('resume').innerHTML='';[[DES.charAt(0).toUpperCase()+DES.slice(1),noms.join(', ')||'aucun'],['Prénom',S.prenom||'—'],['Écriture',POLICES.filter(function(p){return p.id===S.police})[0].nom],['Motif',MOTIFS.filter(function(m){return m.id===S.motif})[0].nom],['Couleurs',coul(S.cDes).nom+' · prénom '+coul(S.cNom).nom.toLowerCase()],['Taille','17,6 cm de large']].forEach(function(l){var p=document.createElement('div');p.innerHTML='<b></b> : <span></span>';p.firstChild.textContent=l[0];p.lastChild.textContent=l[1];$('resume').appendChild(p)});
  var bt=document.querySelector('.qty-row .btn-gold');if(bt){var ok=S.sel.length&&(S.prenom||'').trim();bt.disabled=!ok;bt.style.opacity=ok?'':'.5';bt.textContent=ok?'Ajouter au panier':(S.sel.length?'Écrivez le prénom':'Choisissez un '+UN)}
  planifier()}
 var minuteur=null;
@@ -242,10 +258,18 @@ async function telecharger(){var b=$('telecharger');b.disabled=true;b.textConten
   if(f.W>MACH.zw||f.H>MACH.zh){await enregistrer(base+'-planche-1.svg',svgPieces([{id:'piece-1-animaux-et-barre',m:r.bois,g:r.grav}],r.R));await enregistrer(base+'-planche-2.svg',svgPieces([{id:'piece-2-barre-du-bas',m:r.barre,g:null}].concat(r.nom?[{id:'piece-3-prenom',m:r.nom.m,g:r.ng}]:[]),r.R))}
   else await enregistrer(base+'.svg',f.texte)}catch(e){console.error(e)}
  b.disabled=false;b.textContent='Télécharger le fichier (SVG)'}
+function glisser(){window.nivPlaces=function(){return PLACES};var cv=$('cv'),prise=null,x0=0,dx0=0,ech=1,anim=0;
+ function point(e){var r=cv.getBoundingClientRect(),k=Math.min(r.width/cv.width,r.height/cv.height),ox=(r.width-cv.width*k)/2,oy=(r.height-cv.height*k)/2,pad=Math.round(10*5);return {x:(e.clientX-r.left-ox)/k-pad,y:(e.clientY-r.top-oy)/k-pad,k:k}}
+ cv.addEventListener('pointerdown',function(e){var p=point(e);for(var i=PLACES.length-1;i>=0;i--){var P=PLACES[i],lx=Math.round(p.x-P.x0),ly=Math.round(p.y-P.y0);
+   if(lx>=0&&ly>=0&&lx<P.m.w&&ly<P.m.h&&P.m.sil.a[ly*P.m.w+lx]){prise=P.c;x0=e.clientX;dx0=prise.dx||0;ech=p.k;cv.setPointerCapture(e.pointerId);cv.classList.add('prise');e.preventDefault();return}}});
+ cv.addEventListener('pointermove',function(e){if(!prise)return;prise.dx=dx0+(e.clientX-x0)/ech/5;if(anim)return;anim=requestAnimationFrame(function(){anim=0;try{var r=composer(5);dernier=r;CIBLE=cv;S.vue='monte';peindre(r);CIBLE=null}catch(er){}})});
+ function lacher(){if(!prise)return;prise=null;cv.classList.remove('prise');ui()}
+ cv.addEventListener('pointerup',lacher);cv.addEventListener('pointercancel',lacher);
+ cv.addEventListener('mousemove',function(e){if(prise)return;var p=point(e),sur=PLACES.some(function(P){var lx=Math.round(p.x-P.x0),ly=Math.round(p.y-P.y0);return lx>=0&&ly>=0&&lx<P.m.w&&ly<P.m.h&&P.m.sil.a[ly*P.m.w+lx]});cv.style.cursor=sur?'grab':''})}
 async function demarrer(){
  await chargerBib();majChoix();ajusterLargeur();
  $('prenom').oninput=function(){S.prenom=this.value;$('nb').textContent=this.value.length+'/20';ui()};
- $('telecharger').onclick=telecharger;
+ $('telecharger').onclick=telecharger;glisser();
  // galerie : les photos du site restent visibles, « Votre plaque » revient à l'aperçu
  var vigs=[].slice.call(document.querySelectorAll('.gallery-thumbs button'));
  vigs.forEach(function(b,i){b.onclick=function(){vigs.forEach(function(x){x.classList.toggle('active',x===b)});var im=b.querySelector('img');
