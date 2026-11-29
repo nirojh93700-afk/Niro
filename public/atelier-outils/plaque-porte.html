@@ -182,6 +182,12 @@ function liste(){return (S.choix[S.theme]||[]).filter(function(c){return c.on})}
 function masquesDessin(c,R){var s=SRC[c.id],k=c.h/s.h,w=Math.round(s.w*k*R),h=Math.round(c.h*R);
  return {sil:redim(s.sil,w,h),grav:redim(s.grav,w,h),td:redim(s.td,w,h),tg:redim(s.tg,w,h),w:w,h:h}}
 function profils(m){var L=new Int32Array(m.h).fill(-1),Rt=new Int32Array(m.h).fill(-1);for(var y=0;y<m.h;y++){var r=m.h-1-y;for(var x=0;x<m.w;x++)if(m.a[y*m.w+x]){if(L[r]<0)L[r]=x;Rt[r]=x}}return {L:L,R:Rt}}
+function relierPoints(g,R){ // les points des i et j, les accents : reliés à la lettre juste dessous par un petit pont
+ var mc=morceaux(g);if(mc.n<=1)return mc.n;var big=Math.max.apply(null,mc.t),grands=mc.t.filter(function(t){return t>=0.25*big}).length;if(grands>1)return mc.n;
+ for(var c=1;c<=mc.n;c++){if(mc.t[c-1]>=0.25*big)continue;var xs=0,n=0,yb=0;for(var k=0;k<g.a.length;k++)if(mc.L[k]===c){var x=k%g.w,y=(k-x)/g.w;xs+=x;n++;if(y>yb)yb=y}
+  var cx=Math.round(xs/n),hw=Math.max(2,Math.round(0.6*R)),y2=-1;for(var y=yb+1;y<g.h;y++){var k2=y*g.w+cx;if(g.a[k2]&&mc.L[k2]!==c){y2=y;break}}
+  if(y2<0)return mc.n;for(y=yb-1;y<=y2;y++)for(var x=cx-hw;x<=cx+hw;x++)if(x>=0&&x<g.w)g.a[y*g.w+x]=1}
+ return morceaux(g).n}
 function nomMasque(R){
  var p=POLICES.filter(function(q){return q.id===S.police})[0]||POLICES[0],txt=(S.prenom||'').trim();if(!txt)return null;
  var F=300,c=document.createElement('canvas'),x=c.getContext('2d');x.font=F+'px "NivPl-'+p.id+'"';
@@ -195,7 +201,7 @@ function nomMasque(R){
   var bw=x1-x0+1,bh=y1-y0+1,h=Ht;if(bw/bh*h>S.larg-30)h=(S.larg-30)*bh/bw;
   var tw=Math.round(bw*h*R/bh),th=Math.round(h*R),cc=document.createElement('canvas');cc.width=tw;cc.height=th;var cx=cc.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,tw,th);cx.drawImage(c,x0,y0,bw,bh,0,0,tw,th);
   var mm=versMasque(cc),pad=Math.round(R),g=Mk(tw+2*pad,th+2*pad);coller(g,mm,pad,pad,'ou');g=dilater(g,0.45*R);
-  if(morceaux(g).n===1){best={m:g,h:h,serre:serre};break}
+  if(relierPoints(g,R)===1){best={m:g,h:h,serre:serre};break}
   if(txt.length<2){best={m:g,h:h};break}
  }
  return best}
@@ -232,7 +238,7 @@ function composer(R){
  var gauche=ds.length?Math.min.apply(null,xs.map(function(x,i){var p=profils(ds[i].m.sil);var mn=1e9;for(var r=0;r<p.L.length;r++)if(p.L[r]>=0)mn=Math.min(mn,p.L[r]);return x+mn})):0;
  var total=droite-gauche,dec=Math.round((W-total)/2-gauche);
  var bois=Mk(W,H),grav=Mk(W,H),deborde=false;
- ds.forEach(function(d,i){var x0=xs[i]+dec+Math.round((d.c.dx||0)*R),y0=SOL-d.m.h;if(x0<0||x0+d.m.w>W)deborde=true;
+ ds.forEach(function(d,i){var x0=Math.round(xs[i]+dec+(d.c.dx||0)*R),y0=SOL-d.m.h;if(x0<0||x0+d.m.w>W)deborde=true;
   var T=S.mode==='decoupe'?d.m.td:d.m.tg,Sm=d.m.sil;
   for(var y=0;y<d.m.h;y++){var yy=y+y0;if(yy<0||yy>=H)continue;for(var x=0;x<d.m.w;x++){var xx=x+x0;if(xx<0||xx>=W)continue;var k=y*d.m.w+x;if(!Sm.a[k])continue;var q=yy*W+xx;
    bois.a[q]=T.a[k]?0:1;grav.a[q]=(S.mode==='grave'&&d.m.grav.a[k])?1:0}}});

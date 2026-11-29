@@ -1,0 +1,52 @@
+{
+ "themes": [
+  {
+   "id": "photos",
+   "nom": "Nos animaux",
+   "dessins": [
+    {
+     "id": "zebre",
+     "nom": "Zèbre",
+     "w": 75.5,
+     "h": 56.4
+    },
+    {
+     "id": "girafe",
+     "nom": "Girafe",
+     "w": 62.1,
+     "h": 88.45
+    },
+    {
+     "id": "singe",
+     "nom": "Singe",
+     "w": 64.75,
+     "h": 56.95
+    },
+    {
+     "id": "renard",
+     "nom": "Renard",
+     "w": 55.8,
+     "h": 51.5
+    },
+    {
+     "id": "cerf",
+     "nom": "Cerf",
+     "w": 74.75,
+     "h": 89.5
+    },
+    {
+     "id": "herisson",
+     "nom": "Hérisson",
+     "w": 57.55,
+     "h": 37.65
+    },
+    {
+     "id": "savane-groupe",
+     "nom": "Éléphant, lion, hibou et ours",
+     "w": 169.4,
+     "h": 76.1
+    }
+   ]
+  }
+ ]
+}
