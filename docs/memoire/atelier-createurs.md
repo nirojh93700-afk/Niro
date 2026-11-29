@@ -2,6 +2,12 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 📚 PROJET « ÉTAGÈRE TONIEBOX AVEC PRÉNOM » — 29/11/2026 (gérant : « je veux fabriquer cet objet… comme pour les autres Atelier de création » ; modèle choisi : Etsy 1720860674 « étagère Tonie motif cerf personnalisée », « prends tous les modèles d'Etsy ») — RIEN fait, attente de ses captures d'écran
+- Amazon (Kidsmood B0FXBKJXTP) et Etsy bloquent la lecture automatique (écran anti-robot, non contourné). Hôtes ajoutés au réseau : amzn.eu, www.amazon.fr, m.media-amazon.com, www.etsy.com, i.etsystatic.com.
+- Lu par la recherche : modèle cerf = peuplier, motif + prénom IMPRIMÉS à l'encre (chez nous : gravure ou peinture), 2 tablettes, 22 figurines + Toniebox, vis + gabarit de perçage. Autres fabricants : Léfie (FR, 25–180 €, 10/20/40 Tonies), Atelier Lumy (château), Etsy 35–50 €, Kidsmood (animaux + ballons), Bo and Birdie.
+- Dit au gérant : nos PROPRES dessins (pas copier ceux du vendeur) ; machine 18 × 18 cm → étagère en plusieurs pièces ; figurines aimantées → bande métal ou aimants dans des trous (blog Mr Beam).
+- Suite : ses captures (annonce + boutique) → maquette du créateur (motif, prénom, nombre de figurines, aperçu, découpe rouge / gravure noire). Rien sur le site.
+
 ## 🎵 PLAQUE ET PORTE-CLÉS MUSIQUE À SCANNER — ✅ EN LIGNE LE 26/11/2026 SOIR (gérant : « mets en ligne », maquette v11)
 - Fiche `/produit/plaque-musique-a-scanner` (`createur: "musique"`, rayon « Porte-clés & pièce à graver » de Petits cadeaux, lettre suivie, badge Nouveau) = la maquette v11 réécrite en React : `src/components/createurs/MusiqueFiche.jsx` (mêmes classes `.mzq-*`, CSS `src/app/createur-musique.css` et logos des plateformes `src/lib/musiqueCreateurData.js` GÉNÉRÉS par `python3 tools/createurs/musique-site.py <maquette.html>`).
 - UNE source pour tout : `src/lib/musiqueCreateur.js` (pur : `musLireLien`, `musNormaliser`, `musGeo`, `musMatrice` (npm `qrcode-generator`), `musApercu`, `musFichier`, `musResume`, `musConsignes`). Prix = les 6 options du produit (`musique-plaque-p/m/g` 15,90 / 19,90 / 24,90 · `musique-porte-p/m/g` 14,90 / 15,90 / 16,90, modifiables dans Gestion) + photo gravée `MUS_PRIX.photo` = 5 €. Titre, dédicace, « Scannez pour écouter » compris. ⚠️ Prix à revoir avec le gérant (« on va revoir après »).

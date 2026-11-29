@@ -43,6 +43,7 @@
 - **URSSAF** : chiffre d'octobre à déclarer avant le 30/11 (rappel Gestion du 29/11).
 - **Maquette questions-réponses cristal et verres** (v1 enregistrée, rien en ligne) : il doit dire si le décor d'une photo de cristal « n'est pas gravé » ou « peut l'être sur demande avec aperçu ». Détail `site-accueil-seo.md`.
 - **Carnet 0W2UWAED** remboursé dans Stripe le 28/11 : demander s'il avait été gravé (→ « Raté » dans la commande).
+- **Étagère Toniebox avec prénom** (modèle Etsy cerf) : il doit envoyer des captures d'écran (Amazon / Etsy bloqués) → maquette du créateur. Détail `atelier-createurs.md`.
 - Surveillance horaire des mails : routine `trig_01MAmZ49Sv3UXTYS869BNCUC` (Gmail en lecture seule, prévenir seulement s'il y a du nouveau).
 - Autres dossiers clients ouverts (Marie-Agnès Berthet, Florence Le Gentilhomme, David Sjoberg, Renélise Saint-Auret, Lucas Rual, Domitille…) : `clients.md` ; tout ce qui attend : `docs/EN-ATTENTE.md`.
 
@@ -231,6 +232,7 @@
 - ✅ LES DEUX MAQUETTES MARQUE-PAGES — ENREGISTRÉES TELLES QUELLES LE 12/10/2026 (« Enregistre…
 
 ### `docs/memoire/atelier-createurs.md` — Outils de création (Atomm), L'atelier, musique à scanner, puzzle
+- 📚 PROJET « ÉTAGÈRE TONIEBOX AVEC PRÉNOM » — 29/11/2026 — attente de ses captures
 - 🎵 PLAQUE ET PORTE-CLÉS MUSIQUE À SCANNER — ✅ EN LIGNE LE 26/11/2026 SOIR 
 - 🎵 MAQUETTE « PLAQUE ET PORTE-CLÉS MUSIQUE À SCANNER » (générateur « Spotify Music QR & Keych…
 - 🧩 MAQUETTE « CRÉEZ VOTRE PUZZLE PHOTO » (générateur « Jigsaw Puzzle » d'Atomm) — 26/11/2026…
