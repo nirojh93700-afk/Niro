@@ -128,7 +128,7 @@ CREATEUR = '''
   <div class="crp-styles" id="styles"></div></div>
  <div class="crp-etape"><h3><span>4</span>Le motif gravé dans les lettres</h3>
   <div class="crp-puces" id="motifs"></div></div>
- <div class="crp-etape"><h3><span>5</span>Les couleurs</h3>
+ <div class="crp-etape"><h3><span>5</span>La finition</h3>
   <p class="crp-coul-l"><span id="des-maj">__DES__</span> et les barres : <b id="nomCoulDes"></b></p><div class="crp-couls" id="coulDes"></div>
   <p class="crp-coul-l">Le prénom : <b id="nomCoulNom"></b></p><div class="crp-couls" id="coulNom"></div></div>
  <div class="crp-resume" id="resume"></div>
@@ -226,9 +226,7 @@ var POLICES=[
  {id:'artdeco',nom:'Art déco',f:'Limelight.ttf',ser:0.04,img:'lettering/art-deco.jpeg'},
  {id:'elegant',nom:'Élégant',f:'Cinzel.ttf',ser:0.04,img:'lettering/elegant.jpeg'},
  {id:'arrondi',nom:'Arrondi',f:'VarelaRound.ttf',ser:0.04,img:'lettering/arrondi.jpeg'}];
-var COULEURS=[{id:'naturel',nom:'Bois naturel',c:[236,214,170]},{id:'fonce',nom:'Marron foncé',c:[92,60,38]},{id:'blanc',nom:'Blanc',c:[245,243,238]},{id:'noir',nom:'Noir',c:[44,40,38]},
- {id:'rose',nom:'Rose poudré',c:[231,190,188]},{id:'sauge',nom:'Vert sauge',c:[168,188,150]},{id:'bleu',nom:'Bleu nuit',c:[46,60,94]},{id:'or',nom:'Doré',c:[214,178,96]}];
-COULEURS.forEach(function(k){var clair=k.c[0]+k.c[1]+k.c[2]>330;k.g=clair?k.c.map(function(v){return Math.round(v*0.5)}):[168,128,84]});
+var COULEURS=[{id:'naturel',nom:'Bois brut (naturel)',c:[236,214,170],g:[128,82,45]},{id:'fonce',nom:'Marron foncé (teinté)',c:[92,60,38],g:[52,32,18]}]; // les deux finitions du site
 function coul(id){return COULEURS.filter(function(k){return k.id===id})[0]||COULEURS[0]}
 function FIN(){var d=coul(S.cDes),n=coul(S.cNom);return {bois:d.c,nom:n.c,grav:d.g,gravNom:n.g}}
 var PLACES=[];
@@ -267,7 +265,7 @@ function ui(){
  var zm=$('motifs');zm.innerHTML='';MOTIFS.forEach(function(m){var b=document.createElement('button');b.type='button';b.className='crp-puce'+(S.motif===m.id?' on':'');b.textContent=m.nom;b.onclick=function(){S.motif=m.id;ui()};zm.appendChild(b)});
  ['Des','Nom'].forEach(function(q){var z=$('coul'+q);z.innerHTML='';COULEURS.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='crp-coul'+(S['c'+q]===k.id?' on':'');b.title=k.nom;b.setAttribute('aria-label',k.nom);b.style.background='rgb('+k.c.join(',')+')';b.onclick=function(){S['c'+q]=k.id;ui()};z.appendChild(b)});$('nomCoul'+q).textContent=coul(S['c'+q]).nom});
  var noms=S.sel.map(function(id){return THEME().dessins.filter(function(d){return d.id===id})[0].nom});
- $('resume').innerHTML='';[[DES.charAt(0).toUpperCase()+DES.slice(1),noms.join(', ')||'aucun'],['Prénom',S.prenom||'—'],['Écriture',POLICES.filter(function(p){return p.id===S.police})[0].nom],['Motif',MOTIFS.filter(function(m){return m.id===S.motif})[0].nom],['Couleurs',coul(S.cDes).nom+' · prénom '+coul(S.cNom).nom.toLowerCase()],['Taille','17,6 cm de large']].forEach(function(l){var p=document.createElement('div');p.innerHTML='<b></b> : <span></span>';p.firstChild.textContent=l[0];p.lastChild.textContent=l[1];$('resume').appendChild(p)});
+ $('resume').innerHTML='';[[DES.charAt(0).toUpperCase()+DES.slice(1),noms.join(', ')||'aucun'],['Prénom',S.prenom||'—'],['Écriture',POLICES.filter(function(p){return p.id===S.police})[0].nom],['Motif',MOTIFS.filter(function(m){return m.id===S.motif})[0].nom],['Finition',S.cDes===S.cNom?coul(S.cDes).nom:coul(S.cDes).nom+' · prénom '+coul(S.cNom).nom.charAt(0).toLowerCase()+coul(S.cNom).nom.slice(1)],['Taille','17,6 cm de large']].forEach(function(l){var p=document.createElement('div');p.innerHTML='<b></b> : <span></span>';p.firstChild.textContent=l[0];p.lastChild.textContent=l[1];$('resume').appendChild(p)});
  var bt=document.querySelector('.qty-row .btn-gold');if(bt){var ok=S.sel.length&&(S.prenom||'').trim();bt.disabled=!ok;bt.style.opacity=ok?'':'.5';bt.textContent=ok?'Ajouter au panier':(S.sel.length?'Écrivez le prénom':'Choisissez un '+UN)}
  planifier()}
 var minuteur=null;

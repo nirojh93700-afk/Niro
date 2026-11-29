@@ -198,14 +198,15 @@ function nomMasque(R){
  var adv=[].map.call(txt,function(ch){return x.measureText(ch).width});
  var Ht=S.hn,best=null;
  for(var serre=p.id==='fleuri'?Math.round(F*p.ser):-Math.round(F*ESPACE_LETTRES);serre<F*0.7;serre+=Math.round(F*0.03)){
-  var W=adv.reduce(function(a,b){return a+b},0)+60;c.width=Math.ceil(W);c.height=Math.ceil(F*1.6);x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';x.textBaseline='alphabetic';x.font=F+'px "NivPl-'+p.id+'"';
+  var W=adv.reduce(function(a,b){return a+b},0)+Math.max(0,-serre)*txt.length+F*0.4+60;c.width=Math.ceil(W);c.height=Math.ceil(F*1.6);x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';x.textBaseline='alphabetic';x.font=F+'px "NivPl-'+p.id+'"';
   var px=30;for(var i=0;i<txt.length;i++){x.fillText(txt[i],px,F*1.15);px+=adv[i]-serre}
   var m=versMasque(c),x0=1e9,y0=1e9,x1=-1,y1=-1;for(var yy=0;yy<m.h;yy++)for(var q=0;q<m.w;q++)if(m.a[yy*m.w+q]){if(q<x0)x0=q;if(q>x1)x1=q;if(yy<y0)y0=yy;if(yy>y1)y1=yy}
   if(x1<0)return null;
   var bw=x1-x0+1,bh=y1-y0+1,h=Ht;if(bw/bh*h>S.larg-30)h=(S.larg-30)*bh/bw;
   var tw=Math.round(bw*h*R/bh),th=Math.round(h*R),cc=document.createElement('canvas');cc.width=tw;cc.height=th;var cx=cc.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,tw,th);cx.drawImage(c,x0,y0,bw,bh,0,0,tw,th);
   var mm=versMasque(cc),pad=Math.round(R),g=Mk(tw+2*pad,th+2*pad);coller(g,mm,pad,pad,'ou');g=dilater(g,0.45*R);
-  if(p.id!=='fleuri'){relierPoints(g,R);best={m:g,h:h,serre:serre};break} // lettres espacées : chacune est une pièce, collée sur les barres
+  var base=pad+Math.round((F*1.15-y0)*th/bh);
+  if(p.id!=='fleuri'){relierPoints(g,R);best={m:g,h:h,serre:serre,base:base};break} // lettres espacées : chacune est une pièce, collée sur les barres
   if(relierPoints(g,R)===1){best={m:g,h:h,serre:serre};break}
   if(txt.length<2){best={m:g,h:h};break}
  }
@@ -271,7 +272,7 @@ function peindre(r){
   function couche(m,gm,ox,oy,coul){var c=document.createElement('canvas');c.width=m.w;c.height=m.h;var cx=c.getContext('2d'),im=cx.createImageData(m.w,m.h);for(var i=0;i<m.a.length;i++){if(!m.a[i])continue;var o=4*i,g=gm&&gm.a[i];im.data[o]=g?128:coul[0];im.data[o+1]=g?82:coul[1];im.data[o+2]=g?45:coul[2];im.data[o+3]=255}cx.putImageData(im,0,0);
    x.save();x.shadowColor='rgba(40,40,60,.45)';x.shadowBlur=6;x.shadowOffsetX=4;x.shadowOffsetY=5;x.drawImage(c,ox,oy);x.restore()}
   couche(r.bois,r.grav,pad,pad,[236,214,170]);couche(r.barre,null,pad,pad+r.H+Math.round(S.vide*R),[236,214,170]);
-  if(r.nom){var yn=pad+r.H-r.barre.h/2+(Math.round(S.vide*R)+r.barre.h)/2-r.nom.m.h/2;couche(r.nom.m,r.ng,pad+Math.round((r.W-r.nom.m.w)/2),Math.round(yn),[240,220,178])}
+  if(r.nom){var yn=pad+r.H-r.barre.h/2+(Math.round(S.vide*R)+r.barre.h)/2-r.nom.m.h/2;if(r.nom.base!=null)yn=pad+r.H+Math.round(S.vide*R)+r.barre.h*0.5-r.nom.base;couche(r.nom.m,r.ng,pad+Math.round((r.W-r.nom.m.w)/2),Math.round(yn),[240,220,178])}
   if(r.mc.vrais>1){var big=0,t=r.mc.t;for(var i=1;i<t.length;i++)if(t[i]>t[big])big=i;var c2=document.createElement('canvas');c2.width=r.W;c2.height=r.H;var c2x=c2.getContext('2d'),im=c2x.createImageData(r.W,r.H);for(i=0;i<r.mc.L.length;i++)if(r.mc.L[i]&&r.mc.L[i]!==big+1){im.data[4*i]=220;im.data[4*i+3]=220}c2x.putImageData(im,0,0);x.drawImage(c2,pad,pad)}
  } else {
   var P=planche(r);cv.width=P.W;cv.height=P.H;var x2=cv.getContext('2d');x2.fillStyle='#fff';x2.fillRect(0,0,P.W,P.H);
