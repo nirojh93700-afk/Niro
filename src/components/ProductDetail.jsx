@@ -260,6 +260,8 @@ export default function ProductDetail({ product, realisations = [] }) {
   // Créez votre gobelet (29/11/2026) : le gobelet en direct remplace le parcours guidé.
   const gob = useGobeletCreateur({ product, couleurTitre: variant?.title, fieldValues, setFieldValues, actif: Boolean(product.gobeletParcours) });
   const [gobPhoto, setGobPhoto] = useState(null); // une photo de la galerie à la place du gobelet en direct
+  // Gérant 29/11 : dès qu'on choisit une couleur, le gobelet en direct revient à l'écran dans cette couleur.
+  useEffect(() => { setGobPhoto(null); }, [variantIndex]);
   const taille = product.tailles?.options?.find((o) => o.id === tailleId) || null;
   // Options visibles à droite : celles de la taille choisie (index GLOBAL gardé
   // pour selectVariant). Sans tailles : toutes, comme avant.
@@ -1854,11 +1856,14 @@ export default function ProductDetail({ product, realisations = [] }) {
 
           {/* Parcours guidé en 4 étapes (carafe) : remplace onglets + champs + aperçu témoin. */}
           {product.gobeletParcours ? (
-            <GobeletPanneau
-              ctrl={gob}
-              choisirCouleur={(titre) => { const i = product.variants.findIndex((v) => v.title === titre); if (i >= 0) { selectVariant(i); setGobPhoto(null); } }}
-              onComposition={setComposition}
-            />
+            // Un clic dans les choix (ajouter, modifier, côté…) remet aussi le gobelet en direct à la place d'une photo.
+            <div style={{ display: "contents" }} onClickCapture={() => setGobPhoto(null)}>
+              <GobeletPanneau
+                ctrl={gob}
+                choisirCouleur={(titre) => { const i = product.variants.findIndex((v) => v.title === titre); if (i >= 0) { selectVariant(i); setGobPhoto(null); } }}
+                onComposition={setComposition}
+              />
+            </div>
           ) : product.parcoursGuide ? (
             <>
             {/* Lot de N verres : chaque verre identique ou personnalisé différemment (inchangé) */}

@@ -415,7 +415,7 @@ export function GobeletScene({ ctrl, photo = null }) {
   useEffect(() => {
     const c = ref.current; if (!c) return;
     rendre(c.getContext("2d"), vue);
-  }, [rendre, vue, tick]);
+  }, [rendre, vue, tick, photo]); // photo : le canvas revient après une photo de la galerie, il faut le redessiner
 
   useEffect(() => () => clearInterval(tourne.current), []);
   const choisirVue = (v) => { clearInterval(tourne.current); setTourner(false); setVue(v); };
