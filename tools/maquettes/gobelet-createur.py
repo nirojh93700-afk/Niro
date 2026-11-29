@@ -76,8 +76,6 @@ CSS = r"""
 .gcr{--or:#b8923c;--or-f:#8a6a22}
 .gcr .gcr-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:start;padding:8px 0 40px}
 @media (max-width:860px){.gcr .gcr-layout{grid-template-columns:minmax(0,1fr);gap:18px}}
-.gcr .gcr-left{position:sticky;top:12px}
-@media (max-width:860px){.gcr .gcr-left{position:static}}
 .gcr .gcr-stage{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .gcr canvas{display:block;width:100%;height:auto;touch-action:none;cursor:default}
 .gcr .gcr-vues{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 10px 12px;border-top:1px solid var(--line);background:var(--paper,#fffdf9)}
@@ -161,6 +159,28 @@ CSS = r"""
 .gcr-modal ol{font-size:.86rem;padding-left:20px;margin:12px 0}
 .gcr-encadre{outline:2px dashed #d39b2a;outline-offset:6px;border-radius:14px;position:relative}
 .gcr-pastille{position:absolute;top:-14px;left:-12px;background:#d39b2a;color:#fff;font-weight:700;font-size:.72rem;border-radius:999px;padding:3px 9px;z-index:2}
+/* Ordinateur : la colonne du gobelet reste collée sous l'en-tête pendant qu'on descend. */
+.gcr .gcr-left{position:sticky;top:calc(var(--gcr-top,0px) + 12px)}
+.gcr canvas{max-height:max(300px,calc(100vh - var(--gcr-top,0px) - 270px));width:auto;max-width:100%;margin:0 auto}
+.gcr .gcr-vues{flex-wrap:nowrap;gap:5px;padding:8px}
+.gcr .gcr-vue{padding:5px 10px;font-size:.78rem}
+.gcr .gcr-couleurs{margin:10px 0 0}
+.gcr .gcr-coul{width:62px;font-size:.68rem;padding:4px}
+/* Téléphone : comme le support de téléphone, le gobelet reste collé en haut de l'écran pendant qu'on choisit. */
+@media (max-width:860px){
+.gcr .gcr-layout{display:block}
+.gcr .gcr-left{display:contents}
+.gcr .gcr-stage{position:sticky;top:var(--gcr-top,0px);z-index:20;margin:0 -16px;border-radius:0 0 18px 18px;border-left:0;border-right:0;box-shadow:0 8px 18px rgba(43,38,32,.14)}
+.gcr canvas{max-height:36vh}
+.gcr .gcr-vues{padding:6px 6px 8px;gap:4px;flex-wrap:nowrap}
+.gcr .gcr-vue{padding:5px 8px;font-size:.74rem;gap:4px}
+.gcr .gcr-vue .lg{display:none}
+.gcr .gcr-vue svg{width:13px;height:17px}
+.gcr .gcr-aide{display:none}
+.gcr .gcr-tag{font-size:.66rem;padding:3px 8px;top:8px;left:8px}
+.gcr .gcr-stage .gcr-pastille{display:none}
+.gcr .gcr-layout>div:last-child{margin-top:16px}
+}
 """
 
 def svg_gob(cote):
@@ -190,15 +210,13 @@ MAIN = f"""
       <canvas id="cv" width="720" height="720" aria-label="Votre gobelet gravé"></canvas>
       <div class="gcr-vues">
         <button type="button" class="gcr-vue on" data-vue="face">{svg_gob("face")}Face <span class="nb" data-nb="face">0</span></button>
-        <button type="button" class="gcr-vue" data-vue="gauche">{svg_gob("gauche")}Côté gauche <span class="nb" data-nb="gauche">0</span></button>
-        <button type="button" class="gcr-vue" data-vue="droite">{svg_gob("droite")}Côté droit <span class="nb" data-nb="droite">0</span></button>
-        <button type="button" class="gcr-vue" data-vue="tourner">⟳ Faire tourner</button>
+        <button type="button" class="gcr-vue" data-vue="gauche">{svg_gob("gauche")}<span class="lg">Côté </span>gauche <span class="nb" data-nb="gauche">0</span></button>
+        <button type="button" class="gcr-vue" data-vue="droite">{svg_gob("droite")}<span class="lg">Côté </span>droit <span class="nb" data-nb="droite">0</span></button>
+        <button type="button" class="gcr-vue" data-vue="tourner">⟳ <span class="lg">Faire </span>tourner</button>
       </div>
     </div>
     <div style="font-size:.86rem;margin-top:12px">Couleur : <b id="coul-nom">Crème</b> — gravure <b id="coul-grav">dorée</b></div>
     <div class="gcr-couleurs">{couleurs_html}</div>
-    <div class="gcr-mq"><b>Maquette.</b> Zone gravable dessinée en pointillés quand on déplace un élément : environ <b>8 × 13 cm par côté</b>
-      (mesure à confirmer par le gérant). La gravure prend la couleur de la bande du haut : dorée sur crème et rose, irisée sur blanc et bleu marine.</div>
   </div>
 
   <div>
@@ -267,6 +285,8 @@ MAIN = f"""
       <p class="gcr-note">À l'ajout au panier, l'image de chaque côté gravé est enregistrée avec la commande : l'atelier grave exactement ce que vous voyez.</p>
     </div>
 
+    <div class="gcr-mq"><b>Maquette.</b> Zone gravable dessinée en pointillés quand on déplace un élément : environ <b>8 × 13 cm par côté</b>
+      (mesure à confirmer par le gérant). La gravure prend la couleur de la bande du haut : dorée sur crème et rose, irisée sur blanc et bleu marine.</div>
     <p style="font-size:.86rem;color:var(--ink-soft);line-height:1.5">La suite de la fiche (paiement en plusieurs fois, délai, description, Taille &amp; Matériaux…) reste comme aujourd'hui.</p>
   </div>
 </div></div></main>
@@ -280,6 +300,9 @@ MAIN = f"""
 
 JS = r"""
 const D = __DATA__;
+(function sousEntete(){ const f = () => { const h = document.querySelector("header"); let top = 0;
+  if (h && /sticky|fixed/.test(getComputedStyle(h).position)) top = h.getBoundingClientRect().height;
+  document.documentElement.style.setProperty("--gcr-top", Math.round(top) + "px"); }; f(); addEventListener("resize", f); setTimeout(f, 400); })();
 const COUL = {creme:{nom:"Crème",g:"or"},blanc:{nom:"Blanc",g:"irise"},marine:{nom:"Bleu marine",g:"irise"},rose:{nom:"Rose",g:"or"}};
 const POL = {"great-vibes":"Gcr Great Vibes","allura":"Gcr Allura","pacifico":"Gcr Pacifico","playfair":"Gcr Playfair Display","cinzel":"Gcr Cinzel","cinzel-deco":"Gcr Cinzel Decorative","montserrat":"Gcr Montserrat","inter":"Gcr Inter"};
 const POL_NOM = {"great-vibes":"Great Vibes","allura":"Allura","pacifico":"Pacifico","playfair":"Playfair","cinzel":"Cinzel","cinzel-deco":"Cinzel Decorative","montserrat":"Montserrat","inter":"Inter"};
