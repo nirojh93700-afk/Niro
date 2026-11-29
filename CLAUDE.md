@@ -97,6 +97,7 @@
 - 13. À FAIRE PAR L'UTILISATRICE — liste consolidée (maj 24/06/2026)
 
 ### `docs/memoire/gestion.md` — Gestion (admin) : écrans, fonctions, API
+- 💍 BIJOUX SANS 3D + PUZZLE : « OÙ GRAVER » DANS GESTION — 29/11/2026…
 - 🥤 GOBELET : « OÙ GRAVER » VISIBLE DANS GESTION — 29/11/2026 (commande 1IZKVIOB…
 - 🎨 PHOTOS DE COULEUR POUR GESTION SEULEMENT — 29/11/2026
 - 🚫 DEVIS « PAS DE CODE PROMO » — ✅ EN LIGNE LE 29/11/2026

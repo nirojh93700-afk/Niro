@@ -2,6 +2,17 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 💍 BIJOUX SANS 3D + PUZZLE : « OÙ GRAVER » DANS GESTION — 29/11/2026 (gérant : « pousse et fais pareil pour les autres produits »)
+- Avant : sur les bijoux sans aperçu 3D, le texte flottait au milieu de la photo, à côté de la plaque ; le puzzle posait la photo de la cliente en petit sur la photo d'exemple.
+- `src/components/admin/ApercuBijou.jsx`, appelé par `GlassPreview` (FicheAtelier) pour tout bijou SANS 3D listé dans `PIECES`, le puzzle, et les bijoux sans gravure :
+  - photo de la COULEUR commandée (`photoCommandee`, photos de Gestion comprises) avec la plaque entourée en doré « à graver ici » ; zones relevées à la main par fichier photo (`ZONES` : centre, longueur, épaisseur, angle) ;
+  - la pièce dessinée à plat (barre ou cœur) avec le texte dans sa police ; collier double cœur = Recto + Verso ;
+  - puzzle : la photo de la cliente en noir et blanc sur tout le puzzle, nombre de pièces ;
+  - collier papillon, bracelet cœur acier, bracelet ange : « sans gravure, rien à graver ».
+- ⚠️ Bracelet empreinte de pied de bébé : l'endroit de gravure n'est écrit nulle part (fiche produit muette) → pas d'anneau, la fiche le dit. À DEMANDER AU GÉRANT, puis ajouter sa zone.
+- Nouvelle photo de bijou = ajouter sa zone dans `ZONES`, sinon la fiche dit « endroit non repéré ».
+- Cristaux (CristalPreview), tumbler (image enregistrée), carnet, marque-pages, gobelet : déjà couverts.
+
 ## 🥤 GOBELET : « OÙ GRAVER » VISIBLE DANS GESTION — 29/11/2026 (commande 1IZKVIOB, gérant : « il faut que je vois où graver, pour toutes les commandes »)
 - Le gobelet n'a jamais eu d'aperçu 3D côté cliente, et la fiche de Gestion ne montrait que la face.
 - `src/components/admin/ApercuPapeterie.jsx` (section Gobelet) : une vue par côté gravé (face / côté gauche / côté droit / tour), avec la photo du gobelet de la couleur commandée (retournée pour le côté droit : anse à droite), chaque élément posé à sa zone (haut / milieu / bas / gauche / droite) dans sa police, le cadre en pointillés avec son numéro, les dessins en image avec leur numéro, et la liste des placements sous chaque vue. Les éléments « atelier » sont empilés.
