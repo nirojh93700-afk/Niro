@@ -37,7 +37,7 @@
 
 ## En cours au 29/11/2026 (retirer quand c'est fini)
 - **Amandine** (amandinelauberni@gmail.com, verre à cocktail, image « Le boulanger » + « Je fais du pain, pas des miracles. Ressers-moi ce putain de verre ») : brouillon prêt (`scratchpad/amandine/mail-2026-11-28-2350.txt`), **pas envoyé**, il doit trancher (graver ce dessin ? le gros mot ?).
-- **Paquet** (surmaire@hotmail.fr) : mail envoyé le 29/11 à 7 h 52 (Goku + « Nicolas », verre whisky 30 cl, 22,90 €, sans aperçu promis). **William Saal** (03ATVUQN, bracelet breloque) : réponse envoyée le 29/11 à 7 h 52 ; à expédier au plus tard le jeu. 03/12.
+- **Paquet** (surmaire@hotmail.fr) : devis **DEV-1574** (22,90 €, verre whisky 30 cl, Goku + « Nicolas ») envoyé le 29/11 à 10 h 50, code promo PAS bloqué (question posée au gérant). **Lucas Rual** : devis **DEV-1573** (4 cristaux horizontaux, 3 Petits + 1 Moyen « maman », 4 socles, −15 % = 220,36 €, « Pas de code promo » activé) envoyé le 29/11 à 11 h 20. **William Saal** (03ATVUQN, bracelet breloque) : réponse envoyée le 29/11 à 7 h 52 ; à expédier au plus tard le jeu. 03/12.
 - **Agent e-mail du site en panne** depuis le 28/11 soir (« Réponse non structurée » sur chaque message) : proposer de chercher la cause s'il le veut.
 - **URSSAF** : chiffre d'octobre à déclarer avant le 30/11 (rappel Gestion du 29/11).
 - **Maquette questions-réponses cristal et verres** (v1 enregistrée, rien en ligne) : il doit dire si le décor d'une photo de cristal « n'est pas gravé » ou « peut l'être sur demande avec aperçu ». Détail `site-accueil-seo.md`.
