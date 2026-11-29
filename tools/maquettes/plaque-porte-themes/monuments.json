@@ -1,0 +1,39 @@
+{
+ "titre": "Plaque de porte monuments du monde – prénom personnalisé",
+ "accroche": "Le prénom, entouré des grands monuments du monde.",
+ "description": "<p><strong>Un voyage autour du monde, sur la porte de sa chambre.</strong></p>\n<p>Le Colisée, la pyramide, la tour Eiffel et le Parthénon, découpés et gravés dans notre atelier en contreplaqué, réunis sur une barre de bois avec le prénom collé à cheval sur deux barres.</p>\n<h3>Une création à votre image</h3>\n<ul>\n<li><strong>Monuments au choix (4 max)</strong> — Colisée, Pyramide, Tour Eiffel, Parthénon, dans l’ordre que vous voulez.</li>\n<li><strong>Prénom personnalisé</strong> — cinq styles d’écriture, et un motif gravé dans les lettres : fleurs, taches ou sans motif.</li>\n<li><strong>Finition au choix</strong> — bois brut naturel ou marron foncé contrasté.</li>\n</ul>\n<p>Idéal pour un grand enfant qui rêve de voyages, ou pour une chambre d’ado.</p>",
+ "galerie": [
+  "docs/creations/plaque-monuments/plaque-monuments-grave-nila-fleurs-apercu.png",
+  "docs/creations/plaque-monuments/plaque-monuments-grave-nila-apercu.png",
+  "docs/creations/plaque-monuments/plaque-monuments-grave-sanjay-apercu.png"
+ ],
+ "etape1": "Les monuments",
+ "max": 4,
+ "un": "monument",
+ "des": "monuments",
+ "poids": {},
+ "sel": [
+  "mon-colisee",
+  "mon-pyramide",
+  "mon-eiffel",
+  "mon-parthenon"
+ ],
+ "gap": -14,
+ "prenom": "Nila",
+ "motif": "fleurs",
+ "motifs": [
+  {
+   "id": "fleurs",
+   "nom": "Fleurs"
+  },
+  {
+   "id": "taches",
+   "nom": "Taches"
+  },
+  {
+   "id": "aucun",
+   "nom": "Sans motif"
+  }
+ ],
+ "sans_avis": true
+}

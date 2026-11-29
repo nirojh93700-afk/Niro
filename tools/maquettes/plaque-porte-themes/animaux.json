@@ -1,0 +1,17 @@
+{
+ "etape1": "Les animaux",
+ "max": 4,
+ "un": "animal",
+ "des": "animaux",
+ "poids": {
+  "savane-groupe": 4
+ },
+ "sel": [
+  "zebre",
+  "girafe",
+  "singe"
+ ],
+ "gap": 1.5,
+ "prenom": "Lina",
+ "motif": "taches"
+}

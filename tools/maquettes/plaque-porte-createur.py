@@ -17,6 +17,7 @@ Rien du site n'est modifié.
 import os, re, sys, shutil, json, html
 
 cap, dcss, dani, dpol, out = sys.argv[1:6]
+CFG = json.load(open(sys.argv[6], encoding='utf-8')) if len(sys.argv) > 6 else {}
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUTIL = os.path.join(RACINE, 'public/atelier-outils/plaque-porte.html')
 os.makedirs(out, exist_ok=True)
@@ -39,7 +40,8 @@ moteur = moteur.replace(",[240,220,178])}", ",FIN().nom)}")
 moteur = moteur.replace("im.data[o]=g?128:coul[0];im.data[o+1]=g?82:coul[1];im.data[o+2]=g?45:coul[2]",
                         "var gc=coul===FIN().nom?FIN().gravNom:FIN().grav;im.data[o]=g?gc[0]:coul[0];im.data[o+1]=g?gc[1]:coul[1];im.data[o+2]=g?gc[2]:coul[2]")
 moteur = moteur.replace("x.fillStyle='#93afd6';x.fillRect(0,0,cv.width,cv.height);", "porte(x,cv.width,cv.height);")
-for cle in ("CIBLE||$('cv')", "FIN().bois", "FIN().nom)}", "gc=coul===FIN()", "porte(x,cv.width"):
+moteur = moteur.replace("g=dilater(g,0.45*R);", "g=dilater(g,(EPAIS[S.police]||0.45)*R);")
+for cle in ("CIBLE||$('cv')", "EPAIS[S.police]", "FIN().bois", "FIN().nom)}", "gc=coul===FIN()", "porte(x,cv.width"):
     assert cle in moteur, cle
 
 # ---------- fichiers publiés à côté ----------
@@ -63,6 +65,26 @@ s = re.sub(r'(src|href)="/((?:produits|lettering)/)', r'\1="\2', s)
 s = s.replace('src="/logo-niv-creation.jpg"', 'src="logo-niv-creation.jpg"')
 s = re.sub(r'srcSet="[^"]*"', '', s)
 
+# textes propres au thème (titre, accroche, description)
+if CFG.get('titre'):
+    s = re.sub(r'<h1>.*?</h1>', '<h1>' + html.escape(CFG['titre']) + '</h1>', s, count=1)
+    s = re.sub(r'<title>.*?</title>', '', s, count=1)
+if CFG.get('sans_avis'):
+    s = re.sub(r'<button type="button" class="pd-rating".*?</button>', '', s, count=1)
+if CFG.get('accroche'):
+    s = s.replace('Le prénom de votre enfant, entouré de ses animaux préférés.', html.escape(CFG['accroche']), 1)
+if CFG.get('description'):
+    d0 = s.index('class="product-desc">') + len('class="product-desc">')
+    d1 = s.index('<div class="pd-fait-main"', d0) if '<div class="pd-fait-main"' in s[d0:d0+6000] else s.index('</div>', d0)
+    s = s[:d0] + CFG['description'] + s[d1:]
+if CFG.get('galerie'):
+    os.makedirs(os.path.join(out, 'galerie'), exist_ok=True)
+    noms = []
+    for g in CFG['galerie']:
+        shutil.copy(os.path.join(RACINE, g), os.path.join(out, 'galerie', os.path.basename(g))); noms.append('galerie/' + os.path.basename(g))
+    t0 = s.index('<div class="gallery-thumbs">') + len('<div class="gallery-thumbs">'); t1 = s.index('</div>', t0)
+    s = s[:t0] + ''.join('<button class="" aria-label="Voir l’exemple %d"><img src="%s" alt=""/></button>' % (i + 1, n) for i, n in enumerate(noms)) + s[t1:]
+
 # galerie : la plaque de la cliente en premier
 gm = s.index('<div class="gallery-main">')
 fin_img = s.index('/>', gm) + 2
@@ -77,7 +99,7 @@ debut = s.index('<div style="margin-bottom:6px"><p style="font-size:0.85rem;font
 fin = s.index('<div class="pd-totbox">')
 CREATEUR = '''
 <div class="crp" id="crp">
- <div class="crp-etape"><h3><span>1</span>Les animaux <small>jusqu’à 4</small></h3>
+ <div class="crp-etape"><h3><span>1</span>__ETAPE1__ <small>jusqu’à __MAX__</small></h3>
   <div class="crp-animaux" id="animaux"></div>
   <p class="crp-note" id="note-animaux"></p></div>
  <div class="crp-etape"><h3><span>2</span>Le prénom</h3>
@@ -91,6 +113,7 @@ CREATEUR = '''
  <div class="crp-resume" id="resume"></div>
 </div>
 '''
+CREATEUR = CREATEUR.replace('__ETAPE1__', CFG.get('etape1', 'Les animaux')).replace('__MAX__', str(CFG.get('max', 4))).replace('value="Lina"', 'value="%s"' % CFG.get('prenom', 'Lina'))
 s = s[:debut] + CREATEUR + s[fin:]
 
 # la partie atelier, sous la fiche
@@ -173,18 +196,19 @@ var POLICES=[
 var FINITIONS=[{id:'brut',nom:'Bois brut (naturel)',bois:[236,214,170],nom_:[240,222,182],grav:[128,82,45],gravNom:[128,82,45],ech:'#e6cfa2'},
  {id:'fonce',nom:'Marron foncé (teinté)',bois:[92,60,38],nom_:[226,196,140],grav:[52,32,18],gravNom:[110,70,38],ech:'#5c3c26'}];
 function FIN(){var f=FINITIONS.filter(function(x){return x.id===S.fin})[0]||FINITIONS[0];return {bois:f.bois,nom:f.nom_,grav:f.grav,gravNom:f.gravNom}}
-var MOTIFS=[{id:'taches',nom:'Léopard'},{id:'fleurs',nom:'Fleurs'},{id:'aucun',nom:'Sans motif'}];
+var MOTIFS=__MOTIFS__;
+var EPAIS={fleuri:0.55,celtique:0.5,artdeco:0.5,elegant:0.8,arrondi:1.1}; // épaisseur ajoutée autour des lettres (mm) pour un prénom bien plein
 var MACH={zw:180,zh:180};var BIB=null,SRC={},CIBLE=null;
-var S={theme:'photos',choix:{},mode:'grave',gap:1.5,prenom:'Lina',police:'arrondi',hn:30,motif:'taches',graine:7,larg:176,ep:5.5,vide:20,vue:'monte',fin:'brut',sel:['zebre','girafe','singe'],photo:null};
+var S={theme:__THEME__,choix:{},mode:'grave',gap:__GAP__,prenom:__PRENOM__,police:'arrondi',hn:30,motif:__MOTIF__,graine:7,larg:176,ep:5.5,vide:20,vue:'monte',fin:'brut',sel:__SEL__,photo:null};
 var $=function(id){return document.getElementById(id)};
-var POIDS={'savane-groupe':4};
+var POIDS=__POIDS__,MAX=__MAX__,UN='__UN__',DES='__DES__';
 function porte(x,w,h){var g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#9db7dc');g.addColorStop(1,'#88a6d0');x.fillStyle=g;x.fillRect(0,0,w,h);
  x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=Math.max(2,w/300);var m=w*0.035;x.strokeRect(m,m,w-2*m,h-2*m);x.strokeStyle='rgba(40,60,100,.10)';x.strokeRect(m+3,m+3,w-2*m,h-2*m)}
 '''
 
 UI2 = r'''
 function nbAnimaux(){return S.sel.reduce(function(a,id){return a+(POIDS[id]||1)},0)}
-function majChoix(){var L=BIB.themes[0].dessins;S.choix.photos=S.sel.map(function(id){var d=L.filter(function(x){return x.id===id})[0];return {id:id,on:true,h:d.h,dx:0}})}
+function majChoix(){var L=BIB.themes[0].dessins;S.choix[S.theme]=S.sel.map(function(id){var d=L.filter(function(x){return x.id===id})[0];return {id:id,on:true,h:d.h,dx:0}})}
 function ajusterLargeur(){var L=liste();if(!L.length)return;for(var e=0;e<30;e++){var r=composer(3),W=r.W,mn=W,mx=0;
   for(var y=0;y<r.H-r.barre.h;y++)for(var x=0;x<W;x++)if(r.bois.a[y*W+x]){if(x<mn)mn=x;if(x>mx)mx=x}
   if(mn>=Math.round(2*r.R)&&mx<=W-Math.round(2*r.R))break;L.forEach(function(c){c.h*=0.96})}}
@@ -192,16 +216,16 @@ function ui(){
  var za=$('animaux');za.innerHTML='';
  BIB.themes[0].dessins.forEach(function(d){var b=document.createElement('button');b.type='button';var on=S.sel.indexOf(d.id)>=0;
   b.className='crp-ani'+(on?' on':'')+(POIDS[d.id]?' large':'');b.setAttribute('aria-pressed',on);
-  var plein=nbAnimaux()+(POIDS[d.id]||1)>4;if(!on&&plein)b.disabled=true;
+  var plein=nbAnimaux()+(POIDS[d.id]||1)>MAX;if(!on&&plein)b.disabled=true;
   b.innerHTML='<span class="ord">'+(on?S.sel.indexOf(d.id)+1:'')+'</span><img alt="" src="'+DOS+d.id+'-vignette.png"><span></span>';b.lastChild.textContent=d.nom;
   b.onclick=function(){var i=S.sel.indexOf(d.id);if(i>=0)S.sel.splice(i,1);else S.sel.push(d.id);majChoix();ajusterLargeur();ui()};za.appendChild(b)});
- var n=nbAnimaux();$('note-animaux').textContent=n?(n+' animal'+(n>1?'aux':'')+' sur 4. Touchez-les dans l’ordre où vous les voulez, de gauche à droite.'):'Choisissez au moins un animal.';
+ var n=nbAnimaux();$('note-animaux').textContent=n?(n+' '+(n>1?DES:UN)+' sur '+MAX+'. Touchez-les dans l’ordre où vous les voulez, de gauche à droite.'):'Choisissez au moins un '+UN+'.';
  var zs=$('styles');zs.innerHTML='';POLICES.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='crp-sty'+(S.police===p.id?' on':'');b.innerHTML='<img alt="" src="'+p.img+'"><span></span>';b.lastChild.textContent=p.nom;b.onclick=function(){S.police=p.id;ui()};zs.appendChild(b)});
  var zm=$('motifs');zm.innerHTML='';MOTIFS.forEach(function(m){var b=document.createElement('button');b.type='button';b.className='crp-puce'+(S.motif===m.id?' on':'');b.textContent=m.nom;b.onclick=function(){S.motif=m.id;ui()};zm.appendChild(b)});
  var zf=$('fins');zf.innerHTML='';FINITIONS.forEach(function(f){var b=document.createElement('button');b.type='button';b.className='crp-fin'+(S.fin===f.id?' on':'');b.innerHTML='<i style="background:'+f.ech+'"></i><span></span>';b.lastChild.textContent=f.nom;b.onclick=function(){S.fin=f.id;ui()};zf.appendChild(b)});
  var noms=S.sel.map(function(id){return BIB.themes[0].dessins.filter(function(d){return d.id===id})[0].nom});
- $('resume').innerHTML='';[['Animaux',noms.join(', ')||'aucun'],['Prénom',S.prenom||'—'],['Écriture',POLICES.filter(function(p){return p.id===S.police})[0].nom],['Motif',MOTIFS.filter(function(m){return m.id===S.motif})[0].nom],['Finition',FINITIONS.filter(function(f){return f.id===S.fin})[0].nom],['Taille','17,6 cm de large']].forEach(function(l){var p=document.createElement('div');p.innerHTML='<b></b> : <span></span>';p.firstChild.textContent=l[0];p.lastChild.textContent=l[1];$('resume').appendChild(p)});
- var bt=document.querySelector('.qty-row .btn-gold');if(bt){var ok=S.sel.length&&(S.prenom||'').trim();bt.disabled=!ok;bt.style.opacity=ok?'':'.5';bt.textContent=ok?'Ajouter au panier':(S.sel.length?'Écrivez le prénom':'Choisissez un animal')}
+ $('resume').innerHTML='';[[DES.charAt(0).toUpperCase()+DES.slice(1),noms.join(', ')||'aucun'],['Prénom',S.prenom||'—'],['Écriture',POLICES.filter(function(p){return p.id===S.police})[0].nom],['Motif',MOTIFS.filter(function(m){return m.id===S.motif})[0].nom],['Finition',FINITIONS.filter(function(f){return f.id===S.fin})[0].nom],['Taille','17,6 cm de large']].forEach(function(l){var p=document.createElement('div');p.innerHTML='<b></b> : <span></span>';p.firstChild.textContent=l[0];p.lastChild.textContent=l[1];$('resume').appendChild(p)});
+ var bt=document.querySelector('.qty-row .btn-gold');if(bt){var ok=S.sel.length&&(S.prenom||'').trim();bt.disabled=!ok;bt.style.opacity=ok?'':'.5';bt.textContent=ok?'Ajouter au panier':(S.sel.length?'Écrivez le prénom':'Choisissez un '+UN)}
  planifier()}
 var minuteur=null;
 function planifier(){clearTimeout(minuteur);minuteur=setTimeout(function(){try{
@@ -234,6 +258,12 @@ demarrer();
 '''
 
 # chargerBib de l'outil lit polices/<f> : mêmes chemins
+bib = json.load(open(os.path.join(dani, 'bibliotheque.json'), encoding='utf-8'))
+UI = (UI.replace('__POIDS__', json.dumps(CFG.get('poids', {'savane-groupe': 4})))
+        .replace('__MAX__', str(CFG.get('max', 4))).replace('__UN__', CFG.get('un', 'animal')).replace('__DES__', CFG.get('des', 'animaux'))
+        .replace('__THEME__', json.dumps(bib['themes'][0]['id'])).replace('__GAP__', str(CFG.get('gap', 1.5)))
+        .replace('__PRENOM__', json.dumps(CFG.get('prenom', 'Lina'))).replace('__MOTIF__', json.dumps(CFG.get('motif', 'taches')))
+        .replace('__MOTIFS__', json.dumps(CFG.get('motifs', [{'id':'taches','nom':'Léopard'},{'id':'fleurs','nom':'Fleurs'},{'id':'aucun','nom':'Sans motif'}]), ensure_ascii=False)).replace('__SEL__', json.dumps(CFG.get('sel', ['zebre', 'girafe', 'singe']))))
 script = '<script>\n(function(){\n"use strict";\n' + UI + moteur + UI2 + '})();\n</script>'
 head_add = ('<meta charset="utf-8"><title>Plaque de porte</title>'
             '<link rel="preconnect" href="https://fonts.googleapis.com">'

@@ -1,0 +1,43 @@
+{
+ "titre": "Plaque de porte enfant dinosaures – prénom personnalisé",
+ "accroche": "Le prénom de votre enfant, avec ses dinosaures préférés.",
+ "description": "<p><strong>Trois bébés dinosaures pour veiller sur la chambre de votre enfant.</strong></p>\n<p>Découpée et gravée dans notre atelier en contreplaqué, la plaque réunit les dinosaures que vous choisissez, sur une barre de bois, et le prénom collé à cheval sur deux barres.</p>\n<h3>Une création à votre image</h3>\n<ul>\n<li><strong>Dinosaures au choix (3 max)</strong> — Petit dinosaure, T-rex, Tricératops, dans l’ordre que vous voulez.</li>\n<li><strong>Prénom personnalisé</strong> — cinq styles d’écriture, et un motif gravé dans les lettres : traces de pattes, taches ou fleurs.</li>\n<li><strong>Finition au choix</strong> — bois brut naturel ou marron foncé contrasté.</li>\n</ul>\n<p>Idéal pour un anniversaire, une naissance ou la déco d’une chambre de petit explorateur.</p>",
+ "galerie": [
+  "docs/creations/plaque-dinosaures/plaque-dinosaures-v2-sanjay-motif-traces-apercu.png",
+  "docs/creations/plaque-dinosaures/plaque-dinosaures-v2-ishaan-apercu.png",
+  "docs/creations/plaque-dinosaures/plaque-dinosaures-v2-sanjay-motif-dinos-apercu.png",
+  "docs/creations/plaque-dinosaures/plaque-dinosaures-decoupe-sanjay-motif-traces-apercu.png"
+ ],
+ "etape1": "Les dinosaures",
+ "max": 3,
+ "un": "dinosaure",
+ "des": "dinosaures",
+ "poids": {},
+ "sel": [
+  "dino-bebe",
+  "dino-trex",
+  "dino-tricera"
+ ],
+ "gap": 2,
+ "prenom": "Sanjay",
+ "motif": "traces",
+ "motifs": [
+  {
+   "id": "traces",
+   "nom": "Traces de pattes"
+  },
+  {
+   "id": "taches",
+   "nom": "Taches"
+  },
+  {
+   "id": "fleurs",
+   "nom": "Fleurs"
+  },
+  {
+   "id": "aucun",
+   "nom": "Sans motif"
+  }
+ ],
+ "sans_avis": true
+}
