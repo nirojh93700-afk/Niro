@@ -11,9 +11,16 @@ rocher=[(47,426),(79,418),(234,423),(274,436),(325,452),(325,470),(47,470)]
 zone=np.zeros_like(lig);cv2.fillPoly(zone,[P(lion)],1)
 traits=lig&zone
 n,l,st,c=cv2.connectedComponentsWithStats(traits,connectivity=8);keep=np.zeros(n,bool);keep[1:]=st[1:,4]>(1.2*PX)**2;traits=keep[l].astype(np.uint8)
+# sans rocher : le bas des pattes est redressé pour que les quatre pattes arrivent à la même hauteur
+def roc(x): return np.interp(x/f,[60,110,225,300,330],[414,414,432,455,460])*f
+CIBLE=436*f;HAUTJ=330*f
+H_,W_=traits.shape;yy,xx=np.mgrid[0:H_,0:W_].astype(np.float32)
+r=roc(xx);dy=CIBLE-r;w=np.clip((yy-HAUTJ)/np.maximum(r-HAUTJ,1),0,1.4)
+src_y=(yy-dy*np.clip((yy-HAUTJ)/np.maximum(CIBLE-HAUTJ,1),0,1)).astype(np.float32)
+traits=(cv2.remap(traits.astype(np.float32),xx,src_y,cv2.INTER_LINEAR)>0.3).astype(np.uint8)
+traits[int(CIBLE+0.4*PX):,:]=0
 bois=cv2.dilate(traits,disque(int(EP*PX/2)))
 socle=np.zeros_like(lig);cv2.fillPoly(socle,[P(rocher)],1);socle=socle&(1-cv2.erode(socle,disque(int(1.1*PX))))   # le rocher : seulement son contour
-bois|=socle
 n,l,s,c=cv2.connectedComponentsWithStats(bois);big=1+np.argmax(s[1:,4]);print('morceaux',n-1)
 for t in range(20):
     n,l,s2,c2=cv2.connectedComponentsWithStats(bois)
@@ -25,6 +32,9 @@ for t in range(20):
         if i==big:continue
         zy,zx=np.where(l==i);j=np.argmin(dt[zy,zx]);k=idx[lab[zy[j],zx[j]]]
         cv2.line(bois,(int(zx[j]),int(zy[j])),(int(k%main.shape[1]),int(k//main.shape[1])),1,int(EP*PX))
+ys2=np.where(bois.any(1))[0];bas=ys2.max()
+for x in np.where(bois[bas-int(1.5*PX):bas+1].any(0))[0]:
+    col=np.where(bois[:,x])[0];bois[col.max():bas+1,x]=1
 print('apres liaison',cv2.connectedComponents(bois)[0]-1)
 ys,xs=np.where(bois);bois=bois[ys.min():ys.max()+1,xs.min():xs.max()+1]
 np.save(out+'.npy',bois)
