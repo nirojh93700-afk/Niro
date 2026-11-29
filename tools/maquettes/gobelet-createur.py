@@ -234,8 +234,9 @@ MAIN = f"""
 
   <div>
     <div style="font-size:.8rem;color:var(--ink-soft)">Boutique / Verres &amp; Carafes &amp; Gobelets</div>
-    <h1 class="gcr-titre">Gobelet isotherme gravé 40 oz : prénom, dessin ou photo</h1>
-    <p style="margin:0;color:var(--ink-soft);font-size:.95rem;line-height:1.5">Grand gobelet isotherme 40 oz (1,1 L) avec anse et paille — gravé à votre prénom, à votre dessin ou à votre photo. Édition limitée.</p>
+    <div class="gcr-encadre" style="padding:4px 6px;margin-top:14px"><span class="gcr-pastille">titre et accroche : « chaud et froid »</span>
+    <h1 class="gcr-titre">Gobelet isotherme gravé 40 oz, chaud et froid : prénom, dessin ou photo</h1>
+    <p style="margin:0;color:var(--ink-soft);font-size:.95rem;line-height:1.5">Grand gobelet isotherme 40 oz (1,1 L) avec anse et paille, qui garde vos boissons chaudes ou froides pendant des heures — gravé à votre prénom, à votre dessin ou à votre photo. Édition limitée.</p></div>
     <div class="gcr-prix">47,90 €</div>
 
     <div class="gcr-carte gcr-encadre"><span class="gcr-pastille">remplace « Personnalisez votre gobelet »</span>
@@ -307,6 +308,11 @@ MAIN = f"""
 
     <div class="gcr-mq"><b>Maquette.</b> Zone gravable (en pointillés quand on déplace un élément) : <b>seulement la partie droite du gobelet</b>, du haut jusqu'au début du rétrécissement — jamais sur la partie qui se rétrécit en bas.
       La gravure prend la couleur de la bande du haut : dorée sur crème et rose, irisée sur blanc et bleu marine.</div>
+    <div class="gcr-carte gcr-encadre" style="margin-top:18px"><span class="gcr-pastille">Idées &amp; conseils · « Verres et carafes gravés »</span>
+      <h2 style="font-size:1.05rem">Le gobelet isotherme gravé : chaud ou froid, partout avec vous</h2>
+      <p class="sous" style="margin:0">Pour celle ou celui qui emporte sa boisson partout — au bureau, en voiture, à la salle de sport — le grand gobelet isotherme de 1,1 litre garde le café <b>chaud</b> et l'eau <b>fraîche</b> pendant des heures.</p>
+      <p class="gcr-note">Le paragraphe du guide dit déjà « chaud » et « fraîche » ; seul son titre change (aujourd'hui : « Le gobelet isotherme gravé »). C'est le seul guide « Idées &amp; conseils » qui parle du gobelet.</p>
+    </div>
     <p style="font-size:.86rem;color:var(--ink-soft);line-height:1.5">La suite de la fiche (paiement en plusieurs fois, délai, description, Taille &amp; Matériaux…) reste comme aujourd'hui.</p>
   </div>
 </div></div></main>
