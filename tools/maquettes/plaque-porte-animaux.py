@@ -54,19 +54,23 @@ def animaux(f,noms,box=None,garder=None,coupe=0):
         h_,w_=mm.shape; ff=np.pad(mm,1); mk=np.zeros((h_+4,w_+4),np.uint8); cv2.floodFill(ff,mk,(0,0),2); sil=(ff[1:-1,1:-1]!=2).astype(np.uint8)
         iles=m&sil&(1-mm)
         trous=sil&(1-mm)&(1-iles)
-        nt,lt,stt,_=cv2.connectedComponentsWithStats(trous|iles)
         grav=np.zeros_like(mm)
-        for j in range(1,nt):
-            z=(lt==j)
-            if (iles[z]).any() and iles[z].sum()<0.35*z.sum(): grav|=(z&(iles==0)).astype(np.uint8); mm|=z.astype(np.uint8)
+        # les morceaux posés dans un trou (yeux, nez et bouche du singe…) : comme sur la photo, ce sont de petites pièces
+        # découpées à part et collées sur la porte dans leur trou ; seules les miettes (moins de 6 mm²) sont gravées
+        ni,li,si,ci=cv2.connectedComponentsWithStats(iles)
+        for j in range(1,ni):
+            z=(li==j).astype(np.uint8)
+            if si[j,cv2.CC_STAT_AREA]>=6*PX*PX: mm|=z
+            # les miettes : laissées dans le trou (découpé), pas de marron
         nb,lb,sb,_=cv2.connectedComponentsWithStats(mm)
         if nb>2:
-            mm=(lb==1+np.argmax(sb[1:,cv2.CC_STAT_AREA])).astype(np.uint8)
+            gros_=(lb==1+np.argmax(sb[1:,cv2.CC_STAT_AREA])).astype(np.uint8)
+            mm=(gros_|(mm&sil)).astype(np.uint8)
         trous=sil&(1-mm)
         nt,lt,stt,_=cv2.connectedComponentsWithStats(trous); dtt=cv2.distanceTransform(trous,cv2.DIST_L2,5)
         for j in range(1,nt):
             z=lt==j
-            if dtt[z].max()<0.55*PX: grav|=z.astype(np.uint8); mm|=z.astype(np.uint8)
+            pass  # les fentes fines restent découpées, comme sur la photo
         GRAV[nom]=grav
         # les pattes reposent sur la barre : on prolonge de 1,6 mm vers le bas
         ys=np.where(mm.any(1))[0]; bas=ys.max()

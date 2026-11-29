@@ -250,7 +250,9 @@ function composer(R){
    bois.a[q]=T.a[k]?0:1;grav.a[q]=(S.mode==='grave'&&d.m.grav.a[k])?1:0}}});
  var b=barre(R);coller(bois,b,0,H-b.h,'ou');for(var i=0;i<b.a.length;i++)if(b.a[i]){var yy=H-b.h+((i/b.w)|0),xx=i%b.w;grav.a[yy*W+xx]=0}
  var D=dt(bois);for(i=0;i<grav.a.length;i++)if(grav.a[i]&&D[i]<0.45*R)grav.a[i]=0;
- var mc=morceaux(bois);mc.vrais=mc.t.filter(function(t){return t>=1.5*R*R}).length; // les miettes d'un pixel ne comptent pas (aperçu basse définition)
+ var mc=morceaux(bois);(function(){var big=0;for(var i=1;i<mc.t.length;i++)if(mc.t[i]>mc.t[big])big=i;var B=Mk(bois.w,bois.h);for(var k=0;k<B.a.length;k++)B.a[k]=mc.L[k]===big+1?1:0;var Fm=remplirTrous(B),dd={};for(k=0;k<B.a.length;k++){var l=mc.L[k];if(l&&l!==big+1&&Fm.a[k])dd[l]=(dd[l]||0)+1}
+  mc.interieur={};for(var l in dd)if(dd[l]===mc.t[l-1])mc.interieur[l]=1;mc.colles=Object.keys(mc.interieur).filter(function(l){return mc.t[l-1]>=1.5*R*R}).length})();
+ mc.vrais=mc.t.filter(function(t,i){return t>=1.5*R*R&&!mc.interieur[i+1]}).length; // les miettes d'un pixel ne comptent pas (aperçu basse définition)
  var nom=nomMasque(R),ng=null;
  if(nom){var petits=[];if(S.motif==='dessins')L.forEach(function(c){petits.push(silhouetteNoire(SRC[c.id].sil))});
   if(S.motif==='dessins'&&!petits.length)(BIB.themes[0].dessins).forEach(function(d){petits.push(silhouetteNoire(SRC[d.id].sil))});
@@ -259,6 +261,7 @@ function composer(R){
  if(deborde)al.push(['ko','Les dessins dépassent de la plaque : touchez « Ajuster à la largeur » ou réduisez un dessin.']);
  if(mc.vrais>1)al.push(['ko','La pièce des dessins sort en '+mc.vrais+' morceaux : rapprochez les dessins ou baissez-les sur la barre.']);
  else if(L.length)al.push(['ok','La pièce des dessins sort d’un seul morceau, avec sa barre.']);
+ if(mc.colles)al.push(['ok',mc.colles+(mc.colles>1?' petites pièces (yeux, nez, bouche…) sont découpées à part : elles se collent sur la porte, dans leur trou, comme sur la photo.':' petite pièce est découpée à part : elle se colle sur la porte, dans son trou.')]);
  if(nom&&morceaux(nom.m).n>1)al.push(S.police==='fleuri'?['ko','Les lettres du prénom ne se touchent pas : choisissez une autre écriture.']:['ok','Les lettres du prénom sont découpées une par une et collées sur les barres.']);
  if(L.some(function(c){return SRC[c.id].perso})&&S.mode==='decoupe')al.push(['av','Votre dessin n’a pas de version découpe : il reste plein, ses traits ne sont pas découpés.']);
  return {R:R,W:W,H:H,HAUT:HAUT,bois:bois,grav:grav,barre:b,nom:nom,ng:ng,al:al,mc:mc}}
@@ -273,7 +276,7 @@ function peindre(r){
    x.save();x.shadowColor='rgba(40,40,60,.45)';x.shadowBlur=6;x.shadowOffsetX=4;x.shadowOffsetY=5;x.drawImage(c,ox,oy);x.restore()}
   couche(r.bois,r.grav,pad,pad,[236,214,170]);couche(r.barre,null,pad,pad+r.H+Math.round(S.vide*R),[236,214,170]);
   if(r.nom){var yn=pad+r.H-r.barre.h/2+(Math.round(S.vide*R)+r.barre.h)/2-r.nom.m.h/2;if(r.nom.base!=null)yn=pad+r.H+Math.round(S.vide*R)+r.barre.h*0.5-r.nom.base;couche(r.nom.m,r.ng,pad+Math.round((r.W-r.nom.m.w)/2),Math.round(yn),[240,220,178])}
-  if(r.mc.vrais>1){var big=0,t=r.mc.t;for(var i=1;i<t.length;i++)if(t[i]>t[big])big=i;var c2=document.createElement('canvas');c2.width=r.W;c2.height=r.H;var c2x=c2.getContext('2d'),im=c2x.createImageData(r.W,r.H);for(i=0;i<r.mc.L.length;i++)if(r.mc.L[i]&&r.mc.L[i]!==big+1){im.data[4*i]=220;im.data[4*i+3]=220}c2x.putImageData(im,0,0);x.drawImage(c2,pad,pad)}
+  if(r.mc.vrais>1){var big=0,t=r.mc.t;for(var i=1;i<t.length;i++)if(t[i]>t[big])big=i;var c2=document.createElement('canvas');c2.width=r.W;c2.height=r.H;var c2x=c2.getContext('2d'),im=c2x.createImageData(r.W,r.H);for(i=0;i<r.mc.L.length;i++)if(r.mc.L[i]&&r.mc.L[i]!==big+1&&!r.mc.interieur[r.mc.L[i]]){im.data[4*i]=220;im.data[4*i+3]=220}c2x.putImageData(im,0,0);x.drawImage(c2,pad,pad)}
  } else {
   var P=planche(r);cv.width=P.W;cv.height=P.H;var x2=cv.getContext('2d');x2.fillStyle='#fff';x2.fillRect(0,0,P.W,P.H);
   P.pieces.forEach(function(p){var c=document.createElement('canvas');c.width=p.m.w;c.height=p.m.h;var cx=c.getContext('2d'),im=cx.createImageData(p.m.w,p.m.h),D=bordure(p.m);for(var i=0;i<p.m.a.length;i++){var o=4*i;if(p.g&&p.g.a[i]){im.data[o+3]=255}else if(D[i]){im.data[o]=255;im.data[o+3]=255}}cx.putImageData(im,0,0);x2.drawImage(c,p.x,p.y)});
