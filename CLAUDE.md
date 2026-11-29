@@ -31,7 +31,7 @@
 - Les réglages de Gestion **priment sur le code** (`applyOverride`) : regarder la fiche en ligne, pas seulement `products.js`.
 - Écritures par clé, jamais en bloc (`crystalZones`, réglages par produit) ; lecture **fraîche** pour toute action en boucle (cache 60 s = doublons) ; stock seulement par `modifierStock`.
 - Lignes de commande ↔ réglages : `apparierSpec`, jamais `find` sur le slug. Photo d'un article commandé : `photoCommandee`. Toute photo de l'accueil passe par `LienPhoto`. Suivi de colis : `lienSuivi(n, order)` / `numerosSuivi`.
-- Nouveau produit : procédure `guide-technique.md` §10 (packaging, `productInfo`, `productDates`, une photo par couleur, guide « Idées & conseils », `npm run vignettes`).
+- Nouveau produit : procédure `guide-technique.md` §10 (packaging, `productInfo`, `productDates`, une photo par couleur, guide « Idées & conseils », `npm run vignettes`, **zone « où graver » dans `src/lib/ouGraver.js` + `npm run test-ou-graver`**).
 - « Vérifie mon site / fais un audit » = `npm run audit-complet` (détail `regles.md`). Dépôt à garder sous ~440 Mo, ne pas commiter les maquettes lourdes ni les vidéos.
 - Réseau bloqué = politique de l'environnement, jamais de contournement ; un artifact « maquette » se publie par l'outil Artifact.
 
@@ -51,6 +51,7 @@
 ## Sommaire de la mémoire (`docs/memoire/`)
 
 ### `docs/memoire/regles.md` — Règles détaillées (texte complet, avec leur histoire)
+- 📍 CHAQUE COMMANDE DOIT MONTRER OÙ GRAVER DANS GESTION — RÈGLE DU 29/11/2026
 - ⚖️ MÉDIATEUR DE LA CONSOMMATION = CM2C, ADHÉSION DU 10/11/2026 (valable jusqu'au 10/11/2029)…
 - 🗂️ À CHAQUE VÉRIFICATION : COMMANDES RANGÉES ET FICHIERS À GRAVER PRÊTS — 21/11/2026 
 - ⛔ VERRE À VIN : JAMAIS LE 47 cl DANS UN MAIL OU UN DEVIS SANS SA DEMANDE — 21/11/2026 
@@ -97,6 +98,7 @@
 - 13. À FAIRE PAR L'UTILISATRICE — liste consolidée (maj 24/06/2026)
 
 ### `docs/memoire/gestion.md` — Gestion (admin) : écrans, fonctions, API
+- 📍 « OÙ GRAVER » POUR TOUS LES PRODUITS DANS GESTION + GARDE-FOU — 29/11/2026…
 - 💍 BIJOUX SANS 3D + PUZZLE : « OÙ GRAVER » DANS GESTION — 29/11/2026…
 - 🥤 GOBELET : « OÙ GRAVER » VISIBLE DANS GESTION — 29/11/2026 (commande 1IZKVIOB…
 - 🎨 PHOTOS DE COULEUR POUR GESTION SEULEMENT — 29/11/2026

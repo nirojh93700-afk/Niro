@@ -212,6 +212,7 @@ sont **récupérables** dans le transcript de session (`~/.claude/projects/…/<
 4. **Ajouter** l'objet produit dans `src/lib/products.js` (et une entrée dans
    `src/lib/productInfo.js`).
 4quinquies. **🎨 UNE PHOTO PAR COULEUR (27/11/2026)** : produit à couleurs ou à modèles = `image` sur CHAQUE option (et cette photo dans `images`), puis `npm run test-photo-couleur`. Sans ça, Gestion ne peut pas montrer la bonne couleur à l'atelier (un bracelet perdu le 27/11).
+4sexies. **📍 OÙ GRAVER (29/11/2026)** : produit gravable sans 3D ni zone `engrave` = relever l'endroit de la gravure sur CHAQUE photo de couleur dans `src/lib/ouGraver.js` (`ZONES`, et `PIECES` pour la forme), puis `npm run test-ou-graver`. Endroit inconnu : le demander au gérant. Sinon Gestion ne montre pas où graver.
 4quater. **🖼️ VIGNETTES (04/11/2026)** : après tout ajout ou changement de photo de carte, lancer `npm run vignettes`
    (copies WebP 480 px dans `public/vignettes/` + `src/lib/vignettes.json`, originaux jamais touchés). Les cartes de la boutique
    (`Carte.jsx`) et le mur (`MurUnivers.jsx`) passent par `vignette(src)` ; sans vignette, la photo d'origine s'affiche.

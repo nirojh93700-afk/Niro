@@ -27,7 +27,7 @@ import ApercuClient from "@/components/admin/ApercuClient";
 import Apercu3DCommande, { a3D } from "@/components/admin/Apercu3DCommande";
 import BarriereErreur from "@/components/admin/BarriereErreur";
 import ApercuPapeterie, { aApercuPapeterie } from "@/components/admin/ApercuPapeterie";
-import ApercuBijou, { aApercuBijou } from "@/components/admin/ApercuBijou";
+import ApercuBijou, { aApercuBijou, bijouPrioritaire } from "@/components/admin/ApercuBijou";
 import { aEmplacement, cotesDeLArticle, photosEnvoyees } from "@/lib/apercuCote";
 import { lienCorriger, creationDe } from "@/lib/creationOutil";
 import PiecesCreation from "@/components/admin/PiecesCreation";
@@ -91,7 +91,7 @@ function GlassPreviewSeul({ item, papier = false }) {
   // Sur papier, la photo d'avant (un dessin 3D ne s'imprime pas).
   if (!papier && a3D(p)) return <Apercu3DCommande item={item} />;
   // Bijou sans 3D, puzzle, bijou sans gravure : la plaque entourée sur la photo + la gravure à plat (29/11/2026).
-  if (!a3D(p) && aApercuBijou(p)) return <ApercuBijou item={item} p={p} papier={papier} />;
+  if (!a3D(p) && bijouPrioritaire(p)) return <ApercuBijou item={item} p={p} papier={papier} />;
   if (p?.crystal3d && (item.photoSrc || textLinesOf(item, p).lines.length)) return <CristalPreview item={item} p={p} />;
   // Verre face / fond / les deux (whisky, cocktail) : chaque côté tel que la cliente l'a vu.
   if (aEmplacement(p) && !item.modele) {
@@ -118,6 +118,9 @@ function GlassPreviewSeul({ item, papier = false }) {
       </div>
     );
   }
+  // Pas d'image enregistrée et pas de zone de gravure sur la fiche : la photo avec l'endroit entouré + la gravure à
+  // plat, au lieu d'un texte posé au hasard sur la photo (29/11/2026).
+  if (!a3D(p) && aApercuBijou(p)) return <ApercuBijou item={item} p={p} papier={papier} />;
   const isFond = item.emplacement === "fond";
   // Cristaux : on grave dans un cristal VIERGE (image « bloc »), jamais sur la
   // photo d'exemple déjà gravée (sinon la photo cliente se pose sur une gravure).

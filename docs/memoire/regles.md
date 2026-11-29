@@ -2,6 +2,10 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 📍 CHAQUE COMMANDE DOIT MONTRER OÙ GRAVER DANS GESTION — RÈGLE DU 29/11/2026 (« je t'ai demandé pour toutes les commandes, il faut que ça soit correctement fait »)
+- Pour CHAQUE produit gravable, la fiche de Gestion montre l'endroit exact de la gravure (3D, aperçu redessiné, image enregistrée, ou photo avec l'endroit entouré + gravure à plat). Jamais un texte posé au hasard sur la photo.
+- Nouveau produit ou nouvelle photo de couleur : relever sa zone dans `src/lib/ouGraver.js` et lancer `npm run test-ou-graver` (il échoue sinon). Endroit inconnu : le DEMANDER au gérant, ne pas l'inventer.
+
 ## ⚖️ MÉDIATEUR DE LA CONSOMMATION = CM2C, ADHÉSION DU 10/11/2026 (valable jusqu'au 10/11/2029) — ⛔ NE PLUS JAMAIS DIRE QU'IL N'Y A PAS DE MÉDIATEUR (gérant, 26/11/2026 : « vérifie avant de dire des conneries… j'ai pris un abonnement »)
 - CM2C, 49 rue de Ponthieu 75008 Paris, 01 89 47 00 14, litiges@cm2c.net. Texte unique `src/lib/mediateur.js` (CGV, mentions légales, Retours), en ligne depuis le 10/11 (423d6e8e).
 - Avant d'affirmer quoi que ce soit sur le légal du site : lire le CODE (`src/lib/mediateur.js`, pages CGV / mentions), pas une vieille ligne de mémoire.

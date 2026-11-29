@@ -2,6 +2,13 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 📍 « OÙ GRAVER » POUR TOUS LES PRODUITS DANS GESTION + GARDE-FOU — 29/11/2026 (gérant : « il faut que tu enregistres pour chaque commande … vérifie, mets en place, tu dois regarder si c'est fait comme ça pour les produits »)
+- Revue du catalogue entier : 47 produits gravables montraient dans Gestion un texte posé au milieu de la photo (bijoux, puzzles prénom, numéros de table, plaques de naissance, porte-clés, pièce en laiton, clés USB, veilleuses…).
+- Tous passent maintenant par `ApercuBijou` quand la commande n'a pas d'image enregistrée : photo de la couleur avec CHAQUE endroit entouré (plusieurs anneaux étiquetés : « pendentif » / « bague », « cœur » / « plaque 1 » / « plaque 2 »…) + chaque gravure dessinée à plat (barre, cœur, rond, goutte, carte) avec son intitulé et sa police + la photo de la cliente s'il y en a une.
+- Données dans `src/lib/ouGraver.js` (`ZONES` par fichier photo, `PIECES` par produit). 
+- **Garde-fou `npm run test-ou-graver`** : échoue si un produit gravable n'a aucun visuel « où graver », ou si une photo de couleur d'un bijou n'a pas sa zone. Liste FERMÉE `SANS_ZONE` (29 produits dont la photo n'a pas d'anneau, l'intitulé du champ dit l'endroit : numéros de table, puzzles prénom, plaques de naissance, veilleuses, empreinte bébé…).
+- Reste à demander au gérant : endroit de gravure du bracelet empreinte de pied de bébé ; du bracelet homme perles et tresse (« rang plat ») ; de la clé USB bois (clé ou coffret ?).
+
 ## 💍 BIJOUX SANS 3D + PUZZLE : « OÙ GRAVER » DANS GESTION — 29/11/2026 (gérant : « pousse et fais pareil pour les autres produits »)
 - Avant : sur les bijoux sans aperçu 3D, le texte flottait au milieu de la photo, à côté de la plaque ; le puzzle posait la photo de la cliente en petit sur la photo d'exemple.
 - `src/components/admin/ApercuBijou.jsx`, appelé par `GlassPreview` (FicheAtelier) pour tout bijou SANS 3D listé dans `PIECES`, le puzzle, et les bijoux sans gravure :
