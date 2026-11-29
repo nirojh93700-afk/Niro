@@ -125,6 +125,18 @@ CSS = r"""
 .gcr .gcr-az button img{width:100%;height:100%;object-fit:contain}
 .gcr .gcr-az button.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,161,78,.25)}
 .gcr .gcr-ok{margin-top:10px;width:100%}
+.gcr .gcr-idees{margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px}
+.gcr .gcr-idees summary{cursor:pointer;font-weight:700;font-size:.88rem;color:#5a4318}
+.gcr .gcr-idees summary span{font-weight:500;color:var(--ink-soft);font-size:.78rem}
+.gcr .gcr-idees[open] summary{margin-bottom:10px}
+.gcr .gcr-edit{flex:1 1 100%;display:flex;flex-direction:column;gap:6px}
+.gcr .gcr-edit:empty{display:none}
+.gcr .gcr-edit .gcr-champ{margin:0}
+.gcr .gcr-edit .ttl{font-size:.8rem;font-weight:700;color:#5a4318}
+.gcr .gcr-edit .gcr-polices .gcr-pol{font-size:.95rem;padding:5px 9px}
+.gcr .gcr-chg{align-self:flex-start;font:inherit;font-size:.8rem;font-weight:700;border:1.5px solid var(--gold);background:#fffaf0;color:#5a4318;border-radius:999px;padding:6px 12px;cursor:pointer}
+.gcr .gcr-vierge{display:block;margin:12px 0 0 auto;font:inherit;font-size:.8rem;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;padding:6px 12px;cursor:pointer}
+.gcr .gcr-vierge.sur{border-color:#e3a99c;color:#a3341f;background:#fff5f2}
 .gcr .gcr-autre{display:block;width:100%;margin:8px 0 2px;font:inherit;font-size:.82rem;font-weight:600;border:1.5px dashed var(--gold);background:#fffaf0;color:#5a4318;border-radius:10px;padding:8px 10px;cursor:pointer}
 .gcr .gcr-liste{display:flex;flex-direction:column;gap:6px}
 .gcr .gcr-el{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:6px 8px;cursor:pointer}
@@ -230,10 +242,7 @@ MAIN = f"""
       <h2>Créez votre gobelet</h2>
       <p class="sous">Composez-le vous-même et voyez-le gravé tout de suite. Chaque chose gravée compte : le 1er élément est compris, chaque élément en plus +3 € (un dessin, un cadre avec son nom, une lettre fleurie avec son nom, un texte, un texte tout autour), une photo en plus +6 €.</p>
 
-      <div class="gcr-etape"><b>1</b> Partir d'un modèle <span style="font-weight:500;color:var(--ink-soft);font-size:.8rem">(facultatif)</span></div>
-      <div class="gcr-modeles" id="modeles"></div>
-
-      <div class="gcr-etape"><b>2</b> Ajouter sur le côté affiché</div>
+      <div class="gcr-etape"><b>1</b> Composez votre gobelet : ajoutez sur le côté affiché</div>
       <div class="gcr-ajouts">
         <button type="button" class="gcr-aj" data-aj="dessin"><span class="ic"><img alt="" src="{DATA['dessins'][48]}"></span>Un dessin</button>
         <button type="button" class="gcr-aj" data-aj="cadre"><span class="ic"><img alt="" src="{DATA['cadres'][89]}"></span>Cadre + nom</button>
@@ -275,15 +284,22 @@ MAIN = f"""
         <p class="gcr-note">La photo est transformée en gravure (petits points), comme sur le vrai gobelet. Plusieurs photos ou logos ? Nous préparons la mise en page et vous envoyons un aperçu à valider avant la gravure.</p>
       </div>
 
-      <div class="gcr-etape"><b>3</b> Vos éléments</div>
+      <details class="gcr-idees"><summary>Besoin d'idées ? Partir d'un exemple <span>(tout reste modifiable)</span></summary>
+        <div class="gcr-modeles" id="modeles"></div>
+        <p class="gcr-note">Un exemple n'est qu'un point de départ : touchez ensuite chaque élément pour changer le prénom, le dessin, l'écriture, la place… ou supprimez-le.</p>
+      </details>
+
+      <div class="gcr-etape"><b>2</b> Vos éléments <span style="font-weight:500;color:var(--ink-soft);font-size:.8rem">— touchez-en un pour le modifier</span></div>
       <div class="gcr-liste" id="liste"></div>
       <div class="gcr-outils" id="outils" hidden>
+        <div class="gcr-edit" id="edit"></div>
         <label>Taille <input type="range" id="taille" min="20" max="320"></label>
         <button type="button" data-o="haut">En haut</button><button type="button" data-o="milieu">Au milieu</button><button type="button" data-o="bas">En bas</button>
         <button type="button" class="cote-b" data-o="face">→ Face</button><button type="button" class="cote-b" data-o="gauche">→ Côté gauche</button><button type="button" class="cote-b" data-o="droite">→ Côté droit</button>
         <button type="button" class="sup" data-o="sup">Supprimer</button>
       </div>
 
+      <button type="button" class="gcr-vierge" id="vierge">↺ Repartir d'un gobelet vierge</button>
       <div class="gcr-total"><span>Total (hors livraison)<small id="detail-prix">Gobelet 47,90 €</small></span><span class="v" id="total">47,90 €</span></div>
       <button type="button" class="btn btn-gold gcr-panier" id="panier">Ajouter au panier</button>
       <p class="gcr-note">À l'ajout au panier, l'image de chaque côté gravé est enregistrée avec la commande : l'atelier grave exactement ce que vous voyez.</p>
@@ -481,10 +497,41 @@ function liste() {
   document.getElementById("total").textContent = eur(47.9 + sup);
   document.getElementById("detail-prix").textContent = st.els.length ? `Gobelet 47,90 € · ${st.els.length} élément${st.els.length > 1 ? "s" : ""}${sup ? " · gravure +" + eur(sup) : " · gravure comprise"}` : "Gobelet 47,90 €";
   const o = document.getElementById("outils"), s = st.els.find((e) => e.id === st.sel);
+  editeur(s);
   o.hidden = !s; if (s) document.getElementById("taille").value = Math.round(s.h);
   o.querySelectorAll(".cote-b").forEach((b) => b.hidden = !!(s && s.cote === "tour"));
   o.querySelector('[data-o="milieu"]').hidden = !!(s && s.cote === "tour");
   L.querySelectorAll(".gcr-el").forEach((x) => x.onclick = () => { const e = st.els.find((q) => q.id === +x.dataset.id); st.sel = e.id; if (e.cote !== st.vue && e.cote !== "tour") vue(e.cote); else tout(); });
+}
+
+// ── modifier l'élément choisi (tout reste modifiable, même parti d'un exemple) ─────────────────────
+const POL_KEYS = ["great-vibes", "allura", "pacifico", "playfair", "cinzel", "cinzel-deco", "montserrat", "inter"];
+const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+let editPour = null;
+function editeur(s) {
+  const E = document.getElementById("edit");
+  if (!s) { E.innerHTML = ""; editPour = null; return; }
+  if (editPour === s.id + ":" + s.k + ":" + (s.n || s.L || "")) return; // garder le curseur pendant la frappe
+  editPour = s.id + ":" + s.k + ":" + (s.n || s.L || "");
+  const pols = () => `<div class="gcr-polices">${POL_KEYS.map((k) => `<button type="button" class="gcr-pol${s.pol === k ? " on" : ""}" data-edpol="${k}" style="font-family:'${POL[k]}'">${POL_NOM[k]}</button>`).join("")}</div>`;
+  let h = `<div class="ttl">Modifier : ${esc(quoi(s))}</div>`;
+  if (s.k === "texte" || s.k === "tour") h += `<label class="gcr-champ">Le texte<input data-ed="t" maxlength="${s.k === "tour" ? 40 : 30}" value="${esc(s.t)}"></label>` + pols();
+  if (s.k === "cadre") h += `<label class="gcr-champ">Le nom dans le cadre<input data-ed="nom" maxlength="20" value="${esc(s.nom)}"></label>` + pols() + `<button type="button" class="gcr-chg" data-chg="cadre">Changer de cadre</button>`;
+  if (s.k === "lettre") h += `<label class="gcr-champ">Le nom dans la lettre<input data-ed="nom" maxlength="16" value="${esc(s.nom)}"></label>` + pols() + `<button type="button" class="gcr-chg" data-chg="lettre">Changer de lettre</button>`;
+  if (s.k === "dessin") h += `<button type="button" class="gcr-chg" data-chg="dessin">Changer de dessin</button>`;
+  if (s.k === "photo") h += `<button type="button" class="gcr-chg" data-chg="photo">Changer de photo</button>`;
+  E.innerHTML = h;
+  E.querySelectorAll("[data-ed]").forEach((i) => i.oninput = () => {
+    s[i.dataset.ed] = i.value || " "; rendre(st.vue);
+    const ligne = document.querySelector(`.gcr-el[data-id="${s.id}"] .t`); if (ligne) ligne.textContent = quoi(s);
+  });
+  E.querySelectorAll("[data-edpol]").forEach((b) => b.onclick = () => { s.pol = b.dataset.edpol; editPour = null; tout(); });
+  E.querySelectorAll("[data-chg]").forEach((b) => b.onclick = () => {
+    s.essai = true; const k = b.dataset.chg;
+    document.querySelectorAll(".gcr-aj").forEach((x) => x.classList.toggle("on", x.dataset.aj === k));
+    document.querySelectorAll(".gcr-panneau").forEach((x) => x.hidden = x.dataset.pan !== k);
+    const pan = document.querySelector(`[data-pan="${k}"]`); pan.scrollIntoView({behavior: "smooth", block: "start"});
+  });
 }
 
 // ── ajout / modification ───────────────────────────────────────────────────────────────────
@@ -532,7 +579,7 @@ document.querySelectorAll(".gcr-aj").forEach((b) => b.onclick = () => {
   const p = b.dataset.aj, deja = b.classList.contains("on");
   document.querySelectorAll(".gcr-aj").forEach((x) => x.classList.remove("on"));
   document.querySelectorAll(".gcr-panneau").forEach((x) => x.hidden = true);
-  st.els.forEach((x) => { x.essai = false; });
+  st.els.forEach((x) => { x.essai = false; }); st.sel = null; editPour = null; tout();
   if (!deja) { b.classList.add("on"); document.querySelector(`[data-pan="${p}"]`).hidden = false; }
 });
 document.querySelectorAll("[data-dessin]").forEach((b) => b.onclick = () => essayer({k: "dessin", n: +b.dataset.dessin}));
@@ -552,7 +599,11 @@ document.querySelectorAll(".gcr-pol").forEach((b) => b.onclick = () => {
   if (id === "cadre-nom" && s.k === "cadre") s.nom = v; if (id === "lettre-nom" && s.k === "lettre") s.nom = v; if (id === "texte-val" && s.k === "texte") s.t = v || " "; if (id === "tour-val" && s.k === "tour") s.t = v || " ";
   tout();
 }));
-const photoDe = (src) => tramer(src, (c) => ajouter({k: "photo", cnv: c, src}));
+const photoDe = (src) => tramer(src, (c) => {
+  const s = st.els.find((x) => x.id === st.sel && x.essai && x.k === "photo");
+  if (s) { s.cnv = c; s.src = src; tout(); return; }
+  ajouter({k: "photo", cnv: c, src});
+});
 document.getElementById("photo-f").onchange = (ev) => { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => photoDe(r.result); r.readAsDataURL(f); };
 document.getElementById("photo-ex").onclick = () => photoDe(D.photoExemple);
 
@@ -624,7 +675,7 @@ const MODELES = [
 ];
 document.getElementById("modeles").innerHTML = MODELES.map((m, i) => `<button type="button" class="gcr-modele" data-m="${i}"><canvas width="360" height="360" style="width:100%;aspect-ratio:1;border-radius:8px;display:block;margin-bottom:3px;background:#fff"></canvas>${m.nom}</button>`).join("");
 function appliquer(m) {
-  st.coul = m.coul; st.els = m.els.map((e) => ({...e, id: uid++, cote: e.cote || "face", dx: 0})); st.sel = null;
+  st.coul = m.coul; st.els = m.els.map((e) => ({...e, id: uid++, cote: e.cote || "face", dx: 0, essai: false})); st.sel = null; editPour = null;
   document.querySelectorAll(".gcr-coul").forEach((x) => x.classList.toggle("on", x.dataset.coul === st.coul));
   document.getElementById("coul-nom").textContent = COUL[st.coul].nom; document.getElementById("coul-grav").textContent = COUL[st.coul].g === "or" ? "dorée" : "irisée";
   vue("face");
@@ -651,6 +702,12 @@ document.getElementById("panier").onclick = () => {
   const P = prixEls();
   document.getElementById("recap-liste").innerHTML = st.els.map((e, i) => `<li>${quoi(e)} — ${ouDe(e)}${e.pol && e.k !== "dessin" && e.k !== "photo" ? ", écriture " + POL_NOM[e.pol] : ""} (${P[i] ? "+" + eur(P[i]) : "compris"})</li>`).join("");
   document.getElementById("fond").hidden = false;
+};
+document.getElementById("vierge").onclick = (ev) => {
+  const b = ev.currentTarget;
+  if (!b.classList.contains("sur")) { b.classList.add("sur"); b.textContent = "Tout effacer ? Touchez encore pour confirmer"; setTimeout(() => { b.classList.remove("sur"); b.textContent = "↺ Repartir d'un gobelet vierge"; }, 3500); return; }
+  b.classList.remove("sur"); b.textContent = "↺ Repartir d'un gobelet vierge";
+  st.els = []; st.sel = null; editPour = null; vue("face");
 };
 document.getElementById("fermer").onclick = () => { document.getElementById("fond").hidden = true; };
 document.getElementById("fond").onclick = (ev) => { if (ev.target.id === "fond") ev.target.hidden = true; };
