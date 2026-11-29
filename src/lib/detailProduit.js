@@ -9,6 +9,7 @@
 //   3. le titre, s'il ne désigne qu'une seule variante.
 // Si rien ne tranche, on le DIT (« taille non enregistrée ») au lieu d'afficher un titre trompeur.
 // =============================================================================
+import { photoCouleurGestion } from "./photosCouleurGestion.js";
 import { getProductBySlug } from "@/lib/products";
 
 export function tailleDe(product, variant) {
@@ -76,6 +77,9 @@ export function photoCommandee(order, slug, titreOption) {
   }
   if (variant?.image) return { image: variant.image, autreCouleur: false, couleur: variant.title || "" };
   const couleur = variant?.title || String(titreOption || "").trim();
+  // Photo de la couleur gardée pour Gestion seulement (29/11/2026), jamais montrée aux clients.
+  const pg = photoCouleurGestion(slug, couleur) || photoCouleurGestion(slug, titreOption);
+  if (pg) return { image: pg, autreCouleur: false, couleur };
   // La première photo du produit porte parfois le nom de la couleur (« …_dore.jpg ») : alors elle est juste.
   const mot = cle(couleur).split(" ")[0] || "";
   const fichier = cle(String(product.images?.[0] || "").split("/").pop());

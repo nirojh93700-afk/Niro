@@ -13,7 +13,10 @@ ok(fin(a.image) === "bracelet-plaque-breloque-argente-coeur.jpg" && !a.autreCoul
 const cmd = detaillerCommande({ items: [{ slug: "bracelet-plaque-breloque", name: "Bracelet", image: "https://nivcreation.fr/produits/nihao/bracelet-plaque-breloque-dore-coeur.jpg", details: "Argenté · cœur — 1 gravure(s) en plus (+3.00 €) — Personnalisation : Arthur&Mathilde" }] });
 ok(fin(cmd.items[0].image) === "bracelet-plaque-breloque-argente-coeur.jpg", "commande 0KCDY9UA : la photo dorée enregistrée est remplacée par l'argentée");
 ok(fin(cmd.items[0].imageProduit) === "bracelet-plaque-breloque-dore-coeur.jpg", "l'ancienne photo est gardée à part");
-ok(photoCommandee(null, "bracelet-femme-coeur", "Or rose").autreCouleur, "bracelet femme cœur or rose : aucune photo de cette couleur, c'est dit");
+// 29/11/2026 : photos de couleur gardées pour Gestion seulement (photosCouleurGestion.js).
+ok(fin(photoCommandee(null, "bracelet-femme-coeur", "Or rose").image) === "coeur-or-rose.jpg", "bracelet femme cœur or rose : sa photo Gestion");
+ok(fin(photoCommandee(null, "bracelet-homme-cuir-tresse-acier", "Doré").image) === "bracelet_cuir_tresse_a_graver_dore.jpg", "cuir tressé doré (option de Gestion sans photo) : sa photo");
+ok(fin(photoCommandee(null, "collier-medaillon-coeur-ouvrable", "Bicolore (Or & Argent)").image) === "medaillon-bicolore.jpg", "médaillon bicolore : pas la photo argent");
 ok(!photoCommandee(null, "bracelet-femme-coeur", "Doré").autreCouleur, "bracelet femme cœur doré : la première photo est la dorée");
 ok(!photoCommandee(null, "verre-a-vin-grave", "Lot de 2").autreCouleur, "un lot de verres n'est pas une couleur");
 ok(fin(photoCommandee(null, "carnet-a5-grave", "Couleur Noir · Couverture (+7 €)").image) === "couverture-noir.jpg", "carnet : la couleur est lue dans le détail");
@@ -29,7 +32,7 @@ for (const p of products) for (const v of p.variants || []) {
 
 // Liste FERMÉE des produits qui n'ont pas une photo par couleur. Un nouveau produit n'a pas le droit d'y entrer :
 // il lui faut `image` sur chaque option. Quand le gérant donne les photos d'un de ces quatre, le retirer d'ici.
-const CONNUS = ["bracelet-femme-coeur", "bracelet-homme-acier-silicone", "collier-enveloppe-message-secret", "collier-medaillon-coeur-ouvrable"];
+const CONNUS = [];
 const sans = products.filter((p) => couleursSansPhoto(p).length).map((p) => p.slug).sort();
 assert.deepEqual(sans, [...CONNUS].sort(), `Produits à couleurs sans photo par couleur : ${sans.join(", ")}`); n++;
 console.log(`photo-couleur : ${n} vérifications OK`);
