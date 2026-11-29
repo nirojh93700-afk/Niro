@@ -65,7 +65,7 @@ import WishlistButton from "@/components/WishlistButton";
 import AlertePrix from "@/components/AlertePrix";
 import GobeletComposer from "./GobeletComposer";
 import GobeletPreview from "./GobeletPreview";
-import GobeletParcours from "./GobeletParcours";
+import { useGobeletCreateur, GobeletScene, GobeletPanneau } from "./gobelet/GobeletCreateur";
 import { gobeletEtat, gobeletResume } from "@/lib/gobeletParcours";
 
 // Couleur d'aperçu de la gravure (foncé, pour la lisibilité à l'écran). Le rendu
@@ -257,6 +257,9 @@ export default function ProductDetail({ product, realisations = [] }) {
   }, [product.slug]);
 
   const variant = product.variants[variantIndex];
+  // Créez votre gobelet (29/11/2026) : le gobelet en direct remplace le parcours guidé.
+  const gob = useGobeletCreateur({ product, couleurTitre: variant?.title, fieldValues, setFieldValues, actif: Boolean(product.gobeletParcours) });
+  const [gobPhoto, setGobPhoto] = useState(null); // une photo de la galerie à la place du gobelet en direct
   const taille = product.tailles?.options?.find((o) => o.id === tailleId) || null;
   // Options visibles à droite : celles de la taille choisie (index GLOBAL gardé
   // pour selectVariant). Sans tailles : toutes, comme avant.
@@ -1252,6 +1255,15 @@ export default function ProductDetail({ product, realisations = [] }) {
       } catch { apercu3dImage = null; setPreparing(false); }
     }
 
+    // Gobelet : l'image de chaque côté gravé + le fichier à graver de chaque côté (Gestion les montre et les télécharge).
+    let gobCapture = null;
+    if (product.gobeletParcours) {
+      setPreparing(true);
+      gobCapture = await gob.capturer().catch(() => null);
+      setPreparing(false);
+      if (gobCapture && !previewImage) previewImage = gobCapture.apercus.face || Object.values(gobCapture.apercus).find(Boolean) || null;
+    }
+
     // Fiche atelier : tous les réglages choisis (emplacement, taille, position,
     // textes, polices, motif, fond, options, photo…) pour graver à l'identique.
     const itemSpec = {
@@ -1276,6 +1288,7 @@ export default function ProductDetail({ product, realisations = [] }) {
       perGlass: perGlass ? syncedGlassConfigs() : null, // détail par verre (lot personnalisé)
       personalization: perGlass ? perGlassText(false) : product.gobeletParcours ? gobeletResume(fieldValues, product.gobeletParcours) : [composition?.summary, buildPersonalization()].filter(Boolean).join(" · "),
       composition: composition || null, // configurateur gobelet (côté + motifs) pour l'atelier
+      gobelet: gobCapture, // créateur du gobelet : images de chaque côté, fichiers à graver, disposition
       packaging: pkg.labels.length ? pkg.labels.join(", ") : null, // emballage pour la fiche atelier
       packagingNoel: pkgN.id ? pkgN.label.replace(/^Emballage de Noël : /, "").replace(/ \(\+[^)]*\)/, "").replace(/ · étiquette.*$/, "") : null,
     };
@@ -1338,8 +1351,9 @@ export default function ProductDetail({ product, realisations = [] }) {
       )}
       <div className="product-layout">
         {/* Galerie */}
-        <div>
-          <div className={`gallery-main${modeleField ? " toolbar-bottom" : ""}${product.crystal3d || product.photoContain ? " gallery-contain" : ""}`} ref={photoRef}>
+        <div className={product.gobeletParcours ? "gcr-col" : undefined}>
+          {product.gobeletParcours && <GobeletScene ctrl={gob} photo={gobPhoto} />}
+          <div style={product.gobeletParcours ? { display: "none" } : undefined} className={`gallery-main${modeleField ? " toolbar-bottom" : ""}${product.crystal3d || product.photoContain ? " gallery-contain" : ""}`} ref={photoRef}>
             {activeIsVideo ? (
               // eslint-disable-next-line jsx-a11y/media-has-caption
               <video
@@ -1565,6 +1579,10 @@ export default function ProductDetail({ product, realisations = [] }) {
           )}
           {(galleryMedia.length > 1 || (product.crystal3d && photoSrc)) && (
             <div className="gallery-thumbs">
+              {product.gobeletParcours && (
+                <button type="button" className={!gobPhoto ? "active" : ""} onClick={() => setGobPhoto(null)} aria-label="Voir votre création" title="Votre création"
+                  style={{ fontSize: ".62rem", fontWeight: 700, color: "#7c6120", background: "#fbf3df", lineHeight: 1.15 }}>Votre création</button>
+              )}
               {product.crystal3d && photoSrc && (
                 <button
                   className={crystalPreviewActive ? "active" : ""}
@@ -1581,8 +1599,8 @@ export default function ProductDetail({ product, realisations = [] }) {
                 return (
                   <button
                     key={m}
-                    className={`${!crystalPreviewActive && i === activeImg ? "active" : ""}${isVid ? " thumb-video" : ""}`}
-                    onClick={() => { setActiveImg(i); setCrystalPreviewActive(false); }}
+                    className={`${!crystalPreviewActive && (product.gobeletParcours ? gobPhoto === m : i === activeImg) ? "active" : ""}${isVid ? " thumb-video" : ""}`}
+                    onClick={() => { setActiveImg(i); setCrystalPreviewActive(false); if (product.gobeletParcours) setGobPhoto(m); }}
                     aria-label={isVid ? "Voir la vidéo" : `Voir le visuel ${i + 1}`}
                   >
                     {isVid ? (
@@ -1673,7 +1691,7 @@ export default function ProductDetail({ product, realisations = [] }) {
             </>
           )}
 
-          {(product.motifComposer || product.gobeletParcours) && isWide && (
+          {product.motifComposer && isWide && (
             <>
               <div className="engrave3d-sticky">
                 <GobeletPreview image={variant?.image || images[activeImg]} composition={composition} />
@@ -1836,12 +1854,9 @@ export default function ProductDetail({ product, realisations = [] }) {
 
           {/* Parcours guidé en 4 étapes (carafe) : remplace onglets + champs + aperçu témoin. */}
           {product.gobeletParcours ? (
-            <GobeletParcours
-              product={product}
-              fieldValues={fieldValues}
-              setFieldValues={setFieldValues}
-              unitPrice={unitPrice * quantity}
-              couleur={variant?.title || ""}
+            <GobeletPanneau
+              ctrl={gob}
+              choisirCouleur={(titre) => { const i = product.variants.findIndex((v) => v.title === titre); if (i >= 0) { selectVariant(i); setGobPhoto(null); } }}
               onComposition={setComposition}
             />
           ) : product.parcoursGuide ? (
@@ -2561,7 +2576,7 @@ export default function ProductDetail({ product, realisations = [] }) {
         </div>
       )}
 
-      {(product.motifComposer || product.gobeletParcours) && !isWide && composition?.motifs?.length > 0 && (
+      {product.motifComposer && !isWide && composition?.motifs?.length > 0 && (
         <div className="engrave3d-mini gp-mini-wrap">
           <GobeletPreview image={variant?.image || images[activeImg]} composition={composition} mini />
         </div>

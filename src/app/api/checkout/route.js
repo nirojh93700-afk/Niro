@@ -30,17 +30,19 @@ import { lignesDevisPanier, produitPrincipal, devisPanierPossible } from "@/lib/
 // on tronque les textes trop longs et on retire les images "data:" (jamais stockées).
 function sanitizeSpec(spec) {
   if (!spec || typeof spec !== "object") return null;
-  const clean = (val, depth = 0) => {
+  const clean = (val, depth = 0, cle = "") => {
     if (val == null || depth > 6) return val;
     if (typeof val === "string") {
       if (val.startsWith("data:")) return "[image envoyée]";
-      return val.length > 400 ? val.slice(0, 400) : val;
+      // « autour » (gobelet) = un élément par ligne : jusqu'à 13 lignes, on ne coupe pas la liste.
+      const max = cle === "autour" ? 3000 : 400;
+      return val.length > max ? val.slice(0, max) : val;
     }
     if (Array.isArray(val)) return val.slice(0, 40).map((x) => clean(x, depth + 1));
     if (typeof val === "object") {
       const out = {};
       // 80 clés : des marque-pages gravés dans une autre langue portent deux champs par texte (gravé + français tapé).
-      for (const k of Object.keys(val).slice(0, 80)) out[k] = clean(val[k], depth + 1);
+      for (const k of Object.keys(val).slice(0, 80)) out[k] = clean(val[k], depth + 1, k);
       return out;
     }
     return val;

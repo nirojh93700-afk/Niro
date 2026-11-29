@@ -5326,7 +5326,7 @@ export const products = [
     category: "cadeaux", // le port reste celui d'un colis au poids (pas la grille des verres)
     categorieAffichee: "verres", // rangé et affiché dans « Verres & Carafes & Gobelets »
     type: "Gobelet à graver",
-    tagline: "Grand gobelet isotherme 40 oz (1,1 L) avec anse et paille — gravé à votre prénom, à votre dessin ou à votre photo. Édition limitée.",
+    tagline: "Grand gobelet isotherme 40 oz (1,1 L) avec anse et paille, qui garde vos boissons chaudes ou froides pendant des heures — gravé à votre prénom, à votre dessin ou à votre photo. Édition limitée.",
     personalizable: true,
     personalizationLabel: "Gravure personnalisée (dessin, texte, photo ou logo)",
     noEngravePreview: true,
@@ -5381,7 +5381,7 @@ export const products = [
       { key: "police", type: "font", label: "Écriture", optional: true },
       { key: "autour", type: "textarea", label: "Éléments en plus", optional: true },
     ],
-    title: "Gobelet isotherme gravé 40 oz : prénom, dessin ou photo",
+    title: "Gobelet isotherme gravé 40 oz, chaud et froid : prénom, dessin ou photo",
     // Galerie initiale = coloris Crème (variante par défaut). Chaque coloris a sa propre galerie :
     // son exemple gravé, vierge, gravé fournisseur, accessoires, puis les autres exemples.
     images: ["/produits/gobelet/ex1-creme-papillon-camille.jpg", "/produits/gobelet-creme-vierge.jpg", "/produits/gobelet-creme-grave.jpg", "/produits/gobelet-creme-accessoires.jpg", "/produits/gobelet/ex2-marine-cheval-paul.jpg", "/produits/gobelet/ex3-rose-rose-lea.jpg", "/produits/gobelet/ex4-blanc-colibri-ines.jpg", "/produits/gobelet/ex5-creme-photo-meilleur-ami.jpg", "/produits/gobelet/ex6-marine-texte-super-papy.jpg", "/produits/gobelet/ex7-rose-photo-couple.jpg", "/produits/gobelet/ex8-blanc-photo-maman.jpg", "/produits/gobelet/ex9-marine-plusieurs-images.jpg"],
@@ -5398,8 +5398,8 @@ export const products = [
     descriptionHtml: `<p><strong>Un grand gobelet isotherme 40 oz (1,1 L), gravé à votre façon — édition limitée.</strong> En acier inoxydable double paroi, avec anse et paille, il garde vos boissons <strong>chaudes ou froides pendant des heures</strong> et se glisse dans le porte-gobelet de la voiture.</p>
 <h3>Votre gravure</h3>
 <ul>
-<li><strong>Au centre</strong> : un de nos 74 dessins numérotés, votre propre texte, ou votre photo / votre logo — compris dans le prix</li>
-<li><strong>Autour</strong>, si vous voulez : un cadre ou une banderole avec un prénom, une lettre fleurie, un 2ᵉ dessin, une date… <strong>+3 € par élément</strong></li>
+<li><strong>Composez-le vous-même</strong>, en le voyant gravé en direct : un de nos 74 dessins numérotés, un cadre ou une banderole et son prénom, une lettre fleurie et son prénom, votre texte, votre photo / votre logo, ou un texte tout autour — sur la face et les deux côtés</li>
+<li><strong>La 1re gravure est comprise dans le prix</strong> ; chaque élément en plus <strong>+3 €</strong> (un cadre et son prénom, ou une lettre et son prénom, comptent pour deux), une photo en plus +6 €</li>
 <li>La gravure prend la couleur de la bande du haut : <strong>dorée</strong> sur le crème et le rose, <strong>irisée</strong> sur le bleu marine et le blanc</li>
 <li>Plusieurs images, photos ou logos ? Nous préparons la mise en page et vous envoyons un aperçu à valider avant la gravure</li>
 </ul>

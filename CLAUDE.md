@@ -44,7 +44,6 @@
 - **Sauvegarde sur le Mac** : le gérant n'a pas réussi à l'installer (29/11) ; il redemandera → lui montrer pas à pas (Terminal : `curl -fsSL https://nivcreation.fr/outils/sauvegarde-mac.sh | bash`, détail `gestion.md` « SAUVEGARDES DE GESTION »). Reste aussi PITR + sauvegarde quotidienne dans la console Firebase.
 - **URSSAF** : chiffre d'octobre à déclarer avant le 30/11 (rappel Gestion du 29/11).
 - **Maquette questions-réponses cristal et verres** (v1 enregistrée, rien en ligne) : il doit dire si le décor d'une photo de cristal « n'est pas gravé » ou « peut l'être sur demande avec aperçu ». Détail `site-accueil-seo.md`.
-- **Maquette « Créez votre gobelet »** (https://claude.ai/artifact/VCDjH4BsfzQPdPDmsSFqkB) : attend son avis ; zone = partie droite seulement, vrais dessins validés, fichiers à télécharger dans Gestion ; cadre + nom = 2 éléments (et lettre + nom) : le site compte encore 1, à changer au « applique ». Tout est décidé : attend son « applique ». Détail `atelier-createurs.md`.
 - **Carnet 0W2UWAED** remboursé dans Stripe le 28/11 : demander s'il avait été gravé (→ « Raté » dans la commande).
 - Surveillance des mails : routine `trig_01MAmZ49Sv3UXTYS869BNCUC` **ARRÊTÉE le 29/11** (gérant : trop de tokens) → vérifier mails et commandes **seulement quand il le demande**. Ne pas la relancer sans sa demande.
 - Autres dossiers clients ouverts (Marie-Agnès Berthet, Florence Le Gentilhomme, David Sjoberg, Renélise Saint-Auret, Lucas Rual, Domitille…) : `clients.md` ; tout ce qui attend : `docs/EN-ATTENTE.md`.
@@ -240,7 +239,8 @@
 - ✅ LES DEUX MAQUETTES MARQUE-PAGES — ENREGISTRÉES TELLES QUELLES LE 12/10/2026 (« Enregistre…
 
 ### `docs/memoire/atelier-createurs.md` — Outils de création (Atomm), L'atelier, musique à scanner, puzzle
-- 🥤 MAQUETTE « CRÉEZ VOTRE GOBELET » — 29/11/2026 — EN ATTENTE DE SON AVIS, RIEN en ligne
+- 🥤 CRÉEZ VOTRE GOBELET — ✅ EN LIGNE LE 29/11/2026 SOIR (remplace le parcours guidé)
+- 🥤 MAQUETTE « CRÉEZ VOTRE GOBELET » — 29/11/2026 (v1 à v8, appliquée le soir même)
 - 🎵 PLAQUE ET PORTE-CLÉS MUSIQUE À SCANNER — ✅ EN LIGNE LE 26/11/2026 SOIR 
 - 🎵 MAQUETTE « PLAQUE ET PORTE-CLÉS MUSIQUE À SCANNER » (générateur « Spotify Music QR & Keych…
 - 🧩 MAQUETTE « CRÉEZ VOTRE PUZZLE PHOTO » (générateur « Jigsaw Puzzle » d'Atomm) — 26/11/2026…

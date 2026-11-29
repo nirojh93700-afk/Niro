@@ -141,7 +141,41 @@ function ElementGob({ e, cfg }) {
   return <span className={police} style={texte}>{e.texte || ""}</span>;
 }
 
-function Gobelet({ item, p }) {
+// Créez votre gobelet (29/11/2026) : la commande porte l'image de chaque côté, telle que la cliente l'a vue, et le
+// fichier à graver de chaque côté (encre noire sur blanc, cadrée sur la partie droite du gobelet), à télécharger.
+const COTE_NOM = { face: "Face", gauche: "Côté gauche", droite: "Côté droit" };
+function GobeletCreation({ g, papier }) {
+  const lien = { display: "inline-block", marginTop: 4, fontSize: "0.74rem", fontWeight: 700, color: "#7c5a14", textDecoration: "underline" };
+  const cotes = ["face", "gauche", "droite"].filter((c) => g.apercus?.[c] || g.fichiers?.[c]);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: "100%" }}>
+      <div style={legende}>Le gobelet tel que la cliente l&apos;a créé</div>
+      <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+        {cotes.map((c) => (
+          <div key={c} style={{ width: papier ? 130 : 190, maxWidth: "100%" }}>
+            <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#5a4d2c", marginBottom: 3 }}>{COTE_NOM[c]}</div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {g.apercus?.[c] ? <img src={g.apercus[c]} alt={COTE_NOM[c]} style={{ width: "100%", display: "block", borderRadius: 8, border: "1px solid #e7d9bd" }} /> : null}
+            {g.fichiers?.[c] && !papier ? <a href={g.fichiers[c]} download={`gobelet-${c}.png`} target="_blank" rel="noreferrer" style={lien}>⬇ Fichier à graver — {COTE_NOM[c]}</a> : null}
+          </div>
+        ))}
+      </div>
+      {(g.tour || []).filter((x) => x.fichier || x.texte).map((x, i) => (
+        <div key={i}>
+          <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#5a4d2c", marginBottom: 3 }}>Tout autour, {x.place === "haut" ? "en haut" : "en bas"} : « {x.texte} » (fichier déroulé sur tout le tour)</div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {x.fichier ? <img src={x.fichier} alt="" style={{ width: "100%", maxWidth: 420, display: "block", border: "1px solid #e7d9bd", background: "#fff" }} /> : null}
+          {x.fichier && !papier ? <a href={x.fichier} download={`gobelet-tout-autour-${i + 1}.png`} target="_blank" rel="noreferrer" style={lien}>⬇ Fichier à graver — tout autour</a> : null}
+        </div>
+      ))}
+      <div style={note}>Fichiers à graver : encre en noir sur blanc, cadrés sur la partie droite du gobelet (jamais la partie qui se rétrécit).</div>
+    </div>
+  );
+}
+
+function Gobelet({ item, p, papier = false }) {
+  const g = item.gobelet;
+  if (g && Object.values(g.apercus || {}).some(Boolean)) return <GobeletCreation g={g} papier={papier} />;
   const v = (p.variants || []).find((x) => x.id === item.variantId) || (p.variants || []).find((x) => x.title === item.variantTitle) || p.variants?.[0];
   const cfg = p.gobeletParcours || {};
   const els = gobeletElements(item.fields || {}).filter((e) => e.kind !== "sous");
@@ -187,6 +221,6 @@ function Gobelet({ item, p }) {
 export default function ApercuPapeterie({ item, p, papier = false }) {
   if (p?.carnet) return <Carnet item={item} p={p} largeur={papier ? 150 : 230} />;
   if (p?.marquePages) return <MarquePages item={item} p={p} H={papier ? 170 : 240} />;
-  if (p?.gobeletParcours) return <Gobelet item={item} p={p} />;
+  if (p?.gobeletParcours) return <Gobelet item={item} p={p} papier={papier} />;
   return null;
 }

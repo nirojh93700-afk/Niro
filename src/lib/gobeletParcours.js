@@ -175,34 +175,63 @@ export function gobeletEtat(fields) {
   return { ok: true, centre: `${quoiElement(p)}${sous} — ${ouElement(p)}` };
 }
 
-/** Nombre d'éléments gravés : le 1er (compris) + le texte sous la photo + chaque élément en plus. */
+/** Nombre de choses gravées (un cadre + son nom = 2, une lettre + son nom = 2). */
 export function gobeletNbElements(fields) {
-  const f = fields || {};
-  let n = t(f.mode) ? 1 : 0;
-  if (t(f.mode) === "photo" && t(f.texteSousPhoto)) n += 1;
-  n += lignesAutour(f).length;
-  return Math.min(n, GOB_ELEMENTS_MAX + 2);
+  return gobeletSupplement(fields).n;
 }
 
-/** Supplément de gravure : 1 élément compris, chaque élément en plus au prix `extra` (3 €). */
 /** Prix d'un élément EN PLUS : une photo +6 € (gérant, 05/11 : « gravure de photos c'est plus cher »), le reste +3 €. */
 export function prixElement(e, cfg = {}) {
   return e && e.kind === "photo" ? (Number(cfg.extraPhoto) || 6) : (Number(cfg.extra) || 3);
 }
 
-/** Supplément de gravure : le 1er élément compris (photo comprise), chaque élément en plus à son prix. */
+/**
+ * Ce que coûte chaque chose gravée d'un élément (gérant, 29/11/2026 : « chaque élément gravé c'est payant, choisir un cadre
+ * et le nom c'est deux choses différentes ») : un cadre + son nom = 2, une lettre fleurie + son nom = 2, le reste = 1.
+ */
+export function unitesElement(e, cfg = {}) {
+  const base = prixElement(e, cfg);
+  if (e && (e.kind === "cadre" || e.kind === "lettre") && t(e.nom)) return [[e.kind === "cadre" ? "le cadre" : "la lettre", base], ["le nom", base]];
+  return [["", base]];
+}
+
+/** Prix de chaque élément, dans l'ordre : la toute 1re chose gravée est comprise, chacune des suivantes à son prix. */
+export function gobeletPrix(fields, cfg = {}) {
+  let premier = true;
+  return gobeletElements(fields).slice(0, GOB_ELEMENTS_MAX + 2).map((e) => {
+    const u = unitesElement(e, cfg);
+    let montant = 0;
+    const det = u.map(([nom, px]) => {
+      if (premier) { premier = false; return { nom, px: 0 }; }
+      montant += px; return { nom, px };
+    });
+    return { e, montant: Math.round(montant * 100) / 100, unites: u.length, det };
+  });
+}
+
+/** « compris » · « +3 € » · « le cadre compris, le nom +3 € » · « +6 € : le cadre +3 €, le nom +3 € ». */
+export function prixTexte(p) {
+  const eur = (n) => `${String(n).replace(".", ",")} €`;
+  if (!p) return "";
+  if (p.unites < 2) return p.montant ? `+${eur(p.montant)}` : "compris";
+  const parts = p.det.map((d) => `${d.nom} ${d.px ? "+" + eur(d.px) : "compris"}`).join(", ");
+  return p.det[0].px ? `+${eur(p.montant)} : ${parts}` : parts;
+}
+
+/** Supplément de gravure : la 1re chose gravée comprise, chacune des suivantes à son prix (cadre et nom comptés à part). */
 export function gobeletSupplement(fields, cfg = {}) {
-  const els = gobeletElements(fields).slice(0, GOB_ELEMENTS_MAX + 2);
-  const enPlusEls = els.filter((e) => !e.compris);
-  const montant = enPlusEls.reduce((t, e) => t + prixElement(e, cfg), 0);
-  return { n: els.length, enPlus: enPlusEls.length, photosEnPlus: enPlusEls.filter((e) => e.kind === "photo").length, montant: Math.round(montant * 100) / 100 };
+  const prix = gobeletPrix(fields, cfg);
+  const n = prix.reduce((s, p) => s + p.unites, 0);
+  const montant = prix.reduce((s, p) => s + p.montant, 0);
+  return { n, enPlus: Math.max(0, n - 1), photosEnPlus: prix.filter((p) => p.e.kind === "photo" && p.montant > 0).length, montant: Math.round(montant * 100) / 100 };
 }
 
 /** Résumé lisible (panier, paiement, e-mails) : « 1. Dessin n° 12 — Face, au milieu (compris) · 2. … (+3 €) ». */
 export function gobeletResume(fields, cfg = {}) {
-  return gobeletElements(fields).map((e, i) => {
+  return gobeletPrix(fields, cfg).map((p, i) => {
+    const e = p.e;
     const ecr = ["cadre", "lettre", "texte", "sous"].includes(e.kind) && e.police ? `, écriture ${ecritureCourte(e.police)}` : "";
-    return `${i + 1}. ${quoiElement(e)} — ${ouElement(e)}${ecr} (${e.compris ? "compris" : `+${String(prixElement(e, cfg)).replace(".", ",")} €`})`;
+    return `${i + 1}. ${quoiElement(e)} — ${ouElement(e)}${ecr} (${prixTexte(p)})`;
   }).join(" · ") + (aTexteEnLangue(fields || {}) ? ` · Langue : ${resumeLangue(fields)}` : "");
 }
 
