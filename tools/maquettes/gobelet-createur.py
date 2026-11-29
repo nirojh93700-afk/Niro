@@ -102,7 +102,7 @@ CSS = r"""
 .gcr .gcr-modeles{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .gcr .gcr-modele{flex:0 0 auto;width:96px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:5px;font:inherit;font-size:.72rem;cursor:pointer;color:var(--ink)}
 .gcr .gcr-modele img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;margin-bottom:3px}
-.gcr .gcr-ajouts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.gcr .gcr-ajouts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 @media (max-width:520px){.gcr .gcr-ajouts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .gcr .gcr-aj{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 4px;font:inherit;font-size:.74rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;line-height:1.2}
 .gcr .gcr-aj .ic{width:38px;height:38px;border-radius:10px;background:#fbf3df;display:flex;align-items:center;justify-content:center;font-family:'Gcr Great Vibes',cursive;font-size:1.4rem;color:#8a6a22;overflow:hidden}
@@ -209,7 +209,7 @@ MAIN = f"""
 
     <div class="gcr-carte gcr-encadre"><span class="gcr-pastille">remplace « Personnalisez votre gobelet »</span>
       <h2>Créez votre gobelet</h2>
-      <p class="sous">Composez-le vous-même et voyez-le gravé tout de suite. Le 1er élément est compris ; chaque élément en plus : +3 €, une photo en plus : +6 €.</p>
+      <p class="sous">Composez-le vous-même et voyez-le gravé tout de suite. Chaque chose gravée compte : le 1er élément est compris, chaque élément en plus +3 € (un dessin, un cadre avec son nom, une lettre fleurie avec son nom, un texte, un texte tout autour), une photo en plus +6 €.</p>
 
       <div class="gcr-etape"><b>1</b> Partir d'un modèle <span style="font-weight:500;color:var(--ink-soft);font-size:.8rem">(facultatif)</span></div>
       <div class="gcr-modeles" id="modeles"></div>
@@ -221,6 +221,7 @@ MAIN = f"""
         <button type="button" class="gcr-aj" data-aj="lettre"><span class="ic"><img alt="" src="{DATA['lettres']['A']}"></span>Lettre fleurie</button>
         <button type="button" class="gcr-aj" data-aj="texte"><span class="ic">Aa</span>Mon texte</button>
         <button type="button" class="gcr-aj" data-aj="photo"><span class="ic">📷</span>Ma photo</button>
+        <button type="button" class="gcr-aj" data-aj="tour"><span class="ic" style="font-family:Inter,sans-serif;font-size:1.3rem">⟳</span>Tout autour</button>
       </div>
 
       <div class="gcr-panneau" data-pan="dessin" hidden><div style="font-size:.84rem;font-weight:600">Touchez un dessin : il se pose sur le gobelet.</div><div class="gcr-dessins">{fam_html}</div></div>
@@ -240,6 +241,12 @@ MAIN = f"""
         <div class="gcr-polices">{pol_html("texte")}</div>
         <button type="button" class="btn btn-gold gcr-ok" id="texte-ok">Poser ce texte sur le gobelet</button>
       </div>
+      <div class="gcr-panneau" data-pan="tour" hidden>
+        <label class="gcr-champ">Le texte qui fait le tour du gobelet<input id="tour-val" maxlength="40" value="Joyeux anniversaire Camille ✦ 12.06.2026"></label>
+        <div class="gcr-polices">{pol_html("tour")}</div>
+        <button type="button" class="btn btn-gold gcr-ok" id="tour-ok">Graver ce texte tout autour</button>
+        <p class="gcr-note">Il se lit en tournant le gobelet : en haut ou en bas, sur la face et les deux côtés. Il compte comme un élément.</p>
+      </div>
       <div class="gcr-panneau" data-pan="photo" hidden>
         <label class="gcr-champ">Votre photo ou votre logo<input type="file" id="photo-f" accept="image/*"></label>
         <button type="button" class="btn gcr-ok" id="photo-ex" style="border:1px solid var(--line);background:#fff">Essayer avec une photo d'exemple</button>
@@ -251,7 +258,7 @@ MAIN = f"""
       <div class="gcr-outils" id="outils" hidden>
         <label>Taille <input type="range" id="taille" min="20" max="320"></label>
         <button type="button" data-o="haut">En haut</button><button type="button" data-o="milieu">Au milieu</button><button type="button" data-o="bas">En bas</button>
-        <button type="button" data-o="face">→ Face</button><button type="button" data-o="gauche">→ Côté gauche</button><button type="button" data-o="droite">→ Côté droit</button>
+        <button type="button" class="cote-b" data-o="face">→ Face</button><button type="button" class="cote-b" data-o="gauche">→ Côté gauche</button><button type="button" class="cote-b" data-o="droite">→ Côté droit</button>
         <button type="button" class="sup" data-o="sup">Supprimer</button>
       </div>
 
@@ -287,7 +294,9 @@ for (const k in D.vues) IM.vues[k] = {face: img(D.vues[k].face), cote: img(D.vue
 const imD = (n) => IM.d[n] || (IM.d[n] = img(D.dessins[n]));
 const imC = (n) => IM.c[n] || (IM.c[n] = img(D.cadres[n]));
 const imL = (L) => IM.l[L] || (IM.l[L] = img(D.lettres[L]));
-let st = {coul:"creme", vue:"face", els:[], sel:null, police:{cadre:"great-vibes", lettre:"great-vibes", texte:"great-vibes"}, glisse:null};
+let st = {coul:"creme", vue:"face", els:[], sel:null, police:{cadre:"great-vibes", lettre:"great-vibes", texte:"great-vibes", tour:"great-vibes"}, glisse:null};
+const ANGLE = {face: 0, droite: Math.PI / 2, gauche: -Math.PI / 2}, RAYON = 107;
+const estVu = (e, vue) => e.cote === vue || e.cote === "tour";
 let uid = 1;
 
 function prixEls() {
@@ -301,9 +310,11 @@ function quoi(e) {
   if (e.k === "cadre") return `Cadre n° ${e.n} avec « ${e.nom} »`;
   if (e.k === "lettre") return `Lettre fleurie ${e.L} avec « ${e.nom} »`;
   if (e.k === "texte") return `« ${e.t} »`;
+  if (e.k === "tour") return `« ${e.t} » tout autour`;
   return "Photo / logo";
 }
 function placeDe(e) { const y = e.y; return y < 258 ? "en haut" : y > 350 ? "en bas" : "au milieu"; }
+const ouDe = (e) => e.cote === "tour" ? `Tout autour, ${placeDe(e)}` : `${COTES[e.cote]}, ${placeDe(e)}`;
 
 // ── dessin de l'encre d'un élément sur un canevas « masque » ─────────────────────────────────
 function fitTexte(c, t, fam, taille, maxW) {
@@ -329,6 +340,16 @@ function encre(c, e, cx) {
     }
   } else if (e.k === "texte") {
     const s = fitTexte(c, e.t, POL[e.pol], h, DEMI * 2); c.fillText(e.t, x, y); w = c.measureText(e.t).width; h = s * 1.1;
+  } else if (e.k === "tour") {
+    const C = 2 * Math.PI * RAYON, bande = document.createElement("canvas"); bande.width = Math.ceil(C); bande.height = Math.ceil(e.h * 1.6);
+    const b = bande.getContext("2d"); b.textAlign = "center"; b.textBaseline = "middle"; b.fillStyle = "#000";
+    fitTexte(b, e.t, POL[e.pol], e.h, C * 0.92); b.fillText(e.t, C / 2, bande.height / 2);
+    const a0 = ANGLE[e._vue || "face"];
+    for (let px = -RAYON + 1; px < RAYON; px++) {
+      const th = Math.asin(px / RAYON) + a0; let u = Math.round(((th / (2 * Math.PI)) * C + C / 2) % C); if (u < 0) u += C;
+      c.drawImage(bande, u, 0, 1, bande.height, x + px, y - bande.height / 2, 1, bande.height);
+    }
+    w = RAYON * 2; h = bande.height * 0.7;
   } else if (e.k === "photo" && e.cnv) {
     w = h * e.cnv.width / e.cnv.height; if (w > DEMI * 2) { const r = DEMI * 2 / w; w *= r; h *= r; }
     c.drawImage(e.cnv, x - w / 2, y - h / 2, w, h);
@@ -386,7 +407,7 @@ function rendre(vue, opts = {}) {
   else out.drawImage(base, 0, 0, 720, 720);
   mc.clearRect(0, 0, 720, 720);
   const boites = {};
-  for (const e of st.els) if (e.cote === vue) boites[e.id] = encre(mc, e, cx);
+  for (const e of st.els) if (estVu(e, vue)) { e._vue = vue; boites[e.id] = encre(mc, e, e.cote === "tour" ? cx - e.dx : cx); }
   peindreMetal(vue); tc.globalCompositeOperation = "destination-in"; tc.drawImage(masque, 0, 0);
   out.save(); out.globalAlpha = 0.94; out.drawImage(metal, 0, 0); out.restore();
   if (!opts.cible) {
@@ -397,7 +418,7 @@ function rendre(vue, opts = {}) {
       if (st.glisse) for (const y of Object.values(AIMANT)) { out.strokeStyle = "rgba(160,120,40,.25)"; out.beginPath(); out.moveTo(cx - DEMI, y); out.lineTo(cx + DEMI, y); out.stroke(); }
       out.restore();
     }
-    const s = st.els.find((e) => e.id === st.sel && e.cote === vue);
+    const s = st.els.find((e) => e.id === st.sel && estVu(e, vue));
     if (s && boites[s.id]) {
       const b = boites[s.id]; out.save(); out.strokeStyle = "#b8923c"; out.lineWidth = 2; out.setLineDash([5, 4]);
       out.strokeRect(b.x - 6, b.y - 6, b.w + 12, b.h + 12); out.setLineDash([]);
@@ -427,14 +448,16 @@ function liste() {
   const L = document.getElementById("liste"), P = prixEls();
   if (!st.els.length) L.innerHTML = `<div class="gcr-vide">Rien pour l'instant : partez d'un modèle ou touchez « Un dessin », « Mon texte »… au-dessus.</div>`;
   else L.innerHTML = st.els.map((e, i) => `<div class="gcr-el${e.id === st.sel ? " on" : ""}" data-id="${e.id}"><span class="mini">${mini(e)}</span>
-    <span style="min-width:0"><div class="t">${quoi(e)}</div><div class="o">${COTES[e.cote]}, ${placeDe(e)}${e.pol && e.k !== "dessin" && e.k !== "photo" ? " · " + POL_NOM[e.pol] : ""}</div></span>
+    <span style="min-width:0"><div class="t">${quoi(e)}</div><div class="o">${ouDe(e)}${e.pol && e.k !== "dessin" && e.k !== "photo" ? " · " + POL_NOM[e.pol] : ""}</div></span>
     <span class="p${P[i] ? "" : " c"}">${P[i] ? "+" + eur(P[i]) : "compris"}</span></div>`).join("");
   const sup = P.reduce((a, b) => a + b, 0);
   document.getElementById("total").textContent = eur(47.9 + sup);
   document.getElementById("detail-prix").textContent = st.els.length ? `Gobelet 47,90 € · ${st.els.length} élément${st.els.length > 1 ? "s" : ""}${sup ? " · gravure +" + eur(sup) : " · gravure comprise"}` : "Gobelet 47,90 €";
   const o = document.getElementById("outils"), s = st.els.find((e) => e.id === st.sel);
   o.hidden = !s; if (s) document.getElementById("taille").value = Math.round(s.h);
-  L.querySelectorAll(".gcr-el").forEach((x) => x.onclick = () => { const e = st.els.find((q) => q.id === +x.dataset.id); st.sel = e.id; if (e.cote !== st.vue) vue(e.cote); else tout(); });
+  o.querySelectorAll(".cote-b").forEach((b) => b.hidden = !!(s && s.cote === "tour"));
+  o.querySelector('[data-o="milieu"]').hidden = !!(s && s.cote === "tour");
+  L.querySelectorAll(".gcr-el").forEach((x) => x.onclick = () => { const e = st.els.find((q) => q.id === +x.dataset.id); st.sel = e.id; if (e.cote !== st.vue && e.cote !== "tour") vue(e.cote); else tout(); });
 }
 
 // ── ajout / modification ───────────────────────────────────────────────────────────────────
@@ -443,7 +466,7 @@ function libre(cote) {
   for (const y of [AIMANT.milieu, AIMANT.bas, AIMANT.haut]) if (!pris.some((p) => Math.abs(p - y) < 50)) return y;
   return AIMANT.milieu;
 }
-const TAILLE = {dessin: 165, cadre: 92, lettre: 150, texte: 46, photo: 190};
+const TAILLE = {dessin: 165, cadre: 92, lettre: 150, texte: 46, photo: 190, tour: 30};
 function ajouter(e) { e.id = uid++; e.cote = e.cote || st.vue; e.dx = e.dx || 0; e.y = e.y || libre(e.cote); e.h = e.h || TAILLE[e.k]; st.els.push(e); st.sel = e.id; tout(); setTimeout(tout, 60); }
 
 document.querySelectorAll(".gcr-aj").forEach((b) => b.onclick = () => {
@@ -455,15 +478,17 @@ document.querySelectorAll(".gcr-aj").forEach((b) => b.onclick = () => {
 document.querySelectorAll("[data-dessin]").forEach((b) => b.onclick = () => ajouter({k: "dessin", n: +b.dataset.dessin}));
 document.querySelectorAll("[data-cadre]").forEach((b) => b.onclick = () => ajouter({k: "cadre", n: +b.dataset.cadre, nom: document.getElementById("cadre-nom").value.trim() || "Prénom", pol: st.police.cadre}));
 document.querySelectorAll("[data-lettre]").forEach((b) => b.onclick = () => ajouter({k: "lettre", L: b.dataset.lettre, nom: document.getElementById("lettre-nom").value.trim(), pol: st.police.lettre}));
+document.getElementById("tour-ok").onclick = () => { const t = document.getElementById("tour-val").value.trim(); if (!t) return;
+  const bas = !st.els.some((e) => e.cote === "tour" && e.y > 350); ajouter({k: "tour", t, pol: st.police.tour, cote: "tour", y: bas ? 440 : 182}); };
 document.getElementById("texte-ok").onclick = () => { const t = document.getElementById("texte-val").value.trim(); if (t) ajouter({k: "texte", t, pol: st.police.texte}); };
 document.querySelectorAll(".gcr-pol").forEach((b) => b.onclick = () => {
   const g = b.dataset.grp; st.police[g] = b.dataset.police;
   document.querySelectorAll(`.gcr-pol[data-grp="${g}"]`).forEach((x) => x.classList.toggle("on", x === b));
   const s = st.els.find((e) => e.id === st.sel && e.k === g); if (s) { s.pol = b.dataset.police; tout(); }
 });
-["cadre-nom", "lettre-nom", "texte-val"].forEach((id) => document.getElementById(id).addEventListener("input", (ev) => {
+["cadre-nom", "lettre-nom", "texte-val", "tour-val"].forEach((id) => document.getElementById(id).addEventListener("input", (ev) => {
   const s = st.els.find((e) => e.id === st.sel); if (!s) return; const v = ev.target.value;
-  if (id === "cadre-nom" && s.k === "cadre") s.nom = v; if (id === "lettre-nom" && s.k === "lettre") s.nom = v; if (id === "texte-val" && s.k === "texte") s.t = v || " ";
+  if (id === "cadre-nom" && s.k === "cadre") s.nom = v; if (id === "lettre-nom" && s.k === "lettre") s.nom = v; if (id === "texte-val" && s.k === "texte") s.t = v || " "; if (id === "tour-val" && s.k === "tour") s.t = v || " ";
   tout();
 }));
 const photoDe = (src) => tramer(src, (c) => ajouter({k: "photo", cnv: c, src}));
@@ -483,21 +508,21 @@ document.querySelectorAll("[data-o]").forEach((b) => b.onclick = () => {
 function pt(ev) { const r = cv.getBoundingClientRect(); return {x: (ev.clientX - r.left) * 720 / r.width, y: (ev.clientY - r.top) * 720 / r.height}; }
 cv.addEventListener("pointerdown", (ev) => {
   const p = pt(ev), B = st.boites || {};
-  const s = st.els.find((e) => e.id === st.sel && e.cote === st.vue);
+  const s = st.els.find((e) => e.id === st.sel && estVu(e, st.vue));
   if (s && B[s.id]) { const b = B[s.id]; if (Math.hypot(p.x - (b.x + b.w + 6), p.y - (b.y + b.h + 6)) < 26) { st.glisse = {mode: "taille", e: s, y0: p.y, x0: p.x, h0: s.h}; cv.setPointerCapture(ev.pointerId); return; } }
-  const vis = st.els.filter((e) => e.cote === st.vue).reverse();
+  const vis = st.els.filter((e) => estVu(e, st.vue)).reverse();
   const hit = vis.find((e) => { const b = B[e.id]; return b && p.x >= b.x - 8 && p.x <= b.x + b.w + 8 && p.y >= b.y - 8 && p.y <= b.y + b.h + 8; });
   if (hit) { st.sel = hit.id; st.glisse = {mode: "bouge", e: hit, ox: p.x - (AXE[st.vue] + hit.dx), oy: p.y - hit.y}; cv.setPointerCapture(ev.pointerId); document.getElementById("aide").hidden = true; tout(); }
   else { st.sel = null; tout(); }
 });
 cv.addEventListener("pointermove", (ev) => {
-  const g = st.glisse; if (!g) { const p = pt(ev), B = st.boites || {}; cv.style.cursor = st.els.some((e) => e.cote === st.vue && B[e.id] && p.x >= B[e.id].x && p.x <= B[e.id].x + B[e.id].w && p.y >= B[e.id].y && p.y <= B[e.id].y + B[e.id].h) ? "grab" : "default"; return; }
+  const g = st.glisse; if (!g) { const p = pt(ev), B = st.boites || {}; cv.style.cursor = st.els.some((e) => estVu(e, st.vue) && B[e.id] && p.x >= B[e.id].x && p.x <= B[e.id].x + B[e.id].w && p.y >= B[e.id].y && p.y <= B[e.id].y + B[e.id].h) ? "grab" : "default"; return; }
   const p = pt(ev), e = g.e;
   if (g.mode === "taille") { e.h = Math.max(18, Math.min(330, g.h0 + ((p.y - g.y0) + (p.x - g.x0)) * 0.9)); }
   else {
-    let dx = p.x - g.ox - AXE[st.vue], y = p.y - g.oy;
+    let dx = e.cote === "tour" ? 0 : p.x - g.ox - AXE[st.vue], y = p.y - g.oy;
     const hb = (st.boites[e.id] || {h: e.h}).h / 2, wb = (st.boites[e.id] || {w: 0}).w / 2;
-    dx = Math.max(-DEMI + wb, Math.min(DEMI - wb, dx)); y = Math.max(YH + hb, Math.min(YB - hb, y));
+    if (e.cote !== "tour") dx = Math.max(-DEMI + wb, Math.min(DEMI - wb, dx)); y = Math.max((e.cote === "tour" ? 150 : YH) + hb, Math.min((e.cote === "tour" ? 470 : YB) - hb, y));
     if (Math.abs(dx) < 10) dx = 0;                                       // aimant : centré
     for (const a of Object.values(AIMANT)) if (Math.abs(y - a) < 12) y = a; // aimant : haut / milieu / bas
     e.dx = dx; e.y = y;
@@ -533,6 +558,7 @@ const MODELES = [
   {nom: "Rose · Léa", coul: "rose", els: [{k: "dessin", n: 22, y: 262, h: 165}, {k: "texte", t: "Léa", pol: "great-vibes", y: 392, h: 66}]},
   {nom: "Colibri · Inès", coul: "blanc", els: [{k: "dessin", n: 71, y: 262, h: 175}, {k: "texte", t: "Inès", pol: "allura", y: 394, h: 66}]},
   {nom: "Lettre · Jade", coul: "rose", els: [{k: "lettre", L: "J", nom: "Jade", pol: "great-vibes", y: 300, h: 190}, {k: "dessin", n: 13, y: 196, h: 40, cote: "gauche"}]},
+  {nom: "Tour · Camille", coul: "blanc", els: [{k: "dessin", n: 9, y: 290, h: 160}, {k: "tour", t: "Joyeux anniversaire Camille ✦ 12.06.2026", pol: "great-vibes", y: 440, h: 30, cote: "tour"}]},
   {nom: "Super Papy", coul: "marine", els: [{k: "texte", t: "Super Papy", pol: "great-vibes", y: 262, h: 62}, {k: "texte", t: "DEPUIS 2026", pol: "cinzel", y: 318, h: 24}, {k: "cadre", n: 89, nom: "Papy", pol: "great-vibes", y: 300, h: 80, cote: "droite"}]},
 ];
 document.getElementById("modeles").innerHTML = MODELES.map((m, i) => `<button type="button" class="gcr-modele" data-m="${i}"><canvas width="360" height="360" style="width:100%;aspect-ratio:1;border-radius:8px;display:block;margin-bottom:3px;background:#fff"></canvas>${m.nom}</button>`).join("");
@@ -557,11 +583,12 @@ function vignettesModeles() {
 document.getElementById("panier").onclick = () => {
   const imgs = document.getElementById("recap-imgs"); imgs.innerHTML = "";
   const tmp = document.createElement("canvas"); tmp.width = tmp.height = 720; const tx = tmp.getContext("2d");
-  const cotes = ["face", "gauche", "droite"].filter((c) => st.els.some((e) => e.cote === c));
+  const tour = st.els.some((e) => e.cote === "tour");
+  const cotes = ["face", "gauche", "droite"].filter((c) => tour || st.els.some((e) => e.cote === c));
   if (!cotes.length) { imgs.innerHTML = `<p>Rien à graver pour l'instant : ajoutez au moins un élément.</p>`; }
   for (const c of cotes) { rendre(c, {cible: tx}); imgs.insertAdjacentHTML("beforeend", `<figure><img alt="" src="${tmp.toDataURL("image/jpeg", .85)}"><figcaption>${COTES[c]} · ${COUL[st.coul].nom}</figcaption></figure>`); }
   const P = prixEls();
-  document.getElementById("recap-liste").innerHTML = st.els.map((e, i) => `<li>${quoi(e)} — ${COTES[e.cote]}, ${placeDe(e)}${e.pol && e.k !== "dessin" && e.k !== "photo" ? ", écriture " + POL_NOM[e.pol] : ""} (${P[i] ? "+" + eur(P[i]) : "compris"})</li>`).join("");
+  document.getElementById("recap-liste").innerHTML = st.els.map((e, i) => `<li>${quoi(e)} — ${ouDe(e)}${e.pol && e.k !== "dessin" && e.k !== "photo" ? ", écriture " + POL_NOM[e.pol] : ""} (${P[i] ? "+" + eur(P[i]) : "compris"})</li>`).join("");
   document.getElementById("fond").hidden = false;
 };
 document.getElementById("fermer").onclick = () => { document.getElementById("fond").hidden = true; };
@@ -569,7 +596,7 @@ document.getElementById("fond").onclick = (ev) => { if (ev.target.id === "fond")
 
 // ── départ : le modèle papillon, une fois polices et images chargées ───────────────────────────
 Promise.allSettled([...Object.values(POL).map((f) => document.fonts.load(`40px '${f}'`)),
-  ...[48, 67, 22, 71, 13].map((n) => new Promise((r) => { const i = imD(n); i.complete ? r() : (i.onload = i.onerror = r); })),
+  ...[48, 67, 22, 71, 13, 9].map((n) => new Promise((r) => { const i = imD(n); i.complete ? r() : (i.onload = i.onerror = r); })),
   new Promise((r) => { const i = imC(89); i.complete ? r() : (i.onload = i.onerror = r); }),
   new Promise((r) => { const i = imL("J"); i.complete ? r() : (i.onload = i.onerror = r); }),
   ...Object.values(IM.vues).flatMap((v) => [v.face, v.cote]).map((i) => new Promise((r) => { i.complete ? r() : (i.onload = i.onerror = r); }))
