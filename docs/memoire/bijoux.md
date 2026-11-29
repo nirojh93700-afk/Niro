@@ -2,6 +2,10 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 🚫 BRACELET HOMME PERLES ET TRESSE : PLUS DE GRAVURE — 29/11/2026 (gérant : « enlève la gravure, j'ai pas encore fait les tests sur le bracelet cuir », choix « la gravure sur le site »)
+- `bracelet-homme-perles-tresse` : `personalizable: false`, plus de champ texte / police / note, plus d'`engravingPricing` ; titre et accroche sans « gravé / à graver » ; description finie par « Ce bracelet se vend tel quel, prêt à offrir : il ne se grave pas. » (comme le tressé bicolore) ; `productInfo` sans la ligne de gravure ; guide « cadeau homme » corrigé.
+- À remettre quand le gérant aura fait ses essais de gravure sur le rang plat en simili cuir (et relever alors sa zone dans `src/lib/ouGraver.js`).
+
 ## ✒️ MAQUETTE « TEXTE AU DOS SUR LE DEVIS D'UN BIJOU » — 16/11/2026 (gérant, collier plaque d'Alicia : « si on envoie un devis, elle peut ajouter un texte au verso ? » → « fais la maquette ») — EN ATTENTE DE SON AVIS, RIEN en ligne
 - https://claude.ai/artifact/Kmd7VSfhSzUygPaoFtAiiU · `python3 tools/maquettes/devis-texte-bijou.py <dossier capture> <sortie>` (capture = curl d'un devis de bijou `/document/<id>` + ses 3 CSS + photos des emballages + recto.jpg / verso.jpg).
 - Page du devis : bloc « Option de votre bijou » (même habillage `.dvo` que les options cristal) : case « Un texte gravé au dos de la plaque +8,00 € », texte 30 car., 8 écritures, aperçu recto (photo) / verso (texte) ; ligne ajoutée au tableau, total 24,21 → 32,21 €, emballage compté. 2e vue : la fiche atelier reçue (Vendu en plus, Recto photo, Verso texte + écriture).

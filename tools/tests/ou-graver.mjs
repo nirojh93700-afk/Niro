@@ -16,7 +16,7 @@ const a3D = (p) => Boolean(p && !p.model3d && (p.engrave3d || p.engraveHeart3d |
 // au gérant ; quand une zone est relevée, retirer le produit d'ici.
 const SANS_ZONE = [
   "bracelet-empreinte-pied-bebe", // endroit à demander au gérant (29/11)
-  "bracelet-homme-perles-tresse", "cle-usb-bois-coffret",
+  "cle-usb-bois-coffret",
   "numero-table-arches-bohemes", "numero-table-eucalyptus", "numero-table-feuillage", "numero-table-arche-geometrique",
   "etiquette-serviette-initiales", "ronds-de-serviette-bois", "menu-de-mariage-bois-grave",
   "puzzle-foret", "puzzle-savane", "puzzle-australie", "puzzle-animaux-amerique", "puzzle-dinosaures", "puzzle-vehicules-secours",

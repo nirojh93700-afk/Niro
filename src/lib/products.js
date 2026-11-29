@@ -2417,12 +2417,11 @@ export const products = [
     "pickup": false,
     "letter": true,
     "subcategory": "homme",
-    "title": "Bracelet homme gravé trois rangs : perles noires, simili cuir et tresse",
+    "title": "Bracelet homme trois rangs : perles noires, simili cuir et tresse",
     "category": "bijoux",
-    "type": "Bracelet personnalisé",
-    "tagline": "Un rang de perles noires mates, un rang plat en simili cuir à graver et une tresse noire et brune, fermoir aimanté noir.",
-    "personalizable": true,
-    "personalizationLabel": "Gravure du rang plat",
+    "type": "Bracelet",
+    "tagline": "Un rang de perles noires mates, un rang plat en simili cuir et une tresse noire et brune, fermoir aimanté noir.",
+    "personalizable": false,
     "images": [
       "/produits/nihao/bracelet-homme-perles-tresse-blanc.jpg",
       "/produits/nihao/bracelet-homme-perles-tresse-bois-face.jpg",
@@ -2439,33 +2438,7 @@ export const products = [
         "image": "/produits/nihao/bracelet-homme-perles-tresse-blanc.jpg"
       }
     ],
-    "engravingPricing": {
-      "textKeys": [
-        "texte"
-      ],
-      "textExtra": 3
-    },
-    "personalizationFields": [
-      {
-        "key": "texte",
-        "label": "Texte gravé sur le rang plat en simili cuir (+3 €)",
-        "placeholder": "Prénom, date, message…",
-        "maxLength": 20,
-        "optional": true
-      },
-      {
-        "key": "police",
-        "type": "font",
-        "label": "Police de gravure",
-        "optional": true
-      },
-      {
-        "key": "note",
-        "type": "note",
-        "text": "Gravure +3 € : elle se fait sur le rang plat en simili cuir. Laissez vide pour un bracelet sans gravure."
-      }
-    ],
-    "descriptionHtml": "<p>Un <strong>bracelet homme à trois rangs</strong> : un rang de <strong>perles noires mates</strong>, un <strong>rang plat en simili cuir noir</strong> et une <strong>tresse noire et brune</strong>, réunis par un fermoir aimanté noir. Un prénom, une date ou un message gravé sur le rang plat, et le cadeau est prêt.</p>\n<h3>Caractéristiques</h3>\n<ul>\n<li><strong>Matière :</strong> simili cuir noir et brun, perles noires mates, fermoir aimanté noir</li>\n<li><strong>Couleur :</strong> noir, tresse noire et brune</li>\n<li><strong>Poids :</strong> environ 40 g</li>\n</ul>"
+    "descriptionHtml": "<p>Un <strong>bracelet homme à trois rangs</strong> : un rang de <strong>perles noires mates</strong>, un <strong>rang plat en simili cuir noir</strong> et une <strong>tresse noire et brune</strong>, réunis par un fermoir aimanté noir.</p>\n<h3>Caractéristiques</h3>\n<ul>\n<li><strong>Matière :</strong> simili cuir noir et brun, perles noires mates, fermoir aimanté noir</li>\n<li><strong>Couleur :</strong> noir, tresse noire et brune</li>\n<li><strong>Poids :</strong> environ 40 g</li>\n</ul>\n<p>Ce bracelet se vend tel quel, prêt à offrir : il ne se grave pas.</p>"
   },
   {
     "slug": "ensemble-homme-plaque-noire",

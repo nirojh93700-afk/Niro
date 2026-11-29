@@ -78,7 +78,6 @@ export const PIECES = {
   "bracelet-femme-acier": { forme: "barre", ratio: 7, nom: "le tube doré" },
   "bracelet-homme-trois-rangs": { forme: "barre", ratio: 6, nom: "la plaque lisse (pas la pièce ciselée)" },
   "bracelet-homme-plaque-longue": { forme: "barre", ratio: 7, nom: "la plaque longue" },
-  "bracelet-homme-perles-tresse": { forme: "barre", ratio: 8, nom: "le rang plat en simili cuir" },
   "piece-ronde-laiton": { forme: "rond", nom: "la pièce" },
   "collier-pastille": { forme: "rond" },
   "bracelet-perles-pastille": { forme: "rond", nom: "la pastille" },

@@ -1175,7 +1175,7 @@ Un souci à la réception ?
   },
   "bracelet-homme-perles-tresse": {
     material: "Taille & Matériaux\n- Bracelet à trois rangs : perles noires mates, rang plat en simili cuir noir, tresse en simili cuir noir et brun.\n- Fermoir aimanté noir.\n- Poids : environ 40 g.",
-    usage: "Personnalisation & Entretien\n- Gravure sur le rang plat en simili cuir : un prénom, une date ou un message, offerte.\n- Évitez l'eau : retirez-le pour la douche, la baignade et le sport. S'il a été mouillé, laissez-le sécher à l'air libre, loin d'un radiateur.\n- Entretien : essuyez-le avec un chiffon doux et sec. Gardez-le loin des cartes bancaires et du téléphone (fermoir aimanté).",
+    usage: "Entretien\n- Évitez l'eau : retirez-le pour la douche, la baignade et le sport. S'il a été mouillé, laissez-le sécher à l'air libre, loin d'un radiateur.\n- Entretien : essuyez-le avec un chiffon doux et sec. Gardez-le loin des cartes bancaires et du téléphone (fermoir aimanté).",
     returns: "Expédition & Retour\n- Expédié soigneusement protégé.\n- Article personnalisé : il ne peut être ni repris ni échangé, sauf défaut ou erreur de notre part (art. L221-28 du Code de la consommation).\n- Un souci à la réception ? Écrivez-nous vite avec une photo, on trouvera toujours une solution ensemble.",
   },
   "ensemble-homme-plaque-noire": {
