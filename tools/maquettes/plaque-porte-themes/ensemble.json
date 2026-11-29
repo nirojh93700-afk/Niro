@@ -1,0 +1,12 @@
+{
+ "ensemble": [
+  {"onglet": "Animaux", "dossier": "docs/maquettes/assets/plaque-porte/animaux", "cfg": "tools/maquettes/plaque-porte-themes/animaux.json"},
+  {"onglet": "Dinosaures", "dossier": "docs/maquettes/assets/plaque-porte/dinosaures", "cfg": "tools/maquettes/plaque-porte-themes/dinosaures.json"},
+  {"onglet": "Monuments", "dossier": "docs/maquettes/assets/plaque-porte/monuments", "cfg": "tools/maquettes/plaque-porte-themes/monuments.json"}
+ ],
+ "galerie_en_plus": true,
+ "galerie": [
+  "docs/creations/plaque-dinosaures/plaque-dinosaures-v2-sanjay-motif-traces-apercu.png",
+  "docs/creations/plaque-monuments/plaque-monuments-grave-nila-fleurs-apercu.png"
+ ]
+}

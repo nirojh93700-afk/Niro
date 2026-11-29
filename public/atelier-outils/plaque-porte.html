@@ -183,19 +183,21 @@ function masquesDessin(c,R){var s=SRC[c.id],k=c.h/s.h,w=Math.round(s.w*k*R),h=Ma
  return {sil:redim(s.sil,w,h),grav:redim(s.grav,w,h),td:redim(s.td,w,h),tg:redim(s.tg,w,h),w:w,h:h}}
 function profils(m){var L=new Int32Array(m.h).fill(-1),Rt=new Int32Array(m.h).fill(-1);for(var y=0;y<m.h;y++){var r=m.h-1-y;for(var x=0;x<m.w;x++)if(m.a[y*m.w+x]){if(L[r]<0)L[r]=x;Rt[r]=x}}return {L:L,R:Rt}}
 function relierPoints(g,R){ // les points des i et j, les accents : descendus jusqu'à se coller à la lettre dessous (pas de tige)
- var mc=morceaux(g);if(mc.n<=1)return mc.n;var big=Math.max.apply(null,mc.t),grands=mc.t.filter(function(t){return t>=0.25*big}).length;if(grands>1)return mc.n;
+ var mc=morceaux(g);if(mc.n<=1)return mc.n;var big=Math.max.apply(null,mc.t);
  var colle=Math.max(2,Math.round(0.7*R));
- for(var c=1;c<=mc.n;c++){if(mc.t[c-1]>=0.25*big)continue;var px=[],yb=0;for(var k=0;k<g.a.length;k++)if(mc.L[k]===c){px.push(k);var y=(k/g.w)|0;if(y>yb)yb=y}
+ for(var c=1;c<=mc.n;c++){if(mc.t[c-1]>=0.25*big)continue;var px=[],yb=0,yh=1e9;for(var k=0;k<g.a.length;k++)if(mc.L[k]===c){px.push(k);var y=(k/g.w)|0;if(y>yb)yb=y;if(y<yh)yh=y}
+  if(yb-yh>0.3*g.h)continue;
   // distance verticale jusqu'à la lettre, colonne par colonne : on descend du plus petit écart
   var dmin=1e9;px.forEach(function(k){var x=k%g.w,y=(k-x)/g.w;for(var yy=y+1;yy<g.h;yy++){var q=yy*g.w+x;if(g.a[q]&&mc.L[q]!==c){dmin=Math.min(dmin,yy-y-1);break}}});
-  if(dmin>=1e9)return mc.n;var dy=dmin+colle;px.forEach(function(k){g.a[k]=0});px.forEach(function(k){var x=k%g.w,y=(k-x)/g.w+dy;if(y<g.h)g.a[y*g.w+x]=1})}
+  if(dmin>=1e9)continue;var dy=dmin+colle;px.forEach(function(k){g.a[k]=0});px.forEach(function(k){var x=k%g.w,y=(k-x)/g.w+dy;if(y<g.h)g.a[y*g.w+x]=1})}
  return morceaux(g).n}
+var ESPACE_LETTRES=0.1; // espace ajouté entre deux lettres (part de la taille de la police), sauf l'écriture fleurie qui reste liée
 function nomMasque(R){
  var p=POLICES.filter(function(q){return q.id===S.police})[0]||POLICES[0],txt=(S.prenom||'').trim();if(!txt)return null;
  var F=300,c=document.createElement('canvas'),x=c.getContext('2d');x.font=F+'px "NivPl-'+p.id+'"';
  var adv=[].map.call(txt,function(ch){return x.measureText(ch).width});
  var Ht=S.hn,best=null;
- for(var serre=Math.round(F*p.ser);serre<F*0.7;serre+=Math.round(F*0.03)){
+ for(var serre=p.id==='fleuri'?Math.round(F*p.ser):-Math.round(F*ESPACE_LETTRES);serre<F*0.7;serre+=Math.round(F*0.03)){
   var W=adv.reduce(function(a,b){return a+b},0)+60;c.width=Math.ceil(W);c.height=Math.ceil(F*1.6);x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';x.textBaseline='alphabetic';x.font=F+'px "NivPl-'+p.id+'"';
   var px=30;for(var i=0;i<txt.length;i++){x.fillText(txt[i],px,F*1.15);px+=adv[i]-serre}
   var m=versMasque(c),x0=1e9,y0=1e9,x1=-1,y1=-1;for(var yy=0;yy<m.h;yy++)for(var q=0;q<m.w;q++)if(m.a[yy*m.w+q]){if(q<x0)x0=q;if(q>x1)x1=q;if(yy<y0)y0=yy;if(yy>y1)y1=yy}
@@ -203,6 +205,7 @@ function nomMasque(R){
   var bw=x1-x0+1,bh=y1-y0+1,h=Ht;if(bw/bh*h>S.larg-30)h=(S.larg-30)*bh/bw;
   var tw=Math.round(bw*h*R/bh),th=Math.round(h*R),cc=document.createElement('canvas');cc.width=tw;cc.height=th;var cx=cc.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,tw,th);cx.drawImage(c,x0,y0,bw,bh,0,0,tw,th);
   var mm=versMasque(cc),pad=Math.round(R),g=Mk(tw+2*pad,th+2*pad);coller(g,mm,pad,pad,'ou');g=dilater(g,0.45*R);
+  if(p.id!=='fleuri'){relierPoints(g,R);best={m:g,h:h,serre:serre};break} // lettres espacées : chacune est une pièce, collée sur les barres
   if(relierPoints(g,R)===1){best={m:g,h:h,serre:serre};break}
   if(txt.length<2){best={m:g,h:h};break}
  }
@@ -255,7 +258,7 @@ function composer(R){
  if(deborde)al.push(['ko','Les dessins dépassent de la plaque : touchez « Ajuster à la largeur » ou réduisez un dessin.']);
  if(mc.vrais>1)al.push(['ko','La pièce des dessins sort en '+mc.vrais+' morceaux : rapprochez les dessins ou baissez-les sur la barre.']);
  else if(L.length)al.push(['ok','La pièce des dessins sort d’un seul morceau, avec sa barre.']);
- if(nom&&morceaux(nom.m).n>1)al.push(['ko','Les lettres du prénom ne se touchent pas : choisissez une autre écriture.']);
+ if(nom&&morceaux(nom.m).n>1)al.push(S.police==='fleuri'?['ko','Les lettres du prénom ne se touchent pas : choisissez une autre écriture.']:['ok','Les lettres du prénom sont découpées une par une et collées sur les barres.']);
  if(L.some(function(c){return SRC[c.id].perso})&&S.mode==='decoupe')al.push(['av','Votre dessin n’a pas de version découpe : il reste plein, ses traits ne sont pas découpés.']);
  return {R:R,W:W,H:H,HAUT:HAUT,bois:bois,grav:grav,barre:b,nom:nom,ng:ng,al:al,mc:mc}}
 

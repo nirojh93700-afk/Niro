@@ -18,6 +18,17 @@ import os, re, sys, shutil, json, html
 
 cap, dcss, dani, dpol, out = sys.argv[1:6]
 CFG = json.load(open(sys.argv[6], encoding='utf-8')) if len(sys.argv) > 6 else {}
+# « ensemble » : plusieurs thèmes (animaux, dinosaures, monuments…) dans la même page, un onglet chacun
+ENSEMBLE = []
+for e in CFG.get('ensemble', []):
+    c = json.load(open(e['cfg'], encoding='utf-8'))
+    c['dossier'] = e['dossier']; c['onglet'] = e['onglet']
+    ENSEMBLE.append(c)
+DOSSIERS = [e['dossier'] for e in ENSEMBLE] or [dani]
+if ENSEMBLE:
+    for k, v in ENSEMBLE[0].items():
+        if k not in ('galerie', 'titre', 'accroche', 'description', 'sans_avis', 'dossier'):
+            CFG.setdefault(k, v)
 RACINE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUTIL = os.path.join(RACINE, 'public/atelier-outils/plaque-porte.html')
 os.makedirs(out, exist_ok=True)
@@ -47,9 +58,14 @@ for cle in ("PLACES.push(", "composer(R){PLACES=[];", "CIBLE||$('cv')", "EPAIS[S
     assert cle in moteur, cle
 
 # ---------- fichiers publiés à côté ----------
-for f in os.listdir(dani):
-    os.makedirs(os.path.join(out, 'plaque'), exist_ok=True)
-    shutil.copy(os.path.join(dani, f), os.path.join(out, 'plaque', f))
+os.makedirs(os.path.join(out, 'plaque'), exist_ok=True)
+for dd in DOSSIERS:
+    for f in os.listdir(dd):
+        if f != 'bibliotheque.json':
+            shutil.copy(os.path.join(dd, f), os.path.join(out, 'plaque', f))
+bibs = [json.load(open(os.path.join(dd, 'bibliotheque.json'), encoding='utf-8')) for dd in DOSSIERS]
+bib = {'themes': [t for b in bibs for t in b['themes']]}
+json.dump(bib, open(os.path.join(out, 'plaque', 'bibliotheque.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 os.makedirs(os.path.join(out, 'plaque/polices'), exist_ok=True)
 for f in os.listdir(dpol):
     shutil.copy(os.path.join(dpol, f), os.path.join(out, 'plaque/polices', f))
@@ -85,7 +101,8 @@ if CFG.get('galerie'):
     for g in CFG['galerie']:
         shutil.copy(os.path.join(RACINE, g), os.path.join(out, 'galerie', os.path.basename(g))); noms.append('galerie/' + os.path.basename(g))
     t0 = s.index('<div class="gallery-thumbs">') + len('<div class="gallery-thumbs">'); t1 = s.index('</div>', t0)
-    s = s[:t0] + ''.join('<button class="" aria-label="Voir l’exemple %d"><img src="%s" alt=""/></button>' % (i + 1, n) for i, n in enumerate(noms)) + s[t1:]
+    vigs = ''.join('<button class="" aria-label="Voir l’exemple %d"><img src="%s" alt=""/></button>' % (i + 1, n) for i, n in enumerate(noms))
+    s = (s[:t1] + vigs + s[t1:]) if CFG.get('galerie_en_plus') else (s[:t0] + vigs + s[t1:])
 
 # galerie : la plaque de la cliente en premier
 gm = s.index('<div class="gallery-main">')
@@ -101,7 +118,8 @@ debut = s.index('<div style="margin-bottom:6px"><p style="font-size:0.85rem;font
 fin = s.index('<div class="pd-totbox">')
 CREATEUR = '''
 <div class="crp" id="crp">
- <div class="crp-etape"><h3><span>1</span>__ETAPE1__ <small>jusqu’à __MAX__</small></h3>
+ <div class="crp-onglets" id="onglets"></div>
+ <div class="crp-etape"><h3><span>1</span><b id="titre-etape1">__ETAPE1__</b> <small id="max-etape1">jusqu’à __MAX__</small></h3>
   <div class="crp-animaux" id="animaux"></div>
   <p class="crp-note" id="note-animaux"></p></div>
  <div class="crp-etape"><h3><span>2</span>Le prénom</h3>
@@ -111,7 +129,7 @@ CREATEUR = '''
  <div class="crp-etape"><h3><span>4</span>Le motif gravé dans les lettres</h3>
   <div class="crp-puces" id="motifs"></div></div>
  <div class="crp-etape"><h3><span>5</span>Les couleurs</h3>
-  <p class="crp-coul-l">__DES__ et les barres : <b id="nomCoulDes"></b></p><div class="crp-couls" id="coulDes"></div>
+  <p class="crp-coul-l"><span id="des-maj">__DES__</span> et les barres : <b id="nomCoulDes"></b></p><div class="crp-couls" id="coulDes"></div>
   <p class="crp-coul-l">Le prénom : <b id="nomCoulNom"></b></p><div class="crp-couls" id="coulNom"></div></div>
  <div class="crp-resume" id="resume"></div>
 </div>
@@ -166,6 +184,9 @@ CSS = '''
 .crp-puce{border:1.5px solid var(--line,#e4d6b8);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.85rem;cursor:pointer;min-height:40px;color:inherit}
 .crp-puce.on{background:var(--ink,#1a1206);border-color:var(--ink,#1a1206);color:#fff}
 .crp-fins{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.crp-onglets{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}.crp-onglets:empty{display:none}
+.crp-onglet{flex:1;min-width:0;border:1px solid var(--line,#e4d6b8);background:#fff;border-radius:999px;padding:9px 10px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;color:var(--ink,#1a1206)}
+.crp-onglet.on{background:var(--ink,#1a1206);color:#fff;border-color:var(--ink,#1a1206)}
 .crp-coul-l{font-size:.85rem;margin:4px 0 6px;color:var(--ink-soft,#6b5d48)}.crp-coul-l b{color:var(--ink,#1a1206);font-weight:600}
 .crp-couls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
 .crp-coul{width:38px;height:38px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line,#e4d6b8);cursor:pointer;padding:0}
@@ -216,20 +237,26 @@ var EPAIS={fleuri:0.55,celtique:0.5,artdeco:0.5,elegant:0.8,arrondi:1.1}; // ép
 var MACH={zw:180,zh:180};var BIB=null,SRC={},CIBLE=null;
 var S={theme:__THEME__,choix:{},mode:'grave',gap:__GAP__,prenom:__PRENOM__,police:'arrondi',hn:30,motif:__MOTIF__,graine:7,larg:176,ep:5.5,vide:20,vue:'monte',cDes:'naturel',cNom:'naturel',sel:__SEL__,photo:null};
 var $=function(id){return document.getElementById(id)};
-var POIDS=__POIDS__,MAX=__MAX__,UN='__UN__',DES='__DES__';
+var POIDS=__POIDS__,MAX=__MAX__,UN='__UN__',DES='__DES__',THEMES=__THEMES__,TI=0,GARDE={};
+function THEME(){return BIB.themes[TI]}
+function changerTheme(i){GARDE[TI]={sel:S.sel.slice(),choix:S.choix[S.theme],motif:S.motif};var T=THEMES[i];TI=i;
+ POIDS=T.poids;MAX=T.max;UN=T.un;DES=T.des;MOTIFS=T.motifs;S.theme=BIB.themes[i].id;S.gap=T.gap;
+ var g=GARDE[i];S.sel=g?g.sel:T.sel.slice();S.motif=g?g.motif:T.motif;if(g&&g.choix)S.choix[S.theme]=g.choix;else{majChoix();ajusterLargeur()}
+ $('titre-etape1').textContent=T.etape1;$('max-etape1').textContent='jusqu’à '+T.max;$('des-maj').textContent=T.des.charAt(0).toUpperCase()+T.des.slice(1);ui()}
 function porte(x,w,h){var g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#9db7dc');g.addColorStop(1,'#88a6d0');x.fillStyle=g;x.fillRect(0,0,w,h);
  x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=Math.max(2,w/300);var m=w*0.035;x.strokeRect(m,m,w-2*m,h-2*m);x.strokeStyle='rgba(40,60,100,.10)';x.strokeRect(m+3,m+3,w-2*m,h-2*m)}
 '''
 
 UI2 = r'''
 function nbAnimaux(){return S.sel.reduce(function(a,id){return a+(POIDS[id]||1)},0)}
-function majChoix(){var L=BIB.themes[0].dessins;S.choix[S.theme]=S.sel.map(function(id){var d=L.filter(function(x){return x.id===id})[0];return {id:id,on:true,h:d.h,dx:0}})}
+function majChoix(){var L=THEME().dessins;S.choix[S.theme]=S.sel.map(function(id){var d=L.filter(function(x){return x.id===id})[0];return {id:id,on:true,h:d.h,dx:0}})}
 function ajusterLargeur(){var L=liste();if(!L.length)return;for(var e=0;e<30;e++){var r=composer(3),W=r.W,mn=W,mx=0;
   for(var y=0;y<r.H-r.barre.h;y++)for(var x=0;x<W;x++)if(r.bois.a[y*W+x]){if(x<mn)mn=x;if(x>mx)mx=x}
   if(mn>=Math.round(2*r.R)&&mx<=W-Math.round(2*r.R))break;L.forEach(function(c){c.h*=0.96})}}
 function ui(){
+ var zo=$('onglets');zo.innerHTML='';if(THEMES.length>1)THEMES.forEach(function(T,i){var b=document.createElement('button');b.type='button';b.className='crp-onglet'+(i===TI?' on':'');b.textContent=T.onglet;b.onclick=function(){if(i!==TI)changerTheme(i)};zo.appendChild(b)});
  var za=$('animaux');za.innerHTML='';
- BIB.themes[0].dessins.forEach(function(d){var b=document.createElement('button');b.type='button';var on=S.sel.indexOf(d.id)>=0;
+ THEME().dessins.forEach(function(d){var b=document.createElement('button');b.type='button';var on=S.sel.indexOf(d.id)>=0;
   b.className='crp-ani'+(on?' on':'')+(POIDS[d.id]?' large':'');b.setAttribute('aria-pressed',on);
   var plein=nbAnimaux()+(POIDS[d.id]||1)>MAX;if(!on&&plein)b.disabled=true;
   b.innerHTML='<span class="ord">'+(on?S.sel.indexOf(d.id)+1:'')+'</span><img alt="" src="'+DOS+d.id+'-vignette.png"><span></span>';b.lastChild.textContent=d.nom;
@@ -239,7 +266,7 @@ function ui(){
  var zs=$('styles');zs.innerHTML='';POLICES.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='crp-sty'+(S.police===p.id?' on':'');b.innerHTML='<img alt="" src="'+p.img+'"><span></span>';b.lastChild.textContent=p.nom;b.onclick=function(){S.police=p.id;ui()};zs.appendChild(b)});
  var zm=$('motifs');zm.innerHTML='';MOTIFS.forEach(function(m){var b=document.createElement('button');b.type='button';b.className='crp-puce'+(S.motif===m.id?' on':'');b.textContent=m.nom;b.onclick=function(){S.motif=m.id;ui()};zm.appendChild(b)});
  ['Des','Nom'].forEach(function(q){var z=$('coul'+q);z.innerHTML='';COULEURS.forEach(function(k){var b=document.createElement('button');b.type='button';b.className='crp-coul'+(S['c'+q]===k.id?' on':'');b.title=k.nom;b.setAttribute('aria-label',k.nom);b.style.background='rgb('+k.c.join(',')+')';b.onclick=function(){S['c'+q]=k.id;ui()};z.appendChild(b)});$('nomCoul'+q).textContent=coul(S['c'+q]).nom});
- var noms=S.sel.map(function(id){return BIB.themes[0].dessins.filter(function(d){return d.id===id})[0].nom});
+ var noms=S.sel.map(function(id){return THEME().dessins.filter(function(d){return d.id===id})[0].nom});
  $('resume').innerHTML='';[[DES.charAt(0).toUpperCase()+DES.slice(1),noms.join(', ')||'aucun'],['Prénom',S.prenom||'—'],['Écriture',POLICES.filter(function(p){return p.id===S.police})[0].nom],['Motif',MOTIFS.filter(function(m){return m.id===S.motif})[0].nom],['Couleurs',coul(S.cDes).nom+' · prénom '+coul(S.cNom).nom.toLowerCase()],['Taille','17,6 cm de large']].forEach(function(l){var p=document.createElement('div');p.innerHTML='<b></b> : <span></span>';p.firstChild.textContent=l[0];p.lastChild.textContent=l[1];$('resume').appendChild(p)});
  var bt=document.querySelector('.qty-row .btn-gold');if(bt){var ok=S.sel.length&&(S.prenom||'').trim();bt.disabled=!ok;bt.style.opacity=ok?'':'.5';bt.textContent=ok?'Ajouter au panier':(S.sel.length?'Écrivez le prénom':'Choisissez un '+UN)}
  planifier()}
@@ -282,9 +309,10 @@ demarrer();
 '''
 
 # chargerBib de l'outil lit polices/<f> : mêmes chemins
-bib = json.load(open(os.path.join(dani, 'bibliotheque.json'), encoding='utf-8'))
 UI = (UI.replace('__POIDS__', json.dumps(CFG.get('poids', {'savane-groupe': 4})))
         .replace('__MAX__', str(CFG.get('max', 4))).replace('__UN__', CFG.get('un', 'animal')).replace('__DES__', CFG.get('des', 'animaux'))
+        .replace('__THEMES__', json.dumps([{'onglet':e['onglet'],'etape1':e.get('etape1','Les animaux'),'max':e.get('max',4),'un':e.get('un','animal'),'des':e.get('des','animaux'),'poids':e.get('poids',{}),'sel':e.get('sel',[]),'gap':e.get('gap',1.5),'motif':e.get('motif','taches'),
+          'motifs':e.get('motifs',[{'id':'taches','nom':'Léopard'},{'id':'fleurs','nom':'Fleurs'},{'id':'aucun','nom':'Sans motif'}])} for e in ENSEMBLE], ensure_ascii=False))
         .replace('__THEME__', json.dumps(bib['themes'][0]['id'])).replace('__GAP__', str(CFG.get('gap', 1.5)))
         .replace('__PRENOM__', json.dumps(CFG.get('prenom', 'Lina'))).replace('__MOTIF__', json.dumps(CFG.get('motif', 'taches')))
         .replace('__MOTIFS__', json.dumps(CFG.get('motifs', [{'id':'taches','nom':'Léopard'},{'id':'fleurs','nom':'Fleurs'},{'id':'aucun','nom':'Sans motif'}]), ensure_ascii=False)).replace('__SEL__', json.dumps(CFG.get('sel', ['zebre', 'girafe', 'singe']))))
