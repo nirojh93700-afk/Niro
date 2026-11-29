@@ -45,7 +45,7 @@
 - **URSSAF** : chiffre d'octobre à déclarer avant le 30/11 (rappel Gestion du 29/11).
 - **Maquette questions-réponses cristal et verres** (v1 enregistrée, rien en ligne) : il doit dire si le décor d'une photo de cristal « n'est pas gravé » ou « peut l'être sur demande avec aperçu ». Détail `site-accueil-seo.md`.
 - **Carnet 0W2UWAED** remboursé dans Stripe le 28/11 : demander s'il avait été gravé (→ « Raté » dans la commande).
-- **Maquette « Gobelet, main guidée »** (v1, https://claude.ai/artifact/5CsB4wiL6KYH1pZmBV2ex9, rien en ligne) : attend son avis. Détail `atelier-createurs.md`.
+- **Maquettes « main guidée »** (rien en ligne) : gobelet v1 https://claude.ai/artifact/5CsB4wiL6KYH1pZmBV2ex9 (« OK pouce » = le principe lui plaît, pas de « applique ») ; support de téléphone v1 https://claude.ai/artifact/CWW6gJMEBdsVARypYM3jXr ; verres et cristal pas encore faits. Détail `atelier-createurs.md`.
 - Surveillance des mails : routine `trig_01MAmZ49Sv3UXTYS869BNCUC` **ARRÊTÉE le 29/11** (gérant : trop de tokens) → vérifier mails et commandes **seulement quand il le demande**. Ne pas la relancer sans sa demande.
 - Autres dossiers clients ouverts (Marie-Agnès Berthet, Florence Le Gentilhomme, David Sjoberg, Renélise Saint-Auret, Lucas Rual, Domitille…) : `clients.md` ; tout ce qui attend : `docs/EN-ATTENTE.md`.
 
@@ -240,6 +240,7 @@
 - ✅ LES DEUX MAQUETTES MARQUE-PAGES — ENREGISTRÉES TELLES QUELLES LE 12/10/2026 (« Enregistre…
 
 ### `docs/memoire/atelier-createurs.md` — Outils de création (Atomm), L'atelier, musique à scanner, puzzle
+- 👆 MAQUETTE « SUPPORT, MAIN GUIDÉE » — 29/11/2026 nuit — EN ATTENTE DE SON AVIS, RIEN en ligne
 - 👆 MAQUETTE « GOBELET, MAIN GUIDÉE » — 29/11/2026 nuit — EN ATTENTE DE SON AVIS, RIEN en ligne
 - 🥤 CRÉEZ VOTRE GOBELET — ✅ EN LIGNE LE 29/11/2026 SOIR (remplace le parcours guidé)
 - 🥤 MAQUETTE « CRÉEZ VOTRE GOBELET » — 29/11/2026 (v1 à v8, appliquée le soir même)
