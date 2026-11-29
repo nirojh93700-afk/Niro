@@ -345,8 +345,30 @@ export function useGobeletCreateur({ product, couleurTitre, fieldValues, setFiel
   }, [liste, dispoVue, encre, image, couleur, glisse, sel]);
 
   // ── capture à l'ajout au panier : l'image de chaque côté + le fichier à graver de chaque côté ─────────
+  // Avant la photo de chaque côté : toutes les images (dessins, cadres, lettres, côtés du gobelet, photos tramées) chargées.
+  const attendreImages = useCallback(async () => {
+    const srcs = new Set(["face", "gauche"].map((v) => srcVue(couleur, v)));
+    for (const e of liste) {
+      if (e.kind === "dessin") srcs.add(srcDessin(cfg, e.num));
+      if (e.kind === "cadre") srcs.add(srcCadre(e.num));
+      if (e.kind === "lettre") srcs.add(srcLettre(e.lettre));
+    }
+    const fin = Date.now() + 6000;
+    await Promise.all([...srcs].map((s) => new Promise((ok) => {
+      const i = image(s);
+      if (i.complete && i.naturalWidth) return ok();
+      i.addEventListener("load", () => ok(), { once: true }); i.addEventListener("error", () => ok(), { once: true });
+      setTimeout(ok, 6000);
+    })));
+    // Photos de la cliente : le tramage se fait en arrière-plan.
+    for (const e of liste.filter((x) => x.kind === "photo" && x.photo)) {
+      while (!tramee(e.photo) && Date.now() < fin) await new Promise((r) => setTimeout(r, 120));
+    }
+  }, [liste, couleur, cfg, image, tramee]);
+
   const capturer = useCallback(async () => {
     if (!actif || !liste.length) return null;
+    await attendreImages();
     const slug = product.slug;
     const tour = liste.some((e) => e.side === "tour");
     const cotes = ["face", "gauche", "droite"].filter((c) => tour || liste.some((e) => e.side === c));
@@ -371,7 +393,7 @@ export function useGobeletCreateur({ product, couleurTitre, fieldValues, setFiel
       out.tour.push({ texte: e.texte || "", place: zoneDe("tour", d), fichier: await envoyerImage(z.toDataURL("image/png"), slug).catch(() => null) });
     }
     return out;
-  }, [actif, liste, dispoVue, couleur, product, rendre]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [actif, liste, dispoVue, couleur, product, rendre, attendreImages]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return {
     actif, cfg, couleur, liste, dispo: dispoVue, vue, setVue, sel, setSel, essai, setEssai, glisse, setGlisse, aide, setAide, prevenir,
