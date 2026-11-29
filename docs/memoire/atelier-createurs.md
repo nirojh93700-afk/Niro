@@ -2,6 +2,11 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 👆 MAQUETTE « GOBELET, MAIN GUIDÉE » — 29/11/2026 nuit — EN ATTENTE DE SON AVIS, RIEN en ligne
+- Gérant : « il faut que tu montres que les gens ils peuvent le toucher pour placer … regarde sur Internet comment tu peux faire et dis-moi avant de toucher, fais rien sans me dire » → proposition en 5 points (Material Design « gesture education », NN/g « instructional overlays » : geste mimé, une astuce à la fois, disparaît quand le geste est fait) → « Fais-le ».
+- Maquette https://claude.ai/artifact/5CsB4wiL6KYH1pZmBV2ex9 (version 1), faite par `tools/maquettes/gobelet-geste.py` à partir de la maquette v8 (`gobelet-createur.html` du scratchpad) : 1) main 👆 qui fait glisser le 1er élément posé (aller-retour, 4 fois au plus) + « Glissez avec le doigt pour placer » (ordinateur : « Cliquez et faites glisser pour placer ») ; 2) part dès qu'on touche le gobelet, ne revient plus (site : retenu dans le navigateur) ; 3) après le 1er déplacement, le rond doré pulse avec « Tirez le rond pour agrandir » ; 4) poignée ✥ au coin haut-gauche du cadre choisi ; 5) haut / milieu / bas gardés. Bouton « Revoir la main » = maquette seulement.
+- Au « applique » : reproduire à l'identique dans `GobeletScene` / `useGobeletCreateur` (src/components/gobelet/GobeletCreateur.jsx).
+
 ## 🥤 CRÉEZ VOTRE GOBELET — ✅ EN LIGNE LE 29/11/2026 SOIR (gérant : « applique la maquette du gobelet » → « remplace et pousse »)
 - La fiche `/produit/gobelet-isotherme-40oz` : `src/components/gobelet/GobeletCreateur.jsx` (`useGobeletCreateur` = l'état partagé, `GobeletScene` = le gobelet en direct dans la colonne photos, `GobeletPanneau` = les choix à la place de `GobeletParcours`, qui n'est plus affiché) + `src/app/gobelet-createur.css`. Branché dans `ProductDetail.jsx` (colonne `gcr-col`, vignette « Votre création », capture à l'ajout au panier).
 - Images : `public/produits/gobelet/createur/{face,cote}-<couleur>.jpg` (face = anse effacée en miroir, côté droit = côté gauche retourné), `lettres/<A-Z>.png`, `cadres/<75-102>.png` (75–87 et 95 découpés le 29/11 dans leurs planches ; les autres = découpes des marque-pages). Dessins = `dessinUnite`.
