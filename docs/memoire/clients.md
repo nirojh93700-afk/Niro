@@ -1,0 +1,105 @@
+# Clients : dossiers, devis, réclamations, points de surveillance
+
+> Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
+
+## 🥃 MARIE-AGNÈS BERTHET : DEVIS DEV-1572 ENVOYÉ LE 28/11/2026 À 20 H 12
+- marieagnes_mac@yahoo.fr (signe aussi « Collin »). Verre à whisky 30 cl, face = son dessin tel quel À TAILLE RÉELLE 61 × 62,5 mm (confirmé par elle le 28/11), fond = « De la part de ta nièce préférée ». Sans la contrainte du trait « RÉEL » à 1,9 cm (abandonnée par elle).
+- Prix du gérant : verre 19,90 + face 12 € − 3 € (1re gravure offerte) + fond 7 € = **35,90 €**. https://nivcreation.fr/document/RU04jbEJ88FRYgqWaaqd (DEV-1570 et DEV-1571 annulés, jamais envoyés). Aucun aperçu promis.
+- ✅ **COMMANDÉ LE 28/11 (0LMVYQYP, 40,80 €, Mondial Relay Locker Intermarché Les Épenottes, Dole)** : fichiers copiés dans `docs/commandes/0LMVYQYP/`.
+- Fichiers à graver PRÊTS : `docs/clients/marie-agnes-berthet/gravure-face-61x62.5mm.svg` (61 × 62,4 mm) et `gravure-fond-40mm.svg` (EB Garamond italique ; à retourner en miroir si la machine grave le fond par-dessous). À sa commande : les copier dans `docs/commandes/<RÉF>/`.
+
+## 🥃 FLORENCE LE GENTILHOMME : VERRE « JOSEPH WHISKY EST. 1963 » — DEVIS DEV-1569 (28/11/2026)
+- flegentilhomme@yahoo.fr, Châtillon (92320). Refaire à l'identique son verre fissuré (photos `/api/img/FMxypuIB7BgFWileLG7x`, `/api/img/AtR8SlSrgWv0GxvafYb9`) : verre à whisky 30 cl, 5 lignes centrées « Joseph » (caractères épais) / « WHISKY » (grandes capitales) / « EST. » (petit, au-dessus de 1963) / « 1963 » / « Original Taste » (cursive). Polices d'origine inconnues : on choisit les plus proches.
+- Prix accepté 28,90 € (verre 19,90 + 4 textes, 1er offert, 3 × 3 €). DEV-1569 https://nivcreation.fr/document/2tzVyxaFSM64unl7CNdn (livraison au choix au paiement). ⛔ Gérant : ne pas parler de livraison, ne PAS promettre d'aperçu.
+- ✅ **COMMANDÉ LE 28/11 (0AV6PBQA, 34,40 €, Colissimo point retrait Soleil du Portugal, Châtillon)** : fichier `docs/commandes/0AV6PBQA/gravure-0AV6PBQA-verre-whisky-55mm.svg` (55 × 47,8 mm, tracés : Coustard Black pour Joseph / WHISKY / EST., Bodoni Moda 700 pour 1963, Damion pour Original Taste ; proportions et écarts relevés sur sa photo), contrôle `controle-rendu.png`.
+- ⏰ **DÈS QU'ELLE A PAYÉ (gérant, 28/11 : « dès qu'il a commandé, il faut que tu me travailles le fichier avec la police qui correspond le plus »)** : préparer le fichier SVG à graver (lettres en tracés, polices les plus proches de sa photo, même disposition et mêmes rapports de taille), le vérifier en capture, l'envoyer au gérant, le ranger dans `docs/commandes/<RÉF>/` et aider à préparer la commande.
+
+## 🕊️ DESSINS ENREGISTRÉS POUR LES PROCHAINES COMMANDES — 20/11/2026 (gérant : « pour les prochaines commandes tu gardes, tu l'enregistres, tu me donneras cette image »)
+- `docs/dessins-enregistres/` (+ `LISEZ-MOI.md`) : `colombes-coeur.jpg` = deux colombes face à face, ailes ouvertes, cœur entre elles. Quand il la redemande : la renvoyer telle quelle (SendUserFile).
+
+## 📌 POINT DU 27/11/2026, 18 h 30 (surveillance horaire)
+- **Frédéric Floret a payé le rajout DEV-1565** (commande **07PSF3ZD**, 24,50 €, 27/11 à 18 h 04), rangée sous 1XIZ5BKM (complément). À graver : verre whisky 30 cl husky + « Martin », fichier `docs/commandes/1XIZ5BKM/2e-verre-husky/gravure-husky-Martin-whisky-33.0mm.svg`. UN seul colis Mondial Relay (Locker Bellafleur, Longuenesse) avec le verre castor.
+- **David Sjoberg a répondu OUI** (27/11, 17 h 54 et 17 h 59) : coffret en bois gravé avec la même image + l'inscription « Corinne 1969 ». Le gérant regarde des boîtes Amazon (30 × 20 × 14 · 40 × 30 × 14 · 40 × 30 × 24 cm) ; mesures de la carafe inconnues (à lui demander). Attendre son prix de boîte gravée avant le devis.
+- **Marie-Agnès Berthet** (marieagnes_mac@yahoo.fr, formulaire, 27/11 à 18 h 18, image `/api/img/EcJwwq1mHyZpCo1WTBym`) : devis demandé pour 1 verre à whisky 30 cl face + fond. Face = son dessin « à graver tel quel », taille réelle 61 × 62,5 mm (« Denis », « SANS DÉNI », échelle IMAGINAIRE / SYMBOLIQUE / RÉEL, trois anneaux I S R a, « Retirez-en un, tout se dénoue. ») ; le trait « RÉEL » à 1,9 cm au-dessus du fond intérieur (les graduations servent de jauge). Fond = « De la part de ta nièce préférée ». ✅ **Demande DÉCLINÉE par le gérant** (« avec le verre c'est compliqué, ça peut varier, on veut pas prendre de risque ») : mail parti par le site le 27/11 à 18 h 47 (la position de la gravure peut varier, pas de garantie sur le trait à 1,9 cm, nous préférons ne pas réaliser cette gravure). Ne pas lui faire de devis.
+- **Cristal avec molécule (Hussein, alharakehhussein0@gmail.com)** : aucune réponse à notre mail du 26/11 → relance partie par le site le 27/11 à 18 h 47 (molécule, taille, socle LED). Attendre sa réponse avant tout devis.
+
+## 🥃 DAVID SJOBERG : CARAFE + 4 VERRES « DEPECHE MODE » + BOÎTE EN BOIS — 27/11/2026 (demande par le formulaire, david.sjoberg02@gmail.com)
+- Deux messages (17 h 19 et 17 h 37) + une image (capture Pinterest, dessin des trois membres + « DEPECHE MODE », `/api/img/MVS1f1p3QSIeemn5FB7l`). Le gérant accepte de graver ce visuel.
+- Mail parti par le site le 27/11 à 17 h 46 : carafe 54,90 € + 4 verres assortis 71,60 € = 126,50 € ; question posée : veut-il une boîte en bois avec le logo gravé sur le couvercle et son texte ? (gérant : « pas d'aller sur le site… pas la taille de la boîte, on verra après »).
+- Il a dit OUI trois fois (17 h 54, 17 h 59, 18 h 22) : coffret en bois avec le même logo + l'inscription « Corinne 1969 ». Gérant (27/11 soir) : boîte en bois **40 €** (boîte Amazon 40 × 30 × 14 cm, 36,95 €), gravure de la boîte **10 €** (logo sur le couvercle 7 € + inscription 3 €, mon conseil, il a dit « prépare le mail »).
+- ✅ **Mail + devis DEV-1566 ENVOYÉS par le site le 27/11 à 18 h 41** (« OK, il paye [la livraison], envoie le mail avec le devis ») : livraison PAYANTE, point relais conseillé dans le mail. Fichiers à graver prêts dans `docs/clients/david-sjoberg/` (image de meilleure qualité donnée par le gérant : `image-gerant-haute-qualite.png` → `gravure-depeche-mode-55mm / 70mm / 150mm.svg`) ; l'écriture de « Corinne 1969 » reste à choisir. À son paiement : commander la boîte Amazon 40 × 30 × 14 cm.
+- **Aperçu envoyé le 27/11 à 18 h 56** (il a demandé « un croquis pour voir le rendu avant de passer commande », 18 h 49 ; exception du gérant : « fais un aperçu sur la carafe et les verres comme il demande, pour la boîte juste l'image avec l'inscription ») : image `/api/img/KLviDnUjK0GRpAQIA5EK` = `docs/clients/david-sjoberg/apercu-envoye-2026-11-27.jpg` (verre + carafe en gris givré, boîte = image + « Corinne 1969 » en Playfair, SANS photo de boîte). ⛔ Ne pas utiliser la photo Amazon de la boîte dans un aperçu.
+- **27/11, 20 h 02 et 20 h 04, David demande** « Corinne 1969 » sur le bas de la carafe et des 4 verres, et « la livraison est-elle assurée avant Noël ? ». Gérant : « tu lui dis oui », « refais le devis » → **DEV-1567 créé (https://nivcreation.fr/document/ZED0PUY06jKJzblaTu9s), 191,50 €** = DEV-1566 + 5 inscriptions à 3 € (15 €). ✅ **Mail + DEV-1567 envoyés par le site le 27/11 à 20 h 20** (oui pour l'inscription, 3 € par pièce, lien du devis, « oui, la livraison est bien assurée avant Noël » : promesse faite sur son « tu lui dis oui », à tenir) ; **DEV-1566 annulé**. À son paiement : commander la boîte Amazon, graver « Corinne 1969 » sous l'image sur la carafe et les 4 verres.
+- **27/11, 21 h 36, David demande un aperçu avant de commander** → **2e aperçu envoyé par le site le 27/11 à 21 h 48** (gérant : « place bien sur la carafe », puis « envoie ») : image `/api/img/8ZcokCQ6cFGmoIFyx7dm` = `docs/clients/david-sjoberg/apercu-corinne-1969-2026-11-27.jpg` (« Corinne 1969 » en Playfair sous l'image sur le verre et la carafe, bloc au milieu de la FACE AVANT de la carafe, pas sur l'arête ; boîte à droite). Générateur : scratchpad `david2/apercu2.py` (photos `verre_a_whisky_grave_vide.jpg` et `carafe_vierge.jpg`). DEV-1567 toujours à régler.
+- **DEV-1566 créé le 27/11** (https://nivcreation.fr/document/ISQfKkfjPiHujRhdBYYD) : carafe 54,90 + 4 verres 71,60 + boîte 40 + gravure boîte 10 = **176,50 €**. Poids de la boîte mis à 2 kg (ESTIMATION, vrai poids à lui demander) → colis 5,5 kg : domicile 22,90 €, relais dès 9,90 €. 
+
+# ⛳ 30/10/2026 SOIR — LA CONVERSATION PRÉCÉDENTE EST PLEINE : CONTINUER ICI
+> Lire **`docs/EN-ATTENTE.md` → « REPRISE — ÉTAT AU 30/10/2026 SOIR »** : Alissia (aperçu fée envoyé, supplément à demander),
+> Loris 0BLBXWKH (grand socle payé, question au gérant), alertes Resend en spam, socles, cartons, Gestion v3 en ligne.
+> Dossier client Alissia : `docs/clients/alissia-fee-scorpion/`.
+
+## 🎁 GESTE CLIENT EN COURS — NINA BELTRAN (29/08/2026, à surveiller)
+> Commande verre whisky 1CSPQUR9 non gravée (machine) → **remboursée intégralement par la gérante
+> (Stripe, 31,80 €)**. Gestes promis par e-mail : **gravure OFFERTE sur un bijou** si elle recommande
+> (+ 5 € de cagnotte, à créditer AVANT l'envoi du message qui l'annonce — en attente du « envoie »).
+- **⚠️ SI UNE COMMANDE DE Nina Beltran (beltran.030201@gmail.com) ARRIVE : RAPPELER À LA GÉRANTE
+  que la gravure est offerte pour elle** (ne pas facturer le supplément gravure / le rembourser).
+- Ne pas re-proposer de remboursement du verre (déjà fait). Commande 1CSPQUR9 à passer « Annulée »
+  dans Gestion si la gérante le demande.
+
+## 📦 À FAIRE PAR LA GÉRANTE — REP EMBALLAGES / IDU (enregistré 18/08/2026, IMPORTANT — la rappeler)
+> **Démarche administrative en attente, à faire « plus tard » (demande de la gérante).** Quand elle
+> demande « où j'en suis / qu'est-ce qu'il reste » ou reparle des emballages/Etsy/REP, **le lui rappeler**.
+- **Quoi** : adhérer à un éco-organisme (**Léko** `leko-organisme.fr` ou **Citeo** `citeo.com`), obtenir
+  l'**IDU (Identifiant Unique ADEME)**, payer l'éco-contribution (~95–110 €/an, forfait petit volume),
+  puis **coller l'IDU dans Etsy** (Conformité / EPR). **Risque concret : sans IDU, Etsy peut bloquer le
+  compte vendeur.** Sur nivcreation.fr rien ne bloque, mais l'obligation légale existe.
+- **Récap complet pas-à-pas** : `docs/rep-emballages-idu.md` (SIRET 105 914 774 00010, forfait, étapes).
+- **PPWR** (règlement UE emballages) = pas de démarche, juste faire des emballages recyclables / sans vide
+  inutile — déjà le cas. Ne pas l'inquiéter avec ça.
+- Ne PAS faire la démarche à sa place (administratif, son compte). Rôle = lui rendre le récap clair + rappeler.
+
+## 📦 FOURNISSEUR BOÎTES / EMBALLAGES PERSONNALISÉS — « Guardidea-Rachel » (enregistré 27/07/2026)
+> Quand la gérante parle du **fournisseur de boîtes / emballages**, c'est **Guardidea-Rachel** (contact **WhatsApp**, anglophone). C'est aussi elle qui fait déjà les **boîtes à bijoux** de la gérante.
+- **Personnalisation** : oui, à la marque Niv Création (même couleur + mêmes textes/logo que les boîtes bijoux déjà commandées).
+- **Sur-mesure (nouvelle taille)** : possible MAIS **MOQ 300 pièces par taille** (nouvelle découpe « die cut »). Plus grande taille **standard** dispo (sans MOQ) = **25×17×8 cm** (jugée trop petite/basse par la gérante).
+- **Boîtes voulues** (vides, **sans mousse** — la gérante cale elle-même au papier bulle) : **cristaux ≈ 25×20×15 cm** (une seule taille pour toutes les tailles de cristal) · **verres 2 pièces ≈ 28×20×12 cm** (verres ~21 cm de haut, flûte Ø6,3×21,4 cm). En attente : tailles standard proches + prix.
+- La gérante communique avec elle **en français** (la fournisseuse traduit). Toujours proposer les messages en français, clairs et courts.
+
+## 13. À FAIRE PAR L'UTILISATRICE — liste consolidée (maj 24/06/2026)
+> Récap des actions qui restent **côté utilisatrice** (à faire quand elle veut). Tout le code est prêt.
+
+### Priorité / quand elle veut
+- [ ] **Générateur sur-mesure en qualité « pro » (payant)** : créer un compte **OpenAI** + une **clé API**, puis soit
+  mettre le secret Firebase `OPENAI_API_KEY` (puis grantaccess), soit me demander d'ajouter un **champ admin** pour la coller.
+  Tant que pas de clé → le générateur **gratuit** (Pollinations) fonctionne (0 €). Page : `/sur-mesure` (démo, pas encore au menu).
+- [ ] **Remise anniversaire 100 % automatique** : définir le secret `CRON_SECRET` (Firebase) + créer un **planificateur
+  Google Cloud Scheduler** (gratuit) qui appelle 1×/jour `https://nivcreation.fr/api/cron/birthdays?token=CRON_SECRET`.
+  En attendant : le **semi-auto** est déjà dans le CRM (encadré « 🎂 Anniversaires à venir » + bouton).
+- [ ] **Publier la page « Projet sur mesure »** : quand elle valide la démo `/sur-mesure`, me dire → je l'ajoute au menu.
+- [ ] **Activer le bandeau SOLDES** quand voulu : Apparence → Bandeau & pop-ups → « ✦ Bandeau SOLDES » (texte + dates).
+
+### Déjà en attente (rappels des sections précédentes)
+- [ ] **Ouvrir le site au public** : décocher « code d'accès » (Apparence → Accès & état) si encore privé.
+- [ ] **Stripe → activer l'événement `checkout.session.expired`** (relance paniers abandonnés).
+- [ ] **Resend** : vérifier le domaine `nivcreation.fr` (SPF/DKIM/DMARC) pour éviter les spams.
+- [ ] **Google Merchant Center** : ajouter le flux `https://nivcreation.fr/flux-google.xml`.
+- [ ] **Instagram Business** : connecter pour la publication auto (sinon l'agent prépare, elle publie).
+- [ ] **Tavily** : clé `TAVILY_API_KEY` (Firebase) pour l'étude de marché en ligne (optionnel).
+- [x] **SIRET** : `105 914 774 00010` ajouté dans Mentions légales + CGV (fourni le 25/06/2026).
+
+### À TESTER (côté utilisatrice, quand elle veut)
+- [ ] **Demande sur mesure → devis → commande automatique** (verres gravés + mariage) :
+  1. Sur une fiche verre/mariage, bouton **« Faire une demande particulière »** → le client écrit + envoie → elle reçoit l'e-mail.
+  2. **Gestion → Devis & factures** : créer un devis, recopier la demande dans le champ **« Demande du client / à fabriquer »**, mettre le prix.
+  3. Payer le devis (test à 1 €) → vérifier que : devis passe en **« Payé »**, **commande créée** dans Gestion → Commandes avec l'encadré bleu **« 📋 Sur mesure — ce que le client a demandé »**, e-mail **« 🛎️ Commande »** reçu, et **adresse + téléphone** bien demandés au paiement.
+
+### À me confirmer (côté Claude, en attente de sa réponse)
+- [ ] **Règle de remboursement (palier du milieu)** : après 24 h, est-ce **retenue de 10 €** (mis par défaut) ou **−10 %** ?
+  (L'indicateur auto sur chaque commande affiche « retenue de 10 € » pour l'instant.)
+
+### FAIT récemment (pour info)
+- Google Analytics branché (ID `G-RMBERKLVN9` collé) · Webhook Stripe réparé + anti-doublon (session + paiement) ·
+  Boîte mail Gmail connectée (lecture + brouillon + envoi sur validation) · Compteur visites intégré ·
+  Couverts enfants personnalisés PUBLIÉS (34,90 € port offert, éditeur par couvert) · CRM enrichi
+  (campagne remise, anniversaires, tags, graphique CA, relance) · Bandeau Soldes animé · Page sur-mesure (démo).
