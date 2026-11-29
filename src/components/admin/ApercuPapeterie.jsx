@@ -10,10 +10,10 @@ import "@/app/marque-pages.css";
 import "@/app/marque-pages-site.css";
 import { Gravure } from "@/components/carnet/CarnetFiche";
 import { Signet, itemsDe } from "@/components/marquePages/MarquePagesFiche";
-import GobeletPreview from "@/components/GobeletPreview";
 import { cnNormaliser, cnFaceGravee, CN_FACES } from "@/lib/carnet";
 import { mpNormaliser } from "@/lib/marquePages";
-import { gobeletElements } from "@/lib/gobeletParcours";
+import { gobeletElements, GOB_PLACES } from "@/lib/gobeletParcours";
+import { getFontClass } from "@/lib/fonts";
 import { useEffect } from "react";
 import { langueActive, textesEnLangue } from "@/lib/traductionGravure";
 import { chargerPoliceLangue } from "@/lib/policeLangueClient";
@@ -90,27 +90,96 @@ function MarquePages({ item, p, H }) {
   );
 }
 
-// Mêmes repères que ceux que la fiche a montrés à la cliente (GobeletParcours : face seulement).
-function compositionGobelet(item) {
-  if (item.composition?.motifs) return item.composition;
-  const zoneAp = { milieu: "principal", haut: "haut", bas: "bas", gauche: "gauche", droite: "droite" };
-  const motifs = [];
-  for (const e of gobeletElements(item.fields || {})) {
-    if (e.side !== "face") continue;
-    if (e.kind === "dessin" || e.kind === "cadre") motifs.push({ zone: zoneAp[e.zone], num: e.num });
-    else motifs.push({ zone: zoneAp[e.zone], text: e.kind === "photo" ? "Photo" : e.kind === "lettre" ? e.lettre : (e.texte || "T") });
-  }
-  return { motifs };
+// GOBELET : un dessin PAR CÔTÉ gravé (29/11/2026, gérant, commande 1IZKVIOB : tout était sur le côté droit et l'aperçu
+// ne montrait que la face, vide). Chaque côté : le petit gobelet tourné comme la cliente l'a vu (anse du bon côté) +
+// la photo du gobelet de sa couleur avec chaque élément à sa place (haut / milieu / bas…), le texte dans SON écriture.
+// La photo du gobelet montre l'anse à GAUCHE : pour le côté droit on la retourne (anse à droite). Le corps est
+// décalé de l'anse : centre ≈ 58 % (anse à gauche) ou 42 % (anse à droite).
+const ZONE_Y = { milieu: 52, haut: 39, bas: 65, gauche: 52, droite: 52 };
+const ZONE_DX = { gauche: -11, droite: 11 };
+const COTES_ORDRE = ["face", "gauche", "droite", "tour", "atelier"];
+const COTE_TITRE = { face: "Face — à l'opposé de l'anse", gauche: "Côté gauche — l'anse à gauche", droite: "Côté droit — l'anse à droite", tour: "Tout autour", atelier: "Endroit au choix de l'atelier" };
+
+function MiniGob({ cote }) {
+  const g = "#a98935", trait = "#8a7a5c";
+  const anse = cote === "gauche" ? "M20 25h-6a4 4 0 0 0-4 4v19a4 4 0 0 0 4 4h7.5" : cote === "face" ? null : "M44 25h6a4 4 0 0 1 4 4v19a4 4 0 0 1-4 4h-7.5";
+  return (
+    <svg viewBox="0 0 64 80" width="44" height="55" aria-hidden="true">
+      {anse && <path d={anse} fill="none" stroke={trait} strokeWidth="4" strokeLinecap="round" />}
+      <path d="M36 12l4-9" stroke={trait} strokeWidth="2.4" strokeLinecap="round" />
+      <rect x="18" y="11" width="28" height="8" rx="2.5" fill="#efe7d6" stroke={trait} strokeWidth="1.8" />
+      <path d="M19 19h26l-2.6 30-3 26H24.6l-3-26z" fill="#fbf7ee" stroke={trait} strokeWidth="1.8" strokeLinejoin="round" />
+      {cote === "tour" ? <path d="M20.2 33h23.6l-.9 12H21.1z" fill={g} /> : cote === "atelier" ? null : <rect x="26" y="29" width="12" height="18" rx="2.5" fill={g} />}
+    </svg>
+  );
+}
+
+function ElementGob({ e, cfg }) {
+  const police = getFontClass(e.police || "");
+  const texte = { fontSize: 15, lineHeight: 1.1, color: "#2b2620", textAlign: "center", textShadow: "0 0 3px #fff, 0 0 6px #fff" };
+  if (e.kind === "dessin") return (
+    <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center" }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {cfg?.dessinUnite ? <img src={`${cfg.dessinUnite}${String(e.num).padStart(2, "0")}.webp`} alt="" style={{ width: 54, height: 46, objectFit: "contain", mixBlendMode: "multiply" }} /> : null}
+      <span style={{ fontSize: 10, fontWeight: 800, background: "#a98935", color: "#fff", borderRadius: 8, padding: "0 5px" }}>dessin n° {e.num}</span>
+    </span>
+  );
+  if (e.kind === "cadre") return (
+    <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", border: "2px dashed #a98935", borderRadius: 10, padding: "3px 8px", background: "rgba(255,255,255,.7)" }}>
+      <span className={police} style={texte}>{e.nom || ""}</span>
+      <span style={{ fontSize: 10, fontWeight: 800, color: "#8a6d1f" }}>cadre n° {e.num}</span>
+    </span>
+  );
+  if (e.kind === "lettre") return <span className={police} style={{ ...texte, fontSize: 14 }}><b style={{ fontSize: 22 }}>{e.lettre}</b> {e.nom}</span>;
+  if (e.kind === "photo") return (
+    <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center" }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {e.photo ? <img src={e.photo} alt="" style={{ width: 52, height: 52, objectFit: "cover", borderRadius: 6, border: "2px solid #fff" }} /> : <span style={{ fontSize: 11 }}>Photo</span>}
+      {e.sous ? <span className={police} style={{ ...texte, fontSize: 12 }}>{e.sous}</span> : null}
+    </span>
+  );
+  return <span className={police} style={texte}>{e.texte || ""}</span>;
 }
 
 function Gobelet({ item, p }) {
-  const v = (p.variants || []).find((x) => x.id === item.variantId) || p.variants?.[0];
-  const autres = gobeletElements(item.fields || {}).filter((e) => e.side !== "face").length;
+  const v = (p.variants || []).find((x) => x.id === item.variantId) || (p.variants || []).find((x) => x.title === item.variantTitle) || p.variants?.[0];
+  const cfg = p.gobeletParcours || {};
+  const els = gobeletElements(item.fields || {}).filter((e) => e.kind !== "sous");
+  const cotes = COTES_ORDRE.filter((c) => els.some((e) => (e.side || "face") === c));
+  if (!els.length) return <div style={note}>Sans gravure.</div>;
   return (
-    <div style={{ width: 240, maxWidth: "100%" }}>
-      <div style={legende}>Face du gobelet · {v?.title || ""}</div>
-      <GobeletPreview image={v?.image || p.images?.[0]} composition={compositionGobelet(item)} />
-      {autres ? <div style={note}>+ {autres} élément{autres > 1 ? "s" : ""} sur les côtés ou à placer : voir « À graver ».</div> : null}
+    <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+      {cotes.map((c) => {
+        const ici = els.filter((e) => (e.side || "face") === c);
+        return (
+          <div key={c} style={{ width: 230, maxWidth: "100%" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <MiniGob cote={c} />
+              <div style={legende}>{COTE_TITRE[c]} · {v?.title || ""}</div>
+            </div>
+            <div style={{ position: "relative", width: "100%", aspectRatio: "3/4", background: "#faf7f1", borderRadius: 12, overflow: "hidden" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={v?.image || p.images?.[0]} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", opacity: 0.85, transform: c === "droite" ? "scaleX(-1)" : "none" }} />
+              {c === "atelier" ? (
+                <div style={{ position: "absolute", left: 8, right: 8, top: "40%", display: "flex", flexDirection: "column", gap: 6, alignItems: "center" }}>
+                  {ici.map((e, i) => <ElementGob key={i} e={e} cfg={cfg} />)}
+                </div>
+              ) : ici.map((e, i) => {
+                const x = (c === "droite" ? 42 : 58) + (ZONE_DX[e.zone] || 0);
+                const y = ZONE_Y[e.zone] || ZONE_Y.milieu;
+                return (
+                  <div key={i} style={{ position: "absolute", left: x + "%", top: y + "%", transform: "translate(-50%,-50%)", maxWidth: "62%" }}>
+                    <ElementGob e={e} cfg={cfg} />
+                  </div>
+                );
+              })}
+            </div>
+            <ol style={{ margin: "6px 0 0", paddingLeft: 18, fontSize: "0.74rem", color: "#5a4d2c" }}>
+              {ici.map((e, i) => <li key={i}>{GOB_PLACES[e.zone] || (c === "atelier" ? "à placer par l'atelier" : "au milieu")} : {e.kind === "dessin" ? `dessin n° ${e.num}` : e.kind === "cadre" ? `cadre n° ${e.num} avec « ${e.nom} »` : e.kind === "lettre" ? `lettre ${e.lettre} avec « ${e.nom} »` : e.kind === "photo" ? "photo" : `« ${e.texte} »`}</li>)}
+            </ol>
+          </div>
+        );
+      })}
     </div>
   );
 }
