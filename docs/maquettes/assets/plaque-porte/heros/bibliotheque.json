@@ -7,25 +7,25 @@
     {
      "id": "batman",
      "nom": "Batman",
-     "w": 80.0,
+     "w": 79.6,
      "h": 80.0
     },
     {
      "id": "spiderman",
      "nom": "Spider-Man",
-     "w": 64.1,
+     "w": 63.65,
      "h": 80.0
     },
     {
      "id": "ironman",
      "nom": "Iron Man",
-     "w": 54.7,
+     "w": 54.3,
      "h": 80.0
     },
     {
      "id": "captain",
      "nom": "Captain America",
-     "w": 42.75,
+     "w": 42.55,
      "h": 80.0
     }
    ]

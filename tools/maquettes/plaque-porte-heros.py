@@ -27,7 +27,7 @@ for k in P:
     for sx,sy in GAPS.get(k,[]):  # vides entre les bras et le corps (ouverts en bas) : découpés
         f2=m.copy();mk2=np.zeros((f2.shape[0]+2,f2.shape[1]+2),np.uint8);px,py=int(sx*PX),int(sy*PX)
         if f2[py,px]==0:cv2.floodFill(f2,mk2,(px,py),2);sil[f2==2]=0
-    sil=cv2.erode(sil,disque(max(1,int((DIL-0.15)*PX))))
+    sil=cv2.erode(sil,disque(max(1,int(DIL*PX))))
     sil=cv2.morphologyEx(sil,cv2.MORPH_OPEN,disque(int(0.5*PX)))
     n2,l,st,cc=cv2.connectedComponentsWithStats(sil);big=1+np.argmax(st[1:,4]);keep=np.zeros_like(sil)
     for i in range(1,n2):
