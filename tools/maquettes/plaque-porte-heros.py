@@ -5,7 +5,7 @@ P={'batman':(160,365),'spiderman':(15,290),'ironman':(40,290),'captain':(16,435)
 NOM={'batman':'Batman','spiderman':'Spider-Man','ironman':'Iron Man','captain':'Captain America'}
 PX=20;HMM=80;HT=300;K=2.85;TOP=150;H=TOP+int(K*HT);EPG=float(sys.argv[3]) if len(sys.argv)>3 else 0.12;DIL=float(sys.argv[4]) if len(sys.argv)>4 else 0.35
 def disque(r):return cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1))
-GAPS=json.load(open(sys.argv[5])) if len(sys.argv)>5 else {}
+GAPS={};COUPES=json.load(open(sys.argv[5])) if len(sys.argv)>5 else {}
 L=[]
 for k in P:
     g=cv2.imread(S+'/'+k+'.jpg',0)
@@ -34,6 +34,12 @@ for k in P:
         if i==big or (st[i,1]+st[i,3]>=sil.shape[0]-2 and st[i,4]>(3*PX)**2):keep[l==i]=1   # bras posés sur la barre
     sil=keep
     ys,xs=np.where(sil);x0,x1=xs.min(),xs.max()+1;sil=sil[:,x0:x1];lines=lines[:,x0:x1]
+    for poly in COUPES.get(k,[]):   # vides entre les bras et le corps, découpés jusqu'à la barre
+        pts=np.array([[int(x*PX),int(y*PX)] for x,y in poly],np.int32);cv2.fillPoly(sil,[pts],0)
+    n2,l,st,cc=cv2.connectedComponentsWithStats(sil);keep=np.zeros_like(sil)
+    for i in range(1,n2):
+        if st[i,4]>(3*PX)**2:keep[l==i]=1
+    sil=keep
     # gravure : traits épaissis pour rester nets une fois la plaque réduite, poussières retirées
     grav=cv2.dilate(lines,disque(max(1,int(EPG*PX))))&cv2.erode(sil,disque(int(0.5*PX)))
     n2,l,st,cc=cv2.connectedComponentsWithStats(grav)
