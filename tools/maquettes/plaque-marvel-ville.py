@@ -10,7 +10,7 @@ D,FONT,NOM,OUT=sys.argv[1:5];os.makedirs(OUT,exist_ok=True);random.seed(7)
 PX=10                     # 10 px par mm
 W,H=4200,4400             # 420 x 270 mm de travail
 SOL=2750                  # pieds des héros (y)
-HEROS=[('thor.png',1.00),('captain.png',.95),('ironman.png',1.02),('hulk.png',1.05),('panther.png',.98),('spiderman-debout.png',.93)]
+HEROS=[('strange.png',.98),('widow.png',.92),('thor.png',1.00),('captain.png',.95),('ironman.png',1.02),('hulk.png',1.05),('panther.png',.98),('spiderman-debout.png',.93),('captainmarvel.png',.95),('hawkeye.png',.95)]
 HREF=1250                 # hauteur d'un héros (125 mm)
 GAP=40                    # 4 mm entre deux héros : jamais l'un sur l'autre
 def charge(n):
@@ -19,7 +19,7 @@ def charge(n):
 H_=[]
 for n,k in HEROS:
     im=charge(n);h=int(HREF*k);H_.append(im.resize((int(im.width*h/im.height),h),Image.LANCZOS))
-tot=sum(i.width for i in H_)+GAP*(len(H_)-1);EXT=1250;W=tot+2*EXT+400;marge=(W-tot)//2
+tot=sum(i.width for i in H_)+GAP*(len(H_)-1);EXT=700;W=tot+2*EXT+400;marge=(W-tot)//2
 print('largeur héros',tot/PX,'mm')
 # ---- ville : immeubles dessinés (fenêtres gravées), une ligne de toits continue
 ville=np.zeros((H,W),np.uint8);grav=Image.new('L',(W,H),255);dg=ImageDraw.Draw(grav)
@@ -60,8 +60,8 @@ def vaisseau(n,larg,cx):
     g=ImageOps.autocontrast(ImageOps.grayscale(im),cutoff=1);grav.paste(g,(xa,y),Image.fromarray(m))
     ct,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)
     t=np.array(grav);cv2.drawContours(t[y:y+im.height,xa:xa+larg],ct,-1,30,6);grav=Image.fromarray(t)
-vaisseau('helicarrier.png',1150,marge-EXT/2-60)
-vaisseau('quinjet.png',1200,W-marge+EXT/2+60)
+vaisseau('helicarrier.png',900,marge-EXT/2)
+vaisseau('quinjet.png',950,W-marge+EXT/2)
 vaisseau('quinjet2.png',900,W/2)
 # ---- barres et prénom
 B1=(SOL+20,SOL+110);f=ImageFont.truetype(FONT,620);t=NOM.upper()
