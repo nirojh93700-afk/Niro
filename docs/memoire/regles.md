@@ -439,3 +439,7 @@ manquant, produit sans photo, fiche détaillée manquante, produits masqués) ·
 ## ⛔ POINT RELAIS INDISPONIBLE : LA CLIENTE CHOISIT, JAMAIS IMPOSÉ — 30/11/2026 (Mélanie Gomes, 0WLUB2DA)
 - Gérant : « elle doit me répondre si ça lui plaît ou pas, tu peux pas imposer, je t'ai déjà dit ».
 - Quand le point relais choisi n'existe plus : proposer le plus proche et DEMANDER à la cliente s'il lui convient ; jamais « si ça vous convient, vous n'avez rien à faire ». On attend sa réponse avant d'expédier.
+
+## ⛔ RELANCE = RELIRE LE STATUT DU DEVIS / DE LA COMMANDE JUSTE AVANT L'ENVOI — 30/11/2026 (Lucas Rual)
+- Relance de Lucas (DEV-1573) préparée à 17 h 34 (devis « envoyé »), envoyée à 20 h 13 SANS relire : il avait payé à 17 h 35 (commande 0B7EXJEW, 243,26 €). Gérant : « pourquoi t'as envoyé, il a acheté ? ».
+- Toujours relire le statut (devis payé ? commande passée ? réponse reçue ?) dans la même commande que l'envoi, jamais une lecture d'avant.
