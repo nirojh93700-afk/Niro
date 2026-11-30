@@ -141,3 +141,4 @@
 - **Lucas Rual** : relance du devis DEV-1573 (lien D29Qpoh7QnMXSVrVH2qN). Gérant a demandé si la remise devait être sur le total : 15 % par ligne = 220,36 €, 15 % du total = 220,32 € (4 centimes) ; devis gardé tel quel. Lucas n'a jamais demandé de texte gravé (fil relu).
 - Les deux : boîte d'envoi OK, aucun rebond après 1 min.
 - **Dorian Fagot (0HJ7N3LV)** : colis retour reçu le 30/11 (cristal SANS sa boîte d'origine, socle dans sa boîte). Gérant : « rembourse » → bloqué par le verrou ; c'est LUI qui rembourse 78,32 € (Gestion ou Stripe).
+- **Dorian Fagot (0HJ7N3LV)** : remboursement de 78,32 € fait par le gérant (commande « remboursée ») ; mail « remboursement effectué » envoyé par le site le 30/11 à 20 h 43 (statut relu juste avant). Boîte d'envoi OK, aucun rebond.
