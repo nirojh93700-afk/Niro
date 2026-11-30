@@ -208,6 +208,7 @@
 - 📿 COLLIER QUATRE MOTS — ✅ EN VENTE DEPUIS LE 02/11/2026 
 
 ### `docs/memoire/verres-carafe-gobelet.md` — Verres, carafe, gobelet : fiches, tailles, règles
+- 🪛 GOBELET : PLUS DE TOURNEVIS SUR LES PHOTOS — ✅ EN LIGNE LE 30/11/2026
 - 🥃 VERRE À WHISKY 20 cl — 14/11/2026 nuit  — ✅ EN LIGNE LE 14/11/2026 (« t'as pas mis en lign…
 - 📦 BOÎTES CADEAUX DES VERRES — MESSAGE AU FOURNISSEUR ENREGISTRÉ LE 09/11/2026 (« quand je te…
 - 🥃 VERRE TUMBLER EN CRISTAL + COCKTAIL À 4 FAÇONS DE GRAVER — ✅ EN LIGNE LE 28/10/2026 
