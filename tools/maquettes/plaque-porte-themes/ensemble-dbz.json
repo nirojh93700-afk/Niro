@@ -1,0 +1,11 @@
+{
+ "ensemble": [
+  {
+   "onglet": "Dragon Ball Z",
+   "dossier": "docs/maquettes/assets/plaque-porte/dbz",
+   "cfg": "tools/maquettes/plaque-porte-themes/dbz.json"
+  }
+ ],
+ "galerie_en_plus": false,
+ "galerie": []
+}

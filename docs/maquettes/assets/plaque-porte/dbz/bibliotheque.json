@@ -1,0 +1,58 @@
+{
+ "themes": [
+  {
+   "id": "dbz",
+   "nom": "Dragon Ball Z",
+   "dessins": [
+    {
+     "id": "goku",
+     "nom": "Goku",
+     "w": 39.65,
+     "h": 80.0
+    },
+    {
+     "id": "vegeta",
+     "nom": "Vegeta",
+     "w": 40.25,
+     "h": 78.0
+    },
+    {
+     "id": "gohan",
+     "nom": "Gohan",
+     "w": 41.85,
+     "h": 79.0
+    },
+    {
+     "id": "piccolo",
+     "nom": "Piccolo",
+     "w": 56.95,
+     "h": 86.0
+    },
+    {
+     "id": "freezer",
+     "nom": "Freezer",
+     "w": 32.25,
+     "h": 78.0
+    },
+    {
+     "id": "trunks",
+     "nom": "Trunks",
+     "w": 34.1,
+     "h": 80.0
+    },
+    {
+     "id": "shenron",
+     "nom": "Shenron (déco)",
+     "w": 59.7,
+     "h": 90.0
+    },
+    {
+     "id": "boule",
+     "nom": "Boule de cristal (déco)",
+     "w": 34,
+     "h": 34
+    }
+   ]
+  }
+ ]
+}
