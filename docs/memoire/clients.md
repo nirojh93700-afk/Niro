@@ -142,3 +142,9 @@
 - Les deux : boîte d'envoi OK, aucun rebond après 1 min.
 - **Dorian Fagot (0HJ7N3LV)** : colis retour reçu le 30/11 (cristal SANS sa boîte d'origine, socle dans sa boîte). Gérant : « rembourse » → bloqué par le verrou ; c'est LUI qui rembourse 78,32 € (Gestion ou Stripe).
 - **Dorian Fagot (0HJ7N3LV)** : remboursement de 78,32 € fait par le gérant (commande « remboursée ») ; mail « remboursement effectué » envoyé par le site le 30/11 à 20 h 43 (statut relu juste avant). Boîte d'envoi OK, aucun rebond.
+
+## 🍷 SYLVAIN (sylvain.50@hotmail.fr) — VERRE À VIN « JESSIE 40 ANS » — 30/11/2026, 21 h 53
+- Demande depuis la fiche (photo du modèle : « Jessie » / « 40 ans » / cœur entre deux traits / « Édition limitée 1986 – 2026 »).
+- Gérant : comptage B (cœur + 3 textes, « Édition limitée 1986 – 2026 » = une phrase) → gravure 12 − 3 offerts = 9 €. Il a demandé 36 ET 47 cl.
+- Devis **DEV-1579** (36 cl, 26,90 €, lien uj9jlT2hF2mh7HrKCdlb) et **DEV-1580** (47 cl, 30,90 €, lien WlgHiYxnnlsJufS4zs2D) ; lignes de gravure encore détaillées dans les devis.
+- Mail envoyé par le lien « [À valider] » (prix de gravure en un seul total + « dont une gravure vous est offerte »). Boîte d'envoi OK, aucun rebond.
