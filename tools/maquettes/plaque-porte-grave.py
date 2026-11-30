@@ -8,6 +8,15 @@ Cc=cv2.morphologyEx(np.pad(C,60),cv2.MORPH_CLOSE,disque(int(1.5*PX)))[60:-60,60:
 ff=np.pad(Cc,2);mk=np.zeros((h+6,w+6),np.uint8)
 cv2.floodFill(ff,mk,(0,0),2);ff=ff[2:-2,2:-2].copy()
 W0=(ff!=2).astype(np.uint8)
+# contours nets : ce qui est dehors avec une fermeture fine (0,3 mm) et dans le bas de l'animal (entre les pattes, sous le ventre) est découpé
+Cs=cv2.morphologyEx(np.pad(C,60),cv2.MORPH_CLOSE,disque(int(0.3*PX)))[60:-60,60:-60]
+f2=np.pad(Cs,2);mk2=np.zeros((h+6,w+6),np.uint8);cv2.floodFill(f2,mk2,(0,0),2);out_s=(f2[2:-2,2:-2]==2).astype(np.uint8)
+R=out_s&W0;n,l,st,c=cv2.connectedComponentsWithStats(R,connectivity=4)
+for i in range(1,n):
+    top=st[i,1];bot=st[i,1]+st[i,3]
+    if bot>0.7*h and top>0.35*h: W0[l==i]=0
+    elif st[i,4]<3*PX*PX: W0[l==i]=0   # petits creux du contour extérieur
+
 Ld=cv2.dilate(L,disque(4));wh=(1-Ld).astype(np.uint8)
 n,l,st,c=cv2.connectedComponentsWithStats(wh,connectivity=4);l0,st0=l,st
 for x,yb in seeds:
