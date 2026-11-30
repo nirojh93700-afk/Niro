@@ -135,3 +135,9 @@
 - Aucune réponse aux mails des 26/11 soir, 27/11 et 28/11 (aperçu /api/img/qkFU1UiLIsxJR05XTnPM). Aucun rebond pour vasseurpatrick67@gmail.com.
 - 4e mail (relance) envoyé par le site le 30/11 à 17 h 57 avec l'aperçu, sans redire le socle. Boîte d'envoi OK, aucun rebond après 1 min.
 - Commande marquée « en gravure » alors qu'on attend son accord : NE PAS graver avant sa réponse. Son téléphone est dans la commande (SMS possible si le gérant le veut).
+
+## 🔁 RELANCES DU 30/11/2026, 20 h 13 (« envoie » du gérant)
+- **Jessica Gonzalez** : relance « avez-vous reçu notre message, le modèle correspond-il à votre image ? » + image corrigée (/api/img/8THQ3O6MJ5bNXU2Srf8Q) + liens DEV-1577 / DEV-1578.
+- **Lucas Rual** : relance du devis DEV-1573 (lien D29Qpoh7QnMXSVrVH2qN). Gérant a demandé si la remise devait être sur le total : 15 % par ligne = 220,36 €, 15 % du total = 220,32 € (4 centimes) ; devis gardé tel quel. Lucas n'a jamais demandé de texte gravé (fil relu).
+- Les deux : boîte d'envoi OK, aucun rebond après 1 min.
+- **Dorian Fagot (0HJ7N3LV)** : colis retour reçu le 30/11 (cristal SANS sa boîte d'origine, socle dans sa boîte). Gérant : « rembourse » → bloqué par le verrou ; c'est LUI qui rembourse 78,32 € (Gestion ou Stripe).
