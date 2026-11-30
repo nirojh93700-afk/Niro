@@ -2,6 +2,11 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+
+## 🍷 FRANÇOISE DECURNINGE (08JDPD0R, verre à vin 47 cl « Marie-Ange », Pacifico) — 30/11/2026
+- Mail du 30/11 12 h 40 (« 19469832 Commande du 21 novembre » ; commande réelle du 24/11, 24,61 €, Mondial Relay LOCKER ALDI Montélimar) : à offrir le 8/12. Statut « en gravure ».
+- Gérant : « Tu dis que ça sera expédié aujourd'hui » → réponse envoyée le 30/11 à 13 h 00 par /api/reply (vérifiée boîte d'envoi, aucun rebond) : expédié aujourd'hui vers son point relais, mail de suivi au départ.
+
 ## 🥃 MARIE-AGNÈS BERTHET : DEVIS DEV-1572 ENVOYÉ LE 28/11/2026 À 20 H 12
 - marieagnes_mac@yahoo.fr (signe aussi « Collin »). Verre à whisky 30 cl, face = son dessin tel quel À TAILLE RÉELLE 61 × 62,5 mm (confirmé par elle le 28/11), fond = « De la part de ta nièce préférée ». Sans la contrainte du trait « RÉEL » à 1,9 cm (abandonnée par elle).
 - Prix du gérant : verre 19,90 + face 12 € − 3 € (1re gravure offerte) + fond 7 € = **35,90 €**. https://nivcreation.fr/document/RU04jbEJ88FRYgqWaaqd (DEV-1570 et DEV-1571 annulés, jamais envoyés). Aucun aperçu promis.
