@@ -3,6 +3,12 @@
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
 
+
+## 🍷 JESSICA GONZALEZ (jgonzalez114@neuf.fr) — VERRE À VIN « SEMA-PÉRO » — DEVIS DEV-1577 (30/11/2026)
+- Demande du 30/11 13 h 58 (formulaire fiche verre à vin) : « réaliser mon image sur l'un de vos verres à vin rouge », image = couronne de glaïeuls + cercle, « Il est l'heure de Sema-péro ! », « La meilleure collégue [sic] mérite le meilleur vin », cœur.
+- Gérant : « fais-moi un devis » → DEV-1577 créé (id lqhlQFdUZarHLEQs4fvA) : verre 36 cl 17,90 + gravure 6 (dessin 3 + 2 phrases 3+3 − 3 offerts) = 23,90 €, même calcul que DEV-1575 (Charline). Mail préparé `scratchpad/jessica/mail-2026-11-30-1420.txt`, à envoyer par /api/reply/4kg58mawn53h0jsh1buz7fencb2gxnqcimx39wxk — PAS encore envoyé.
+- Le gérant a fourni l'image corrigée (« collègue ») = fichier à graver : `scratchpad/jessica/fichier-a-graver-corrige.jpg`.
+
 ## 🍷 FRANÇOISE DECURNINGE (08JDPD0R, verre à vin 47 cl « Marie-Ange », Pacifico) — 30/11/2026
 - Mail du 30/11 12 h 40 (« 19469832 Commande du 21 novembre » ; commande réelle du 24/11, 24,61 €, Mondial Relay LOCKER ALDI Montélimar) : à offrir le 8/12. Statut « en gravure ».
 - Gérant : « Tu dis que ça sera expédié aujourd'hui » → réponse envoyée le 30/11 à 13 h 00 par /api/reply (vérifiée boîte d'envoi, aucun rebond) : expédié aujourd'hui vers son point relais, mail de suivi au départ.
