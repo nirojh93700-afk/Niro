@@ -2,6 +2,12 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+
+## 📖 MAQUETTE « CRÉEZ VOTRE MÉDAILLON LIVRE » — 30/11/2026 — EN ATTENTE DE SON AVIS, RIEN en ligne
+- Gérant : « essaye de faire la même chose [que le gobelet] pour le collier livre … tu analyses sur le site, tu me dis avant » → constats (4 blocs répétés texte + 10 motifs + position ; aperçu 3D sous la galerie / tout en bas sur téléphone ; « aperçu témoin » en double ; « Langue de la gravure » entre page 3 et son motif) + 6 propositions → « Ok ».
+- Maquette https://claude.ai/artifact/LtvtnPZqdxXUXKqr74Y2JP (v1), `tools/maquettes/medaillon-livre-createur.py <capture next start> <sortie>` : médaillon en grand qui suit (collant), finition argenté / doré / bicolore (couverture argentée, pages dorées), 4 onglets Couverture / Page 1-3 + vignettes, une page à la fois (texte 30 car., motif parmi les 10 du site, 5 places = celles de la fiche, en touchant la page), police pour tout le médaillon, langue sous la police, main guidée la 1re fois qu'un motif est posé, prix en direct (26,01 € vérifié par prix-fiche le 30/11 ; texte +3 €, 1er motif offert, suivants +3 €), « Ce que l'atelier reçoit » (page noir sur blanc 18 × 24 mm + morceaux).
+- Mesures : 18 × 24 mm, fermoir cœur en bas à droite de la couverture — relevées sur les photos du fournisseur (il n'a pas donné de mesures).
+
 ## 🚫 BRACELET HOMME PERLES ET TRESSE : PLUS DE GRAVURE — 29/11/2026 (gérant : « enlève la gravure, j'ai pas encore fait les tests sur le bracelet cuir », choix « la gravure sur le site »)
 - `bracelet-homme-perles-tresse` : `personalizable: false`, plus de champ texte / police / note, plus d'`engravingPricing` ; titre et accroche sans « gravé / à graver » ; description finie par « Ce bracelet se vend tel quel, prêt à offrir : il ne se grave pas. » (comme le tressé bicolore) ; `productInfo` sans la ligne de gravure ; guide « cadeau homme » corrigé.
 - À remettre quand le gérant aura fait ses essais de gravure sur le rang plat en simili cuir (et relever alors sa zone dans `src/lib/ouGraver.js`).
