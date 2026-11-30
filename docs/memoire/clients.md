@@ -130,3 +130,8 @@
 - Son point relais (Mondial Relay LOCKER 24/7 SUPER U FARGUES ST, n° 18671) n'est plus proposé dans Boxtal.
 - Mail envoyé par le site (« envoie » du gérant) : on lui propose le Pressing de Fargues (27 rue de l'Entre-Deux-Mers, 33370 Fargues-Saint-Hilaire) et on lui DEMANDE si ça lui convient. Colis à ne pas expédier avant sa réponse.
 - Vérifié : boîte d'envoi OK (mel.gomes582@outlook.fr, copie contact), aucun rebond après 1 min.
+
+## 💎 PATRICK VASSEUR (1S3LYM4Y, deux cristaux horizontaux, « 2023 » en bas) — 30/11/2026, 17 h 57
+- Aucune réponse aux mails des 26/11 soir, 27/11 et 28/11 (aperçu /api/img/qkFU1UiLIsxJR05XTnPM). Aucun rebond pour vasseurpatrick67@gmail.com.
+- 4e mail (relance) envoyé par le site le 30/11 à 17 h 57 avec l'aperçu, sans redire le socle. Boîte d'envoi OK, aucun rebond après 1 min.
+- Commande marquée « en gravure » alors qu'on attend son accord : NE PAS graver avant sa réponse. Son téléphone est dans la commande (SMS possible si le gérant le veut).
