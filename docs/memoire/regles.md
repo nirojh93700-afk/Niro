@@ -435,3 +435,7 @@ manquant, produit sans photo, fiche détaillée manquante, produits masqués) ·
 
 ## 🖼️ IMAGE DANS UN MAIL CLIENT : TOUJOURS L'ADRESSE COMPLÈTE — 29/11/2026 (Aurélie Fournier, aperçu non affiché)
 - `/api/admin/send-client-email` met `imageUrl` TEL QUEL dans le mail : toujours `https://nivcreation.fr/api/img/<id>`, jamais `/api/img/<id>` (image cassée chez la cliente). Mail d'excuses + aperçu renvoyé le 29/11 à 18 h 33.
+
+## ⛔ POINT RELAIS INDISPONIBLE : LA CLIENTE CHOISIT, JAMAIS IMPOSÉ — 30/11/2026 (Mélanie Gomes, 0WLUB2DA)
+- Gérant : « elle doit me répondre si ça lui plaît ou pas, tu peux pas imposer, je t'ai déjà dit ».
+- Quand le point relais choisi n'existe plus : proposer le plus proche et DEMANDER à la cliente s'il lui convient ; jamais « si ça vous convient, vous n'avez rien à faire ». On attend sa réponse avant d'expédier.
