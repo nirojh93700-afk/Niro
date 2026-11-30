@@ -99,6 +99,16 @@ function petite(src,w){var k=Math.floor(src.width/(2*w));if(k<2)return src;var c
 function redim(src,w,h){var c=REDIM.get(src);if(!c){c={};REDIM.set(src,c)}var k=w+'x'+h;if(!c[k])c[k]=redim0(petite(src,w),w,h);return c[k]}
 function redim0(src,w,h){""", 1)
 assert 'function redim0(' in moteur and 'Promise.all((T?T.dessins' in moteur
+# le prénom, sa gravure et les petites silhouettes : calculés une fois pour les mêmes réglages
+moteur = moteur.replace("function nomMasque(R){", "var NOMS={};function nomMasque(R){var k=[S.police,S.prenom,S.hn,S.larg,R].join('|');if(!(k in NOMS))NOMS[k]=nomMasque0(R);return NOMS[k]}\nfunction nomMasque0(R){", 1)
+moteur = moteur.replace("function silhouetteNoire(c){", "var SILN=new Map();function silhouetteNoire(c){if(!SILN.has(c))SILN.set(c,silhouetteNoire0(c));return SILN.get(c)}\nfunction silhouetteNoire0(c){", 1)
+moteur = moteur.replace("ng=S.motif==='aucun'?Mk(nom.m.w,nom.m.h):motif(nom,R,hasard(S.graine),petits)}", "var kg=[S.police,S.prenom,S.hn,S.larg,R,S.motif,S.graine,S.motif==='dessins'?L.map(function(c){return c.id}).join(','):''].join('|');if(!GRAVNOM[kg])GRAVNOM[kg]=S.motif==='aucun'?Mk(nom.m.w,nom.m.h):motif(nom,R,hasard(S.graine),petits);ng=GRAVNOM[kg]}", 1)
+moteur = "var GRAVNOM={};\n" + moteur
+# fichier SVG d'une seule planche : la gravure en niveaux de gris des pièces tirées d'une photo y manquait
+_v = "P.pieces.forEach(function(p){if(p.g){var g=chemin(p.g,p.x,p.y,R);if(g)out.push("
+assert moteur.count(_v) == 1, _v
+moteur = moteur.replace(_v, "P.pieces.forEach(function(p){if(p.pl)p.pl.forEach(function(Q){var s=SRC[Q.c.id];if(s&&s.photoUrl&&S.mode==='grave')out.push('<image id=\"'+Q.c.id+'-photo-gravure\" x=\"'+((p.x+Q.x0)/R).toFixed(2)+'\" y=\"'+((p.y+Q.y0)/R).toFixed(2)+'\" width=\"'+(Q.m.w/R).toFixed(2)+'\" height=\"'+(Q.m.h/R).toFixed(2)+'\" preserveAspectRatio=\"none\" href=\"'+s.photoUrl+'\"/>')});if(p.g){var g=chemin(p.g,p.x,p.y,R);if(g)out.push(", 1)
+assert 'function nomMasque0(' in moteur and 'function silhouetteNoire0(' in moteur and 'GRAVNOM[kg]=' in moteur
 for cle in ("&&!SRC[d.c.id].photoSeule","pl:PLACES.slice()","photos(x,r,pad);","pl:r.pl,m:r.bois","p.pl.forEach"):
     assert cle in moteur, cle
 for cle in ("bas:d.bas||0","bas:Math.round","L2=new","H2=H+","+(d.m.bas||0)","yy>=H2","r.bois.h);","if(r.bois.h>r.H)","c2.height=r.bois.h","y+=r.bois.h"):
