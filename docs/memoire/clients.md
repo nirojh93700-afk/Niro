@@ -120,3 +120,13 @@
 - Vérifié : aucun devis payé n'était compté dans « Devis en attente » (les 21 commandes payées par devis ont toutes leur devis en « payé »).
 - Passés en « annulé » sur son choix « Annuler les vieux devis » : DEV-1553 (Olivier Guerard, doublon : il a payé DEV-1552), DEV-1518 (Simon Pascal, 04/10), DEV-1513 et DEV-1512 (demandes téléphone, 29/09).
 - Après : 16 devis en attente, 815,19 €. Aucun mail envoyé, aucun code touché.
+
+## 📓 MÉLANIE GOMES (0WLUB2DA, carnet A5 marron) — 30/11/2026, 17 h 31
+- Son point relais (Mondial Relay LOCKER 24/7 SUPER U FARGUES ST, n° 18671) n'est plus proposé dans Boxtal.
+- Mail envoyé par le site (« envoie » du gérant) : on lui propose le Pressing de Fargues (27 rue de l'Entre-Deux-Mers, 33370 Fargues-Saint-Hilaire) et on lui DEMANDE si ça lui convient. Colis à ne pas expédier avant sa réponse.
+- Vérifié : boîte d'envoi OK (mel.gomes582@outlook.fr, copie contact), aucun rebond après 1 min.
+
+## 📓 MÉLANIE GOMES (0WLUB2DA, carnet A5 marron) — 30/11/2026, 17 h 31
+- Son point relais (Mondial Relay LOCKER 24/7 SUPER U FARGUES ST, n° 18671) n'est plus proposé dans Boxtal.
+- Mail envoyé par le site (« envoie » du gérant) : on lui propose le Pressing de Fargues (27 rue de l'Entre-Deux-Mers, 33370 Fargues-Saint-Hilaire) et on lui DEMANDE si ça lui convient. Colis à ne pas expédier avant sa réponse.
+- Vérifié : boîte d'envoi OK (mel.gomes582@outlook.fr, copie contact), aucun rebond après 1 min.

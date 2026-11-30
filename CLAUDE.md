@@ -50,6 +50,7 @@
 - **Françoise Decurninge** (08JDPD0R, verre à vin « Marie-Ange ») : on lui a écrit le 30/11 à 13 h qu'il part **aujourd'hui** (à offrir le 8/12) → passer la commande en « expédiée » avec le n° de suivi le 30/11.
 - **Jessica Gonzalez** (jgonzalez114@neuf.fr, verre à vin « Sema-péro ») : devis DEV-1577 (36 cl, 23,90 €) et DEV-1578 (47 cl, 27,90 €) envoyés le 30/11 à 14 h 32 avec l'image corrigée. Détail `clients.md`.
 - Surveillance des mails : routine `trig_01MAmZ49Sv3UXTYS869BNCUC` **ARRÊTÉE le 29/11** (gérant : trop de tokens) → vérifier mails et commandes **seulement quand il le demande**. Ne pas la relancer sans sa demande.
+- **Mélanie Gomes** (0WLUB2DA, carnet marron) : son locker Super U n° 18671 n'existe plus dans Boxtal ; mail du 30/11 à 17 h 31 lui propose le Pressing de Fargues et attend SA réponse avant expédition. Détail `clients.md`.
 - Autres dossiers clients ouverts (Marie-Agnès Berthet, Florence Le Gentilhomme, David Sjoberg, Renélise Saint-Auret, Lucas Rual, Domitille…) : `clients.md` ; tout ce qui attend : `docs/EN-ATTENTE.md`.
 
 ## Sommaire de la mémoire (`docs/memoire/`)
