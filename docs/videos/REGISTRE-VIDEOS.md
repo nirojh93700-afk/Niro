@@ -1371,20 +1371,23 @@ _29/10/2026 : le gérant aime les EFFETS de cette vidéo (« j'aime bien ce mont
   ne pas remettre le carnet sans sa demande.
 - Script : `python3 tools/video/series_plein_cadre_82_84.py <polices> <sortie> [82|83|84|tout] [--apercu]`.
 
-**Vidéo 82 — Pour lui** (Gobelet gravé, Bracelets homme, Carnet gravé, Ensemble plaque acier, Verre à whisky photo)
-> 🎁 Pour lui, des cadeaux qui lui ressemblent ✨ Son prénom, sa date, sa photo… gravés dans notre atelier en France 💛
+**Vidéo 82 — Pour lui** (Verre à whisky gravé, Bracelet tressé, Collier plaque acier, Verre à whisky photo, Bracelet cordon, Support de téléphone, Bracelet trois rangs, Ensemble plaque acier)
+> 🎁 Pour lui, des cadeaux qui lui ressemblent ✨ Son prénom, ses initiales, sa photo… gravés dans notre atelier en France 💛
+> 🎄 L'idée cadeau de Noël qu'il n'aura pas en double !
 > 👉 nivcreation.fr
 
-#nivcreation #cadeauhomme #ideecadeauhomme #cadeaunoel #braceletgrave #gobeletpersonnalise #cadeaupersonnalise #faitmainenfrance #gravure #ideecadeau
+#nivcreation #cadeauhomme #ideecadeauhomme #cadeaunoel #verregrave #braceletgrave #cadeaupersonnalise #faitmainenfrance #gravure #ideecadeau
 
-**Vidéo 83 — Pour elle** (Collier Papillon, Gobelet gravé, Bracelet prénom, Cristal photo 3D, Carnet gravé, Flûte à champagne)
-> 💝 Pour elle, des cadeaux qui la touchent ✨ Un bijou à son prénom, son portrait dans le cristal… gravés avec amour en France 🎁
+**Vidéo 83 — Pour elle** (Bracelet cœur, Cristal photo 3D, Collier Papillon, Flûte à champagne, Bracelet prénom, Tumbler en cristal, Papillons scintillants, Gobelet gravé)
+> 💝 Pour elle, des cadeaux qui la touchent ✨ Un bijou à son prénom, son portrait dans le cristal, une flûte pour trinquer… 🥂
+> 🎄 Gravés avec amour dans notre atelier en France 🎁
 > 👉 nivcreation.fr
 
 #nivcreation #cadeaufemme #ideecadeaufemme #cadeaunoel #bijouxpersonnalises #cristalphoto #cadeaupersonnalise #faitmainenfrance #gravure #ideecadeau
 
-**Vidéo 84 — Vos souvenirs, gravés pour toujours** (Cristal photo 3D, Bracelet pied de bébé, Gobelet photo, Tumbler en cristal, Carnet « Nos souvenirs »)
-> 📸 Vos plus belles photos méritent mieux qu'un téléphone ✨ Gravées dans le cristal, le verre ou sur un carnet, pour toujours 💛🎁
+**Vidéo 84 — Vos souvenirs, gravés pour toujours** (Cristal photo 3D, Bracelet pied de bébé, Tumbler en cristal, Support de téléphone, Gobelet photo)
+> 📸 Vos plus belles photos méritent mieux qu'un téléphone ✨ Gravées dans le cristal, le verre ou le bois, pour toujours 💛
+> 🎁 Le cadeau de Noël qui fait pleurer (de joie) 🎄
 > 👉 nivcreation.fr
 
 #nivcreation #souvenirs #cristalphoto #photogravee #cadeaunoel #cadeaufamille #cadeaupersonnalise #faitmainenfrance #gravure #ideecadeau
