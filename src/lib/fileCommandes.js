@@ -5,6 +5,7 @@
 // Aucune donnée inventée : tout est lu dans la commande telle que l'API la rend.
 // =============================================================================
 import { delaiCommande, jourFr } from "@/lib/delaiCommande";
+import { pastilleClientASurveiller } from "@/lib/clientsASurveiller";
 import { paysDeLaCommande } from "@/lib/paysLivraison";
 import { nomManquant } from "@/lib/nomLivraison";
 import { languesDeLaCommande, nomsLangues } from "@/lib/traductionGravure";
@@ -122,6 +123,9 @@ export function chipsDe(o, unread = false) {
   // Demande de retour (24/11/2026).
   const pr = pastilleRetour(o);
   if (pr) c.unshift(pr);
+  // Client qui a déjà réclamé / été remboursé sur une autre commande (30/11/2026).
+  const ps = pastilleClientASurveiller(o);
+  if (ps) c.unshift(ps);
   if (o.test) c.push({ k: "test", tone: "grey", lib: "Commande test (non comptée)" });
   return c;
 }

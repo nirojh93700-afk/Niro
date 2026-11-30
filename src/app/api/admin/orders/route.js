@@ -1,4 +1,5 @@
 import { detaillerCommande } from "@/lib/detailProduit";
+import { indexProblemes, historiqueClient } from "@/lib/clientsASurveiller";
 import { isAdmin, getSettings, logOrderEmail, reverseCagnotteForOrder, getBatTousLesFils, deplacerCagnotte, getCommsAll, listPendingReplies } from "@/lib/stock";
 import { getSiteOrders, updateSiteOrder, deleteSiteOrder, getSiteOrder, listQuotes, storeCustomerUpload } from "@/lib/firebase";
 import nodeCrypto from "crypto";
@@ -47,7 +48,11 @@ export async function GET(req) {
   };
   // Produit exact de chaque ligne (taille du verre à vin, etc.) pour tous les écrans de Gestion (13/10/2026).
   // Compléments payés par devis (18/11/2026) : rangés sous leur commande d'origine, plus de deuxième carte.
-  return Response.json({ orders: regrouperComplements(sansAncienHebergeur(orders.map((o) => { try { return enrichir(detaillerCommande(o)); } catch { return o; } }))), firebase: true });
+  // Clients à surveiller (30/11/2026) : réclamations / remboursements déjà eus sur leurs AUTRES commandes.
+  let idxPb = new Map();
+  try { idxPb = indexProblemes(orders); } catch { idxPb = new Map(); }
+  const surveiller = (o) => { try { const h = historiqueClient(o, idxPb); return h.length ? { ...o, clientASurveiller: h } : o; } catch { return o; } };
+  return Response.json({ orders: regrouperComplements(sansAncienHebergeur(orders.map((o) => { try { return surveiller(enrichir(detaillerCommande(o))); } catch { return o; } }))), firebase: true });
 }
 
 // Met à jour le statut d'une commande (à préparer / expédiée).
