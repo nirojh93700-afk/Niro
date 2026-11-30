@@ -15,6 +15,7 @@ Le calcul (découpe, gravure, prénom, fichier SVG) est celui de l'outil de L'at
 Rien du site n'est modifié.
 """
 import os, re, sys, shutil, json, html
+from PIL import Image
 
 cap, dcss, dani, dpol, out = sys.argv[1:6]
 CFG = json.load(open(sys.argv[6], encoding='utf-8')) if len(sys.argv) > 6 else {}
@@ -81,7 +82,24 @@ function teinte(id,img,w,h){var F=FIN(),k=id+w+'x'+h+F.bois+F.grav;if(TEINTES[k]
  for(var i=0;i<d.length;i+=4){var v=d[i]/255;d[i]=b[0]*v+g[0]*(1-v);d[i+1]=b[1]*v+g[1]*(1-v);d[i+2]=b[2]*v+g[2]*(1-v)}x.putImageData(im,0,0);return TEINTES[k]=c}
 function photos(x,r,pad){if(S.mode!=='grave'||!r.pl)return;r.pl.forEach(function(P){var s=SRC[P.c.id];if(s&&s.photo)x.drawImage(teinte(P.c.id,s.photo,P.m.w,P.m.h),pad+P.x0,pad+P.y0)})}
 """
-for cle in ("!==CHARGER||SRC[d.id]","readAsDataURL","photoSeule:!!d.photoSeule","&&!SRC[d.c.id].photoSeule","SRC[d.id].photo=await","pl:PLACES.slice()","photos(x,r,pad);","pl:r.pl,m:r.bois","p.pl.forEach"):
+# ---------- vitesse (30/11/2026, gérant : « vrai problème de ralentissement ») ----------
+# chargement : tous les dessins de l'onglet en même temps ; la photo gravée = une petite copie pour l'aperçu,
+# la photo en pleine définition n'est lue qu'au téléchargement du fichier SVG
+_a = moteur.index('async function chargerBib(){')
+_b = moteur.index('\n for(var p of POLICES)', _a)
+moteur = moteur[:_a] + """async function chargerBib(){
+ BIB=await (await fetch(DOS+'bibliotheque.json')).json();var T=BIB.themes[CHARGER];
+ await Promise.all((T?T.dessins:[]).filter(function(d){return !SRC[d.id]}).map(async function(d){
+  var r=await Promise.all(['sil','grav','trous-d','trous-g'].map(function(s){return image(DOS+d.id+'-'+s+'.png')}));
+  var o={sil:r[0],grav:r[1],td:r[2],tg:r[3],w:d.w,h:d.h,nom:d.nom,bas:d.bas||0,photoSeule:!!d.photoSeule};
+  if(d.photo){try{o.photo=await image(DOS+d.id+'-apercu.png');o.photoHD=DOS+d.id+'-photo.png'}catch(e){o.photo=null;o.photoSeule=false}}
+  SRC[d.id]=o}));""" + moteur[_b:]
+moteur = moteur.replace("function redim(src,w,h){", """var REDIM=new Map();
+function petite(src,w){var k=Math.floor(src.width/(2*w));if(k<2)return src;var c=REDIM.get(src);if(!c){c={};REDIM.set(src,c)}if(c['p'+k])return c['p'+k];var d=document.createElement('canvas');d.width=Math.max(1,Math.round(src.width/k));d.height=Math.max(1,Math.round(src.height/k));var x=d.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,0,0,d.width,d.height);return c['p'+k]=d}
+function redim(src,w,h){var c=REDIM.get(src);if(!c){c={};REDIM.set(src,c)}var k=w+'x'+h;if(!c[k])c[k]=redim0(petite(src,w),w,h);return c[k]}
+function redim0(src,w,h){""", 1)
+assert 'function redim0(' in moteur and 'Promise.all((T?T.dessins' in moteur
+for cle in ("&&!SRC[d.c.id].photoSeule","pl:PLACES.slice()","photos(x,r,pad);","pl:r.pl,m:r.bois","p.pl.forEach"):
     assert cle in moteur, cle
 for cle in ("bas:d.bas||0","bas:Math.round","L2=new","H2=H+","+(d.m.bas||0)","yy>=H2","r.bois.h);","if(r.bois.h>r.H)","c2.height=r.bois.h","y+=r.bois.h"):
     assert cle in moteur, cle
@@ -92,8 +110,16 @@ for cle in ("PLACES.push(", "composer(R){PLACES=[];", "CIBLE||$('cv')", "EPAIS[S
 os.makedirs(os.path.join(out, 'plaque'), exist_ok=True)
 for dd in DOSSIERS:
     for f in os.listdir(dd):
-        if f != 'bibliotheque.json':
-            shutil.copy(os.path.join(dd, f), os.path.join(out, 'plaque', f))
+        if f == 'bibliotheque.json':
+            continue
+        src, dst = os.path.join(dd, f), os.path.join(out, 'plaque', f)
+        if f.endswith('-vignette.png'):
+            im = Image.open(src); im.thumbnail((240, 240), Image.LANCZOS); im.save(dst, optimize=True)
+        else:
+            shutil.copy(src, dst)
+        if f.endswith('-photo.png'):
+            im = Image.open(src).convert('LA'); im = im.resize((max(1, im.width // 3), max(1, im.height // 3)), Image.LANCZOS)
+            im.save(dst[:-len('-photo.png')] + '-apercu.png', optimize=True)
 bibs = [json.load(open(os.path.join(dd, 'bibliotheque.json'), encoding='utf-8')) for dd in DOSSIERS]
 bib = {'themes': [t for b in bibs for t in b['themes']]}
 json.dump(bib, open(os.path.join(out, 'plaque', 'bibliotheque.json'), 'w', encoding='utf-8'), ensure_ascii=False)
@@ -278,7 +304,7 @@ function porte(x,w,h){var g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#9
 
 UI2 = r'''
 function nbAnimaux(){return S.sel.reduce(function(a,id){return a+(POIDS[id]||1)},0)}
-function majChoix(){var L=THEME().dessins;S.choix[S.theme]=S.sel.map(function(id){var d=L.filter(function(x){return x.id===id})[0];return {id:id,on:true,h:d.h,dx:0}})}
+function majChoix(){var L=THEME().dessins;S.sel=S.sel.filter(function(id){return L.some(function(x){return x.id===id})});S.choix[S.theme]=S.sel.map(function(id){var d=L.filter(function(x){return x.id===id})[0];return {id:id,on:true,h:d.h,dx:0}})}
 function ajusterLargeur(){var L=liste();if(!L.length)return;for(var e=0;e<30;e++){var r=composer(3),W=r.W,mn=W,mx=0;
   for(var y=0;y<r.H-r.barre.h;y++)for(var x=0;x<W;x++)if(r.bois.a[y*W+x]){if(x<mn)mn=x;if(x>mx)mx=x}
   if(mn>=Math.round(2*r.R)&&mx<=W-Math.round(2*r.R))break;L.forEach(function(c){c.h*=0.96})}}
@@ -309,8 +335,9 @@ function planifier(){clearTimeout(minuteur);minuteur=setTimeout(function(){try{
   var al=r.al.slice();if(Wm>MACH.zw||Hm>MACH.zh)al.push(['av','La planche dépasse la zone de la machine : le fichier sort en deux planches (animaux / barre et prénom).']);
   var z=$('alertes');z.innerHTML='';al.forEach(function(a){var p=document.createElement('p');p.className='crp-al '+a[0];p.textContent=a[1];z.appendChild(p)});
  }catch(e){console.error(e)}},140)}
+async function photosHD(){await Promise.all(liste().map(async function(c){var o=SRC[c.id];if(!o||!o.photoHD||o.photoUrl)return;var bl=await (await fetch(o.photoHD)).blob();o.photoUrl=await new Promise(function(ok,ko){var fr=new FileReader();fr.onload=function(){ok(fr.result)};fr.onerror=ko;fr.readAsDataURL(bl)})}))}
 async function telecharger(){var b=$('telecharger');b.disabled=true;b.textContent='Fabrication du fichier…';await new Promise(function(r){setTimeout(r,30)});
- try{var r=composer(20),base='plaque-porte-'+(S.prenom||'sans-prenom').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-');var f=svg(r);
+ try{await photosHD();var r=composer(20),base='plaque-porte-'+(S.prenom||'sans-prenom').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-');var f=svg(r);
   if(f.W>MACH.zw||f.H>MACH.zh){await enregistrer(base+'-planche-1.svg',svgPieces([{id:'piece-1-animaux-et-barre',m:r.bois,g:r.grav}],r.R));await enregistrer(base+'-planche-2.svg',svgPieces([{id:'piece-2-barre-du-bas',m:r.barre,g:null}].concat(r.nom?[{id:'piece-3-prenom',m:r.nom.m,g:r.ng}]:[]),r.R))}
   else await enregistrer(base+'.svg',f.texte)}catch(e){console.error(e)}
  b.disabled=false;b.textContent='Télécharger le fichier (SVG)'}
@@ -354,5 +381,6 @@ corps = s[s.index('<body'):]
 corps = corps[corps.index('>') + 1:]
 corps = corps.replace('</body>', '').replace('</html>', '')
 page = head_add + corps + script
+page = page.replace("getContext('2d')", "getContext('2d',{willReadFrequently:true})")
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)
 print('ok', os.path.join(out, 'index.html'), round(len(page) / 1024), 'Ko')
