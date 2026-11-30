@@ -1349,7 +1349,7 @@ _29/10/2026 : le gérant aime les EFFETS de cette vidéo (« j'aime bien ce mont
 > Gobelet, porte-clés musique, carnet, bijoux, cristal et verres… gravés à leur prénom dans notre atelier en France 🎁💛
 > 👉 nivcreation.fr
 
-#nivcreation #cadeaupersonnalise #cadeaunoel #nouveautes #gravure #faitmainenfrance #cristalphoto #verregrave #bijouxpersonnalises #ideecadeau
+#nivcreation #cadeaupersonnalise #cadeaunoel #faitmainenfrance #ideecadeau
 
 ## Vidéos 82, 83, 84 — série « plein cadre » (30/11/2026)
 - Demande : « continue, fais encore deux ou trois vidéos » (après la 81). Même règles : aucune photo avec des tailles / mesures, pas de
@@ -1376,18 +1376,18 @@ _29/10/2026 : le gérant aime les EFFETS de cette vidéo (« j'aime bien ce mont
 > 🎄 L'idée cadeau de Noël qu'il n'aura pas en double !
 > 👉 nivcreation.fr
 
-#nivcreation #cadeauhomme #ideecadeauhomme #cadeaunoel #verregrave #braceletgrave #cadeaupersonnalise #faitmainenfrance #gravure #ideecadeau
+#nivcreation #ideecadeauhomme #cadeaunoel #cadeaupersonnalise #faitmainenfrance
 
 **Vidéo 83 — Pour elle** (Bracelet cœur, Cristal photo 3D, Collier Papillon, Flûte à champagne, Bracelet prénom, Tumbler en cristal, Papillons scintillants, Gobelet gravé)
 > 💝 Pour elle, des cadeaux qui la touchent ✨ Un bijou à son prénom, son portrait dans le cristal, une flûte pour trinquer… 🥂
 > 🎄 Gravés avec amour dans notre atelier en France 🎁
 > 👉 nivcreation.fr
 
-#nivcreation #cadeaufemme #ideecadeaufemme #cadeaunoel #bijouxpersonnalises #cristalphoto #cadeaupersonnalise #faitmainenfrance #gravure #ideecadeau
+#nivcreation #ideecadeaufemme #cadeaunoel #bijouxpersonnalises #faitmainenfrance
 
 **Vidéo 84 — Vos souvenirs, gravés pour toujours** (Cristal photo 3D, Bracelet pied de bébé, Tumbler en cristal, Support de téléphone, Gobelet photo)
 > 📸 Vos plus belles photos méritent mieux qu'un téléphone ✨ Gravées dans le cristal, le verre ou le bois, pour toujours 💛
 > 🎁 Le cadeau de Noël qui fait pleurer (de joie) 🎄
 > 👉 nivcreation.fr
 
-#nivcreation #souvenirs #cristalphoto #photogravee #cadeaunoel #cadeaufamille #cadeaupersonnalise #faitmainenfrance #gravure #ideecadeau
+#nivcreation #cristalphoto #cadeaunoel #cadeaupersonnalise #faitmainenfrance
