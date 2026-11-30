@@ -2,6 +2,11 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 🥤 MAQUETTE « GOBELET : PRÊT À GRAVER + MORCEAUX SÉPARÉS » DANS LA FICHE COMMANDE — 30/11/2026 — EN ATTENTE DE SON AVIS, RIEN en ligne
+- Gérant : « si j'ai une commande pour le gobelet dans admin je veux exactement ce qu'elle veut … tu prépares, tu me le donnes et que moi j'ai accès aussi de mon côté pour télécharger », puis « préparer, et [les morceaux] pour que je le fasse moi-même si tu l'as mal fait » → reformulé, « Oui ».
+- Maquette https://claude.ai/artifact/CSBMpQS5oTtBMvUvhK9qGD (v1), `tools/maquettes/gobelet-gestion-morceaux.py <css de nivcreation.fr> <images de la commande> <sortie>` : ① existant (image de chaque côté + fichier assemblé par côté + tout autour) ; ② NOUVEAU : chaque morceau seul (dessin, lettre / cadre, chaque texte dans son écriture, photo d'origine + photo tramée) avec côté, endroit, écriture et « Télécharger » ; « Tout télécharger » (un dossier). Données = commande d'essai du 29/11 (images /api/img du panier d'essai).
+- Vu en faisant la maquette : dans le fichier assemblé de la face, « Camille » touche le bord du haut (cadrage serré) ; les dessins du site sont petits (ex. n° 48 = 229 × 241 px). À lui signaler.
+
 ## 📍 « OÙ GRAVER » POUR TOUS LES PRODUITS DANS GESTION + GARDE-FOU — 29/11/2026 (gérant : « il faut que tu enregistres pour chaque commande … vérifie, mets en place, tu dois regarder si c'est fait comme ça pour les produits »)
 - Revue du catalogue entier : 47 produits gravables montraient dans Gestion un texte posé au milieu de la photo (bijoux, puzzles prénom, numéros de table, plaques de naissance, porte-clés, pièce en laiton, clés USB, veilleuses…).
 - Tous passent maintenant par `ApercuBijou` quand la commande n'a pas d'image enregistrée : photo de la couleur avec CHAQUE endroit entouré (plusieurs anneaux étiquetés : « pendentif » / « bague », « cœur » / « plaque 1 » / « plaque 2 »…) + chaque gravure dessinée à plat (barre, cœur, rond, goutte, carte) avec son intitulé et sa police + la photo de la cliente s'il y en a une.

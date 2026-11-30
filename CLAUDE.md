@@ -46,6 +46,7 @@
 - **Maquette questions-réponses cristal et verres** (v1 enregistrée, rien en ligne) : il doit dire si le décor d'une photo de cristal « n'est pas gravé » ou « peut l'être sur demande avec aperçu ». Détail `site-accueil-seo.md`.
 - **Carnet 0W2UWAED** remboursé dans Stripe le 28/11 : demander s'il avait été gravé (→ « Raté » dans la commande).
 - **Maquettes « main guidée »** (rien en ligne) : gobelet v1 https://claude.ai/artifact/5CsB4wiL6KYH1pZmBV2ex9 (« OK pouce » = le principe lui plaît, pas de « applique ») ; support de téléphone v1 https://claude.ai/artifact/CWW6gJMEBdsVARypYM3jXr ; verres et cristal pas encore faits. Détail `atelier-createurs.md`.
+- **Maquette Gestion « gobelet : prêt à graver + morceaux séparés »** (v1, https://claude.ai/artifact/CSBMpQS5oTtBMvUvhK9qGD, rien en ligne) : attend son avis. Détail `gestion.md`.
 - Surveillance des mails : routine `trig_01MAmZ49Sv3UXTYS869BNCUC` **ARRÊTÉE le 29/11** (gérant : trop de tokens) → vérifier mails et commandes **seulement quand il le demande**. Ne pas la relancer sans sa demande.
 - Autres dossiers clients ouverts (Marie-Agnès Berthet, Florence Le Gentilhomme, David Sjoberg, Renélise Saint-Auret, Lucas Rual, Domitille…) : `clients.md` ; tout ce qui attend : `docs/EN-ATTENTE.md`.
 
@@ -99,6 +100,7 @@
 - 13. À FAIRE PAR L'UTILISATRICE — liste consolidée (maj 24/06/2026)
 
 ### `docs/memoire/gestion.md` — Gestion (admin) : écrans, fonctions, API
+- 🥤 MAQUETTE « GOBELET : PRÊT À GRAVER + MORCEAUX SÉPARÉS » DANS LA FICHE COMMANDE — 30/11/2026 — EN ATTENTE
 - 📍 « OÙ GRAVER » POUR TOUS LES PRODUITS DANS GESTION + GARDE-FOU — 29/11/2026…
 - 💍 BIJOUX SANS 3D + PUZZLE : « OÙ GRAVER » DANS GESTION — 29/11/2026…
 - 🥤 GOBELET : « OÙ GRAVER » VISIBLE DANS GESTION — 29/11/2026 (commande 1IZKVIOB…
