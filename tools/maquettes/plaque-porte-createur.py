@@ -54,6 +54,19 @@ moteur = moteur.replace("x.fillStyle='#93afd6';x.fillRect(0,0,cv.width,cv.height
 moteur = moteur.replace("function composer(R){", "function composer(R){PLACES=[];", 1)
 moteur = moteur.replace("var x0=Math.round(xs[i]+dec+(d.c.dx||0)*R),y0=SOL-d.m.h;", "var x0=Math.round(xs[i]+dec+(d.c.dx||0)*R),y0=SOL-d.m.h;PLACES.push({c:d.c,x0:x0,y0:y0,m:d.m,R:R});", 1)
 moteur = moteur.replace("g=dilater(g,0.45*R);", "g=dilater(g,(EPAIS[S.police]||0.45)*R);")
+# oiseaux accrochés à la barre : "bas" = part de la hauteur sous les griffes (queue qui passe devant la barre et dépasse en dessous)
+moteur = moteur.replace("SRC[d.id]={sil:r[0],grav:r[1],td:r[2],tg:r[3],w:d.w,h:d.h,nom:d.nom}", "SRC[d.id]={sil:r[0],grav:r[1],td:r[2],tg:r[3],w:d.w,h:d.h,nom:d.nom,bas:d.bas||0}")
+moteur = moteur.replace("tg:redim(s.tg,w,h),w:w,h:h}}", "tg:redim(s.tg,w,h),w:w,h:h,bas:Math.round((s.bas||0)*h)}}")
+moteur = moteur.replace("var p=profils(d.m.sil),x=0;", "var p=profils(d.m.sil),x=0;if(d.m.bas){var o=d.m.bas,L2=new Int32Array(p.L.length).fill(-1),R2=new Int32Array(p.R.length).fill(-1);for(var q=o;q<p.L.length;q++){L2[q-o]=p.L[q];R2[q-o]=p.R[q]}p={L:L2,R:R2}}")
+moteur = moteur.replace("var bois=Mk(W,H),grav=Mk(W,H),deborde=false;", "var BAS=ds.reduce(function(a,d){return Math.max(a,d.m.bas||0)},0),H2=H+Math.max(0,BAS-(H-SOL));var bois=Mk(W,H2),grav=Mk(W,H2),deborde=false;")
+moteur = moteur.replace("y0=SOL-d.m.h;PLACES.push(", "y0=SOL-d.m.h+(d.m.bas||0);PLACES.push(")
+moteur = moteur.replace("var yy=y+y0;if(yy<0||yy>=H)continue;", "var yy=y+y0;if(yy<0||yy>=H2)continue;")
+moteur = moteur.replace("TOT=r.H+Math.round(S.vide*R)+r.barre.h;", "TOT=Math.max(r.H+Math.round(S.vide*R)+r.barre.h,r.bois.h);")
+moteur = moteur.replace("couche(r.nom.m,r.ng,pad+Math.round((r.W-r.nom.m.w)/2),Math.round(yn),FIN().nom)}", "couche(r.nom.m,r.ng,pad+Math.round((r.W-r.nom.m.w)/2),Math.round(yn),FIN().nom)}if(r.bois.h>r.H)couche(r.bois,r.grav,pad,pad,FIN().bois);")
+moteur = moteur.replace("c2.width=r.W;c2.height=r.H;var c2x=c2.getContext('2d'),im=c2x.createImageData(r.W,r.H);", "c2.width=r.W;c2.height=r.bois.h;var c2x=c2.getContext('2d'),im=c2x.createImageData(r.W,r.bois.h);")
+moteur = moteur.replace("pieces.push({id:'piece-1-dessins-et-barre',m:r.bois,g:r.grav,x:M,y:y});y+=r.H+Math.round(4*R);", "pieces.push({id:'piece-1-dessins-et-barre',m:r.bois,g:r.grav,x:M,y:y});y+=r.bois.h+Math.round(4*R);")
+for cle in ("bas:d.bas||0","bas:Math.round","L2=new","H2=H+","+(d.m.bas||0)","yy>=H2","r.bois.h);","if(r.bois.h>r.H)","c2.height=r.bois.h","y+=r.bois.h"):
+    assert cle in moteur, cle
 for cle in ("PLACES.push(", "composer(R){PLACES=[];", "CIBLE||$('cv')", "EPAIS[S.police]", "FIN().bois", "FIN().nom)}", "gc=coul===FIN()", "porte(x,cv.width"):
     assert cle in moteur, cle
 

@@ -29,12 +29,6 @@
      "h": 72
     },
     {
-     "id": "herisson",
-     "nom": "Hérisson",
-     "w": 51.97,
-     "h": 34
-    },
-    {
      "id": "lion",
      "nom": "Lion",
      "w": 52.62,
@@ -62,13 +56,15 @@
      "id": "hibou",
      "nom": "Hibou",
      "w": 21.84,
-     "h": 42
+     "h": 42,
+     "bas": 0.141
     },
     {
      "id": "perroquet",
      "nom": "Perroquet",
      "w": 23.47,
-     "h": 50
+     "h": 50,
+     "bas": 0.524
     }
    ]
   }
