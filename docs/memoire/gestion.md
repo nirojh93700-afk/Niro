@@ -1276,3 +1276,9 @@
 - `/api/admin/orders` (GET) ajoute `clientASurveiller` (problèmes des AUTRES commandes du client) ; `chipsDe` met en tête la pastille rouge « ⚠ Client à surveiller … » dans la file ET la fiche commande.
 - Une réclamation reçue par mail doit être rangée comme « demande de retour » dans la fiche pour compter.
 - Testé sur les vraies commandes : 4 commandes à problème (0W2UWAED, 1KC9OWWQ, 0HJ7N3LV, 0AYWFAHI), aucun client revenu pour l'instant ; test fictif avec l'e-mail de Dorian écrit avec des points = alerte OK.
+
+## 🧾 URSSAF OCTOBRE 2026 DÉCLARÉE LE 30/11/2026 (21 h 10) — ET RÈGLE DES REMBOURSEMENTS
+- Déclaré par le gérant : BIC ventes **803 €** → l'URSSAF calcule **109 €** (≈ 13,6 %), pas 99,58 € comme Gestion (12,3 % + 0,1 %) : il y a d'autres lignes (sans doute versement libératoire 1 % + taxe chambre des métiers ≈ 0,2 %, NON vérifié) → demander le détail au gérant et corriger `regl` dans Gestion.
+- Marquer « octobre déclaré » dans Gestion : refusé par le contrôle automatique de cette session → à faire par le gérant (case du rappel URSSAF) ou sur son accord.
+- ⛔ Gérant : « oublie pas que tu dois enlever les remboursements ». Méthode retenue : une commande remboursée sort du chiffre du mois où elle a été PAYÉE (Gestion le fait déjà). Octobre a donc déjà été déclaré SANS Dorian Fagot (0HJ7N3LV, 78,32 €) ni Diane Cook (0AYWFAHI, 78,21 €) → ne PAS les retirer une 2e fois en novembre.
+- Novembre (à déclarer avant le 31/12) : relire le chiffre de Gestion › Comptabilité le jour même (4 418,19 € au 30/11 à 21 h, remboursées déjà retirées : Elise 0W2UWAED…) et revérifier les remboursements faits entre-temps (ex. Léane Bizot 1KC9OWWQ si remboursée).
