@@ -1330,3 +1330,23 @@ _29/10/2026 : le gérant aime les EFFETS de cette vidéo (« j'aime bien ce mont
 > 👉 nivcreation.fr
 
 #nivcreation #cadeaupersonnalise #cadeaucouple #musique #ideecadeau
+
+## Vidéo 81 — Nos nouveautés & vos préférés (30/11/2026)
+- Demande : « fais-moi une vidéo avec les nouveaux produits et avec les best-sellers », style « mélange » (un peu de Noël), puis
+  « pas les images où il y a les tailles, des bracelets et tout ».
+- Style « vitrine » de la 61 : une nouveauté (fond crème, pastille « NOUVEAU ») puis un préféré (fond pierre, pastille « COUP DE CŒUR »)
+  en alternance, paillettes dorées qui tombent, intro « Idées cadeaux de Noël · Nos nouveautés & vos préférés », fin en mosaïque
+  « Vos cadeaux de Noël gravés à leur prénom » + nivcreation.fr.
+- Nouveautés : gobelet isotherme, porte-clés musique (photo du DOS, sans QR code : le QR des photos d'exemple mène au lien d'exemple
+  Spotify qui a valu des commentaires « arnaque »), carnet gravé, collier papillon, bracelet prénom à breloque. Préférés (ventes réelles
+  au 30/11) : cristal photo 3D, verre à vin, verre à whisky photo, tumbler en cristal, bracelet pied de bébé, flûte à champagne.
+  Bracelet homme chaîne écarté (sa seule photo porte des mesures).
+- 28,9 s, sans son, aucun prix, aucun nombre, 1080 × 1920 (5,8 Mo) et 720 × 1280 (1,6 Mo).
+- Script : `python3 tools/video/nouveautes_preferes_81.py <polices> <sortie> [--apercu]`.
+
+**Vidéo 81 — Nos nouveautés & vos préférés** (Gobelet isotherme, Porte-clés musique, Carnet gravé, Collier Papillon, Bracelet prénom, Cristal photo 3D, Verre à vin, Verre à whisky photo, Tumbler en cristal, Bracelet pied de bébé, Flûte à champagne)
+> 🆕 Nos nouveautés et vos préférés, réunis pour Noël ✨
+> Gobelet, porte-clés musique, carnet, bijoux, cristal et verres… gravés à leur prénom dans notre atelier en France 🎁💛
+> 👉 nivcreation.fr
+
+#nivcreation #cadeaupersonnalise #cadeaunoel #nouveautes #gravure #faitmainenfrance #cristalphoto #verregrave #bijouxpersonnalises #ideecadeau
