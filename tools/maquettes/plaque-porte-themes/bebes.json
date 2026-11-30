@@ -1,0 +1,16 @@
+{
+ "titre": "Plaque de porte enfant bébés animaux – prénom personnalisé",
+ "accroche": "Le prénom de votre enfant, avec ses bébés animaux préférés.",
+ "description": "<p><strong>Des bébés animaux tout doux pour veiller sur la chambre de votre enfant.</strong></p>\n<p>Découpée et gravée dans notre atelier en contreplaqué, la plaque réunit les animaux que vous choisissez, sur une barre de bois, et le prénom collé à cheval sur deux barres.</p>\n<ul>\n<li><strong>16 bébés animaux au choix (4 max)</strong>, dans l’ordre que vous voulez.</li>\n<li><strong>Prénom personnalisé</strong> : cinq styles d’écriture, et un motif gravé dans les lettres.</li>\n<li><strong>Finition au choix</strong> : bois brut naturel ou marron foncé contrasté.</li>\n</ul>",
+ "galerie": [],
+ "etape1": "Les animaux",
+ "max": 4,
+ "un": "animal",
+ "des": "animaux",
+ "poids": {},
+ "sel": ["elephant","girafe","lion","singe"],
+ "gap": 1.0,
+ "prenom": "Léa",
+ "motif": "taches",
+ "sans_avis": true
+}
