@@ -66,9 +66,11 @@ moteur = moteur.replace("couche(r.nom.m,r.ng,pad+Math.round((r.W-r.nom.m.w)/2),M
 moteur = moteur.replace("c2.width=r.W;c2.height=r.H;var c2x=c2.getContext('2d'),im=c2x.createImageData(r.W,r.H);", "c2.width=r.W;c2.height=r.bois.h;var c2x=c2.getContext('2d'),im=c2x.createImageData(r.W,r.bois.h);")
 moteur = moteur.replace("pieces.push({id:'piece-1-dessins-et-barre',m:r.bois,g:r.grav,x:M,y:y});y+=r.H+Math.round(4*R);", "pieces.push({id:'piece-1-dessins-et-barre',m:r.bois,g:r.grav,x:M,y:y});y+=r.bois.h+Math.round(4*R);")
 # pièces tirées d'une photo : l'image est gravée en niveaux de gris (pas de trame en points perdue en réduisant)
-moteur = moteur.replace("SRC[d.id]={sil:r[0],grav:r[1],td:r[2],tg:r[3],w:d.w,h:d.h,nom:d.nom,bas:d.bas||0}", "SRC[d.id]={sil:r[0],grav:r[1],td:r[2],tg:r[3],w:d.w,h:d.h,nom:d.nom,bas:d.bas||0};if(d.photo){SRC[d.id].photo=await image(DOS+d.id+'-photo.png');var pc=document.createElement('canvas');pc.width=SRC[d.id].photo.naturalWidth||SRC[d.id].photo.width;pc.height=SRC[d.id].photo.naturalHeight||SRC[d.id].photo.height;pc.getContext('2d').drawImage(SRC[d.id].photo,0,0);SRC[d.id].photoUrl=pc.toDataURL('image/png')}")
+moteur = moteur.replace("SRC[d.id]={sil:r[0],grav:r[1],td:r[2],tg:r[3],w:d.w,h:d.h,nom:d.nom,bas:d.bas||0}", "SRC[d.id]={sil:r[0],grav:r[1],td:r[2],tg:r[3],w:d.w,h:d.h,nom:d.nom,bas:d.bas||0};if(d.photo){try{var bl=await (await fetch(DOS+d.id+'-photo.png')).blob();SRC[d.id].photoUrl=await new Promise(function(ok,ko){var fr=new FileReader();fr.onload=function(){ok(fr.result)};fr.onerror=ko;fr.readAsDataURL(bl)});SRC[d.id].photo=await image(SRC[d.id].photoUrl)}catch(e){SRC[d.id].photo=null;SRC[d.id].photoSeule=false}}")
 moteur = moteur.replace("grav.a[q]=(S.mode==='grave'&&d.m.grav.a[k])?1:0", "grav.a[q]=(S.mode==='grave'&&d.m.grav.a[k]&&!SRC[d.c.id].photoSeule)?1:0")
 moteur = moteur.replace("bas:d.bas||0};if(d.photo){", "bas:d.bas||0,photoSeule:!!d.photoSeule};if(d.photo){")
+# chargement thème par thème (avant : tous les dessins de tous les onglets au démarrage → page bloquée sur téléphone)
+moteur = moteur.replace("for(var t of BIB.themes)for(var d of t.dessins){", "for(var t of BIB.themes)for(var d of t.dessins){if(BIB.themes.indexOf(t)!==CHARGER||SRC[d.id])continue;")
 moteur = moteur.replace("return {R:R,W:W,H:H,HAUT:HAUT,", "return {pl:PLACES.slice(),R:R,W:W,H:H,HAUT:HAUT,")
 moteur = moteur.replace("if(r.bois.h>r.H)couche(r.bois,r.grav,pad,pad,FIN().bois);", "if(r.bois.h>r.H)couche(r.bois,r.grav,pad,pad,FIN().bois);photos(x,r,pad);")
 moteur = moteur.replace("{id:'piece-1-dessins-et-barre',m:r.bois,g:r.grav", "{id:'piece-1-dessins-et-barre',pl:r.pl,m:r.bois,g:r.grav")
@@ -79,7 +81,7 @@ function teinte(id,img,w,h){var F=FIN(),k=id+w+'x'+h+F.bois+F.grav;if(TEINTES[k]
  for(var i=0;i<d.length;i+=4){var v=d[i]/255;d[i]=b[0]*v+g[0]*(1-v);d[i+1]=b[1]*v+g[1]*(1-v);d[i+2]=b[2]*v+g[2]*(1-v)}x.putImageData(im,0,0);return TEINTES[k]=c}
 function photos(x,r,pad){if(S.mode!=='grave'||!r.pl)return;r.pl.forEach(function(P){var s=SRC[P.c.id];if(s&&s.photo)x.drawImage(teinte(P.c.id,s.photo,P.m.w,P.m.h),pad+P.x0,pad+P.y0)})}
 """
-for cle in ("photoSeule:!!d.photoSeule","&&!SRC[d.c.id].photoSeule","SRC[d.id].photo=await","pl:PLACES.slice()","photos(x,r,pad);","pl:r.pl,m:r.bois","p.pl.forEach"):
+for cle in ("!==CHARGER||SRC[d.id]","readAsDataURL","photoSeule:!!d.photoSeule","&&!SRC[d.c.id].photoSeule","SRC[d.id].photo=await","pl:PLACES.slice()","photos(x,r,pad);","pl:r.pl,m:r.bois","p.pl.forEach"):
     assert cle in moteur, cle
 for cle in ("bas:d.bas||0","bas:Math.round","L2=new","H2=H+","+(d.m.bas||0)","yy>=H2","r.bois.h);","if(r.bois.h>r.H)","c2.height=r.bois.h","y+=r.bois.h"):
     assert cle in moteur, cle
@@ -261,7 +263,7 @@ function FIN(){var d=coul(S.cDes),n=coul(S.cNom);return {bois:d.c,nom:n.c,grav:d
 var PLACES=[];
 var MOTIFS=__MOTIFS__;
 var EPAIS={fleuri:0.55,celtique:0.5,artdeco:0.5,elegant:0.8,arrondi:1.1}; // épaisseur ajoutée autour des lettres (mm) pour un prénom bien plein
-var MACH={zw:180,zh:180};var BIB=null,SRC={},CIBLE=null;
+var MACH={zw:180,zh:180};var BIB=null,SRC={},CIBLE=null,CHARGER=0;
 var S={theme:__THEME__,choix:{},mode:'grave',gap:__GAP__,prenom:__PRENOM__,police:'arrondi',hn:30,motif:__MOTIF__,graine:7,larg:176,ep:5.5,vide:20,vue:'monte',cDes:'naturel',cNom:'naturel',sel:__SEL__,photo:null};
 var $=function(id){return document.getElementById(id)};
 var POIDS=__POIDS__,MAX=__MAX__,UN='__UN__',DES='__DES__',THEMES=__THEMES__,TI=0,GARDE={};
@@ -281,7 +283,7 @@ function ajusterLargeur(){var L=liste();if(!L.length)return;for(var e=0;e<30;e++
   for(var y=0;y<r.H-r.barre.h;y++)for(var x=0;x<W;x++)if(r.bois.a[y*W+x]){if(x<mn)mn=x;if(x>mx)mx=x}
   if(mn>=Math.round(2*r.R)&&mx<=W-Math.round(2*r.R))break;L.forEach(function(c){c.h*=0.96})}}
 function ui(){
- var zo=$('onglets');zo.innerHTML='';if(THEMES.length>1)THEMES.forEach(function(T,i){var b=document.createElement('button');b.type='button';b.className='crp-onglet'+(i===TI?' on':'');b.textContent=T.onglet;b.onclick=function(){if(i!==TI)changerTheme(i)};zo.appendChild(b)});
+ var zo=$('onglets');zo.innerHTML='';if(THEMES.length>1)THEMES.forEach(function(T,i){var b=document.createElement('button');b.type='button';b.className='crp-onglet'+(i===TI?' on':'');b.textContent=T.onglet;b.onclick=async function(){if(i===TI)return;CHARGER=i;b.disabled=true;var t0=b.textContent;b.textContent='Chargement…';try{await chargerBib();changerTheme(i)}catch(e){console.error(e);b.disabled=false;b.textContent=t0}};zo.appendChild(b)});
  var za=$('animaux');za.innerHTML='';
  THEME().dessins.forEach(function(d){var b=document.createElement('button');b.type='button';var on=S.sel.indexOf(d.id)>=0;
   b.className='crp-ani'+(on?' on':'')+(POIDS[d.id]?' large':'');b.setAttribute('aria-pressed',on);
