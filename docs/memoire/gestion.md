@@ -1270,7 +1270,7 @@
 - `src/lib/photosCouleurGestion.js` (table slug → couleur → photo) lue par `photoCommandee` (detailProduit.js) : fiche commande, file, Gardien (« photo-couleur »). La fiche produit des clients ne la lit PAS (elle ne lit que `variant.image` / `images`).
 - Photos dans `public/gestion-couleurs/` : enveloppe (doré, argent, or rose), médaillon (argent, doré découpé, bicolore), silicone (argent découpé, noir), cœur (or rose, argenté, multicolore découpés) ; cuir tressé et cœur doré = photos déjà sur le site. Planche montrée le 29/11. `npm run test-photo-couleur` (127, liste des produits sans photo = vide).
 
-## ⚠ CLIENTS À SURVEILLER — 30/11/2026 (PRÉPARÉ, à pousser sur son « pousse »)
+## ⚠ CLIENTS À SURVEILLER — ✅ EN LIGNE LE 30/11/2026 (« Pousse », 17be4ccc)
 - Gérant : « tu me mets une alerte… quand elle commande, faire attention à la personne parce qu'elle a déjà demandé un remboursement… tous les gens qui demandent des remboursements ou envoient des mails en disant que c'est pas bien fait ».
 - `src/lib/clientsASurveiller.js` (calcul pur) : problèmes d'une commande = demande de retour (tout motif), commande remboursée, remboursement partiel, litige. Même client = même e-mail (Gmail : points et « +… » ignorés) OU même nom + même code postal.
 - `/api/admin/orders` (GET) ajoute `clientASurveiller` (problèmes des AUTRES commandes du client) ; `chipsDe` met en tête la pastille rouge « ⚠ Client à surveiller … » dans la file ET la fiche commande.
