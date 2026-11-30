@@ -1,0 +1,80 @@
+{
+ "themes": [
+  {
+   "id": "cars",
+   "nom": "Cars",
+   "dessins": [
+    {
+     "id": "c-mcqueen",
+     "nom": "Flash McQueen",
+     "w": 65.55,
+     "h": 34.0,
+     "photo": true
+    },
+    {
+     "id": "c-mater",
+     "nom": "Martin",
+     "w": 48.6,
+     "h": 36.0,
+     "photo": true
+    },
+    {
+     "id": "c-sally",
+     "nom": "Sally",
+     "w": 51.6,
+     "h": 30.0,
+     "photo": true
+    },
+    {
+     "id": "c-doc",
+     "nom": "Doc Hudson",
+     "w": 61.2,
+     "h": 30.0,
+     "photo": true
+    },
+    {
+     "id": "c-cruz",
+     "nom": "Cruz Ramirez",
+     "w": 57.85,
+     "h": 28.0,
+     "photo": true
+    },
+    {
+     "id": "c-storm",
+     "nom": "Jackson Storm",
+     "w": 65.7,
+     "h": 28.0,
+     "photo": true
+    },
+    {
+     "id": "c-luigi",
+     "nom": "Luigi",
+     "w": 37.15,
+     "h": 34.0,
+     "photo": true
+    },
+    {
+     "id": "c-guido",
+     "nom": "Guido",
+     "w": 32.4,
+     "h": 36.0,
+     "photo": true
+    },
+    {
+     "id": "c-trophee",
+     "nom": "Piston Cup",
+     "w": 53.2,
+     "h": 48.0,
+     "photo": true
+    },
+    {
+     "id": "c-route66",
+     "nom": "Panneau Route 66",
+     "w": 37.95,
+     "h": 40.0,
+     "photo": true
+    }
+   ]
+  }
+ ]
+}

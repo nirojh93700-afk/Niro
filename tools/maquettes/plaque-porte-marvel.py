@@ -4,6 +4,7 @@
 import cv2,numpy as np,json,sys
 from PIL import Image,ImageOps,ImageEnhance
 D,A=sys.argv[1:3];PX=20
+TID,TNOM='marvel','Marvel'
 L=[('m-strange','Doctor Strange','strange.png',80),('m-widow','Black Widow','widow.png',76),('m-thor','Thor','thor.png',82),
    ('m-captain','Captain America','captain.png',78),('m-ironman','Iron Man','ironman.png',84),('m-hulk','Hulk','hulk.png',86),
    ('m-panther','Black Panther','panther.png',80),('m-spiderman','Spider-Man','spiderman-debout.png',76),
@@ -11,6 +12,8 @@ L=[('m-strange','Doctor Strange','strange.png',80),('m-widow','Black Widow','wid
    ('m-bouclier','Bouclier de Captain America','bouclier.png',34),('m-marteau','Marteau de Thor','marteau.png',36),
    ('m-casque','Casque d\'Iron Man','casque.png',36),('m-gant','Gant de l\'infini','gant.png',38),
    ('m-quinjet','Quinjet','quinjet2.png',40),('m-helicarrier','Helicarrier','helicarrier.png',30)]
+if len(sys.argv)>3:   # autre thème : fichier JSON {id, nom, dessins:[[id, nom, fichier, hauteur mm], …]}
+    J=json.load(open(sys.argv[3]));TID,TNOM=J['id'],J['nom'];L=[tuple(x) for x in J['dessins']]
 def disque(r):return cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1))
 out=[]
 for k,nom,f,hmm in L:
@@ -22,7 +25,7 @@ for k,nom,f,hmm in L:
     n,lab,st,_=cv2.connectedComponentsWithStats(m);keep=1+np.argmax(st[1:,4]);m=(lab==keep).astype(np.uint8)
     ff=np.pad(m,1)*255;cv2.floodFill(ff,None,(0,0),128);sil=(ff[1:-1,1:-1]!=128).astype(np.uint8)
     # gravure : image en niveaux de gris tramée (Floyd-Steinberg) + un trait fin autour
-    g=ImageOps.autocontrast(ImageOps.grayscale(im),cutoff=1);g=ImageEnhance.Contrast(g).enhance(1.1)
+    fond=Image.new('RGBA',im.size,'white');fond.alpha_composite(im);g=ImageOps.autocontrast(ImageOps.grayscale(fond),cutoff=1);g=ImageEnhance.Contrast(g).enhance(1.1)
     # le trait fin autour = gravure vectorielle ; l'image elle-même reste en niveaux de gris (fichier -photo.png)
     bord=sil-cv2.erode(sil,disque(5))
     grav=((bord>0)&(sil>0)).astype(np.uint8)
@@ -33,4 +36,4 @@ for k,nom,f,hmm in L:
     gg=np.array(g);vv=(np.array([150,196,228])*(gg[...,None]/255)+np.array([40,60,95])*(1-gg[...,None]/255)).astype(np.uint8)
     vig[sil>0,:3]=vv[sil>0];cv2.imwrite(f'{A}/{k}-vignette.png',vig)
     out.append({'id':k,'nom':nom,'w':round(w/PX,2),'h':round(h/PX,2),'photo':True})
-json.dump({'themes':[{'id':'marvel','nom':'Marvel','dessins':out}]},open(f'{A}/bibliotheque.json','w'),ensure_ascii=False,indent=1);print(len(out))
+json.dump({'themes':[{'id':TID,'nom':TNOM,'dessins':out}]},open(f'{A}/bibliotheque.json','w'),ensure_ascii=False,indent=1);print(len(out))

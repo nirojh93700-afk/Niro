@@ -1,0 +1,31 @@
+{
+ "titre": "Plaque de porte enfant Cars – prénom personnalisé",
+ "accroche": "Le prénom de votre enfant, avec Flash McQueen et ses amis.",
+ "description": "<p><strong>Flash McQueen et ses amis, côte à côte, pour veiller sur sa chambre.</strong></p>\n<p>Découpée et gravée dans notre atelier en contreplaqué, la plaque réunit les voitures et le décor que vous choisissez, sur une barre de bois, et le prénom collé à cheval sur deux barres.</p>",
+ "galerie": [],
+ "etape1": "Les voitures et le décor",
+ "max": 4,
+ "un": "élément",
+ "des": "éléments",
+ "poids": {},
+ "sel": [
+  "c-trophee",
+  "c-mcqueen",
+  "c-mater",
+  "c-route66"
+ ],
+ "gap": 1.0,
+ "prenom": "Lucas",
+ "motif": "aucun",
+ "motifs": [
+  {
+   "id": "aucun",
+   "nom": "Sans motif"
+  },
+  {
+   "id": "taches",
+   "nom": "Taches"
+  }
+ ],
+ "sans_avis": true
+}

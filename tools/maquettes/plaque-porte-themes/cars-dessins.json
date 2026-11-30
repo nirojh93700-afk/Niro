@@ -1,0 +1,5 @@
+{"id":"cars","nom":"Cars","dessins":[
+ ["c-mcqueen","Flash McQueen","mcqueen.png",34],["c-mater","Martin","mater.png",36],["c-sally","Sally","sally.png",30],
+ ["c-doc","Doc Hudson","doc.png",30],["c-cruz","Cruz Ramirez","cruz.png",28],["c-storm","Jackson Storm","storm.png",28],
+ ["c-luigi","Luigi","luigi.png",34],["c-guido","Guido","guido.png",36],
+ ["c-trophee","Piston Cup","trophee.png",48],["c-route66","Panneau Route 66","route66.png",40]]}
