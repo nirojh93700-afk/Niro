@@ -8,8 +8,8 @@ import numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont,ImageOps,ImageEnhance,ImageFilter
 D,FONT,NOM,OUT=sys.argv[1:5];os.makedirs(OUT,exist_ok=True);random.seed(7)
 PX=10                     # 10 px par mm
-W,H=4200,3600             # 420 x 270 mm de travail
-SOL=2100                  # pieds des héros (y)
+W,H=4200,4400             # 420 x 270 mm de travail
+SOL=2750                  # pieds des héros (y)
 HEROS=[('thor.png',1.00),('captain.png',.95),('ironman.png',1.02),('hulk.png',1.05),('panther.png',.98),('spiderman-debout.png',.93)]
 HREF=1250                 # hauteur d'un héros (125 mm)
 GAP=40                    # 4 mm entre deux héros : jamais l'un sur l'autre
@@ -25,7 +25,7 @@ print('largeur héros',tot/PX,'mm')
 ville=np.zeros((H,W),np.uint8);grav=Image.new('L',(W,H),255);dg=ImageDraw.Draw(grav)
 x=marge-EXT;fin=W-marge+EXT
 while x<fin:
-    bw=random.randint(150,300);bh=random.randint(550,1150);top=SOL-bh
+    bw=random.randint(170,320);bh=random.randint(1450,2150);top=SOL-bh
     cv2.rectangle(ville,(x,top),(x+bw,SOL+40),255,-1)
     if random.random()<.35:   # toit à antenne ou en gradins
         cv2.rectangle(ville,(x+bw//3,top-90),(x+2*bw//3,top),255,-1)
@@ -53,6 +53,8 @@ def vaisseau(n,larg,cx):
     xa=int(cx-larg/2);cols=ville[:,xa:xa+larg]
     tops=[np.argmax(cols[:,i]>0) for i in range(larg) if cols[:,i].any()]
     toit=int(np.percentile(tops,30));y=toit+int(im.height*.28)-im.height
+    haut=min(SOL-h_.height for h_ in H_)-60
+    if y+im.height>haut and xa+larg>marge and xa<W-marge: y=haut-im.height
     m=(np.array(im)[...,3]>40).astype(np.uint8)*255
     masq[y:y+im.height,xa:xa+larg]|=m
     g=ImageOps.autocontrast(ImageOps.grayscale(im),cutoff=1);grav.paste(g,(xa,y),Image.fromarray(m))
@@ -60,6 +62,7 @@ def vaisseau(n,larg,cx):
     t=np.array(grav);cv2.drawContours(t[y:y+im.height,xa:xa+larg],ct,-1,30,6);grav=Image.fromarray(t)
 vaisseau('helicarrier.png',1150,marge-EXT/2-60)
 vaisseau('quinjet.png',1200,W-marge+EXT/2+60)
+vaisseau('quinjet2.png',900,W/2)
 # ---- barres et prénom
 B1=(SOL+20,SOL+110);f=ImageFont.truetype(FONT,620);t=NOM.upper()
 tw=ImageDraw.Draw(grav).textlength(t,font=f)
