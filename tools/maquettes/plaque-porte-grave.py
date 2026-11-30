@@ -5,9 +5,8 @@ def disque(r):return cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1))
 C=(cv2.imread(cut_src,0)<128).astype(np.uint8);h,w=C.shape
 L=(cv2.imread(line_src,0)<128).astype(np.uint8)[:h,:w]
 Cc=cv2.morphologyEx(np.pad(C,60),cv2.MORPH_CLOSE,disque(int(1.5*PX)))[60:-60,60:-60]
-ff=Cc.copy();mk=np.zeros((h+2,w+2),np.uint8)
-cv2.floodFill(ff,mk,(0,0),2);cv2.floodFill(ff,mk,(w-1,0),2)
-cv2.floodFill(ff,mk,(0,h-1),2);cv2.floodFill(ff,mk,(w-1,h-1),2)
+ff=np.pad(Cc,2);mk=np.zeros((h+6,w+6),np.uint8)
+cv2.floodFill(ff,mk,(0,0),2);ff=ff[2:-2,2:-2].copy()
 W0=(ff!=2).astype(np.uint8)
 Ld=cv2.dilate(L,disque(4));wh=(1-Ld).astype(np.uint8)
 n,l,st,c=cv2.connectedComponentsWithStats(wh,connectivity=4);l0,st0=l,st
@@ -29,6 +28,10 @@ T=float(os.environ.get('TROU','0'));ER=float(os.environ.get('ERO','0.8'))
 if T>0:
     hol=(W&(1-C)).astype(np.uint8);n,l,st,c=cv2.connectedComponentsWithStats(hol,connectivity=4);big=np.zeros_like(W)
     for i in range(1,n):
+        hb=os.environ.get('HEAD')
+        if hb:
+            a0,a1,b0,b1=[float(v)*PX for v in hb.split(',')]
+            if a0<c[i][0]<a1 and b0<c[i][1]<b1:continue
         if st[i,4]>T*PX*PX:big[l==i]=1
     big[h-int(7*PX):]=0;big=cv2.erode(big,disque(int(ER*PX)));big=cv2.morphologyEx(big,cv2.MORPH_OPEN,disque(int(0.6*PX)))
     n2,l2,st2,c2=cv2.connectedComponentsWithStats(big,connectivity=4)
@@ -38,8 +41,9 @@ if T>0:
 # petit sol qui dépasse en bas : retiré (rien sous 1,2 mm hors des pattes)
 n,l,st,c=cv2.connectedComponentsWithStats(cv2.morphologyEx(W,cv2.MORPH_OPEN,disque(int(0.5*PX))));W2=(l==1+np.argmax(st[1:,4])).astype(np.uint8);W=W&cv2.dilate(W2,disque(2))
 # reste du sol à gauche / à droite des pattes : retiré (seulement en dehors des pattes, jamais dans une patte)
-cols=np.where(W[h-int(3*PX)])[0];xa,xb=cols.min(),cols.max()
-W[h-int(2.5*PX):,:max(0,xa-int(0.5*PX))]=0;W[h-int(2.5*PX):,xb+int(0.5*PX):]=0
+cols=np.where(W[h-int(3*PX)])[0]
+if len(cols):
+    xa,xb=cols.min(),cols.max();W[h-int(2.5*PX):,:max(0,xa-int(0.5*PX))]=0;W[h-int(2.5*PX):,xb+int(0.5*PX):]=0
 for x,yb in seeds:
     lab=l0[h-1-int(yb*PX),int(x*PX)]
     if lab>0 and st0[lab,4]<200*PX*PX:W[cv2.dilate((l0==lab).astype(np.uint8),disque(4))>0]=0
