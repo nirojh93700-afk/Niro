@@ -8,19 +8,25 @@
      "w": 55.85,
      "h": 57.4,
      "id": "dino-bebe",
-     "nom": "Petit dinosaure"
+     "nom": "Petit dinosaure",
+     "photo": true,
+     "photoSeule": true
     },
     {
      "w": 63.05,
      "h": 62.25,
      "id": "dino-trex",
-     "nom": "T-rex"
+     "nom": "T-rex",
+     "photo": true,
+     "photoSeule": true
     },
     {
      "w": 45.35,
      "h": 54.4,
      "id": "dino-tricera",
-     "nom": "Tricératops"
+     "nom": "Tricératops",
+     "photo": true,
+     "photoSeule": true
     }
    ]
   }

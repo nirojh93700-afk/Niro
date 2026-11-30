@@ -8,63 +8,83 @@
      "id": "zebre",
      "nom": "Zèbre",
      "w": 41.16,
-     "h": 62
+     "h": 62,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "girafe",
      "nom": "Girafe",
      "w": 44.9,
-     "h": 90
+     "h": 90,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "renard",
      "nom": "Renard",
      "w": 25.7,
-     "h": 46
+     "h": 46,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "cerf",
      "nom": "Cerf",
      "w": 60.13,
-     "h": 72
+     "h": 72,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "lion",
      "nom": "Lion",
      "w": 52.62,
-     "h": 64
+     "h": 64,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "elephant",
      "nom": "Éléphant",
      "w": 63.09,
-     "h": 78
+     "h": 78,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "tigre",
      "nom": "Tigre",
      "w": 31.7,
-     "h": 56
+     "h": 56,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "ours",
      "nom": "Ours",
      "w": 45.82,
-     "h": 68
+     "h": 68,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "hibou",
      "nom": "Hibou",
      "w": 21.84,
      "h": 42,
-     "bas": 0.141
+     "bas": 0.141,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "perroquet",
      "nom": "Perroquet",
      "w": 23.47,
      "h": 50,
-     "bas": 0.524
+     "bas": 0.524,
+     "photo": true,
+     "photoSeule": true
     }
    ]
   }

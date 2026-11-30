@@ -8,25 +8,33 @@
      "id": "batman",
      "nom": "Batman",
      "w": 79.6,
-     "h": 80.0
+     "h": 80.0,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "spiderman",
      "nom": "Spider-Man",
      "w": 63.65,
-     "h": 80.0
+     "h": 80.0,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "ironman",
      "nom": "Iron Man",
      "w": 54.3,
-     "h": 80.0
+     "h": 80.0,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "captain",
      "nom": "Captain America",
      "w": 42.55,
-     "h": 80.0
+     "h": 80.0,
+     "photo": true,
+     "photoSeule": true
     }
    ]
   }

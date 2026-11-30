@@ -11,8 +11,9 @@
 - Si une photo ne donne pas un visage net : le DIRE et demander une image Atomm d'un animal dessiné de face / en gros plan, plutôt que bricoler.
 
 ## 🚪 TOUTES LES PLAQUES DE PORTE DANS UNE SEULE MAQUETTE — 30/11/2026 (gérant : « il faut tout regrouper dans la même maquette ») — RIEN sur le site
-- https://claude.ai/artifact/LRTPnDyyGdncD9g7wu6Hxc VERSION 17 = un onglet par thème : Animaux, Bébés animaux, Dinosaures, Monuments, Super-héros, Marvel, Dragon Ball Z. Fabrication : `plaque-porte-createur.py … tools/maquettes/plaque-porte-themes/ensemble-tout.json` (publier en 2 fois : 349 fichiers, 255 max par envoi).
+- https://claude.ai/artifact/LRTPnDyyGdncD9g7wu6Hxc VERSION 18 = un onglet par thème : Animaux, Bébés animaux, Dinosaures, Monuments, Super-héros, Marvel, Dragon Ball Z. Fabrication : `plaque-porte-createur.py … tools/maquettes/plaque-porte-themes/ensemble-tout.json` (publier en 2 fois : 349 fichiers, 255 max par envoi).
 - Identifiants uniques entre thèmes : bébés préfixés `b-`, Marvel `m-`.
+- TOUS les thèmes gravés en niveaux de gris (v18, « pour les autres aussi ») : `python3 tools/maquettes/plaque-porte-gris.py <dossier du thème>…` écrit `<id>-photo.png` (traits lissés, alpha = bois hors trous) + `photoSeule` ; le tracé noir/blanc n’est plus utilisé pour ces pièces. À relancer après chaque nouveau dessin.
 - Thème MARVEL : 10 héros + bouclier, marteau, casque, gant + Quinjet, Helicarrier (`tools/maquettes/plaque-porte-marvel.py docs/maquettes/assets/affiche-marvel docs/maquettes/assets/plaque-porte/marvel`). Images HD posées telles quelles (seul le fond retiré). Les pièces tirées d'une PHOTO (`"photo": true` dans bibliotheque.json, fichier `<id>-photo.png`) sont gravées EN NIVEAUX DE GRIS (aperçu et SVG avec `<image>`), jamais réduites en points noir/blanc : c'est ce qui faisait perdre la qualité. Le trait fin autour reste gravé en vectoriel.
 - La plaque Marvel à part (ville, vaisseaux sur les toits, « Lucas ») a été SUPPRIMÉE à sa demande ; son générateur `tools/maquettes/plaque-marvel-ville.py` reste. Personnages protégés par des droits : à revoir avant toute vente.
 

@@ -8,49 +8,65 @@
      "id": "goku",
      "nom": "Goku",
      "w": 39.65,
-     "h": 80.0
+     "h": 80.0,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "vegeta",
      "nom": "Vegeta",
      "w": 40.25,
-     "h": 78.0
+     "h": 78.0,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "gohan",
      "nom": "Gohan",
      "w": 41.85,
-     "h": 79.0
+     "h": 79.0,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "piccolo",
      "nom": "Piccolo",
      "w": 56.95,
-     "h": 86.0
+     "h": 86.0,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "freezer",
      "nom": "Freezer",
      "w": 32.25,
-     "h": 78.0
+     "h": 78.0,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "trunks",
      "nom": "Trunks",
      "w": 34.1,
-     "h": 80.0
+     "h": 80.0,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "shenron",
      "nom": "Shenron (déco)",
      "w": 59.7,
-     "h": 90.0
+     "h": 90.0,
+     "photo": true,
+     "photoSeule": true
     },
     {
      "id": "boule",
      "nom": "Boule de cristal (déco)",
      "w": 34,
-     "h": 34
+     "h": 34,
+     "photo": true,
+     "photoSeule": true
     }
    ]
   }
