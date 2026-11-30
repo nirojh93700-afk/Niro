@@ -48,6 +48,7 @@
 - **Maquettes « main guidée »** (rien en ligne) : gobelet v1 https://claude.ai/artifact/5CsB4wiL6KYH1pZmBV2ex9 (« OK pouce » = le principe lui plaît, pas de « applique ») ; support de téléphone v1 https://claude.ai/artifact/CWW6gJMEBdsVARypYM3jXr ; verres et cristal pas encore faits. Détail `atelier-createurs.md`.
 - **Maquette « Créez votre médaillon livre »** (v1, https://claude.ai/artifact/LtvtnPZqdxXUXKqr74Y2JP, rien en ligne) : attend son avis. Détail `bijoux.md`.
 - **Françoise Decurninge** (08JDPD0R, verre à vin « Marie-Ange ») : on lui a écrit le 30/11 à 13 h qu'il part **aujourd'hui** (à offrir le 8/12) → passer la commande en « expédiée » avec le n° de suivi le 30/11.
+- **Jessica Gonzalez** (jgonzalez114@neuf.fr, verre à vin « Sema-péro ») : devis DEV-1577 (36 cl, 23,90 €) et DEV-1578 (47 cl, 27,90 €) envoyés le 30/11 à 14 h 32 avec l'image corrigée. Détail `clients.md`.
 - Surveillance des mails : routine `trig_01MAmZ49Sv3UXTYS869BNCUC` **ARRÊTÉE le 29/11** (gérant : trop de tokens) → vérifier mails et commandes **seulement quand il le demande**. Ne pas la relancer sans sa demande.
 - Autres dossiers clients ouverts (Marie-Agnès Berthet, Florence Le Gentilhomme, David Sjoberg, Renélise Saint-Auret, Lucas Rual, Domitille…) : `clients.md` ; tout ce qui attend : `docs/EN-ATTENTE.md`.
 
@@ -89,6 +90,7 @@
 - 💡 CHAQUE NOUVEAU PRODUIT = SON PARAGRAPHE DANS « IDÉES & CONSEILS », TOUJOURS 
 
 ### `docs/memoire/clients.md` — Clients : dossiers, devis, réclamations, points de surveillance
+- 🍷 JESSICA GONZALEZ — VERRE À VIN « SEMA-PÉRO » — DEVIS DEV-1577 / DEV-1578 (30/11/2026)
 - 🍷 FRANÇOISE DECURNINGE (08JDPD0R) — 30/11/2026 : promis expédié le 30/11
 - 🥃 MARIE-AGNÈS BERTHET : DEVIS DEV-1572 ENVOYÉ LE 28/11/2026 À 20 H 12
 - 🥃 FLORENCE LE GENTILHOMME : VERRE « JOSEPH WHISKY EST. 1963 » — DEVIS DEV-1569 (28/11/2026)

@@ -6,8 +6,9 @@
 
 ## 🍷 JESSICA GONZALEZ (jgonzalez114@neuf.fr) — VERRE À VIN « SEMA-PÉRO » — DEVIS DEV-1577 (30/11/2026)
 - Demande du 30/11 13 h 58 (formulaire fiche verre à vin) : « réaliser mon image sur l'un de vos verres à vin rouge », image = couronne de glaïeuls + cercle, « Il est l'heure de Sema-péro ! », « La meilleure collégue [sic] mérite le meilleur vin », cœur.
-- Gérant : « fais-moi un devis » → DEV-1577 créé (id lqhlQFdUZarHLEQs4fvA) : verre 36 cl 17,90 + gravure 6 (dessin 3 + 2 phrases 3+3 − 3 offerts) = 23,90 €, même calcul que DEV-1575 (Charline). Mail préparé `scratchpad/jessica/mail-2026-11-30-1420.txt`, à envoyer par /api/reply/4kg58mawn53h0jsh1buz7fencb2gxnqcimx39wxk — PAS encore envoyé.
+- Gérant : « fais-moi un devis » → DEV-1577 créé (id lqhlQFdUZarHLEQs4fvA) : verre 36 cl 17,90 + gravure 6 (dessin 3 + 2 phrases 3+3 − 3 offerts) = 23,90 €, même calcul que DEV-1575 (Charline). Mail final `scratchpad/jessica/mail-2026-11-30-1445.txt`.
 - Le gérant a fourni l'image corrigée (« collègue ») = fichier à graver : `scratchpad/jessica/fichier-a-graver-corrige.jpg`.
+- Gérant : « propose-lui aussi le 47 cl » → DEV-1578 (id Wj7qnRkgeLtYEZgKo4z3) 47 cl 21,90 + 6 = 27,90 €. « Envoie le mail avec le devis et l'aperçu, et tu dis que t'as corrigé » → mail ENVOYÉ le 30/11 à 14 h 32 par /api/reply (image en tête /api/img/8THQ3O6MJ5bNXU2Srf8Q, les 2 liens de devis, phrase « collégue » → « collègue ») ; vérifié boîte d'envoi, aucun rebond.
 
 ## 🍷 FRANÇOISE DECURNINGE (08JDPD0R, verre à vin 47 cl « Marie-Ange », Pacifico) — 30/11/2026
 - Mail du 30/11 12 h 40 (« 19469832 Commande du 21 novembre » ; commande réelle du 24/11, 24,61 €, Mondial Relay LOCKER ALDI Montélimar) : à offrir le 8/12. Statut « en gravure ».
