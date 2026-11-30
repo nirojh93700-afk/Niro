@@ -1,0 +1,32 @@
+{
+ "titre": "Plaque de porte enfant Marvel – prénom personnalisé",
+ "accroche": "Le prénom de votre enfant, avec ses héros Marvel préférés.",
+ "description": "<p><strong>Ses héros Marvel préférés, côte à côte, pour veiller sur sa chambre.</strong></p>\n<p>Découpée et gravée dans notre atelier en contreplaqué, la plaque réunit les héros et le décor que vous choisissez, sur une barre de bois, et le prénom collé à cheval sur deux barres.</p>",
+ "galerie": [],
+ "etape1": "Les héros et le décor",
+ "max": 5,
+ "un": "élément",
+ "des": "éléments",
+ "poids": {},
+ "sel": [
+  "m-marteau",
+  "m-captain",
+  "m-ironman",
+  "m-hulk",
+  "m-casque"
+ ],
+ "gap": 1.0,
+ "prenom": "Lucas",
+ "motif": "aucun",
+ "motifs": [
+  {
+   "id": "aucun",
+   "nom": "Sans motif"
+  },
+  {
+   "id": "taches",
+   "nom": "Taches"
+  }
+ ],
+ "sans_avis": true
+}

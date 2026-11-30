@@ -10,12 +10,11 @@
 - Chaque ancienne version d'un animal est GARDÉE dans `docs/maquettes/assets/plaque-porte/anciens/<animal>/` (ex. la girafe du coloriage).
 - Si une photo ne donne pas un visage net : le DIRE et demander une image Atomm d'un animal dessiné de face / en gros plan, plutôt que bricoler.
 
-## 🦸 PLAQUE MARVEL « LUCAS » (À DÉCOUPER ET GRAVER) — ✅ ENREGISTRÉE TELLE QUELLE LE 30/11/2026 (« Enregistre la maquette ») — RIEN sur le site
-- Fichiers : `docs/maquettes/assets/affiche-marvel/plaque-lucas/` (apercu.jpg, decoupe.svg rouge en mm, gravure.png niveaux de gris 10 px/mm, plaque-lucas.zip). 866 × 341 mm, une seule pièce. Ne plus la modifier sans sa demande.
-- Contenu : 10 héros côte à côte, aucun ne cache l'autre (Doctor Strange, Black Widow, Thor, Captain America, Iron Man, Hulk, Black Panther, Spider-Man, Captain Marvel, Hawkeye) ; immeubles plus hauts que les héros, fenêtres gravées ; vaisseaux posés sur les toits (Helicarrier à gauche, Quinjet au milieu et à droite) ; prénom DÉCOUPÉ à jour entre deux barres, sans trait gravé dans les lettres ; décor de chaque côté du prénom (marteau de Thor et bouclier à gauche, casque d'Iron Man et gant à droite).
-- Images : téléchargées sur Pinterest en haute qualité, posées TELLES QUELLES (seul le fond retiré, rembg ; ombre sous le marteau retirée). Sources dans `docs/maquettes/assets/affiche-marvel/`.
-- Refaire pour un autre prénom : `python3 tools/maquettes/plaque-marvel-ville.py docs/maquettes/assets/affiche-marvel docs/maquettes/assets/affiche-marvel/Anton.ttf <Prénom> <dossier>`. Version « Niro » gardée dans `plaque-niro/` (sans le décor ni la découpe du prénom), affiche façon film `exemple-niro.jpg` (refusée, pas pour la gravure).
-- Personnages Marvel = droits protégés : à revoir avant toute vente.
+## 🚪 TOUTES LES PLAQUES DE PORTE DANS UNE SEULE MAQUETTE — 30/11/2026 (gérant : « il faut tout regrouper dans la même maquette ») — RIEN sur le site
+- https://claude.ai/artifact/LRTPnDyyGdncD9g7wu6Hxc VERSION 17 = un onglet par thème : Animaux, Bébés animaux, Dinosaures, Monuments, Super-héros, Marvel, Dragon Ball Z. Fabrication : `plaque-porte-createur.py … tools/maquettes/plaque-porte-themes/ensemble-tout.json` (publier en 2 fois : 349 fichiers, 255 max par envoi).
+- Identifiants uniques entre thèmes : bébés préfixés `b-`, Marvel `m-`.
+- Thème MARVEL : 10 héros + bouclier, marteau, casque, gant + Quinjet, Helicarrier (`tools/maquettes/plaque-porte-marvel.py docs/maquettes/assets/affiche-marvel docs/maquettes/assets/plaque-porte/marvel`). Images HD posées telles quelles (seul le fond retiré). Les pièces tirées d'une PHOTO (`"photo": true` dans bibliotheque.json, fichier `<id>-photo.png`) sont gravées EN NIVEAUX DE GRIS (aperçu et SVG avec `<image>`), jamais réduites en points noir/blanc : c'est ce qui faisait perdre la qualité. Le trait fin autour reste gravé en vectoriel.
+- La plaque Marvel à part (ville, vaisseaux sur les toits, « Lucas ») a été SUPPRIMÉE à sa demande ; son générateur `tools/maquettes/plaque-marvel-ville.py` reste. Personnages protégés par des droits : à revoir avant toute vente.
 
 ## 🐉 PLAQUE DE PORTE DRAGON BALL Z (MAQUETTE) — ✅ ENREGISTRÉE TELLE QUELLE LE 30/11/2026 (« Enregistre la maquette ») = VERSION 1 de l'artifact, RIEN sur le site
 - https://claude.ai/artifact/Xj2D5FFosBAWTFQNQFGuvg · 6 personnages (Goku, Vegeta, Gohan, Piccolo, Freezer bras croisés, Trunks) tirés d'images Pinterest HD + décor Shenron et boule à 4 étoiles (dessinée par moi), 4 éléments max, prénom d'exemple « Sangoku ». Ne plus la modifier sans sa demande.

@@ -8,7 +8,12 @@
  "un": "animal",
  "des": "animaux",
  "poids": {},
- "sel": ["elephant","girafe","lion","singe"],
+ "sel": [
+  "b-elephant",
+  "b-girafe",
+  "b-lion",
+  "b-singe"
+ ],
  "gap": 1.0,
  "prenom": "Léa",
  "motif": "taches",

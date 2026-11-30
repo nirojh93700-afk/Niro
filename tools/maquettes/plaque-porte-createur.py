@@ -65,6 +65,20 @@ moteur = moteur.replace("TOT=r.H+Math.round(S.vide*R)+r.barre.h;", "TOT=Math.max
 moteur = moteur.replace("couche(r.nom.m,r.ng,pad+Math.round((r.W-r.nom.m.w)/2),Math.round(yn),FIN().nom)}", "couche(r.nom.m,r.ng,pad+Math.round((r.W-r.nom.m.w)/2),Math.round(yn),FIN().nom)}if(r.bois.h>r.H)couche(r.bois,r.grav,pad,pad,FIN().bois);")
 moteur = moteur.replace("c2.width=r.W;c2.height=r.H;var c2x=c2.getContext('2d'),im=c2x.createImageData(r.W,r.H);", "c2.width=r.W;c2.height=r.bois.h;var c2x=c2.getContext('2d'),im=c2x.createImageData(r.W,r.bois.h);")
 moteur = moteur.replace("pieces.push({id:'piece-1-dessins-et-barre',m:r.bois,g:r.grav,x:M,y:y});y+=r.H+Math.round(4*R);", "pieces.push({id:'piece-1-dessins-et-barre',m:r.bois,g:r.grav,x:M,y:y});y+=r.bois.h+Math.round(4*R);")
+# pièces tirées d'une photo : l'image est gravée en niveaux de gris (pas de trame en points perdue en réduisant)
+moteur = moteur.replace("SRC[d.id]={sil:r[0],grav:r[1],td:r[2],tg:r[3],w:d.w,h:d.h,nom:d.nom,bas:d.bas||0}", "SRC[d.id]={sil:r[0],grav:r[1],td:r[2],tg:r[3],w:d.w,h:d.h,nom:d.nom,bas:d.bas||0};if(d.photo){SRC[d.id].photo=await image(DOS+d.id+'-photo.png');var pc=document.createElement('canvas');pc.width=SRC[d.id].photo.naturalWidth||SRC[d.id].photo.width;pc.height=SRC[d.id].photo.naturalHeight||SRC[d.id].photo.height;pc.getContext('2d').drawImage(SRC[d.id].photo,0,0);SRC[d.id].photoUrl=pc.toDataURL('image/png')}")
+moteur = moteur.replace("return {R:R,W:W,H:H,HAUT:HAUT,", "return {pl:PLACES.slice(),R:R,W:W,H:H,HAUT:HAUT,")
+moteur = moteur.replace("if(r.bois.h>r.H)couche(r.bois,r.grav,pad,pad,FIN().bois);", "if(r.bois.h>r.H)couche(r.bois,r.grav,pad,pad,FIN().bois);photos(x,r,pad);")
+moteur = moteur.replace("{id:'piece-1-dessins-et-barre',m:r.bois,g:r.grav", "{id:'piece-1-dessins-et-barre',pl:r.pl,m:r.bois,g:r.grav")
+moteur = moteur.replace("ps.forEach(function(p){if(p.g){", "ps.forEach(function(p){if(p.pl)p.pl.forEach(function(P){var s=SRC[P.c.id];if(s&&s.photoUrl&&S.mode==='grave')o.push('<image id=\"'+P.c.id+'-photo-gravure\" x=\"'+((p.x+P.x0)/R).toFixed(2)+'\" y=\"'+((p.y+P.y0)/R).toFixed(2)+'\" width=\"'+(P.m.w/R).toFixed(2)+'\" height=\"'+(P.m.h/R).toFixed(2)+'\" preserveAspectRatio=\"none\" href=\"'+s.photoUrl+'\"/>')});if(p.g){")
+moteur += """
+var TEINTES={};
+function teinte(id,img,w,h){var F=FIN(),k=id+w+'x'+h+F.bois+F.grav;if(TEINTES[k])return TEINTES[k];var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,w,h);var im=x.getImageData(0,0,w,h),d=im.data,b=F.bois,g=F.grav;
+ for(var i=0;i<d.length;i+=4){var v=d[i]/255;d[i]=b[0]*v+g[0]*(1-v);d[i+1]=b[1]*v+g[1]*(1-v);d[i+2]=b[2]*v+g[2]*(1-v)}x.putImageData(im,0,0);return TEINTES[k]=c}
+function photos(x,r,pad){if(S.mode!=='grave'||!r.pl)return;r.pl.forEach(function(P){var s=SRC[P.c.id];if(s&&s.photo)x.drawImage(teinte(P.c.id,s.photo,P.m.w,P.m.h),pad+P.x0,pad+P.y0)})}
+"""
+for cle in ("SRC[d.id].photo=await","pl:PLACES.slice()","photos(x,r,pad);","pl:r.pl,m:r.bois","p.pl.forEach"):
+    assert cle in moteur, cle
 for cle in ("bas:d.bas||0","bas:Math.round","L2=new","H2=H+","+(d.m.bas||0)","yy>=H2","r.bois.h);","if(r.bois.h>r.H)","c2.height=r.bois.h","y+=r.bois.h"):
     assert cle in moteur, cle
 for cle in ("PLACES.push(", "composer(R){PLACES=[];", "CIBLE||$('cv')", "EPAIS[S.police]", "FIN().bois", "FIN().nom)}", "gc=coul===FIN()", "porte(x,cv.width"):

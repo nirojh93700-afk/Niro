@@ -1,0 +1,44 @@
+{
+ "ensemble": [
+  {
+   "onglet": "Animaux",
+   "dossier": "docs/maquettes/assets/plaque-porte/animaux",
+   "cfg": "tools/maquettes/plaque-porte-themes/animaux.json"
+  },
+  {
+   "onglet": "Bébés animaux",
+   "dossier": "docs/maquettes/assets/plaque-porte/bebes",
+   "cfg": "tools/maquettes/plaque-porte-themes/bebes.json"
+  },
+  {
+   "onglet": "Dinosaures",
+   "dossier": "docs/maquettes/assets/plaque-porte/dinosaures",
+   "cfg": "tools/maquettes/plaque-porte-themes/dinosaures.json"
+  },
+  {
+   "onglet": "Monuments",
+   "dossier": "docs/maquettes/assets/plaque-porte/monuments",
+   "cfg": "tools/maquettes/plaque-porte-themes/monuments.json"
+  },
+  {
+   "onglet": "Super-héros",
+   "dossier": "docs/maquettes/assets/plaque-porte/heros",
+   "cfg": "tools/maquettes/plaque-porte-themes/heros.json"
+  },
+  {
+   "onglet": "Marvel",
+   "dossier": "docs/maquettes/assets/plaque-porte/marvel",
+   "cfg": "tools/maquettes/plaque-porte-themes/marvel.json"
+  },
+  {
+   "onglet": "Dragon Ball Z",
+   "dossier": "docs/maquettes/assets/plaque-porte/dbz",
+   "cfg": "tools/maquettes/plaque-porte-themes/dbz.json"
+  }
+ ],
+ "galerie_en_plus": true,
+ "galerie": [
+  "docs/creations/plaque-dinosaures/plaque-dinosaures-v2-sanjay-motif-traces-apercu.png",
+  "docs/creations/plaque-monuments/plaque-monuments-grave-nila-fleurs-apercu.png"
+ ]
+}

@@ -25,8 +25,8 @@ for id,nom,x,y,w,h in B:
     grav=cv2.dilate(lines,disque(2))&cv2.erode(sil,disque(int(0.4*PX)))
     n,l,st,c=cv2.connectedComponentsWithStats(sil);sil=(l==1+np.argmax(st[1:,4])).astype(np.uint8);grav&=sil
     hh,ww=sil.shape;z=np.zeros_like(sil)
-    for suf,xx in (('sil',sil),('grav',grav),('trous-d',z),('trous-g',z)):cv2.imwrite(f'{A}/{id}-{suf}.png',(1-xx)*255)
-    vig=np.zeros((hh,ww,4),np.uint8);vig[sil>0]=(150,196,228,255);vig[grav>0]=(40,60,95,255);cv2.imwrite(f'{A}/{id}-vignette.png',vig)
-    L.append({'id':id,'nom':nom,'w':round(ww/PX,2),'h':round(hh/PX,2)})
+    for suf,xx in (('sil',sil),('grav',grav),('trous-d',z),('trous-g',z)):cv2.imwrite(f'{A}/b-{id}-{suf}.png',(1-xx)*255)
+    vig=np.zeros((hh,ww,4),np.uint8);vig[sil>0]=(150,196,228,255);vig[grav>0]=(40,60,95,255);cv2.imwrite(f'{A}/b-{id}-vignette.png',vig)
+    L.append({'id':'b-'+id,'nom':nom,'w':round(ww/PX,2),'h':round(hh/PX,2)})
 json.dump({'themes':[{'id':'bebes','nom':'Bébés animaux','dessins':L}]},open(A+'/bibliotheque.json','w'),ensure_ascii=False,indent=1)
 print([(d['id'],d['w'],d['h']) for d in L])
