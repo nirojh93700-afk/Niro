@@ -10,6 +10,13 @@
 - Chaque ancienne version d'un animal est GARDÉE dans `docs/maquettes/assets/plaque-porte/anciens/<animal>/` (ex. la girafe du coloriage).
 - Si une photo ne donne pas un visage net : le DIRE et demander une image Atomm d'un animal dessiné de face / en gros plan, plutôt que bricoler.
 
+## 🦸 PLAQUE MARVEL « LUCAS » (À DÉCOUPER ET GRAVER) — ✅ ENREGISTRÉE TELLE QUELLE LE 30/11/2026 (« Enregistre la maquette ») — RIEN sur le site
+- Fichiers : `docs/maquettes/assets/affiche-marvel/plaque-lucas/` (apercu.jpg, decoupe.svg rouge en mm, gravure.png niveaux de gris 10 px/mm, plaque-lucas.zip). 866 × 341 mm, une seule pièce. Ne plus la modifier sans sa demande.
+- Contenu : 10 héros côte à côte, aucun ne cache l'autre (Doctor Strange, Black Widow, Thor, Captain America, Iron Man, Hulk, Black Panther, Spider-Man, Captain Marvel, Hawkeye) ; immeubles plus hauts que les héros, fenêtres gravées ; vaisseaux posés sur les toits (Helicarrier à gauche, Quinjet au milieu et à droite) ; prénom DÉCOUPÉ à jour entre deux barres, sans trait gravé dans les lettres ; décor de chaque côté du prénom (marteau de Thor et bouclier à gauche, casque d'Iron Man et gant à droite).
+- Images : téléchargées sur Pinterest en haute qualité, posées TELLES QUELLES (seul le fond retiré, rembg ; ombre sous le marteau retirée). Sources dans `docs/maquettes/assets/affiche-marvel/`.
+- Refaire pour un autre prénom : `python3 tools/maquettes/plaque-marvel-ville.py docs/maquettes/assets/affiche-marvel docs/maquettes/assets/affiche-marvel/Anton.ttf <Prénom> <dossier>`. Version « Niro » gardée dans `plaque-niro/` (sans le décor ni la découpe du prénom), affiche façon film `exemple-niro.jpg` (refusée, pas pour la gravure).
+- Personnages Marvel = droits protégés : à revoir avant toute vente.
+
 ## 🐉 PLAQUE DE PORTE DRAGON BALL Z (MAQUETTE) — ✅ ENREGISTRÉE TELLE QUELLE LE 30/11/2026 (« Enregistre la maquette ») = VERSION 1 de l'artifact, RIEN sur le site
 - https://claude.ai/artifact/Xj2D5FFosBAWTFQNQFGuvg · 6 personnages (Goku, Vegeta, Gohan, Piccolo, Freezer bras croisés, Trunks) tirés d'images Pinterest HD + décor Shenron et boule à 4 étoiles (dessinée par moi), 4 éléments max, prénom d'exemple « Sangoku ». Ne plus la modifier sans sa demande.
 - Fabrication : `python3 tools/maquettes/plaque-porte-dbz.py docs/maquettes/assets/plaque-porte/sources-dbz docs/maquettes/assets/plaque-porte/dbz` puis `plaque-porte-createur.py … tools/maquettes/plaque-porte-themes/ensemble-dbz.json`.
