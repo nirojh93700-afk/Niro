@@ -24,6 +24,23 @@ inv=1-W;n,l,st,c=cv2.connectedComponentsWithStats(inv,connectivity=4)
 outer=set(np.unique(np.concatenate([l[0],l[-1],l[:,0],l[:,-1]])))
 for i in range(1,n):
     if i not in outer and st[i,4]<40*PX*PX:W[l==i]=1
+import os
+T=float(os.environ.get('TROU','0'));ER=float(os.environ.get('ERO','0.8'))
+if T>0:
+    hol=(W&(1-C)).astype(np.uint8);n,l,st,c=cv2.connectedComponentsWithStats(hol,connectivity=4);big=np.zeros_like(W)
+    for i in range(1,n):
+        if st[i,4]>T*PX*PX:big[l==i]=1
+    big=cv2.erode(big,disque(int(ER*PX)));big=cv2.morphologyEx(big,cv2.MORPH_OPEN,disque(int(0.6*PX)))
+    n2,l2,st2,c2=cv2.connectedComponentsWithStats(big,connectivity=4)
+    for i in range(1,n2):
+        if st2[i,4]<6*PX*PX:big[l2==i]=0
+    W=W&(1-big)
+# petit sol qui dépasse en bas : retiré (rien sous 1,2 mm hors des pattes)
+n,l,st,c=cv2.connectedComponentsWithStats(cv2.morphologyEx(W,cv2.MORPH_OPEN,disque(int(0.5*PX))));W2=(l==1+np.argmax(st[1:,4])).astype(np.uint8);W=W&cv2.dilate(W2,disque(2))
+cols=W[h-int(3*PX)].astype(bool)
+cols=cv2.dilate(cols.astype(np.uint8)[None],np.ones((1,int(1.5*PX)),np.uint8))[0]>0
+W[h-int(2.5*PX):,~cols]=0
+n,l,st,c=cv2.connectedComponentsWithStats(W);W=(l==1+np.argmax(st[1:,4])).astype(np.uint8)
 G=L&W
 cv2.imwrite(out+'-bois.png',(1-W)*255);cv2.imwrite(out+'-gravure.png',(1-G)*255)
 bar=int(5*PX);M=np.zeros((h+bar,w+2*PX),np.uint8);M[:h,PX:PX+w]=W;M[h-int(0.8*PX):,:]=1
