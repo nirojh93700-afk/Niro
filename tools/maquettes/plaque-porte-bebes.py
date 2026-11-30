@@ -4,12 +4,14 @@ SRC,A=sys.argv[1:3];PX=20
 B=[('elephant','Éléphant',25,60,191,190),('lion','Lion',226,53,164,198),('girafe','Girafe',400,27,155,243),('zebre','Zèbre',549,54,163,215),
    ('hippo','Hippopotame',25,293,152,181),('rhino','Rhinocéros',181,300,193,172),('singe','Singe',372,299,157,182),('croco','Crocodile',525,322,187,158),
    ('guepard','Guépard',24,514,135,177),('suricate','Suricate',164,494,118,200),('autruche','Autruche',392,485,131,217),('gorille','Gorille',547,492,157,206),
-   ('gazelle','Gazelle',23,710,128,221),('phacochere','Phacochère',165,745,175,174),('tortue','Tortue',335,766,212,132),('perroquet','Perroquet',552,719,153,211)]
+   ('gazelle','Gazelle',23,710,128,221),('phacochere','Phacochère',165,745,175,174),('tortue','Tortue',335,766,212,136),('perroquet','Perroquet',552,719,153,211)]
 FERME={'tortue':14};K=4;MM=80/243   # la girafe (243 px) fait 80 mm, les autres à proportion
 def disque(r):return cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1))
 g0=cv2.imread(SRC,0);L=[]
 for id,nom,x,y,w,h in B:
-    g=g0[y:y+h,x:x+w];g=cv2.resize(g,None,fx=K,fy=K,interpolation=cv2.INTER_CUBIC)
+    g=g0[y:y+h,x:x+w].copy()
+    if id=='tortue':g[134:,:40]=255   # la petite fleur sous la tortue
+    g=cv2.resize(g,None,fx=K,fy=K,interpolation=cv2.INTER_CUBIC)
     lines=(g<150).astype(np.uint8)
     n,l,st,c=cv2.connectedComponentsWithStats(cv2.dilate(lines,disque(6)));big=1+np.argmax(st[1:,4])
     tous=lines.copy();lines&=(l==big).astype(np.uint8)
