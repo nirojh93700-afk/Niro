@@ -148,3 +148,7 @@
 - Gérant : comptage B (cœur + 3 textes, « Édition limitée 1986 – 2026 » = une phrase) → gravure 12 − 3 offerts = 9 €. Il a demandé 36 ET 47 cl.
 - Devis **DEV-1579** (36 cl, 26,90 €, lien uj9jlT2hF2mh7HrKCdlb) et **DEV-1580** (47 cl, 30,90 €, lien WlgHiYxnnlsJufS4zs2D) ; lignes de gravure encore détaillées dans les devis.
 - Mail envoyé par le lien « [À valider] » (prix de gravure en un seul total + « dont une gravure vous est offerte »). Boîte d'envoi OK, aucun rebond.
+
+## ✗ CYRIL KUHN (cyrilkuhn@gmail.com) — PENDENTIF DÉCOUPÉ EN ACIER 316L 1 mm — 30/11/2026
+- Demande de devis envoyée à 6 ateliers (découpe + gravure d'un pendentif, 1 et 3 exemplaires, livraison Metz).
+- Gérant : « laisse tomber, on le fait pas » → AUCUNE réponse, rien à préparer.
