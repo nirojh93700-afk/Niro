@@ -115,3 +115,8 @@
   Boîte mail Gmail connectée (lecture + brouillon + envoi sur validation) · Compteur visites intégré ·
   Couverts enfants personnalisés PUBLIÉS (34,90 € port offert, éditeur par couvert) · CRM enrichi
   (campagne remise, anniversaires, tags, graphique CA, relance) · Bandeau Soldes animé · Page sur-mesure (démo).
+
+## 🧾 VIEUX DEVIS PASSÉS EN « ANNULÉ » — 30/11/2026, 14 h 40 (demande du gérant)
+- Vérifié : aucun devis payé n'était compté dans « Devis en attente » (les 21 commandes payées par devis ont toutes leur devis en « payé »).
+- Passés en « annulé » sur son choix « Annuler les vieux devis » : DEV-1553 (Olivier Guerard, doublon : il a payé DEV-1552), DEV-1518 (Simon Pascal, 04/10), DEV-1513 et DEV-1512 (demandes téléphone, 29/09).
+- Après : 16 devis en attente, 815,19 €. Aucun mail envoyé, aucun code touché.
