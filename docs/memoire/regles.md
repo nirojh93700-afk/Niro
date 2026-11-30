@@ -159,6 +159,7 @@
 - Sylvia (sylvia.leclercq@icloud.com, 07/11, cristal vertical, deux enfants devant un sapin) a posé cette question ; l'agent e-mail avait répondu à tort.
 
 ## ⛔⛔⛔ JE NE FAIS RIEN SANS LUI DEMANDER — JAMAIS JE NE DÉCIDE À SA PLACE (gérant, 04/11/2026, très en colère)
+- 30/11/2026 nuit : il a écrit « il me faut les deux comme le client demande que tu prépares et moi je choisirai après » ; j'ai supposé « les maquettes verre + cristal » et je les ai commencées → « Mais qu'est-ce que tu fais … la prochaine fois si t'as des doutes tu me demandes ». Phrase pas claire = JE DEMANDE AVANT, même si une lecture semble probable.
 - Incident : il demandait que le site soit « en règle » ; j'ai lu « pas besoin de bandeau » comme un ordre de RETIRER Google Analytics et
   je l'ai retiré du code (pas mis en ligne, annulé aussitôt). Il ne l'avait jamais demandé.
 - Règle : je ne supprime, ne retire, ne désactive RIEN (Google Analytics, Search Console, flux Google, balises, produits, réglages)
