@@ -14,6 +14,7 @@ import { cnNormaliser, cnFaceGravee, CN_FACES } from "@/lib/carnet";
 import { mpNormaliser } from "@/lib/marquePages";
 import { gobeletElements, GOB_PLACES } from "@/lib/gobeletParcours";
 import { getFontClass } from "@/lib/fonts";
+import GobeletMorceaux from "@/components/admin/GobeletMorceaux";
 import { useEffect } from "react";
 import { langueActive, textesEnLangue } from "@/lib/traductionGravure";
 import { chargerPoliceLangue } from "@/lib/policeLangueClient";
@@ -221,6 +222,12 @@ function Gobelet({ item, p, papier = false }) {
 export default function ApercuPapeterie({ item, p, papier = false }) {
   if (p?.carnet) return <Carnet item={item} p={p} largeur={papier ? 150 : 230} />;
   if (p?.marquePages) return <MarquePages item={item} p={p} H={papier ? 170 : 240} />;
-  if (p?.gobeletParcours) return <Gobelet item={item} p={p} papier={papier} />;
+  // 30/11/2026 : sous le fichier assemblé, chaque morceau seul à télécharger (pas sur la fiche imprimée).
+  if (p?.gobeletParcours) return papier ? <Gobelet item={item} p={p} papier /> : (
+    <div style={{ display: "flex", flexDirection: "column", gap: 16, maxWidth: "100%" }}>
+      <Gobelet item={item} p={p} />
+      <GobeletMorceaux item={item} p={p} />
+    </div>
+  );
   return null;
 }
