@@ -443,3 +443,8 @@ manquant, produit sans photo, fiche détaillée manquante, produits masqués) ·
 ## ⛔ RELANCE = RELIRE LE STATUT DU DEVIS / DE LA COMMANDE JUSTE AVANT L'ENVOI — 30/11/2026 (Lucas Rual)
 - Relance de Lucas (DEV-1573) préparée à 17 h 34 (devis « envoyé »), envoyée à 20 h 13 SANS relire : il avait payé à 17 h 35 (commande 0B7EXJEW, 243,26 €). Gérant : « pourquoi t'as envoyé, il a acheté ? ».
 - Toujours relire le statut (devis payé ? commande passée ? réponse reçue ?) dans la même commande que l'envoi, jamais une lecture d'avant.
+
+## 💶 PRIX DE GRAVURE DANS UN MAIL : UN SEUL TOTAL, ET DIRE QU'UNE GRAVURE EST OFFERTE — 30/11/2026 (Sylvain, verre « Jessie 40 ans »)
+- Gérant : « pas en détail comme ça les prix, on dirait pour chaque truc, on prend pour l'ensemble de gravure » puis « on enregistre… tu dois mettre aussi qu'on a offert gravure gratuit ».
+- Dans le mail : « X € pour le verre et Y € pour la gravure, dont une gravure vous est offerte ». JAMAIS le détail élément par élément (« 3 € pour… »).
+- Le calcul reste fait élément par élément (règle 7), seulement le mail donne le total.
