@@ -1362,6 +1362,13 @@ _29/10/2026 : le gérant aime les EFFETS de cette vidéo (« j'aime bien ce mont
   carnet, flûte à champagne, gobelet photo « Maman ».
 - 84 « Vos souvenirs, gravés pour toujours » (fond brun) : cristal bébé, bracelet pied de bébé, gobelet photo couple, tumbler photo d'enfant,
   carnet « Nos souvenirs », cristal des amis, gobelet « meilleur ami », cristal couple.
+- ⛔ v2 du même soir (gérant : « refais les trois vidéos mais pas les mêmes produits tout le temps en premier, mélange un peu, et on met pas
+  le carnet, je t'ai dit le meilleur vente… j'ai vendu un truc gobelet et tu mets ça en premier ») : chaque vidéo s'ouvre sur une VRAIE
+  meilleure vente, un premier produit différent : 82 verre à whisky « Meilleur papa du monde », 83 bracelet cœur, 84 cristal photo 3D du couple.
+  Plus aucun carnet ; gobelet une seule fois, jamais en tête. Ajoutés : collier plaque acier, bracelet cordon, support de téléphone (82) ;
+  bracelet cœur, tumbler fée (83) ; support photo, cristal famille (84).
+- RÈGLE pour les prochaines vidéos : commencer par une vraie meilleure vente (lire les ventes), changer le premier produit à chaque vidéo,
+  ne pas remettre le carnet sans sa demande.
 - Script : `python3 tools/video/series_plein_cadre_82_84.py <polices> <sortie> [82|83|84|tout] [--apercu]`.
 
 **Vidéo 82 — Pour lui** (Gobelet gravé, Bracelets homme, Carnet gravé, Ensemble plaque acier, Verre à whisky photo)

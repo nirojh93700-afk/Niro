@@ -428,6 +428,7 @@
 - **Socle en option** : soit fiche séparée (simple), soit 2e variation « Socle » + prix varient sur les 2 variations = 8 prix totaux (détaillé dans la recette).
 
 ## 🎬 RECETTE VIDÉO PUB (à refaire pareil à chaque demande de vidéo)
+> ⛔ 30/11/2026 (vidéos 81-84) : TOUJOURS ouvrir sur une VRAIE meilleure vente (lire les ventes), changer le premier produit à chaque vidéo et mélanger ; pas de carnet sans sa demande ; jamais de photo avec des tailles / mesures écrites ; pas de QR d'exemple (il ouvre le lien d'exemple Spotify).
 > Quand l'utilisatrice demande une vidéo/pub, produire CE style par défaut. Si elle dit « améliore », améliorer sur cette base.
 Scripts prêts : **`tools/video/pub_gratuite.py`** (montage GRATUIT, 0 crédit) et **`tools/video/pub_ia_higgsfield.py`** (clips animés par l'IA Higgsfield, payant).
 - **Outils (gratuits, à réinstaller après un redémarrage du conteneur)** : `pip install Pillow imageio imageio-ffmpeg gTTS numpy` (ffmpeg via `imageio_ffmpeg.get_ffmpeg_exe()`). Voix FR = gTTS (gratuit).

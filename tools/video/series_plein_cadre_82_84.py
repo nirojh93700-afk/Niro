@@ -29,37 +29,40 @@ def texte(im, y, t, f, c, a=255, x=None):
     d.text(((W - w) / 2 - b[0] if x is None else x - b[0], y), t, font=f, fill=c + (int(max(0, min(255, a))),))
 
 P = "public/"
+# v2 (30/11/2026, gérant : « pas les mêmes produits tout le temps en premier, mélange un peu, et on met pas le carnet ; le meilleur
+# vente tu mets quoi, j'ai vendu un truc gobelet et tu mets ça en premier ») : chaque vidéo s'ouvre sur une VRAIE meilleure vente (ventes
+# lues le 30/11), un premier produit différent à chaque vidéo, plus aucun carnet, le gobelet une seule fois et jamais en tête.
 VIDEOS = {
     82: dict(slug="pour-lui", titre=("Pour lui", "des cadeaux qui lui ressemblent"), fond=(30, 34, 40), accent=OR_CLAIR,
              fin=("Pour lui,", "un cadeau à son nom"), items=[
-        ("produits/gobelet/ex2-marine-cheval-paul.jpg", "Gobelet gravé", "Son prénom, son dessin"),
-        ("produits/nihao/bracelet-homme-trois-rangs-trois-couleurs.jpg", "Bracelet trois rangs", "Cuir et acier à graver"),
-        ("carnet/exemple-ex3.jpg", "Carnet gravé", "Son journal de bord"),
+        ("produits/verre_whisky_papa_monde_banniere.jpg", "Verre à whisky gravé", "Le meilleur papa du monde"),
         ("produits/nihao/bracelet-homme-tresse-bicolore-camel.jpg", "Bracelet tressé", "Un mot gravé, rien que pour lui"),
-        ("produits/gobelet/ex6-marine-texte-super-papy.jpg", "Gobelet « Super Papy »", "Chaud ou froid, toute la journée"),
-        ("produits/nihao/ensemble-homme-plaque-acier-photo-2.jpg", "Ensemble plaque acier", "Collier et bracelet assortis"),
+        ("produits/collier_plaque_a_graver_argente_et_noir.jpg", "Collier plaque acier", "Ses initiales, une date"),
         ("produits/verre_a_whisky_exemple_face.jpg", "Verre à whisky photo", "Sa photo, gravée dans le verre"),
-        ("produits/nihao/bracelet-homme-plaque-longue-deux-couleurs.jpg", "Bracelet plaque longue", "Une date, des initiales")]),
+        ("produits/bracelet-cordon-plaque-1.jpg", "Bracelet cordon", "Une plaque à son prénom"),
+        ("produits/support-telephone-lettre.jpg", "Support de téléphone", "Sa lettre, gravée sur le bois"),
+        ("produits/nihao/bracelet-homme-trois-rangs-trois-couleurs.jpg", "Bracelet trois rangs", "Cuir et acier à graver"),
+        ("produits/nihao/ensemble-homme-plaque-acier-photo-2.jpg", "Ensemble plaque acier", "Collier et bracelet assortis")]),
     83: dict(slug="pour-elle", titre=("Pour elle", "des cadeaux qui la touchent"), fond=(92, 52, 58), accent=(244, 206, 196),
              fin=("Pour elle,", "un cadeau à son prénom"), items=[
-        ("produits/nihao/collier-papillon-rose-turquoise.jpg", "Collier Papillon", "Léger comme un battement d'ailes"),
-        ("produits/gobelet/ex3-rose-rose-lea.jpg", "Gobelet gravé", "Son prénom, sa fleur"),
-        ("produits/nihao/bracelet-plaque-breloque-porte-dore-2.jpg", "Bracelet prénom", "Avec sa breloque cœur"),
+        ("produits/bracelet-femme-coeur-main.jpg", "Bracelet cœur", "Son prénom sur un cœur"),
         ("produits/cristal-v-femme.jpg", "Cristal photo 3D", "Son portrait, gravé dans le cristal"),
-        ("produits/nihao/collier-papillons-scintillants-porte-2.jpg", "Papillons scintillants", "Pour briller à Noël"),
-        ("carnet/exemple-ex4.jpg", "Carnet gravé", "Pour toutes ses idées"),
+        ("produits/nihao/collier-papillon-rose-turquoise.jpg", "Collier Papillon", "Léger comme un battement d'ailes"),
         ("produits/flute-grav-05.webp", "Flûte à champagne", "Pour trinquer à elle"),
-        ("produits/gobelet/ex8-blanc-photo-maman.jpg", "Gobelet photo", "Pour la meilleure des mamans")]),
+        ("produits/nihao/bracelet-plaque-breloque-porte-dore-2.jpg", "Bracelet prénom", "Avec sa breloque cœur"),
+        ("produits/verre_tumbler_37_ex_fee.jpg", "Tumbler en cristal", "Son prénom et sa fée"),
+        ("produits/nihao/collier-papillons-scintillants-porte-2.jpg", "Papillons scintillants", "Pour briller à Noël"),
+        ("produits/gobelet/ex3-rose-rose-lea.jpg", "Gobelet gravé", "Son prénom, sa fleur")]),
     84: dict(slug="vos-souvenirs", titre=("Vos souvenirs,", "gravés pour toujours"), fond=(58, 48, 38), accent=OR_CLAIR,
              fin=("Vos plus belles photos,", "gravées en cadeau"), items=[
-        ("produits/cristal-v-bebe.jpg", "Cristal photo 3D", "Le premier câlin"),
+        ("produits/cristal-v-couple.jpg", "Cristal photo 3D", "Vous deux, pour toujours"),
         ("produits/bracelet_empreinte_de_pied_de_bebe_a_graver_argente.jpg", "Bracelet pied de bébé", "Son prénom, au poignet de maman"),
-        ("produits/gobelet/ex7-rose-photo-couple.jpg", "Gobelet photo", "Votre photo de couple"),
         ("produits/verre_tumbler_37_ex_photo.jpg", "Tumbler en cristal", "Une photo d'enfance"),
-        ("carnet/exemple-ex6.jpg", "Carnet « Nos souvenirs »", "Votre photo sur la couverture"),
+        ("produits/cristal-v-bebe.jpg", "Cristal photo 3D", "Le premier câlin"),
+        ("produits/support-telephone-photo.jpg", "Support de téléphone", "Votre photo, gravée sur le bois"),
         ("produits/cristal-h-amis.jpg", "Cristal photo 3D", "Toute la bande réunie"),
-        ("produits/gobelet/ex5-creme-photo-meilleur-ami.jpg", "Gobelet photo", "Pour le meilleur ami"),
-        ("produits/cristal-v-couple.jpg", "Cristal photo 3D", "Vous deux, pour toujours")]),
+        ("produits/gobelet/ex7-rose-photo-couple.jpg", "Gobelet photo", "Votre photo de couple"),
+        ("produits/cristal-h-famille.jpg", "Cristal photo 3D", "Toujours ensemble")]),
 }
 PAS, INTRO, FIN = 2.3, 1.7, 3.6
 
