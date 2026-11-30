@@ -10,7 +10,7 @@ cv2.floodFill(ff,mk,(0,0),2);cv2.floodFill(ff,mk,(w-1,0),2)
 cv2.floodFill(ff,mk,(0,h-1),2);cv2.floodFill(ff,mk,(w-1,h-1),2)
 W0=(ff!=2).astype(np.uint8)
 Ld=cv2.dilate(L,disque(4));wh=(1-Ld).astype(np.uint8)
-n,l,st,c=cv2.connectedComponentsWithStats(wh,connectivity=4)
+n,l,st,c=cv2.connectedComponentsWithStats(wh,connectivity=4);l0,st0=l,st
 for x,yb in seeds:
     lab=l[h-1-int(yb*PX),int(x*PX)]
     if lab>0 and st[lab,4]<200*PX*PX:
@@ -30,16 +30,19 @@ if T>0:
     hol=(W&(1-C)).astype(np.uint8);n,l,st,c=cv2.connectedComponentsWithStats(hol,connectivity=4);big=np.zeros_like(W)
     for i in range(1,n):
         if st[i,4]>T*PX*PX:big[l==i]=1
-    big=cv2.erode(big,disque(int(ER*PX)));big=cv2.morphologyEx(big,cv2.MORPH_OPEN,disque(int(0.6*PX)))
+    big[h-int(7*PX):]=0;big=cv2.erode(big,disque(int(ER*PX)));big=cv2.morphologyEx(big,cv2.MORPH_OPEN,disque(int(0.6*PX)))
     n2,l2,st2,c2=cv2.connectedComponentsWithStats(big,connectivity=4)
     for i in range(1,n2):
         if st2[i,4]<6*PX*PX:big[l2==i]=0
     W=W&(1-big)
 # petit sol qui dépasse en bas : retiré (rien sous 1,2 mm hors des pattes)
 n,l,st,c=cv2.connectedComponentsWithStats(cv2.morphologyEx(W,cv2.MORPH_OPEN,disque(int(0.5*PX))));W2=(l==1+np.argmax(st[1:,4])).astype(np.uint8);W=W&cv2.dilate(W2,disque(2))
-cols=W[h-int(3*PX)].astype(bool)
-cols=cv2.dilate(cols.astype(np.uint8)[None],np.ones((1,int(1.5*PX)),np.uint8))[0]>0
-W[h-int(2.5*PX):,~cols]=0
+# reste du sol à gauche / à droite des pattes : retiré (seulement en dehors des pattes, jamais dans une patte)
+cols=np.where(W[h-int(3*PX)])[0];xa,xb=cols.min(),cols.max()
+W[h-int(2.5*PX):,:max(0,xa-int(0.5*PX))]=0;W[h-int(2.5*PX):,xb+int(0.5*PX):]=0
+for x,yb in seeds:
+    lab=l0[h-1-int(yb*PX),int(x*PX)]
+    if lab>0 and st0[lab,4]<200*PX*PX:W[cv2.dilate((l0==lab).astype(np.uint8),disque(4))>0]=0
 n,l,st,c=cv2.connectedComponentsWithStats(W);W=(l==1+np.argmax(st[1:,4])).astype(np.uint8)
 G=L&W
 cv2.imwrite(out+'-bois.png',(1-W)*255);cv2.imwrite(out+'-gravure.png',(1-G)*255)
