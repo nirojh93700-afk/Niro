@@ -90,10 +90,13 @@ piece=ville|masq|bar|nom|deco
 piece=cv2.morphologyEx(piece,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
 # contour extérieur seulement : tout ce qui est enfermé reste du bois
 ff=piece.copy();cv2.floodFill(ff,np.zeros((H+2,W+2),np.uint8),(0,0),128);piece=np.where(ff==128,0,255).astype(np.uint8)
+# entre les deux barres : tout est découpé sauf les lettres et le décor (lettres ajourées)
+zx=np.where(bar[B1[0]:B1[1]].any(0))[0];zone=np.zeros((H,W),bool);zone[B1[1]:B2[0],zx.min():zx.max()+1]=True
+piece[zone&(nom==0)&(deco==0)]=0
 # lettres : trait gravé autour pour les détacher des barres
-ct,_=cv2.findContours(nom,cv2.RETR_LIST,cv2.CHAIN_APPROX_NONE);t=np.array(grav);cv2.drawContours(t,ct,-1,40,7)
+t=np.array(grav)
 # la ville derrière les barres/lettres n'est pas gravée
-t[(bar>0)|(nom>0)]=np.maximum(t[(bar>0)|(nom>0)],245);cv2.drawContours(t,ct,-1,40,7)
+t[(bar>0)|(nom>0)]=np.maximum(t[(bar>0)|(nom>0)],245)
 for xa,y,im,m in poses:
     g=np.array(ImageOps.autocontrast(ImageOps.grayscale(im),cutoff=1));zone=t[y:y+im.height,xa:xa+im.width]
     zone[m>0]=g[m>0];ct2,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE);cv2.drawContours(zone,ct2,-1,30,6)
@@ -102,7 +105,7 @@ t[piece==0]=255;grav=Image.fromarray(t)
 ys,xs=np.where(piece>0);y0,y1,x0,x1=max(0,ys.min()-40),min(H,ys.max()+40),max(0,xs.min()-40),min(W,xs.max()+40)
 piece=piece[y0:y1,x0:x1];grav=grav.crop((x0,y0,x1,y1));h,w=piece.shape
 g=grav.copy();g.info['dpi']=(254,254);g.save(f'{OUT}/gravure.png',dpi=(254,254))
-ct,_=cv2.findContours(piece,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+ct,_=cv2.findContours(piece,cv2.RETR_LIST,cv2.CHAIN_APPROX_SIMPLE)
 paths=''.join('<path d="M'+' L'.join(f'{p[0][0]/PX:.2f},{p[0][1]/PX:.2f}' for p in c)+' Z"/>' for c in ct)
 open(f'{OUT}/decoupe.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{w/PX:.1f}mm" height="{h/PX:.1f}mm" viewBox="0 0 {w/PX:.1f} {h/PX:.1f}"><g fill="none" stroke="#FF0000" stroke-width="0.1">{paths}</g></svg>')
 c=np.full((h,w,3),255,np.uint8);cv2.drawContours(c,ct,-1,(0,0,255),4);cv2.imwrite(f'{OUT}/decoupe.png',c)
