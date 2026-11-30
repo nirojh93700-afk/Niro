@@ -1350,3 +1350,34 @@ _29/10/2026 : le gérant aime les EFFETS de cette vidéo (« j'aime bien ce mont
 > 👉 nivcreation.fr
 
 #nivcreation #cadeaupersonnalise #cadeaunoel #nouveautes #gravure #faitmainenfrance #cristalphoto #verregrave #bijouxpersonnalises #ideecadeau
+
+## Vidéos 82, 83, 84 — série « plein cadre » (30/11/2026)
+- Demande : « continue, fais encore deux ou trois vidéos » (après la 81). Même règles : aucune photo avec des tailles / mesures, pas de
+  texte anglais, pas de flèches de carrousel, pas de QR d'exemple ; aucun prix, aucun nombre ; touche de Noël discrète (« mélange »).
+- Style NEUF « plein cadre » : photo entière sur un fond flou de la même photo, zoom lent, barre de progression dorée, bandeau du nom +
+  petite phrase, paillettes dorées ; intro « Idées cadeaux de Noël » ; fin en mosaïque + nivcreation.fr. 23,7 s chacune, sans son.
+- 82 « Pour lui » (fond nuit) : gobelet Paul, bracelet trois rangs, carnet « Journal de bord », bracelet tressé, gobelet « Super Papy »,
+  ensemble plaque acier, verre à whisky photo, bracelet plaque longue.
+- 83 « Pour elle » (fond bordeaux) : collier Papillon, gobelet Léa, bracelet prénom à breloque, cristal portrait, papillons scintillants,
+  carnet, flûte à champagne, gobelet photo « Maman ».
+- 84 « Vos souvenirs, gravés pour toujours » (fond brun) : cristal bébé, bracelet pied de bébé, gobelet photo couple, tumbler photo d'enfant,
+  carnet « Nos souvenirs », cristal des amis, gobelet « meilleur ami », cristal couple.
+- Script : `python3 tools/video/series_plein_cadre_82_84.py <polices> <sortie> [82|83|84|tout] [--apercu]`.
+
+**Vidéo 82 — Pour lui** (Gobelet gravé, Bracelets homme, Carnet gravé, Ensemble plaque acier, Verre à whisky photo)
+> 🎁 Pour lui, des cadeaux qui lui ressemblent ✨ Son prénom, sa date, sa photo… gravés dans notre atelier en France 💛
+> 👉 nivcreation.fr
+
+#nivcreation #cadeauhomme #ideecadeauhomme #cadeaunoel #braceletgrave #gobeletpersonnalise #cadeaupersonnalise #faitmainenfrance #gravure #ideecadeau
+
+**Vidéo 83 — Pour elle** (Collier Papillon, Gobelet gravé, Bracelet prénom, Cristal photo 3D, Carnet gravé, Flûte à champagne)
+> 💝 Pour elle, des cadeaux qui la touchent ✨ Un bijou à son prénom, son portrait dans le cristal… gravés avec amour en France 🎁
+> 👉 nivcreation.fr
+
+#nivcreation #cadeaufemme #ideecadeaufemme #cadeaunoel #bijouxpersonnalises #cristalphoto #cadeaupersonnalise #faitmainenfrance #gravure #ideecadeau
+
+**Vidéo 84 — Vos souvenirs, gravés pour toujours** (Cristal photo 3D, Bracelet pied de bébé, Gobelet photo, Tumbler en cristal, Carnet « Nos souvenirs »)
+> 📸 Vos plus belles photos méritent mieux qu'un téléphone ✨ Gravées dans le cristal, le verre ou sur un carnet, pour toujours 💛🎁
+> 👉 nivcreation.fr
+
+#nivcreation #souvenirs #cristalphoto #photogravee #cadeaunoel #cadeaufamille #cadeaupersonnalise #faitmainenfrance #gravure #ideecadeau
