@@ -124,11 +124,14 @@ for dd in DOSSIERS:
             continue
         src, dst = os.path.join(dd, f), os.path.join(out, 'plaque', f)
         if f.endswith('-vignette.png'):
+            # une pièce tirée d'une photo prend sa petite copie d'aperçu comme vignette (l'artifact tient 511 fichiers au plus)
+            if os.path.exists(src[:-len('-vignette.png')] + '-photo.png'):
+                continue
             im = Image.open(src); im.thumbnail((240, 240), Image.LANCZOS); im.save(dst, optimize=True)
         else:
             shutil.copy(src, dst)
         if f.endswith('-photo.png'):
-            im = Image.open(src).convert('LA'); im = im.resize((max(1, im.width // 3), max(1, im.height // 3)), Image.LANCZOS)
+            im = Image.open(src).convert('LA'); im = im.resize((max(1, im.width // 3), max(1, im.height // 3)), Image.LANCZOS)  # aperçu ≈ 6,7 points/mm
             im.save(dst[:-len('-photo.png')] + '-apercu.png', optimize=True)
 bibs = [json.load(open(os.path.join(dd, 'bibliotheque.json'), encoding='utf-8')) for dd in DOSSIERS]
 bib = {'themes': [t for b in bibs for t in b['themes']]}
@@ -324,7 +327,7 @@ function ui(){
  THEME().dessins.forEach(function(d){var b=document.createElement('button');b.type='button';var on=S.sel.indexOf(d.id)>=0;
   b.className='crp-ani'+(on?' on':'')+(POIDS[d.id]?' large':'');b.setAttribute('aria-pressed',on);
   var plein=nbAnimaux()+(POIDS[d.id]||1)>MAX;if(!on&&plein)b.disabled=true;
-  b.innerHTML='<span class="ord">'+(on?S.sel.indexOf(d.id)+1:'')+'</span><img alt="" src="'+DOS+d.id+'-vignette.png"><span></span>';b.lastChild.textContent=d.nom;
+  b.innerHTML='<span class="ord">'+(on?S.sel.indexOf(d.id)+1:'')+'</span><img alt="" loading="lazy" src="'+DOS+d.id+(d.photo?'-apercu':'-vignette')+'.png"><span></span>';b.lastChild.textContent=d.nom;
   b.onclick=function(){var i=S.sel.indexOf(d.id);if(i>=0)S.sel.splice(i,1);else S.sel.push(d.id);majChoix();ajusterLargeur();ui()};za.appendChild(b)});
  var n=nbAnimaux();$('note-animaux').textContent=n?(n+' '+(n>1?DES:UN)+' sur '+MAX+'. Touchez-les dans l’ordre où vous les voulez, puis faites-les glisser sur l’aperçu pour les placer.'):'Choisissez au moins un '+UN+'.';
  var bouge=liste().some(function(c){return c.dx});if(bouge){var rb=document.createElement('button');rb.type='button';rb.className='crp-replacer';rb.textContent='Remettre en place';rb.onclick=function(){liste().forEach(function(c){c.dx=0});ui()};$('note-animaux').appendChild(rb)}
