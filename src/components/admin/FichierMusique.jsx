@@ -132,7 +132,7 @@ export default function FichierMusique({ item, refCommande }) {
             <span style={puce()}>Lien ({mus.plat}) : <a href={mus.lien} target="_blank" rel="noreferrer" style={{ color: "inherit" }}>{mus.lien}</a></span>
             <span style={puce()}>{musNomModele(mus.modele)} · {res.dim}</span>
             <span style={puce()}>QR : {res.m.length} × {res.m.length} carrés de {(res.g.qr.t / res.m.length).toFixed(2).replace(".", ",")} mm ({musCm(res.g.qr.t)} cm de côté)</span>
-            {mus.modele === "porte" ? <span style={puce()}>Mousqueton : {musMousqueton(mus.mq).nom}</span> : null}
+            {mus.modele === "porte" ? <span style={{ ...puce(), display: "inline-flex", alignItems: "center", gap: 6 }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={musMousqueton(mus.mq).img} alt="" style={{ width: 34, height: 34, objectFit: "contain", background: "#fff", borderRadius: 4 }} />Mousqueton : {musMousqueton(mus.mq).nom}</span> : null}
             {mus.photo ? <span style={puce(res.photoOk ? undefined : false)}>{res.photoOk ? `Photo : ${mus.modele === "porte" ? "au dos (pièce de droite, retourner la pièce)" : "à gauche du QR code"}, en niveaux de gris` : "✗ Photo introuvable : dites-le-moi"}</span> : null}
             {!res.tracesOk ? <span style={puce(false)}>Textes restés en écriture (pas en tracés) : rechargez la page</span> : null}
           </div>

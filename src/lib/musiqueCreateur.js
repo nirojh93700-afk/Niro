@@ -256,7 +256,7 @@ export function musConsignes(mus) {
     { k: `Lien (${mus.plat})`, v: mus.lien, fort: true },
     { k: "QR code", v: `${cm(g.qr.t)} cm de côté, calculé à partir du lien : fichier prêt ci-dessous (« Fichier pour la machine »). Le scanner avant de graver.` },
   ];
-  if (porte) general.push({ k: "Mousqueton", v: musMousqueton(mus.mq).nom, fort: true });
+  if (porte) general.push({ k: "Mousqueton", v: musMousqueton(mus.mq).nom, fort: true, img: musMousqueton(mus.mq).img });
   const avant = [];
   if (!porte) {
     avant.push({ k: "Titre", v: mus.titre ? `« ${mus.titre} » — écriture ${ecriture(mus.police)}` : "aucun", texte: Boolean(mus.titre) });
