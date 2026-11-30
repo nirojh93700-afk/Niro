@@ -75,7 +75,18 @@ x0,x1=marge-EXT-20,W-marge+EXT+20
 bar=np.zeros((H,W),np.uint8)
 for a,b in (B1,B2): cv2.rectangle(bar,(x0+45,a),(x1-45,b),255,-1);cv2.circle(bar,(x0+45,(a+b)//2),(b-a)//2,255,-1);cv2.circle(bar,(x1-45,(a+b)//2),(b-a)//2,255,-1)
 ville[SOL+40:]=0
-piece=ville|masq|bar|nom
+# ---- décor de chaque côté du prénom, tenu entre les deux barres
+DECO_G=['bouclier.png','marteau.png'];DECO_D=['casque.png','gant.png']
+xs_n=np.where(nom.any(0))[0];nx0,nx1=xs_n.min(),xs_n.max()
+hd=(B2[0]+20)-(B1[1]-20);deco=np.zeros((H,W),np.uint8);poses=[]
+for liste,sens in ((DECO_G,-1),(DECO_D,1)):
+    x=nx0-80 if sens<0 else nx1+80
+    for n in liste:
+        im=charge(n);im=im.resize((int(im.width*hd/im.height),hd),Image.LANCZOS)
+        xa=x-im.width if sens<0 else x;y=B1[1]-20
+        m=(np.array(im)[...,3]>40).astype(np.uint8)*255;deco[y:y+hd,xa:xa+im.width]|=m;poses.append((xa,y,im,m))
+        x=xa-70 if sens<0 else xa+im.width+70
+piece=ville|masq|bar|nom|deco
 piece=cv2.morphologyEx(piece,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
 # contour extérieur seulement : tout ce qui est enfermé reste du bois
 ff=piece.copy();cv2.floodFill(ff,np.zeros((H+2,W+2),np.uint8),(0,0),128);piece=np.where(ff==128,0,255).astype(np.uint8)
@@ -83,6 +94,9 @@ ff=piece.copy();cv2.floodFill(ff,np.zeros((H+2,W+2),np.uint8),(0,0),128);piece=n
 ct,_=cv2.findContours(nom,cv2.RETR_LIST,cv2.CHAIN_APPROX_NONE);t=np.array(grav);cv2.drawContours(t,ct,-1,40,7)
 # la ville derrière les barres/lettres n'est pas gravée
 t[(bar>0)|(nom>0)]=np.maximum(t[(bar>0)|(nom>0)],245);cv2.drawContours(t,ct,-1,40,7)
+for xa,y,im,m in poses:
+    g=np.array(ImageOps.autocontrast(ImageOps.grayscale(im),cutoff=1));zone=t[y:y+im.height,xa:xa+im.width]
+    zone[m>0]=g[m>0];ct2,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE);cv2.drawContours(zone,ct2,-1,30,6)
 t[piece==0]=255;grav=Image.fromarray(t)
 # ---- recadrage
 ys,xs=np.where(piece>0);y0,y1,x0,x1=max(0,ys.min()-40),min(H,ys.max()+40),max(0,xs.min()-40),min(W,xs.max()+40)
