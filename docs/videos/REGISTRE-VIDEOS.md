@@ -1391,3 +1391,12 @@ _29/10/2026 : le gérant aime les EFFETS de cette vidéo (« j'aime bien ce mont
 > 👉 nivcreation.fr
 
 #ideecadeau #cadeaunoel #cristalphoto #cadeaupersonnalise #nivcreation
+
+## 01/12/2026 soir — vidéos 85, 86, 87 (gérant : « fais-moi des vidéos »)
+Script : `python3 tools/video/series_plein_cadre_85_87.py <polices> <sortie> [85|86|87|tout] [--apercu]` (même style que 82-84, ~24 s, vertical).
+Ouvertures = vraies meilleures ventes (ventes lues le 01/12) : 85 tumbler en cristal, 86 verre à vin, 87 collier plaque acier. Le bracelet homme
+chaîne acier (1re vente) n'a qu'une photo avec des mesures écrites → pas utilisé. Pas de carnet, pas de prix, pas de photo avec mesures ni texte anglais.
+
+**Vidéo 85 — Vos préférés** (Tumbler en cristal, Verre à whisky gravé, Collier plaque acier, Cristal photo 3D, Bracelet cordon, Grand tumbler en cristal, Collier cœur, Bracelet prénom)
+**Vidéo 86 — Verres pros, gravés à votre nom** (Verre à vin, Verre à whisky, Flûte à champagne, Tumbler en cristal, Verre à cocktail)
+**Vidéo 87 — Bijoux gravés à son prénom** (Collier plaque acier, Bracelet prénom, Médaillon pivotant, Bracelet gourmette, Bracelet cœur, Collier cœur, Bracelet cuir, Collier Papillon)
