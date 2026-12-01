@@ -3399,6 +3399,8 @@ export const products = [
     name: "Plaque et porte-clés musique à scanner",
     badge: "Nouveau",
     createur: "musique",
+    // La fiche s'ouvre sur la Plaque Moyenne (MusiqueFiche : modele "plaque", tl "m") : Google reçoit ce prix-là (01/12/2026).
+    varianteOuverture: "musique-plaque-m",
     noEngravePreview: true,
     weight: 55,
     pickup: false,

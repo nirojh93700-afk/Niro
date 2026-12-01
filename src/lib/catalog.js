@@ -243,7 +243,9 @@ export function priceFrom(product) {
 export function prixOuverture(product) {
   const vs = product?.variants || [];
   if (!vs.length) return 0;
+  // Fiche qui s'ouvre sur une autre option que la première (créateur musique) : même prix que la fiche.
+  const vo = product?.varianteOuverture && vs.find((x) => x.id === product.varianteOuverture);
   const t0 = product?.tailles?.options?.[0]?.id;
-  const v = (t0 && vs.find((x) => x.taille === t0)) || vs[0];
+  const v = vo || (t0 && vs.find((x) => x.taille === t0)) || vs[0];
   return Number(v.price) || priceFrom(product);
 }
