@@ -13,11 +13,13 @@
 | Flûte à champagne **Pinomaro** (METRO Professional) | AAA0000163314 | 21 cl | **21,4 cm** | **6,3 cm** | — | 6 flûtes · 11,69 € HT (14,03 € TTC) le carton |
 | Verre à vin **Cabernet Vins Jeunes** (Chef & Sommelier) | AAA0000604415 | 47 cl | **22,1 cm** | **9,8 cm** | 0,215 kg | 6 verres · 1,536 kg · 22,3 × 20,3 × 29,8 cm (H × L × P) |
 | Verre à vin blanc **Montese** (METRO Professional) | AAA0046782248 | 36 cl | **22 cm** | **8,2 cm** | — | 6 verres · 1,315 kg · 22,1 × 16,8 × 25,3 cm (H × L × P) · 15,25 € HT (« Black Deal » vu le 01/12) |
+| Verre à cocktail **Lario** (METRO Professional) | AAA0045442428 | 17 cl | **12,5 cm** | **5,2 cm** | 0,2 kg | 12 verres · 2,928 kg · 13,4 × 17,3 × 22,7 cm (H × L × P) |
 
 - Lario 30 cl : fond en verre épais, **non empilable**, lave-vaisselle OK.
 - Pinomaro 21 cl : bord découpé à chaud, lave-vaisselle OK. ⚠️ La fiche Metro se contredit : « Caractéristiques » = H 21,4 cm × Ø 6,3 cm (retenu, = nos anciennes mesures) mais la description dit H 19,8 cm × Ø 7,7 cm → à mesurer à la règle si besoin.
 - Cabernet 47 cl : verre Krysta (cristallin), fabriqué en France, lave-vaisselle OK. ⚠️ REMPLACE l'estimation d'après photo (19,6 × 10 cm) : vraies mesures 22,1 cm de haut, Ø 9,8 cm.
 - Montese 36 cl : verre en cristal, lave-vaisselle OK ; mesures confirmées par le gérant (= celles qu'on avait).
+- Lario cocktail 17 cl (donné le 01/12) : fond en verre lourd ; mêmes mesures que la fiche du site (≈ 12,5 × 5,2) → confirmées.
 
 ## 🪛 GOBELET : PLUS DE TOURNEVIS SUR LES PHOTOS — ✅ EN LIGNE LE 30/11/2026
 - Gérant (capture de la fiche) : « T'arriveras à supprimer le tournevis » → retouche montrée → « OK, tu peux remplacer, je veux plus de tournevis dans ce produit ».
