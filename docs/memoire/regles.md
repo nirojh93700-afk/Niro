@@ -2,6 +2,11 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## ⛔⛔ UN « ENVOIE » = UN SEUL MAIL — 01/12/2026 (gérant, très fâché : « pourquoi t'as envoyé les trois ? je t'ai juste dit on voit pour le verre »)
+- J'avais préparé 3 mails (Patrick Vasseur, Sarah Malfondet, Oh!drey) et écrit « écris envoie pour qu'ils partent tous les trois » ; il a répondu « Envoie » en pensant au verre (et au cristal) → la pièce d'Oh!drey est partie sans son accord.
+- Désormais : un seul mail à la fois. Plusieurs brouillons → lui demander lequel ; n'envoyer QUE celui qu'il nomme ou celui dont on vient de parler. Ne pas lui répéter « écris envoie » à la fin de chaque message.
+- Le verrou d'envoi ne vérifie que « envoie » seul, pas QUEL mail : c'est à moi de ne pas grouper.
+
 ## 📍 CHAQUE COMMANDE DOIT MONTRER OÙ GRAVER DANS GESTION — RÈGLE DU 29/11/2026 (« je t'ai demandé pour toutes les commandes, il faut que ça soit correctement fait »)
 - Pour CHAQUE produit gravable, la fiche de Gestion montre l'endroit exact de la gravure (3D, aperçu redessiné, image enregistrée, ou photo avec l'endroit entouré + gravure à plat). Jamais un texte posé au hasard sur la photo.
 - Nouveau produit ou nouvelle photo de couleur : relever sa zone dans `src/lib/ouGraver.js` et lancer `npm run test-ou-graver` (il échoue sinon). Endroit inconnu : le DEMANDER au gérant, ne pas l'inventer.
