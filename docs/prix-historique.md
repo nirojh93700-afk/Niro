@@ -12,7 +12,7 @@
 
 ### 01/12/2026 — Grand tumbler en cristal 39 cl : 19,90 → 21,90 € à l'unité
 - Gérant (après le relevé des prix sur Internet) : « 21,90 ». `verre-tumbler-39-1` dans `src/lib/products.js`.
-- Lots du 39 cl : NON changés (37,90 / 71,90 €) — j'avais recopié 39,90 / 77,90 € du vin 47 cl, annulé : le taux des lots est à décider par le gérant. 37 cl inchangé (19,90 / 37,90 / 71,90 €).
+- Lots du 39 cl (règle du gérant = taux du whisky 30 cl) : lot de 2 37,90 → **41,90 €**, lot de 4 71,90 → **78,90 €**. 37 cl inchangé (19,90 / 37,90 / 71,90 €).
 - Pour revenir : `verre-tumbler-39-1` 19.90, `-39-2` 37.90, `-39-4` 71.90.
 
 ### 19/11/2026 — Gravure : retour aux règles d'AVANT le 15/11 (sauf le carnet)

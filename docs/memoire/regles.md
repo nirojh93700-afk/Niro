@@ -466,3 +466,10 @@ Gérant : « il faut que ça soit en règle, tu peux pas faire comme tu veux, il
 - Constat du 01/12 : les lots des verres ont des remises différentes (lot de 2 : −4,8 % à −8,9 % ; lot de 4 : −9,4 % à −11,1 %), mises fiche par fiche.
 - J'avais mis les lots du tumbler 39 cl en recopiant le verre à vin 47 cl (39,90 / 77,90 €) → ANNULÉ, remis à 37,90 / 71,90 € en attendant sa règle.
 - Règle : le pourcentage de remise des lots est le MÊME pour tous les produits d'une famille, et c'est LUI qui le fixe. Je ne recopie pas un autre produit, je ne choisis pas le taux. Avant de créer ou changer un prix de lot : lui montrer le tableau de tous les produits de la famille avec leurs pourcentages.
+
+### ✅ LA RÈGLE DES LOTS, FIXÉE PAR LE GÉRANT — 01/12/2026 (« pour moi tu fais comme pour le verre de whisky et enregistre cette règle »)
+- Référence = verre à whisky 30 cl : 19,90 € · lot de 2 37,90 € (−4,8 %) · lot de 4 71,90 € (−9,7 %).
+- Calcul : lot de 2 = 2 × prix unitaire × 37,90/39,80 ; lot de 4 = 4 × prix unitaire × 71,90/79,60 ; arrondi au prix en ,90 le plus proche.
+- Vérifié le 01/12 : donne exactement les prix en ligne du whisky 30 / 20 cl, de la flûte, du cocktail 33 cl et du tumbler 37 cl.
+- Appliqué au grand tumbler 39 cl (21,90 €) : lot de 2 **41,90 €**, lot de 4 **78,90 €**.
+- Ne suivent PAS la règle (lui demander avant de toucher) : verre à vin 36 cl lot de 4 (63,90 au lieu de 64,90) ; verre à vin 47 cl (39,90 / 77,90 au lieu de 41,90 / 78,90).
