@@ -254,8 +254,8 @@ CSS = '''
 .crp-puce{border:1.5px solid var(--line,#e4d6b8);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:.85rem;cursor:pointer;min-height:40px;color:inherit}
 .crp-puce.on{background:var(--ink,#1a1206);border-color:var(--ink,#1a1206);color:#fff}
 .crp-fins{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.crp-onglets{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}.crp-onglets:empty{display:none}
-.crp-onglet{flex:1;min-width:0;border:1px solid var(--line,#e4d6b8);background:#fff;border-radius:999px;padding:9px 10px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;color:var(--ink,#1a1206)}
+.crp-onglets{display:flex;gap:6px;margin:0 0 14px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}.crp-onglets::-webkit-scrollbar{display:none}.crp-onglets:empty{display:none}
+.crp-onglet{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line,#e4d6b8);background:#fff;border-radius:999px;padding:9px 10px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;color:var(--ink,#1a1206)}
 .crp-onglet.on{background:var(--ink,#1a1206);color:#fff;border-color:var(--ink,#1a1206)}
 .crp-coul-l{font-size:.85rem;margin:4px 0 6px;color:var(--ink-soft,#6b5d48)}.crp-coul-l b{color:var(--ink,#1a1206);font-weight:600}
 .crp-couls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
