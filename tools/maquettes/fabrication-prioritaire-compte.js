@@ -34,6 +34,7 @@
     set("mq-date", jourTxt(J1));
     all("mq-dmr", hTxt(MR)); all("mq-cdmr", reboursGestion(MR-now));
     all("mq-dlp", hTxt(LP)); all("mq-cdlp", reboursGestion(LP-now));
+    var w=new Date(now); while(w.getDay()!==6 && w.getDay()!==0) w.setDate(w.getDate()+1); do{ w.setDate(w.getDate()+1); }while(!ouvre(w)); all("mq-lundi", jourTxt(w));
     all("mq-dc", jourTxt(J2)); all("mq-cdc", FIN-now>0 ? rebours(FIN-now) : "—"); }
   maj(); setInterval(maj, 1000);
 })();
