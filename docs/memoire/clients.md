@@ -152,3 +152,9 @@
 ## ✗ CYRIL KUHN (cyrilkuhn@gmail.com) — PENDENTIF DÉCOUPÉ EN ACIER 316L 1 mm — 30/11/2026
 - Demande de devis envoyée à 6 ateliers (découpe + gravure d'un pendentif, 1 et 3 exemplaires, livraison Metz).
 - Gérant : « laisse tomber, on le fait pas » → AUCUNE réponse, rien à préparer.
+
+## 🔎 VÉRIFICATION DU 01/12/2026, 8 h (34 commandes en cours, mails depuis le 30/11, audit complet)
+- **Lucas Rual 0B7EXJEW (DEV-1573 payé)** : la commande ne contient que les 2 images du 23/11 (photo de la forêt + exemple de cristal), PAS les 4 photos à graver (ferry, momo, maman, momo titi : pièces jointes de son mail du 24/11 à 11 h 37, fil Gmail 1a2096cf560f503e ; « pluie » refusée par lui). À ranger par `/api/admin/bat` mode import après son « envoie ».
+- DEV-1580 (Sylvain, 47 cl) encore « envoyé » alors qu'il a payé DEV-1579 (36 cl) → lui demander s'il faut l'annuler.
+- 1EQWKW6R (Natacha Morel, modèle Fête des pères) : fausse alerte rouge « oublié : aucun » à l'atelier (motif « aucun » compté par `oubliesAtelier`) — correction de code à proposer.
+- Aucune réponse reçue de Mélanie Gomes, Patrick Vasseur, Jessica, Paquet, Aurélie Fournier, Amandine.
