@@ -4,6 +4,13 @@
 
 
 
+
+## 📋 RAPPORT DU SOIR 01/12/2026 (docs/rapports/rapport-2026-12-01.md)
+- 05AXXT2S : « Papy marche 01/07/26 ma mémoir » coupé à 30 lettres (manque le « e ») — à trancher.
+- 1EQWKW6R : 3 lignes de texte sans supplément payé — à vérifier.
+- Aperçus envoyés le 01/12, réponse attendue : Patricia Buclon (0TUJIYRI), Marie-Line Duvnjak (1W6XW5OA), Patrick Vasseur (1S3LYM4Y), Oh!drey (pièce laiton).
+- Expédiées le 01/12 : 0WLUB2DA (Mélanie Gomes), 03ATVUQN (William Saal).
+
 ## 🍷 JESSICA GONZALEZ (jgonzalez114@neuf.fr) — VERRE À VIN « SEMA-PÉRO » — DEVIS DEV-1577 (30/11/2026)
 - Demande du 30/11 13 h 58 (formulaire fiche verre à vin) : « réaliser mon image sur l'un de vos verres à vin rouge », image = couronne de glaïeuls + cercle, « Il est l'heure de Sema-péro ! », « La meilleure collégue [sic] mérite le meilleur vin », cœur.
 - Gérant : « fais-moi un devis » → DEV-1577 créé (id lqhlQFdUZarHLEQs4fvA) : verre 36 cl 17,90 + gravure 6 (dessin 3 + 2 phrases 3+3 − 3 offerts) = 23,90 €, même calcul que DEV-1575 (Charline). Mail final `scratchpad/jessica/mail-2026-11-30-1445.txt`.
