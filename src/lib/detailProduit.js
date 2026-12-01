@@ -11,6 +11,8 @@
 // =============================================================================
 import { photoCouleurGestion } from "./photosCouleurGestion.js";
 import { getProductBySlug } from "@/lib/products";
+import { engravingExtra, libelleSupplements } from "./engravingPrice.js";
+import { apparierSpec } from "./orderSpec.js";
 
 export function tailleDe(product, variant) {
   if (!variant?.taille) return "";
@@ -104,7 +106,9 @@ export function detaillerCommande(order) {
     const d = detailVariante(order, s.slug, { variantId: s.variantId, variantTitle: s.variantTitle });
     return { ...s, variantDetail: d.texte || s.variantTitle || "", variantId: s.variantId || d.variantId || undefined, tailleIncertaine: d.incertain || undefined };
   }) : order.spec;
-  const items = Array.isArray(order.items) ? order.items.map((it) => {
+  const specParLigne = (() => { try { return apparierSpec(order.items, order.spec); } catch { return []; } })();
+  const items = Array.isArray(order.items) ? order.items.map((it0, idx) => {
+    const it = corrigerSupplements(it0, specParLigne[idx]);
     if (!it?.slug) return it;
     const premier = String(it.details || "").split(" — ")[0].trim();
     const d = detailVariante(order, it.slug, { variantTitle: premier });
@@ -116,4 +120,26 @@ export function detaillerCommande(order) {
     return d.texte && d.texte !== premier ? { ...suite, variantDetail: d.texte } : suite;
   }) : order.items;
   return { ...order, spec, items };
+}
+
+// Commandes passées AVANT le 01/12/2026 : la ligne enregistrée au paiement disait « 0 gravure(s) en plus (+24.90 €) »
+// pour des options (socle LED, texte…). On réécrit ce morceau, option par option, à partir des réglages de la
+// commande ; si on ne retrouve pas le même montant, on écrit simplement « Options (+X €) ». Rien n'est modifié en base.
+const RE_SUPPL = /(\d+) gravure\(s\) en plus \(\+([\d.,]+) €\)/;
+function corrigerSupplements(it, spec) {
+  const det = String(it?.details || "");
+  const m = det.match(RE_SUPPL);
+  if (!m) return it;
+  const montant = Number(String(m[2]).replace(",", "."));
+  let texte = "";
+  try {
+    const p = it.slug ? getProductBySlug(it.slug) : null;
+    const fv = spec?.fields;
+    if (p && fv && typeof fv === "object") {
+      const e = engravingExtra(p, fv, spec.variantId || null);
+      if (Math.abs((Number(e.amount) || 0) - montant) < 0.01) texte = libelleSupplements(e);
+    }
+  } catch { texte = ""; }
+  if (!texte) texte = Number(m[1]) > 0 ? `${m[1]} gravure(s) en plus (+${montant.toFixed(2).replace(".", ",")} €)` : `Options (+${montant.toFixed(2).replace(".", ",")} €)`;
+  return { ...it, details: det.replace(RE_SUPPL, texte) };
 }

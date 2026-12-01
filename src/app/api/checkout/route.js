@@ -17,7 +17,7 @@ import { readSession, SESSION_COOKIE } from "@/lib/customerAuth";
 import { cookies } from "next/headers";
 import { saveOrderSpec, creerCreation } from "@/lib/firebase";
 import { vacationActive, cadeauColisActif } from "@/lib/vacation";
-import { engravingExtra, prixPremiereGravure } from "@/lib/engravingPrice";
+import { engravingExtra, prixPremiereGravure, libelleSupplements } from "@/lib/engravingPrice";
 import { prixGravureVerres, estRegleVerres, detailEnTexte } from "@/lib/prixVerres";
 import { packagingExtra } from "@/lib/packaging";
 import { packagingNoelExtra } from "@/lib/fetes";
@@ -393,8 +393,10 @@ export async function POST(req) {
           amount: acc.amount + (e.amount || 0),
           weight: acc.weight + (e.weight || 0),
           stockIds: [...acc.stockIds, ...(e.stockIds || [])], // options suivies en stock
+          pages: (acc.pages || 0) + (e.pages || 0),
+          details: [...acc.details, ...(e.details || [])], // nom de chaque option payante, pièce par pièce
         };
-      }, { amount: 0, weight: 0, stockIds: [] });
+      }, { amount: 0, weight: 0, stockIds: [], pages: 0, details: [] });
     } else {
       extra = engravingExtra(product, item.fields || {}, variant.id);
     }
@@ -457,7 +459,7 @@ export async function POST(req) {
       descriptionParts.push(`Gravure : ${detailEnTexte(gravV)}`);
     }
     if (extra.amount > 0) {
-      descriptionParts.push(`${extra.pages} gravure(s) en plus (+${extra.amount.toFixed(2)} €)`);
+      descriptionParts.push(libelleSupplements(extra)); // option par option (01/12/2026, plus de « 0 gravure(s) en plus »)
     }
     if (motifExtra > 0) {
       descriptionParts.push(`${motifExtraCount} ${product.gobeletParcours ? "élément(s) de gravure" : "motif(s)"} en plus (+${motifExtra.toFixed(2)} €)`);

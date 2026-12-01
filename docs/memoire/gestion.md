@@ -1296,3 +1296,8 @@
 - À FAIRE PAR LE GÉRANT (console Firebase, projet niv-creation → Firestore Database → Règles) : remplacer par
   `rules_version = '2'; service cloud.firestore { match /databases/{database}/documents { match /{document=**} { allow read, write: if false; } } }` puis Publier ; ensuite je revérifie (doit répondre 403). Puis changer les mots de passe de Gestion (gérant + assistant).
 - Autres constats du même test : ⚠️ /api/upload accepte les images SVG et /api/img les renvoie en image/svg+xml sur nivcreation.fr (script possible) ; ⚠️ aucune limite d'essais sur le mot de passe de Gestion. OK : gestion fermée sans clé, prix / quantités recalculés par le serveur (1 à 99), webhook Stripe signé, commandes créées seulement par le webhook, codes promo revérifiés au paiement, aucune clé secrète dans le navigateur ni dans l'historique git, étiquettes échappées.
+
+## 🏷️ LIBELLÉ DES OPTIONS PAYANTES DANS LES COMMANDES — 01/12/2026 (gérant : « corrige les libellés, faut que ça soit correct, partout, même pour les prochaines commandes »)
+- Constat (1W6XW5OA) : « 0 gravure(s) en plus (+24.90 €) » pour un socle LED (19,90) + un texte (5).
+- Prochaines commandes : `engravingExtra` renvoie `details` (option par option) et le paiement écrit `libelleSupplements(extra)` → « Avec socle LED (+19,90 €) · Texte à graver (+5,00 €) ».
+- Commandes déjà passées : `detaillerCommande` réécrit l'affichage à partir des réglages de la commande (rien changé en base) ; sinon « Options (+X €) ».

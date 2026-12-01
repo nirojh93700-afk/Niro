@@ -2,6 +2,26 @@
 // (incluse) ajoute un montant. Utilisé côté client (affichage) ET côté serveur
 // (recalcul de confiance au paiement), pour éviter toute triche.
 
+// Nom lisible d'une option payante : l'option choisie d'une liste (« Avec socle LED »), sinon le libellé
+// du champ sans ses parenthèses ni sa suite (« Texte à graver (optionnel, +5 €) — prénom… » → « Texte à graver »).
+function libelleOption(product, key, valeur) {
+  const f = (product?.personalizationFields || []).find((x) => x && x.key === key);
+  if (!f) return key;
+  const opt = Array.isArray(f.options) ? f.options.find((o) => String(o?.value ?? o) === String(valeur)) : null;
+  const lab = opt && typeof opt === "object" && opt.label ? opt.label : f.label || key;
+  return String(lab).replace(/\s*\([^)]*\)/g, "").split(/\s+[—–-]\s+/)[0].trim() || key;
+}
+
+/** Texte des suppléments de gravure d'une ligne de commande, option par option (paiement, Gestion, e-mails). */
+export function libelleSupplements(extra) {
+  const eur = (n) => `${Number(n).toFixed(2).replace(".", ",")} €`;
+  const det = Array.isArray(extra?.details) ? extra.details : [];
+  const parts = det.map((d) => `${d.label} (+${eur(d.amount)})`);
+  const reste = Math.round(((Number(extra?.amount) || 0) - det.reduce((t, d) => t + (Number(d.amount) || 0), 0)) * 100) / 100;
+  if (reste > 0) parts.push(`${extra?.pages > 0 ? `${extra.pages} gravure(s) en plus` : extra?.photo ? "Photo" : "Gravure en plus"} (+${eur(reste)})`);
+  return parts.join(" · ");
+}
+
 export function engravingExtra(product, fields = {}, variantId = null) {
   const cfg = product?.engravingPricing;
   if (!cfg) return { pages: 0, amount: 0, weight: 0, stockIds: [] };
@@ -18,13 +38,18 @@ export function engravingExtra(product, fields = {}, variantId = null) {
   let flat = 0;
   let flatWeight = 0;
   const stockIds = [];
+  // Détail de chaque option payante (01/12/2026, commande 1W6XW5OA : la ligne disait « 0 gravure(s) en plus
+  // (+24.90 €) » pour un socle LED + un texte) → le paiement et Gestion écrivent le nom de chaque option.
+  const details = [];
   for (const e of cfg.flatExtras || []) {
     const v = (fields[e.key] || "").toString().trim();
     const hit = e.value ? v === e.value : Boolean(v);
     if (!hit) continue;
-    flat += (e.amountByVariant && variantId && e.amountByVariant[variantId] != null)
+    const montantOpt = (e.amountByVariant && variantId && e.amountByVariant[variantId] != null)
       ? e.amountByVariant[variantId]
       : (e.amount || 0);
+    if (montantOpt) details.push({ key: e.key, label: libelleOption(product, e.key, v), amount: montantOpt });
+    flat += montantOpt;
     flatWeight += (e.weightByVariant && variantId && e.weightByVariant[variantId] != null)
       ? e.weightByVariant[variantId]
       : (e.weight || 0);
@@ -51,7 +76,7 @@ export function engravingExtra(product, fields = {}, variantId = null) {
       if (hasMotif) { amount += cfg.pageMotif || 0; pages += 1; }
       else if (hasText) { amount += cfg.pageText || 0; pages += 1; }
     }
-    return { pages, amount: amount + flat, weight: flatWeight, stockIds };
+    return { pages, amount: amount + flat, weight: flatWeight, stockIds, details };
   }
 
   // Mode "textKeys / motifKeys" : chaque texte en plus = textExtra ; pour les
@@ -67,7 +92,7 @@ export function engravingExtra(product, fields = {}, variantId = null) {
     if (motifs > 1) amount += (motifs - 1) * (cfg.motifExtra || 0); // 1er motif offert
     const photo = Boolean(cfg.photoKey && filled(cfg.photoKey));
     if (photo) amount += cfg.photoSurcharge || 0;
-    return { pages, motifs, photo, amount: amount + flat, weight: flatWeight, stockIds };
+    return { pages, motifs, photo, amount: amount + flat, weight: flatWeight, stockIds, details };
   }
   const included = cfg.includedKey;
   // On compte les champs de texte non vides, hors couverture incluse.
@@ -92,7 +117,7 @@ export function engravingExtra(product, fields = {}, variantId = null) {
   const photoVal = cfg.photoKey ? (fields[cfg.photoKey] || "").toString().trim() : "";
   const photo = Boolean(photoVal);
   const amount = pages * (cfg.perExtraPage || 0) + (photo ? (cfg.photoSurcharge || 0) : 0) + flat;
-  return { pages, photo, amount, weight: flatWeight, stockIds };
+  return { pages, photo, amount, weight: flatWeight, stockIds, details };
 }
 
 // =============================================================================
