@@ -135,6 +135,27 @@ for dd in DOSSIERS:
             im.save(dst[:-len('-photo.png')] + '-apercu.png', optimize=True)
 bibs = [json.load(open(os.path.join(dd, 'bibliotheque.json'), encoding='utf-8')) for dd in DOSSIERS]
 bib = {'themes': [t for b in bibs for t in b['themes']]}
+# vignettes de la grille : une planche par onglet, dessin COMPLET (la petite copie d'aperçu a les trous découpés en transparent :
+# gérant, 01/12/2026 : « il manque des morceaux sur les dessins »)
+VH = 192
+for ti, T in enumerate(bib['themes']):
+    cases = []
+    for d in T['dessins']:
+        src = next((os.path.join(dd, d['id'] + '-vignette.png') for dd in DOSSIERS if os.path.exists(os.path.join(dd, d['id'] + '-vignette.png'))), None)
+        if not src:
+            continue
+        im = Image.open(src).convert('RGBA'); bb = im.getbbox()
+        if bb: im = im.crop(bb)
+        w = max(1, round(im.width * VH / im.height))
+        if w > 2 * VH: w = 2 * VH
+        im.thumbnail((w, VH), Image.LANCZOS); cases.append((d, im))
+    if not cases:
+        continue
+    pl = Image.new('RGBA', (sum(im.width for _, im in cases) + 2 * len(cases), VH), (0, 0, 0, 0)); x = 0
+    for d, im in cases:
+        pl.paste(im, (x, (VH - im.height) // 2)); d['v'] = [x, im.width, VH]; x += im.width + 2
+    T['planche'] = 'vig-%d.webp' % ti; T['planchew'] = pl.width
+    pl.save(os.path.join(out, 'plaque', T['planche']), 'WEBP', quality=88, method=6)
 json.dump(bib, open(os.path.join(out, 'plaque', 'bibliotheque.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 os.makedirs(os.path.join(out, 'plaque/polices'), exist_ok=True)
 for f in os.listdir(dpol):
@@ -237,7 +258,7 @@ CSS = '''
 .crp-animaux{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 @media (max-width:520px){.crp-animaux{grid-template-columns:repeat(3,1fr)}}
 .crp-ani{position:relative;border:1.5px solid var(--line,#e4d6b8);background:#f3e8d3;border-radius:12px;padding:6px 6px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;font-size:.78rem;color:inherit;min-height:44px}
-.crp-ani img{width:100%;height:64px;object-fit:contain}
+.crp-ani img{width:100%;height:64px;object-fit:contain}.crp-ani .vig{display:block;margin:auto;flex:0 0 auto;background-repeat:no-repeat}.crp-ani .vig-box{height:64px;display:flex;align-items:center}
 .crp-ani.on{border-color:var(--gold,#c9a24b);background:#fff8e6;box-shadow:0 0 0 2px rgba(201,162,75,.25)}
 .crp-ani .ord{position:absolute;top:5px;right:5px;width:20px;height:20px;border-radius:50%;background:var(--gold,#c9a24b);color:#fff;font-size:.72rem;font-weight:700;display:none;place-items:center}
 .crp-ani.on .ord{display:grid}
@@ -321,13 +342,15 @@ function majChoix(){var L=THEME().dessins;S.sel=S.sel.filter(function(id){return
 function ajusterLargeur(){var L=liste();if(!L.length)return;for(var e=0;e<30;e++){var r=composer(3),W=r.W,mn=W,mx=0;
   for(var y=0;y<r.H-r.barre.h;y++)for(var x=0;x<W;x++)if(r.bois.a[y*W+x]){if(x<mn)mn=x;if(x>mx)mx=x}
   if(mn>=Math.round(2*r.R)&&mx<=W-Math.round(2*r.R))break;L.forEach(function(c){c.h*=0.96})}}
+function vignette(d){var T=THEME();if(!d.v||!T.planche)return '<img alt="" loading="lazy" src="'+DOS+d.id+'-vignette.png">';var k=Math.min(64/d.v[2],96/d.v[1]),w=d.v[1]*k,h=d.v[2]*k;
+ return '<span class="vig-box"><span class="vig" role="img" style="width:'+w.toFixed(1)+'px;height:'+h.toFixed(1)+'px;background-image:url('+DOS+T.planche+');background-size:'+(T.planchew*k).toFixed(1)+'px '+h.toFixed(1)+'px;background-position:-'+(d.v[0]*k).toFixed(1)+'px 0"></span></span>'}
 function ui(){
  var zo=$('onglets');zo.innerHTML='';if(THEMES.length>1)THEMES.forEach(function(T,i){var b=document.createElement('button');b.type='button';b.className='crp-onglet'+(i===TI?' on':'');b.textContent=T.onglet;b.onclick=async function(){if(i===TI)return;CHARGER=i;b.disabled=true;var t0=b.textContent;b.textContent='Chargement…';try{await chargerBib();changerTheme(i)}catch(e){console.error(e);b.disabled=false;b.textContent=t0}};zo.appendChild(b)});
  var za=$('animaux');za.innerHTML='';
  THEME().dessins.forEach(function(d){var b=document.createElement('button');b.type='button';var on=S.sel.indexOf(d.id)>=0;
   b.className='crp-ani'+(on?' on':'')+(POIDS[d.id]?' large':'');b.setAttribute('aria-pressed',on);
   var plein=nbAnimaux()+(POIDS[d.id]||1)>MAX;if(!on&&plein)b.disabled=true;
-  b.innerHTML='<span class="ord">'+(on?S.sel.indexOf(d.id)+1:'')+'</span><img alt="" loading="lazy" src="'+DOS+d.id+(d.photo?'-apercu':'-vignette')+'.png"><span></span>';b.lastChild.textContent=d.nom;
+  b.innerHTML='<span class="ord">'+(on?S.sel.indexOf(d.id)+1:'')+'</span>'+vignette(d)+'<span></span>';b.lastChild.textContent=d.nom;
   b.onclick=function(){var i=S.sel.indexOf(d.id);if(i>=0)S.sel.splice(i,1);else S.sel.push(d.id);majChoix();ajusterLargeur();ui()};za.appendChild(b)});
  var n=nbAnimaux();$('note-animaux').textContent=n?(n+' '+(n>1?DES:UN)+' sur '+MAX+'. Touchez-les dans l’ordre où vous les voulez, puis faites-les glisser sur l’aperçu pour les placer.'):'Choisissez au moins un '+UN+'.';
  var bouge=liste().some(function(c){return c.dx});if(bouge){var rb=document.createElement('button');rb.type='button';rb.className='crp-replacer';rb.textContent='Remettre en place';rb.onclick=function(){liste().forEach(function(c){c.dx=0});ui()};$('note-animaux').appendChild(rb)}
