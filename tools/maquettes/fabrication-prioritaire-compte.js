@@ -44,5 +44,11 @@
   if(cb){ cb.checked=false; var suit=function(){ var l=document.getElementById("mq-ligne"); if(l) l.hidden=!cb.checked;
     var t=document.querySelector(".summary-total span:last-child"); if(t && t.firstChild) t.firstChild.textContent=cb.checked?"40,71 €":"30,81 €"; };
     cb.addEventListener("change", suit); suit(); }
+  // Interrupteurs de Gestion (maquette) : éteindre une option la retire du panier / de la fiche.
+  var onP=document.getElementById("mq-on-prio"), onW=document.getElementById("mq-on-we");
+  var boxP=document.querySelector(".cart-summary .mq-prio"), boxW=(document.querySelector(".mq-lundi")||{closest:function(){return null;}}).closest(".mq-box");
+  var bascule=function(){ if(boxP) boxP.hidden=!onP.checked; if(boxW) boxW.hidden=!onW.checked;
+    if(!onP.checked && cb && cb.checked){ cb.checked=false; cb.dispatchEvent(new Event("change")); } };
+  if(onP && onW){ onP.addEventListener("change", bascule); onW.addEventListener("change", bascule); }
   maj(); setInterval(maj, 1000);
 })();

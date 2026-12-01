@@ -43,6 +43,13 @@ module.exports = async (p) => {
 .mq-cd #mq-cd{color:#e2c67e;font-variant-numeric:tabular-nums}
 .mq-cd-r{color:#cfc3a8}
 #mq-g-cd{font-style:normal;font-variant-numeric:tabular-nums}
+.mq-sw{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.mq-sw input{position:absolute;opacity:0;pointer-events:none}
+.mq-sw-b{flex-shrink:0;width:44px;height:26px;border-radius:999px;background:#cfc6b6;position:relative;transition:background .2s;margin-top:2px}
+.mq-sw-b::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.mq-sw input:checked+.mq-sw-b{background:#2e7d32}
+.mq-sw input:checked+.mq-sw-b::after{left:21px}
+.mq-sw small{color:var(--ink-soft)}
 .mq-cgv{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fffdf8;font-size:.86rem;line-height:1.55}
 .mq-cgv h5{margin:0 0 8px;font-size:.95rem}
 .mq-cgv p{margin:0 0 8px}
@@ -69,6 +76,11 @@ module.exports = async (p) => {
     totalEl.parentNode.insertBefore(box, totalEl.nextSibling);
     const g = document.createElement("div"); g.className = "mq-gest";
     g.innerHTML = `
+<div class="mq-box mq-wide" id="mq-reglages"><h4>⚙️ Dans Gestion › Réglages › « Fabrication prioritaire » : tu allumes ou tu éteins quand tu veux</h4>
+<label class="mq-sw"><input type="checkbox" id="mq-on-prio" checked><span class="mq-sw-b"></span><span><b>🚀 Fabrication prioritaire — 9,90 €</b><br><small>Allumée : proposée au panier et annoncée sur les fiches produits.</small></span></label>
+<label class="mq-sw"><input type="checkbox" id="mq-on-we" checked><span class="mq-sw-b"></span><span><b>🚀 Prioritaire week-end — 17,90 €</b><br><small>Allumée : proposée du samedi au dimanche 18 h.</small></span></label>
+<p class="mq-sub">Essaie : éteins un interrupteur, l'option disparaît de cette maquette. Éteinte = plus rien sur le site (panier, fiches produits). Les commandes déjà payées avec l'option gardent leur engagement et leur compte à rebours dans Gestion. Chaque changement est noté dans le journal de Gestion.</p>
+</div>
 <div class="mq-box mq-wide"><h4>📅 Du samedi au dimanche 18 h, le panier propose les DEUX options : le client choisit</h4>
  <div class="mq-prio" style="margin-top:14px"><label><input type="radio" name="mq-we" disabled><span><span class="p">+9,90 €</span><span class="t">🚀 Fabrication prioritaire</span><br>
  <span style="font-size:.88rem">Gravée et déposée chez le transporteur <strong>au plus tard le <span class="mq-merc">mercredi</span></strong></span></span></label></div>
@@ -104,7 +116,7 @@ module.exports = async (p) => {
 <div class="mq-box"><h4>✉️ Dans l'e-mail de confirmation de la cliente</h4><div class="mq-mail"><strong>🚀 Fabrication prioritaire</strong><br>Votre commande sera gravée et déposée chez le transporteur sous 48 h ouvrées (sinon, les 9,90 € vous sont remboursés). Le délai d'acheminement du transporteur s'ajoute ensuite.</div></div>`;
     g.insertAdjacentHTML("beforeend", `<div class="mq-box mq-wide"><h4>📜 Ajouté aux CGV (page « Conditions générales de vente ») : article 5 bis</h4>
 <div class="mq-cgv"><h5>5 bis. Fabrication prioritaire (options payantes)</h5>
-<p><b>Options proposées.</b> Deux options facultatives peuvent être ajoutées à une commande, uniquement si le client coche lui-même la case correspondante dans le panier (aucune case n'est cochée d'office) : la « Fabrication prioritaire » à 9,90 € et la « Prioritaire week-end » à 17,90 €, proposée du samedi 0 h au dimanche 18 h. Prix en euros, TVA non applicable, art. 293 B du CGI.</p>
+<p><b>Options proposées.</b> Lorsqu'elles sont proposées sur le site (Niv Création peut les proposer ou les retirer à tout moment, sans effet sur les commandes déjà passées), deux options facultatives peuvent être ajoutées à une commande, uniquement si le client coche lui-même la case correspondante dans le panier (aucune case n'est cochée d'office) : la « Fabrication prioritaire » à 9,90 € et la « Prioritaire week-end » à 17,90 €, proposée du samedi 0 h au dimanche 18 h. Prix en euros, TVA non applicable, art. 293 B du CGI.</p>
 <p><b>Notre engagement.</b> La commande est gravée et déposée chez le transporteur au plus tard à la date affichée dans le panier avant le paiement, puis rappelée dans l'e-mail de confirmation.</p>
 <p><b>Calcul de la date.</b> Les jours ouvrés sont du lundi au vendredi, hors jours fériés. Fabrication prioritaire : commande validée (paiement accepté) avant 18 h un jour ouvré, dépôt au plus tard 2 jours ouvrés après ; validée après 18 h, le calcul part du jour ouvré suivant ; commande du vendredi, jusqu'à minuit, dépôt le lundi ; commande du samedi ou du dimanche, le calcul part du lundi. Prioritaire week-end : commande du samedi 0 h au dimanche 18 h, dépôt le lundi (le jour ouvré suivant si le lundi est férié).</p>
 <p><b>Aperçu à valider.</b> Lorsqu'un aperçu de la gravure doit être validé, le délai court à partir de l'accord du client. Pour la Prioritaire week-end, l'aperçu est envoyé pendant le week-end ; validé le samedi ou le dimanche, le colis est déposé le lundi ; validé plus tard, il est déposé le jour ouvré qui suit l'accord.</p>
