@@ -43,6 +43,9 @@ module.exports = async (p) => {
 .mq-cd #mq-cd{color:#e2c67e;font-variant-numeric:tabular-nums}
 .mq-cd-r{color:#cfc3a8}
 #mq-g-cd{font-style:normal;font-variant-numeric:tabular-nums}
+.mq-cgv{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fffdf8;font-size:.86rem;line-height:1.55}
+.mq-cgv h5{margin:0 0 8px;font-size:.95rem}
+.mq-cgv p{margin:0 0 8px}
 .mq-det summary{cursor:pointer;font-weight:700;color:var(--gold-dark,#b8860b);margin-top:10px;font-size:.88rem}
 .mq-det[open] summary{margin-bottom:4px}`;
     document.head.appendChild(st);
@@ -52,11 +55,11 @@ module.exports = async (p) => {
     const sum = document.querySelector(".cart-summary");
     const box = document.createElement("div"); box.className = "mq-prio";
     box.innerHTML = `<span class="mq-tag">Nouveau</span>
-<label><input type="checkbox" id="mq-cb" checked><span><span class="p">+9,90 €</span><span class="t">🚀 Fabrication prioritaire</span><br>
+<label><input type="checkbox" id="mq-cb"><span><span class="p">+9,90 €</span><span class="t">🚀 Fabrication prioritaire</span><br>
 <span style="font-size:.88rem">Votre commande passe en tête de l'atelier : elle est <strong>gravée et déposée chez le transporteur sous 48 h ouvrées</strong> (du lundi au vendredi, hors jours fériés).</span></span></label>
 <div class="mq-cd"><span class="mq-cd-l">⏱ Si vous commandez maintenant, votre colis sera déposé au plus tard le</span><b id="mq-date">…</b><span class="mq-cd-r">(la date se met à jour toute seule ; le compte à rebours démarre dès le paiement, dans votre espace client et dans Gestion)</span></div>
 <details class="mq-det"><summary>Lire les règles et les détails</summary><ul><li>La fabrication démarre tout de suite (la « fabrication immédiate » est cochée pour vous) : la commande ne peut plus être modifiée.</li><li><b>Heure limite de commande : 18 h.</b> Commande validée avant 18 h un jour ouvré : déposée au plus tard 2 jours ouvrés après. Validée après 18 h : on compte à partir du jour ouvré suivant.</li><li>Les samedis, dimanches et jours fériés ne comptent pas. Commande passée le vendredi, jusqu'à minuit : déposée le lundi. Du samedi au dimanche 18 h, vous pouvez aussi choisir la « Prioritaire week-end » (17,90 €) pour un dépôt le lundi. Commande passée le dimanche après 18 h : on compte à partir du lundi.</li><li>Exemples : commandée mardi à 10 h → déposée au plus tard jeudi. Mardi à 19 h → vendredi. Vendredi (jusqu'à minuit) → lundi. Samedi → mercredi (ou lundi avec la Prioritaire week-end). Dimanche après 18 h → mercredi.</li><li>Si nous devons vous envoyer un aperçu à valider, les 48 h commencent à votre accord sur l'aperçu.</li><li>La date exacte vous est donnée avant le paiement, puis rappelée dans votre e-mail de confirmation.</li><li>Vérifiez bien votre texte avant de commander : la gravure reprend exactement ce que vous avez écrit.</li><li><strong>Si nous dépassons ce délai, les 9,90 € vous sont remboursés.</strong></li></ul>
-<div class="liv">🚚 Le délai de livraison dépend ensuite du transporteur choisi : il ne dépend pas de nous (ni les retards, grèves ou incidents du transporteur).</div></details>`;
+<div class="liv">🚚 Cette option concerne la fabrication et le dépôt du colis. Le délai d'acheminement du transporteur s'ajoute ensuite : il vous est indiqué au choix du mode de livraison. Vos droits en cas de retard de livraison restent entiers.</div></details>`;
     const rows = sum.querySelectorAll(".summary-row");
     const totalEl = sum.querySelector(".summary-total");
     const ligne = document.createElement("div"); ligne.className = "summary-row"; ligne.id = "mq-ligne";
@@ -70,10 +73,10 @@ module.exports = async (p) => {
  <div class="mq-prio" style="margin-top:14px"><label><input type="radio" name="mq-we" disabled><span><span class="p">+9,90 €</span><span class="t">🚀 Fabrication prioritaire</span><br>
  <span style="font-size:.88rem">Gravée et déposée chez le transporteur <strong>au plus tard le <span class="mq-merc">mercredi</span></strong></span></span></label></div>
  <div class="mq-prio" style="margin-top:14px"><span class="mq-tag">Week-end</span>
- <label><input type="radio" name="mq-we" checked disabled><span><span class="p">+17,90 €</span><span class="t">🚀 Prioritaire week-end</span><br>
+ <label><input type="radio" name="mq-we" disabled><span><span class="p">+17,90 €</span><span class="t">🚀 Prioritaire week-end</span><br>
  <span style="font-size:.88rem">Commandée ce week-end, votre commande est <strong>gravée et déposée chez le transporteur le <span class="mq-lundi">lundi</span></strong>, au lieu du mercredi.</span></span></label>
  <details class="mq-det"><summary>Lire les règles et les détails</summary><ul><li><b>Proposée du samedi au dimanche 18 h</b> (heure limite de commande : dimanche 18 h). La Fabrication prioritaire à 9,90 € reste proposée à côté (colis déposé le mercredi) : vous choisissez.</li><li>Après dimanche 18 h, seule la Fabrication prioritaire à 9,90 € est proposée (colis déposé le mercredi).</li><li>La fabrication démarre tout de suite : la commande ne peut plus être modifiée.</li><li>Si le lundi est férié, votre colis est déposé le jour ouvré suivant.</li><li>Si un aperçu est nécessaire, nous vous l'envoyons pendant le week-end. Validé le samedi ou le dimanche : colis déposé le lundi. Validé plus tard : déposé le jour ouvré qui suit votre accord.</li><li>Vérifiez bien votre texte avant de commander : la gravure reprend exactement ce que vous avez écrit.</li><li><strong>Si votre colis n'est pas déposé à cette date, les 17,90 € vous sont remboursés.</strong></li></ul>
- <div class="liv">🚚 Le délai de livraison dépend ensuite du transporteur choisi : il ne dépend pas de nous (ni les retards, grèves ou incidents du transporteur).</div></details></div>
+ <div class="liv">🚚 Cette option concerne la fabrication et le dépôt du colis. Le délai d'acheminement du transporteur s'ajoute ensuite : il vous est indiqué au choix du mode de livraison. Vos droits en cas de retard de livraison restent entiers.</div></details></div>
  <p class="mq-sub">Dans Gestion : la même carte rouge en tête de file, badge « 🚀 PRIORITAIRE WEEK-END · 17,90 € », compte à rebours jusqu'au lundi 18 h (La Poste) ou 19 h (Mondial Relay). En retard : « ⚠ EN RETARD — rembourser les 17,90 € ». Ton mail : objet « 🚀 PRIORITAIRE WEEK-END — Commande … ». Proposée du samedi au dimanche 18 h. Pas de nombre maximum. S'il faut un aperçu : la carte affiche « 🖼 Aperçu à envoyer ce week-end » et ton téléphone te le rappelle ; tant que le client n'a pas validé, le compte à rebours est en pause.</p>
 </div>
 <div class="mq-box mq-wide"><h4>📩 Le mail « Nouvelle commande » que VOUS recevez</h4>
@@ -98,7 +101,19 @@ module.exports = async (p) => {
 </div>
 <div class="mq-box"><h4>📱 Notification sur votre téléphone</h4><div class="mq-notif"><b>🚀 PRIORITAIRE — nouvelle commande</b><br>Audrey Martinez · 40,71 € · Mondial Relay · à déposer avant <i class="mq-dmr">…</i></div></div>
 <div class="mq-box"><h4>👤 Dans l'espace client (suivi de la commande)</h4><div class="mq-mail"><strong>🚀 Fabrication prioritaire</strong><br>Votre colis sera déposé chez le transporteur au plus tard le <b class="mq-dc">…</b><br><small>il reste <i class="mq-cdc">…</i></small></div></div>
-<div class="mq-box"><h4>✉️ Dans l'e-mail de confirmation de la cliente</h4><div class="mq-mail"><strong>🚀 Fabrication prioritaire</strong><br>Votre commande sera gravée et déposée chez le transporteur sous 48 h ouvrées (sinon, les 9,90 € vous sont remboursés). Le délai de livraison dépend ensuite du transporteur, il ne dépend pas de nous.</div></div>`;
+<div class="mq-box"><h4>✉️ Dans l'e-mail de confirmation de la cliente</h4><div class="mq-mail"><strong>🚀 Fabrication prioritaire</strong><br>Votre commande sera gravée et déposée chez le transporteur sous 48 h ouvrées (sinon, les 9,90 € vous sont remboursés). Le délai d'acheminement du transporteur s'ajoute ensuite.</div></div>`;
+    g.insertAdjacentHTML("beforeend", `<div class="mq-box mq-wide"><h4>📜 Ajouté aux CGV (page « Conditions générales de vente ») : article 5 bis</h4>
+<div class="mq-cgv"><h5>5 bis. Fabrication prioritaire (options payantes)</h5>
+<p><b>Options proposées.</b> Deux options facultatives peuvent être ajoutées à une commande, uniquement si le client coche lui-même la case correspondante dans le panier (aucune case n'est cochée d'office) : la « Fabrication prioritaire » à 9,90 € et la « Prioritaire week-end » à 17,90 €, proposée du samedi 0 h au dimanche 18 h. Prix en euros, TVA non applicable, art. 293 B du CGI.</p>
+<p><b>Notre engagement.</b> La commande est gravée et déposée chez le transporteur au plus tard à la date affichée dans le panier avant le paiement, puis rappelée dans l'e-mail de confirmation.</p>
+<p><b>Calcul de la date.</b> Les jours ouvrés sont du lundi au vendredi, hors jours fériés. Fabrication prioritaire : commande validée (paiement accepté) avant 18 h un jour ouvré, dépôt au plus tard 2 jours ouvrés après ; validée après 18 h, le calcul part du jour ouvré suivant ; commande du vendredi, jusqu'à minuit, dépôt le lundi ; commande du samedi ou du dimanche, le calcul part du lundi. Prioritaire week-end : commande du samedi 0 h au dimanche 18 h, dépôt le lundi (le jour ouvré suivant si le lundi est férié).</p>
+<p><b>Aperçu à valider.</b> Lorsqu'un aperçu de la gravure doit être validé, le délai court à partir de l'accord du client. Pour la Prioritaire week-end, l'aperçu est envoyé pendant le week-end ; validé le samedi ou le dimanche, le colis est déposé le lundi ; validé plus tard, il est déposé le jour ouvré qui suit l'accord.</p>
+<p><b>Commande non modifiable.</b> Choisir une option lance la fabrication immédiatement : la commande ne peut plus être modifiée après le paiement. Le client vérifie son texte, sa photo et son adresse avant de payer.</p>
+<p><b>Retard de notre part.</b> Si le colis n'est pas déposé à la date annoncée, le prix de l'option (9,90 € ou 17,90 €) est remboursé en totalité, sur le moyen de paiement utilisé, sans démarche du client. Ce remboursement ne s'applique pas lorsque le retard vient d'une information manquante ou erronée fournie par le client, ou d'un cas de force majeure (article 1218 du Code civil).</p>
+<p><b>Livraison et droits du client.</b> L'option porte sur la fabrication et le dépôt du colis. Le délai d'acheminement du transporteur s'ajoute ; il est indiqué lors du choix du mode de livraison. Ce remboursement s'ajoute aux droits du client et ne les remplace pas : les règles légales sur la livraison (articles L216-1 et suivants du Code de la consommation) et les garanties légales (article 7) s'appliquent pleinement.</p></div>
+<p class="mq-sub">Et à l'article 5 « Délais », une ligne en plus : « Option Fabrication prioritaire : voir l'article 5 bis ».</p>
+</div>
+`);
     (document.querySelector("main") || document.body).appendChild(g);
   });
 };

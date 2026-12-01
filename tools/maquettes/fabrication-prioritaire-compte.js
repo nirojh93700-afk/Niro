@@ -39,5 +39,10 @@
     var base=new Date(now); if(!(base.getDay()===6 || (base.getDay()===0 && base.getHours()<18))){ do{ base.setDate(base.getDate()+1); }while(base.getDay()!==6); base.setHours(12,0,0,0); }
     var w=new Date(base); do{ w.setDate(w.getDate()+1); }while(!ouvre(w)); all("mq-lundi", jourTxt(w)); all("mq-merc", jourTxt(jourDepot(base)));
     all("mq-dc", jourTxt(J2)); all("mq-cdc", FIN-now>0 ? rebours(FIN-now) : "—"); }
+  // Loi (art. L121-17 Code de la consommation) : option payante JAMAIS cochée d'office. La ligne et le total suivent la case.
+  var cb=document.getElementById("mq-cb");
+  if(cb){ cb.checked=false; var suit=function(){ var l=document.getElementById("mq-ligne"); if(l) l.hidden=!cb.checked;
+    var t=document.querySelector(".summary-total span:last-child"); if(t && t.firstChild) t.firstChild.textContent=cb.checked?"40,71 €":"30,81 €"; };
+    cb.addEventListener("change", suit); suit(); }
   maj(); setInterval(maj, 1000);
 })();
