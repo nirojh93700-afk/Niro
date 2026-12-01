@@ -37,6 +37,12 @@ Tailles INTÉRIEURES, arrondies un peu au-dessus (le gérant accepte un peu plus
 3. 2 verres à whisky : 18 × 22 × 12 cm, mousse creusée à la forme des 2 verres (un verre seul y va aussi)
 Calcul whisky couché : longueur 14,4 + 3 ≈ 18 · largeur 2 × 8,5 + 4,5 ≈ 22 · profondeur 8,5 + 3 ≈ 12.
 
+## ✅ VÉRIFIÉ AVEC LES VRAIES MESURES METRO DONNÉES PAR LE GÉRANT — 01/12/2026
+- Vin 36 cl Montese 22 × 8,2 · vin 47 cl Cabernet 22,1 × 9,8 · flûte Pinomaro 21,4 × 6,3 · whisky Lario 30 cl 9,3 × 7,9 (cm, hauteur × diamètre).
+- Boîte 1 verre (26 × 14 × 14) : tous les verres à pied y entrent, le 47 cl aussi (il reste 4,2 cm autour du verre de 9,8 cm).
+- Boîte 2 verres (26 × 25 × 14) : bon pour 2 verres de 36 cl ou 2 flûtes ; pour 2 verres de 47 cl il ne reste que 5,4 cm pour le calage et l'espace entre les deux → **26 × 27 × 14 cm** si le 47 cl doit y aller aussi.
+- Boîte whisky (18 × 22 × 12) : inchangée, le Lario 30 cl y entre largement.
+
 ## Message en français (version 3 boîtes)
 > Bonjour, je veux le moins de modèles de boîtes possible : avec 3 boîtes, je peux mettre tous mes verres. Les verres sont couchés dans toutes les boîtes. Tailles INTÉRIEURES :
 > 1) Boîte 1 verre à vin ou 1 flûte : 26 × 14 × 14 cm, garniture en satin rembourrée.
