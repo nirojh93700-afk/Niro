@@ -109,6 +109,10 @@ export function oubliesAtelier(item) {
     if (cle === "modele" && valeur && typeof valeur === "object" && imageDesign(item.modeleTemplate, valeur.layout)) {
       const { motif, ...reste } = valeur; void motif; valeur = reste;
     }
+    // Motif « aucun » : rien à graver, donc rien à signaler (01/12/2026, commande 1EQWKW6R : fausse alerte « oublié : aucun »).
+    if (cle === "modele" && valeur && typeof valeur === "object" && /^(aucun|none|sans)?$/i.test(String(valeur.motif ?? "").trim())) {
+      const { motif, ...reste } = valeur; void motif; valeur = reste;
+    }
     const manquants = feuilles(valeur).filter((x) => !estUrl(x) && !vu(x));
     if (manquants.length) out.push({ cle, libelle, valeur: manquants.join(" · "), photo: false });
   }

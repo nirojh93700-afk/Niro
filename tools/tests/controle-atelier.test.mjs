@@ -23,6 +23,9 @@ const peres = { slug: "verre-a-whisky-fete-des-peres", modeleTemplate: "peres",
   modele: { text: { top: "J'aime", mid: "Ta", bot: "Vie" }, fonts: { top: "fnt-great-vibes" }, motif: "coeur", layout: "classic" }, fields: {} };
 t("modèle : textes dans le tableau", consignesGravure(peres).autres.some((l) => /J'aime/.test(l.v)));
 t("modèle : rien d'oublié", oubliesAtelier(peres).length === 0);
+// Commande 1EQWKW6R : motif « aucun » = rien à graver, pas d'alerte « oublié : aucun ».
+const sansMotif = { ...peres, modele: { ...peres.modele, motif: "aucun", bg: "trait", addText: false } };
+t("modèle sans motif : pas de fausse alerte", oubliesAtelier(sansMotif).length === 0);
 
 // Couverts enfants : thème + animal par couvert dans le tableau.
 const pc = products.find((p) => p.slug === "couverts-enfants-personnalises");
