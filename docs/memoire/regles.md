@@ -453,3 +453,10 @@ manquant, produit sans photo, fiche détaillée manquante, produits masqués) ·
 - Gérant : « pas en détail comme ça les prix, on dirait pour chaque truc, on prend pour l'ensemble de gravure » puis « on enregistre… tu dois mettre aussi qu'on a offert gravure gratuit ».
 - Dans le mail : « X € pour le verre et Y € pour la gravure, dont une gravure vous est offerte ». JAMAIS le détail élément par élément (« 3 € pour… »).
 - Le calcul reste fait élément par élément (règle 7), seulement le mail donne le total.
+
+## ⛔ JAMAIS UN PRIX QUE LE GÉRANT N'A PAS DONNÉ — 01/12/2026
+Gérant : « tu mets comme ça, tu demandes pas et tu mets quand même en ligne, t'aurais pu me dire que c'était le même prix, tu détectes pas les erreurs ».
+Le 28/10, en ajoutant le grand tumbler 39 cl, je l'ai mis au même prix que le 37 cl (19,90 / 37,90 / 71,90 €) sans le lui dire ; il a validé la maquette entière, pas ce prix.
+- Tout prix, toute taille, toute option qu'il n'a pas donné lui-même = je le DIS en clair à part (« ⚠️ prix proposé par moi : … — tu confirmes ? ») et j'attends sa réponse sur CE point.
+- « Mets en ligne » sur une maquette ne vaut pas validation d'un prix que je n'ai pas signalé.
+- Avant de lui répondre sur un produit, relever moi-même ce qui cloche (prix identiques pour des tailles différentes, coût ≠ prix…) au lieu d'attendre qu'il le trouve.
