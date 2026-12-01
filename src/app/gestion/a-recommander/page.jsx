@@ -17,17 +17,17 @@ function Atelier({ c, onSaved }) {
   const [v, setV] = useState(String(c.atelier));
   const [etat, setEtat] = useState("");
   useEffect(() => { setV(String(c.atelier)); }, [c.atelier]);
-  const n = Math.max(c.enc, parseInt(v || "0", 10) || 0);
+  const n = Math.max(c.encCommun, parseInt(v || "0", 10) || 0);
   const change = n !== c.atelier;
   const d = n - c.atelier;
   const enregistrer = async () => {
-    if (!c.id) { setEtat("Couleur introuvable dans le stock."); return; }
+    if (!c.sid) { setEtat("Couleur introuvable dans le stock."); return; }
     setEtat("…");
     try {
-      const r = await fetch("/api/admin/stock", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-key": cleAdmin() }, body: JSON.stringify({ variantId: c.id, stock: n - c.enc }) });
+      const r = await fetch("/api/admin/stock", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-key": cleAdmin() }, body: JSON.stringify({ variantId: c.sid, stock: n - c.encCommun }) }); // clé du stock = stockId (blocs de cristal communs)
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error();
-      onSaved(c.id, j.stock ?? n - c.enc);
+      onSaved(c.sid, j.stock ?? n - c.encCommun);
       setEtat("ok");
       setTimeout(() => setEtat(""), 2500);
     } catch { setEtat("Enregistrement impossible, réessayez."); }
@@ -35,16 +35,17 @@ function Atelier({ c, onSaved }) {
   return (
     <span className="rc-vt">
       <span className="rc-at">
-        <button type="button" className="rc-m" aria-label="Un de moins" onClick={() => { setEtat(""); setV(String(Math.max(c.enc, n - 1))); }}>−</button>
-        <input className="rc-in" type="number" min={c.enc} inputMode="numeric" value={v} aria-label="Dans l'atelier" onChange={(e) => { setEtat(""); setV(e.target.value); }} />
+        <button type="button" className="rc-m" aria-label="Un de moins" onClick={() => { setEtat(""); setV(String(Math.max(c.encCommun, n - 1))); }}>−</button>
+        <input className="rc-in" type="number" min={c.encCommun} inputMode="numeric" value={v} aria-label="Dans l'atelier" onChange={(e) => { setEtat(""); setV(e.target.value); }} />
         <button type="button" className="rc-p" aria-label="Un de plus" onClick={() => { setEtat(""); setV(String(n + 1)); }}>+</button>
       </span>
       <span className="rc-al">dans l&apos;atelier</span>
+      {c.encAutres > 0 ? <span className="rc-commun">pièce commune à d&apos;autres produits : {c.encCommun} en cours en tout</span> : null}
       {change || (etat && etat !== "") ? (
         <span className="rc-save">
           {etat === "ok" ? <span className="rc-hint">✓ Enregistré</span>
             : etat && etat !== "…" ? <span className="rc-hint rc-err">{etat}</span>
-            : <span className="rc-hint">{d > 0 ? `+${d}` : d} → le stock passera à {n - c.enc}</span>}
+            : <span className="rc-hint">{d > 0 ? `+${d}` : d} → le stock passera à {n - c.encCommun}</span>}
           {change && etat !== "ok" ? <button type="button" className="rc-ok" disabled={etat === "…"} onClick={enregistrer}>{etat === "…" ? "…" : "Enregistrer"}</button> : null}
         </span>
       ) : null}
@@ -54,6 +55,7 @@ function Atelier({ c, onSaved }) {
 
 export default function ARecommanderPage() {
   const [ventes, setVentes] = useState(null);
+  const [devis, setDevis] = useState([]);
   const [produits, setProduits] = useState(null);
   const [err, setErr] = useState("");
   const [f, setF] = useState("Tout");
@@ -68,12 +70,12 @@ export default function ARecommanderPage() {
     Promise.all([
       fetch("/api/admin/ventes-produits", h).then((r) => (r.ok ? r.json() : Promise.reject(new Error("Ventes illisibles pour le moment.")))),
       fetch("/api/admin/products", h).then((r) => (r.ok ? r.json() : Promise.reject(new Error("Stock illisible pour le moment.")))),
-    ]).then(([v, p]) => { setVentes(Array.isArray(v?.ventes) ? v.ventes : []); setProduits(p || {}); })
+    ]).then(([v, p]) => { setVentes(Array.isArray(v?.ventes) ? v.ventes : []); setDevis(Array.isArray(v?.devisStock) ? v.devisStock : []); setProduits(p || {}); })
       .catch((e) => setErr(e.message || "Données illisibles pour le moment."));
   }, []);
 
-  const majStock = (id, stock) => setProduits((p) => ({ ...p, rows: (p?.rows || []).map((x) => (x.variantId === id ? { ...x, stock } : x)) }));
-  const r = useMemo(() => (ventes && produits ? aRecommander(ventes, produits) : null), [ventes, produits]);
+  const majStock = (id, stock) => setProduits((p) => ({ ...p, rows: (p?.rows || []).map((x) => ((x.stockId || x.variantId) === id ? { ...x, stock } : x)) }));
+  const r = useMemo(() => (ventes && produits ? aRecommander(ventes, produits, Date.now(), devis) : null), [ventes, produits, devis]);
   const liste = (r?.produits || []).filter((x) => (f === "Tout" || x.famille === f) && (!seulement || x.alerte) && (!seulEnCours || x.enCours > 0));
 
   return (
@@ -129,7 +131,7 @@ export default function ARecommanderPage() {
             ))}
             {!liste.length ? <p>Aucun produit pour ce choix.</p> : null}
           </div>
-          <p className="rc-note">Ventes lues dans les commandes payées (devis compris quand le produit est connu). Le stock est celui de Gestion › Stock : il est juste si les quantités y sont à jour. Les verres n&apos;ont pas de stock suivi sur le site.</p>
+          <p className="rc-note">Ventes lues dans les commandes payées (devis compris quand le produit est connu). Le stock est celui de Gestion › Stock : il est juste si les quantités y sont à jour. Le stock est montré pour tous les produits qui ont un stock dans Gestion, sauf les verres (stock non suivi). Les commandes sur devis sont comptées par la pièce retirée du stock.</p>
         </>
       ) : null}
     </div>

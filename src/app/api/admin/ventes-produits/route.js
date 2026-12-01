@@ -19,5 +19,13 @@ export async function GET(req) {
   const bySlug = Object.fromEntries((catalog || []).map((p) => [p.slug, p]));
   const detaillees = orders.map((o) => { try { return detaillerCommande(o); } catch { return o; } });
   const ventes = ventesDesCommandes(detaillees, bySlug).map(({ details, orderId, image, ...v }) => ({ ...v, id: orderId })); // statut gardé : « en cours » de À recommander (01/12)
-  return Response.json({ ok: true, ventes, commandesLues: orders.length, at: new Date().toISOString() });
+  // Commandes sur devis : stock retiré par stockId (lignes sans produit) → « en cours » de À recommander (01/12/2026).
+  const devisStock = [];
+  for (const o of orders) {
+    if (!o || o.test || ["annulee", "remboursee"].includes(o.status) || !(o.items || []).some((it) => !it?.slug)) continue;
+    let pairs = [];
+    try { pairs = Array.isArray(o.stock) ? o.stock : JSON.parse(o.stock || "[]"); } catch { pairs = []; }
+    if (Array.isArray(pairs) && pairs.length) devisStock.push({ statut: o.status || "", date: o.createdAt || "", pairs });
+  }
+  return Response.json({ ok: true, ventes, devisStock, commandesLues: orders.length, at: new Date().toISOString() });
 }

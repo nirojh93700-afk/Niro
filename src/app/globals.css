@@ -6827,6 +6827,7 @@ tr.open .vp-car{transform:rotate(90deg)}
 .rc-ok{border:0;background:#2b2620;color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
 .rc-hint{white-space:nowrap}
 .rc-err{color:#b32b2b}
+.rc-commun{flex-basis:100%;text-align:right;font-weight:400;font-size:12px;color:#1f5fa8}
 .rc-v:has(.rc-save){background:#eef4fc}
 .rc-v:has(.rc-save) .rc-vt{grid-column:1/-1}
 .rc-encp{color:#1f5fa8}.rc-encp b{color:#1f5fa8}
