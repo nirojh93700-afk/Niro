@@ -1307,3 +1307,8 @@
 - Maquette v1 : https://claude.ai/artifact/EUosaUWvphH3ccwj53KSPt — générateur `tools/maquettes/a-recommander.py` (données : `/api/admin/ventes-produits` + stock par couleur `/api/admin/products`, script scratchpad `reco-data.mjs`).
 - Contenu : produits du plus vendu au moins vendu, photo, vendus + 30 derniers jours, chaque couleur vendue avec son stock, alerte rouge si une couleur vendue a ≤ 2 en stock, « autres couleurs en stock », filtres Tout / Bijoux / Verres / Cristal / Autres + « Seulement à recommander ». Verres = « stock non suivi ».
 - Relevé du 01/12 : 39 produits vendus, 5 à recommander (cordon noir/boucle noire 1, gourmette noir 1, collier plaque argenté 2, breloque doré cœur 2, médaillon pivotant argenté 2).
+
+## 🌙 RAPPORT DU SOIR — 01/12/2026 (« tous les soirs à 22 h… tu me fais un rapport le lendemain quand je te dirai rapport »)
+- Tâche programmée `trig_014ZDjskuhPutKMVb2CzovzN`, « Rapport du soir Niv Création », `CRON_TZ=Europe/Paris 4 22 * * *`, elle revient dans la session du gérant.
+- Elle lit toutes les commandes du jour + celles à préparer / en gravure (texte gravé, emoji, « ... », police, image rangée, adresse, point relais, options payées, date limite), lit Gmail des 24 h (lecture seule), range ce qui se range sans envoi, écrit `docs/rapports/rapport-AAAA-MM-JJ.md` et le commit en local.
+- Jamais : envoi client, changement du site, push, message au gérant. Il demande « rapport » le lendemain → je lui donne le rapport de la veille, court et en français simple.
