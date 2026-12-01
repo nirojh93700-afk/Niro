@@ -84,6 +84,6 @@ Lot de 4 verres = 2 boîtes de 2. Peser chaque boîte et mettre à jour le poids
 
 ## ✅ MESSAGE DONNÉ AU GÉRANT POUR RACHEL — 01/12/2026 (vraies mesures Metro, tailles des verres seulement)
 > Hello Rachel, I would like 3 gift box models for my glasses, with the glasses lying flat in the box: 1) A box for 1 wine glass or 1 champagne flute. 2) A box for 2 wine glasses or 2 champagne flutes. 3) A box for 2 whisky glasses (I will also use it for a single glass).
-> Exact sizes (height × widest diameter): wine 36 cl 22 × 8.2 cm · wine 47 cl 22.1 × 9.8 cm · flute 21 cl 21.4 × 6.3 cm · whisky 30 cl 9.3 × 7.9 cm · whisky 37 cl 10 × 8.5 cm · tall whisky 39 cl 14.4 × 7 cm.
+> Exact sizes (height × widest diameter): wine 36 cl 22 × 8.2 cm · wine 47 cl 22.1 × 9.8 cm · flute 21 cl 21.4 × 6.3 cm · whisky 30 cl 9.3 × 7.9 cm · crystal tumbler 37 cl 10 × 8.5 cm · tall crystal tumbler 39 cl 14.4 × 7 cm.
 > The glasses must not move or touch each other: foam insert or padded satin lining. Rigid, sturdy boxes (hard cardboard, magnetic closure) with my logo, like in the photo. Could you suggest the right size for each box, with the price, minimum quantity and weight? Thank you!
 Pour vérifier sa réponse : 1 verre 26 × 14 × 14 · 2 verres 26 × 27 × 14 (47 cl compris) · whisky 18 × 22 × 12.
