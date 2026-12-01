@@ -6816,7 +6816,19 @@ tr.open .vp-car{transform:rotate(90deg)}
 .rc-vq{font-variant-numeric:tabular-nums}
 .rc-vs{color:#6b6258}
 .rc-ve .enc{color:#1f5fa8}.rc-ve .zero{color:#b5ab9c}
-.rc-vt{text-align:right;color:#2b2620;font-weight:600}
+.rc-vt{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px 6px;color:#2b2620;font-weight:600}
+.rc-at{display:inline-flex;align-items:center;border:1px solid #d9cbb0;border-radius:999px;background:#fff;overflow:hidden}
+.rc-at button{border:0;background:transparent;width:28px;height:28px;font:inherit;font-size:17px;cursor:pointer;color:#2b2620}
+.rc-at button:hover{background:#f3ecde}
+.rc-in{width:42px;border:0;text-align:center;font:inherit;font-weight:700;font-variant-numeric:tabular-nums;background:transparent;-moz-appearance:textfield;appearance:textfield}
+.rc-in::-webkit-inner-spin-button,.rc-in::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.rc-al{font-weight:500;font-size:13px;color:#6b6258}
+.rc-save{flex-basis:100%;display:flex;justify-content:flex-end;align-items:center;gap:8px;font-weight:400;font-size:12.5px;color:#1f5fa8}
+.rc-ok{border:0;background:#2b2620;color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.rc-hint{white-space:nowrap}
+.rc-err{color:#b32b2b}
+.rc-v:has(.rc-save){background:#eef4fc}
+.rc-v:has(.rc-save) .rc-vt{grid-column:1/-1}
 .rc-encp{color:#1f5fa8}.rc-encp b{color:#1f5fa8}
 .rc-kpi.enc b{color:#1f5fa8}
 .rc-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#6b6258;background:#f4f8fd;border:1px solid #d6e4f5;border-radius:12px;padding:10px 12px;margin-bottom:14px}
@@ -6825,5 +6837,5 @@ tr.open .vp-car{transform:rotate(90deg)}
 .rc-autres{font-size:13px;color:#7a7268;padding:2px 10px}
 .rc-note{color:#7a7268;font-size:13px;margin-top:14px}
 @media (max-width:640px){.rc-card{grid-template-columns:72px minmax(0,1fr)}.rc-rank{display:none}.rc-ph{width:72px;height:72px}
- .rc-v{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rc-vn{grid-column:1/-1;font-weight:600}.rc-vt{text-align:left}.rc-kpi b{font-size:22px}.rc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ .rc-v{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rc-vn{grid-column:1/-1;font-weight:600}.rc-vt{grid-column:1/-1;justify-content:flex-start}.rc-save{justify-content:flex-start}.rc-hint{white-space:normal}.rc-kpi b{font-size:22px}.rc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 

@@ -7,6 +7,8 @@
 // v2 (01/12/2026 soir, maquette https://claude.ai/artifact/18GXCuCmjkaqBoF9dd86BV, « OK applique ») : « en cours » par couleur
 // = payé, pas encore expédié (statut vide, à préparer, en gravure). Le stock baisse au paiement (webhook Stripe), donc
 // « dans l'atelier » = en stock + en cours.
+// v3 (01/12/2026 soir, maquette https://claude.ai/artifact/K7qaSJqi8ypVdCFnGFj8fF, « Applique ») : « dans l'atelier » se corrige
+// avec − / + → POST /api/admin/stock { variantId, stock = atelier − en cours } (journalisé, « Rétablir » possible).
 // =============================================================================
 export const SEUIL = 2;
 export const STATUTS_EN_COURS = new Set(["", "a_preparer", "en_gravure"]);
@@ -43,14 +45,14 @@ export function aRecommander(ventes, produits, maintenant = Date.now()) {
   const liste = [];
   for (const e of par.values()) {
     if (!e.image) continue;
-    const stock = (produits?.rows || []).filter((r) => r.productSlug === e.slug).map((r) => ({ t: r.variantTitle, s: r.stock }));
+    const stock = (produits?.rows || []).filter((r) => r.productSlug === e.slug).map((r) => ({ t: r.variantTitle, s: r.stock, id: r.variantId }));
     const suivi = e.cat === "bijoux" || e.cat === "cristal" || SUIVI_HORS_FAMILLE.has(e.slug);
     const couleurs = Object.entries(e.vendues).sort((a, b) => b[1] - a[1]).map(([t, n]) => {
       const st = stock.find((x) => memeVariante(x.t, t));
       const s = st ? st.s : null;
       const enc = e.enc[t] || 0;
       const stockSuivi = suivi && s != null ? s : null;
-      return { t, n, enc, stock: stockSuivi, atelier: stockSuivi != null ? stockSuivi + enc : null, bas: suivi && s != null && s <= SEUIL };
+      return { t, n, enc, id: st ? st.id : null, stock: stockSuivi, atelier: stockSuivi != null ? stockSuivi + enc : null, bas: suivi && s != null && s <= SEUIL };
     });
     const autres = suivi ? stock.filter((x) => x.s != null && !Object.keys(e.vendues).some((t) => memeVariante(x.t, t))) : [];
     const enCours = couleurs.reduce((t, c) => t + c.enc, 0);

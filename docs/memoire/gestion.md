@@ -1322,7 +1322,7 @@
 - ✅ v2 EN LIGNE le 01/12/2026 soir (« OK applique », 4f62e01d) : `ventes-produits` garde `statut`, `aRecommander` donne `enc`, `atelier`, `enCours`.
 - Gérant : « dans l'atelier = la totale, en cours + stock » (oui).
 
-## ✏️ MAQUETTE « À RECOMMANDER » v3 : CORRIGER « DANS L'ATELIER » — 01/12/2026 soir — EN ATTENTE DE SON AVIS, RIEN en ligne
+## ✏️ « À RECOMMANDER » v3 : CORRIGER « DANS L'ATELIER » — ✅ EN LIGNE LE 01/12/2026 soir (« Applique »)
 - Gérant : « tu peux faire en sorte que je peux modifier dans l'atelier si j'en ai un ou deux en plus, puis ajouter ».
 - Maquette https://claude.ai/artifact/K7qaSJqi8ypVdCFnGFj8fF (`tools/maquettes/a-recommander-v3.py`) : − / chiffre / + sur « dans l'atelier », ligne bleue « +2 → le stock passera à 7 » + bouton « Enregistrer ». Jamais moins que « en cours ».
 - Pour l'appliquer : POST `/api/admin/stock` {variantId, stock = atelier − en cours} (déjà journalisé, « Rétablir » possible) ; il faut le `variantId` de chaque couleur dans `aRecommander`.

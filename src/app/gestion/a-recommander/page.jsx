@@ -3,11 +3,54 @@
 // Gestion → Stock & achats → « À recommander » (01/12/2026, gérant : « fais une page pour les produits les mieux vendus,
 // comme ça je recommande facilement » ; maquette https://claude.ai/artifact/EUosaUWvphH3ccwj53KSPt, « applique »).
 // v2 « en cours » + « dans l'atelier » (01/12/2026 soir, maquette https://claude.ai/artifact/18GXCuCmjkaqBoF9dd86BV, « OK applique »).
+// v3 : « dans l'atelier » se corrige avec − / + puis Enregistrer (maquette https://claude.ai/artifact/K7qaSJqi8ypVdCFnGFj8fF, « Applique »).
 // Calcul : src/lib/aRecommander.js, sur /api/admin/ventes-produits + /api/admin/products (lecture seule). CSS .rc-* (globals.css).
 import { useEffect, useMemo, useState } from "react";
 import { aRecommander, SEUIL } from "@/lib/aRecommander";
 
 const FAMILLES = ["Tout", "Bijoux", "Verres", "Cristal", "Autres"];
+
+const cleAdmin = () => { try { return sessionStorage.getItem("niv-admin-key") || ""; } catch { return ""; } };
+
+// « Dans l'atelier » corrigeable : jamais moins que « en cours » ; stock enregistré = atelier − en cours.
+function Atelier({ c, onSaved }) {
+  const [v, setV] = useState(String(c.atelier));
+  const [etat, setEtat] = useState("");
+  useEffect(() => { setV(String(c.atelier)); }, [c.atelier]);
+  const n = Math.max(c.enc, parseInt(v || "0", 10) || 0);
+  const change = n !== c.atelier;
+  const d = n - c.atelier;
+  const enregistrer = async () => {
+    if (!c.id) { setEtat("Couleur introuvable dans le stock."); return; }
+    setEtat("…");
+    try {
+      const r = await fetch("/api/admin/stock", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-key": cleAdmin() }, body: JSON.stringify({ variantId: c.id, stock: n - c.enc }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error();
+      onSaved(c.id, j.stock ?? n - c.enc);
+      setEtat("ok");
+      setTimeout(() => setEtat(""), 2500);
+    } catch { setEtat("Enregistrement impossible, réessayez."); }
+  };
+  return (
+    <span className="rc-vt">
+      <span className="rc-at">
+        <button type="button" className="rc-m" aria-label="Un de moins" onClick={() => { setEtat(""); setV(String(Math.max(c.enc, n - 1))); }}>−</button>
+        <input className="rc-in" type="number" min={c.enc} inputMode="numeric" value={v} aria-label="Dans l'atelier" onChange={(e) => { setEtat(""); setV(e.target.value); }} />
+        <button type="button" className="rc-p" aria-label="Un de plus" onClick={() => { setEtat(""); setV(String(n + 1)); }}>+</button>
+      </span>
+      <span className="rc-al">dans l&apos;atelier</span>
+      {change || (etat && etat !== "") ? (
+        <span className="rc-save">
+          {etat === "ok" ? <span className="rc-hint">✓ Enregistré</span>
+            : etat && etat !== "…" ? <span className="rc-hint rc-err">{etat}</span>
+            : <span className="rc-hint">{d > 0 ? `+${d}` : d} → le stock passera à {n - c.enc}</span>}
+          {change && etat !== "ok" ? <button type="button" className="rc-ok" disabled={etat === "…"} onClick={enregistrer}>{etat === "…" ? "…" : "Enregistrer"}</button> : null}
+        </span>
+      ) : null}
+    </span>
+  );
+}
 
 export default function ARecommanderPage() {
   const [ventes, setVentes] = useState(null);
@@ -29,6 +72,7 @@ export default function ARecommanderPage() {
       .catch((e) => setErr(e.message || "Données illisibles pour le moment."));
   }, []);
 
+  const majStock = (id, stock) => setProduits((p) => ({ ...p, rows: (p?.rows || []).map((x) => (x.variantId === id ? { ...x, stock } : x)) }));
   const r = useMemo(() => (ventes && produits ? aRecommander(ventes, produits) : null), [ventes, produits]);
   const liste = (r?.produits || []).filter((x) => (f === "Tout" || x.famille === f) && (!seulement || x.alerte) && (!seulEnCours || x.enCours > 0));
 
@@ -51,7 +95,7 @@ export default function ARecommanderPage() {
           <div className="rc-legend">
             <span><b>En cours</b> = payé, pas encore expédié (à préparer + en gravure)</span>
             <span><b>En stock</b> = ce qui reste à vendre (les commandes en cours sont déjà retirées au paiement)</span>
-            <span><b>Dans l&apos;atelier</b> = en stock + en cours, les pièces que vous avez encore chez vous</span>
+            <span><b>Dans l&apos;atelier</b> = en stock + en cours, les pièces que vous avez encore chez vous. Vous en comptez plus ou moins ? Changez le chiffre avec − / + puis « Enregistrer » : le stock est corrigé tout seul.</span>
           </div>
           <div className="rc-bar">
             <div className="rc-seg">
@@ -75,7 +119,7 @@ export default function ARecommanderPage() {
                         <span className="rc-vq">{c.n} vendu{c.n > 1 ? "s" : ""}</span>
                         <span className="rc-ve">{c.enc ? <b className="enc">{c.enc} en cours</b> : <span className="zero">0 en cours</span>}</span>
                         <span className="rc-vs">{c.stock == null ? <i>stock non suivi</i> : c.bas ? <b className="bad">{c.stock} en stock</b> : `${c.stock} en stock`}</span>
-                        <span className="rc-vt">{c.atelier != null ? `${c.atelier} dans l'atelier` : ""}</span>
+                        {c.atelier != null ? <Atelier c={c} onSaved={majStock} /> : <span className="rc-vt" />}
                       </div>
                     ))}
                     {x.autres.length ? <div className="rc-autres">Autres couleurs en stock : {x.autres.map((a) => `${a.t} : ${a.s}`).join(" · ")}</div> : null}
