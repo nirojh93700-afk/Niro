@@ -47,7 +47,7 @@ module.exports = async (p) => {
     box.innerHTML = `<span class="mq-tag">Nouveau</span>
 <label><input type="checkbox" id="mq-cb" checked><span><span class="p">+9,90 €</span><span class="t">🚀 Fabrication prioritaire</span><br>
 <span style="font-size:.88rem">Votre commande passe en tête de l'atelier : elle est <strong>gravée et expédiée sous 24 h ouvrées</strong> (du lundi au vendredi, hors jours fériés).</span></span></label>
-<ul><li>La fabrication démarre tout de suite (la « fabrication immédiate » est cochée pour vous) : la commande ne peut plus être modifiée.</li><li>Si nous devons vous envoyer un aperçu à valider, les 24 h partent de votre validation.</li></ul>
+<ul><li>La fabrication démarre tout de suite (la « fabrication immédiate » est cochée pour vous) : la commande ne peut plus être modifiée.</li><li>Si nous devons vous envoyer un aperçu à valider, les 24 h partent de votre validation.</li><li>Exemple : commandée mardi à 12 h → déposée chez le transporteur au plus tard mercredi à 12 h. Commandée vendredi à 12 h → lundi à 12 h.</li></ul>
 <div class="liv">🚚 Le délai de livraison dépend ensuite du transporteur choisi : il ne dépend pas de nous.</div>`;
     const rows = sum.querySelectorAll(".summary-row");
     const totalEl = sum.querySelector(".summary-total");
