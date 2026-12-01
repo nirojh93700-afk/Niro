@@ -15,13 +15,22 @@
   function jourClient(d){ var x=new Date(d.getTime()); if(x.getHours()<8){ do{ x.setDate(x.getDate()-1); }while(!ouvre(x)); } return x; }
   // Heure limite qui tombe la nuit (avant 8 h) = le colis doit partir la veille ouvrée : limite ramenée à 23 h 59 ce jour-là.
   function effectif(d){ if(d.getHours()>=8) return d; var x=jourClient(d); x.setHours(23,59,0,0); return x; }
-  function rebours(ms){ if(ms<=0) return "⚠ EN RETARD"; var h=Math.floor(ms/3600e3), m=Math.floor(ms%3600e3/60e3), s=Math.floor(ms%60e3/1e3); return h+" h "+String(m).padStart(2,"0")+" min "+String(s).padStart(2,"0")+" s"; }
+  function rebours(ms){ var h=Math.floor(ms/3600e3), m=Math.floor(ms%3600e3/60e3), s=Math.floor(ms%60e3/1e3); return h+" h "+String(m).padStart(2,"0")+" min "+String(s).padStart(2,"0")+" s"; }
+  // Gestion (02/12/2026, gérant : « La Poste ferme à 18 h et Mondial Relay à 19 h ») : la cliente a jusqu'à minuit le jour prévu,
+  // mais le compte à rebours de Gestion s'arrête à la fermeture du transporteur choisi. Moins de 3 h : « dernier dépôt possible ».
+  function reboursGestion(ms){ if(ms<=0) return "⚠ EN RETARD — rembourser les 9,90 €"; return (ms<3*3600e3?"⚠ dernier dépôt possible · ":"")+"reste "+rebours(ms); }
+  function fermeture(jour,h){ var x=new Date(jour.getTime()); x.setHours(h,0,0,0); return x; }
+  function jourTxt(d){ return JOURS[d.getDay()]+" "+d.getDate()+" "+MOIS[d.getMonth()]; }
+  function hTxt(d){ return jourTxt(d)+" à "+d.getHours()+" h"; }
   var ouverture = new Date();
   var exemple = new Date(ouverture.getTime() - 20*3600e3); // commande d'exemple passée il y a 20 h (Gestion, mail)
-  function maj(){ var now=new Date(), L=effectif(limiteRegle(now)), L2=effectif(limiteRegle(exemple));
+  function maj(){ var now=new Date(), J1=jourClient(limiteRegle(now)), J2=jourClient(limiteRegle(exemple));
+    var MR=fermeture(J2,19), LP=fermeture(J2,18), FIN=fermeture(J2,23); FIN.setMinutes(59,59);
     var set=function(id,v){ var e=document.getElementById(id); if(e) e.textContent=v; };
-    set("mq-date", JOURS[jourClient(L).getDay()]+" "+jourClient(L).getDate()+" "+MOIS[jourClient(L).getMonth()]); set("mq-cd", rebours(L-now));
-    set("mq-mail-date", txt(L2)); set("mq-g-cd", rebours(L2-now));
-    document.querySelectorAll(".mq-d2").forEach(function(e){ e.textContent=court(L2); }); document.querySelectorAll(".mq-cd2").forEach(function(e){ e.textContent=rebours(L2-now); }); }
+    var all=function(c,v){ document.querySelectorAll("."+c).forEach(function(e){ e.textContent=v; }); };
+    set("mq-date", jourTxt(J1));
+    all("mq-dmr", hTxt(MR)); all("mq-cdmr", reboursGestion(MR-now));
+    all("mq-dlp", hTxt(LP)); all("mq-cdlp", reboursGestion(LP-now));
+    all("mq-dc", jourTxt(J2)); all("mq-cdc", FIN-now>0 ? rebours(FIN-now) : "—"); }
   maj(); setInterval(maj, 1000);
 })();
