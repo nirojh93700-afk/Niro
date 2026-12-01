@@ -4,6 +4,7 @@
 
 
 ## 📏 MESURES DES VERRES — DONNÉES PAR LE GÉRANT (fiches Metro), à partir du 01/12/2026 (« je te donne les tailles des verres, tu enregistres pour que tu saches »)
+> ⚠️ 01/12/2026 (gérant fâché : « faut pas que tu fasses des erreurs comme ça ») : le 37 cl et le 39 cl sont les **tumblers en cristal** (`verre-tumbler-cristal-grave`), JAMAIS des « verres à whisky ». Toujours reprendre le nom exact de la fiche du site.
 > Source = capture de la fiche Metro envoyée par le gérant. Ces mesures REMPLACENT les estimations (boîtes, cartons, port). Les autres verres arrivent ensuite.
 
 | Verre | Réf. Metro | Contenance | Hauteur | Diamètre | Poids d'un verre | Carton Metro |
