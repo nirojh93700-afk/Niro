@@ -8,6 +8,7 @@ import { livraisonCommande } from "@/lib/optionsVendues";
 import { Ico } from "@/components/admin/AdminShell";
 import { nomAffiche } from "@/lib/nomLivraison";
 import AgentsAccueil from "@/components/admin/AgentsAccueil";
+import { verresAGraver } from "@/lib/verresAGraver";
 
 // =============================================================================
 // ACCUEIL DE GESTION — « version B », téléphone d'abord (maquette Gestion moderne
@@ -140,6 +141,14 @@ export default function AccueilB({
     s: liste(bientot.map((x) => `${x.o.ref || ""} · ${x.d.ouvresRestants === 0 ? "dernier jour" : jourFr(x.d.limite)}`)),
     a: "File de production", href: "/gestion/commandes",
     why: "Date limite = 5 jours ouvrés après la commande (fériés exclus). Regroupées pour sortir fiches, étiquettes et matériel en une fois." });
+  // Verres à graver (01/12/2026, gérant : « j'aimerais bien aussi sur la page d'accueil ») : combien par type, lien vers l'écran.
+  let vag = null;
+  try { vag = verresAGraver(orders, now); } catch { vag = null; }
+  if (vag && vag.pieces) add({ id: "verres", g: "jour", c: "t-info", ic: "orders",
+    b: `${plur(vag.pieces, "pièce")} de verre à graver · ${plur(vag.commandes, "commande")}`,
+    s: liste(vag.groupes.map((g) => `${g.verres} × ${g.type}`), 4),
+    a: "Verres à graver", href: "/gestion/verres",
+    why: "Compté verre par verre dans les commandes à préparer et en gravure : un lot de 4 = 4 verres, les devis lus ligne par ligne." });
   const pendingFrais = pendingList.filter((p) => !pendingTard.includes(p));
   if (pendingFrais.length) add({ id: "pending", g: "jour", c: "t-gold", ic: "spark",
     b: `${plur(pendingFrais.length, "réponse")} de l'assistant à valider`,

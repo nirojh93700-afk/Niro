@@ -51,7 +51,7 @@
 - Surveillance des mails : routine `trig_01MAmZ49Sv3UXTYS869BNCUC` **ARRÊTÉE le 29/11** (gérant : trop de tokens) → vérifier mails et commandes **seulement quand il le demande**. Ne pas la relancer sans sa demande.
 - **Mélanie Gomes** (0WLUB2DA, carnet marron) : a dit « Oui c'est bon » le 01/12 → point relais changé dans Gestion : Pressing de Fargues, Mondial Relay n° 30295. À expédier (en retard d'un jour).
 - **Sylvain** (sylvain.50@hotmail.fr, verre à vin « Jessie 40 ans ») : devis DEV-1579 (36 cl, 26,90 €) et DEV-1580 (47 cl, 30,90 €) envoyés le 30/11 à 21 h 53. Détail `clients.md`.
-- **Maquette « Verres à graver »** (Gestion › Commandes, v1 https://claude.ai/artifact/6hYSAKJT7Ph4SUCzerrKnU, rien en ligne) : attend son avis. Détail `gestion.md`.
+- **« Verres à graver »** (Gestion › Commandes + ligne sur l'accueil de Gestion) : construit le 01/12, attend son « pousse ». Détail `gestion.md`.
 - Autres dossiers clients ouverts (Marie-Agnès Berthet, Florence Le Gentilhomme, David Sjoberg, Renélise Saint-Auret, Lucas Rual, Domitille…) : `clients.md` ; tout ce qui attend : `docs/EN-ATTENTE.md`.
 
 ## Sommaire de la mémoire (`docs/memoire/`)

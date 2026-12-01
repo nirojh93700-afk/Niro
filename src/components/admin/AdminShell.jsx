@@ -69,6 +69,7 @@ const SECTIONS = [
     { id: "file", t: "File de production", href: "/gestion/commandes", badge: "prep" },
     { id: "commandes", t: "Fiches complètes", href: "/gestion/fiches", badge: "unread" },
     { id: "atelier", t: "Atelier · fichiers à graver", href: "/gestion/atelier" },
+    { id: "verres", t: "Verres à graver", href: "/gestion/verres" },
     { id: "envois", t: "Envois à faire", href: "/gestion/envois", badge: "envois" },
     { id: "retours", t: "Retours", href: "/gestion/retours" },
     { id: "fichiers-gravure", t: "SVG à valider", href: "/gestion/fichiers-gravure" },

@@ -2,7 +2,7 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
-## 🥃 MAQUETTE « VERRES À GRAVER » (Gestion › Commandes) — 01/12/2026 — EN ATTENTE DE SON AVIS, RIEN en ligne
+## 🥃 « VERRES À GRAVER » (Gestion › Commandes) — 01/12/2026 — CONSTRUIT (« OK ça tu peux le faire » + « aussi sur la page d'accueil »), en attente du « pousse »
 - Gérant : « dans admin, il faut que je voie combien il y a de commandes par verre ». Maquette v1 : https://claude.ai/artifact/6hYSAKJT7Ph4SUCzerrKnU
 - Nouveau sous-onglet « Verres à graver » (après Atelier) : 4 chiffres (pièces à graver, commandes, types de verre, le plus urgent), filtre Tout / À préparer / En gravure, une carte par type (photo, nombre de verres, nombre de commandes) qui s'ouvre sur ses commandes du plus urgent au moins urgent (date limite, référence, client, ce qu'il faut graver, quantité, statut).
 - Comptage : lot de 2 / 4 = 2 / 4 verres ; devis lus ligne par ligne (« 4 verres à whisky… » = 4) ; devis de rajout payés comptés (2e verre de Frédéric Floret) ; carafe comptée à part. Données du 01/12 : whisky 30 cl 20 (11 commandes), vin 36 cl 2, vin 47 cl 1, tumbler 37 cl 1, carafe 1.
