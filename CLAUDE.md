@@ -29,6 +29,7 @@
 ## Repères techniques (détail : `guide-technique.md`, `gestion.md`)
 - Branche du site : `claude/site-product-overview-1t2de` ; après chaque push : `git push origin HEAD:claude/site-product-overview-1t2de HEAD:main HEAD:master`. **Jamais** la branche `claude/reprise-projet-dfumwy`. `npm run build` avant tout push. Déploiement Firebase App Hosting (~4 min) ; vérifier par les check-runs GitHub du commit.
 - Les réglages de Gestion **priment sur le code** (`applyOverride`) : regarder la fiche en ligne, pas seulement `products.js`.
+- **Stock = une seule clé par pièce (`stockId`)** : toute écriture passe par `/api/admin/stock` (traduit par `src/lib/cleStock.js`) ; les ventes se relient par `variantId`, jamais par le texte ; après tout changement de stock : `NIV_ADMIN_KEY=… npm run test-stock` (détail `gestion.md` « CLÉ DU STOCK »).
 - Écritures par clé, jamais en bloc (`crystalZones`, réglages par produit) ; lecture **fraîche** pour toute action en boucle (cache 60 s = doublons) ; stock seulement par `modifierStock`.
 - Lignes de commande ↔ réglages : `apparierSpec`, jamais `find` sur le slug. Photo d'un article commandé : `photoCommandee`. Toute photo de l'accueil passe par `LienPhoto`. Suivi de colis : `lienSuivi(n, order)` / `numerosSuivi`.
 - Nouveau produit : procédure `guide-technique.md` §10 (packaging, `productInfo`, `productDates`, une photo par couleur, guide « Idées & conseils », `npm run vignettes`, **zone « où graver » dans `src/lib/ouGraver.js` + `npm run test-ou-graver`**).

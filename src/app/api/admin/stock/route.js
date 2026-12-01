@@ -1,5 +1,7 @@
 import { setStock, isAdmin, getStockMap } from "@/lib/stock";
 import { journaliser } from "@/lib/journal";
+import { getCatalogAdmin } from "@/lib/catalog";
+import { cleStock } from "@/lib/cleStock";
 
 export const dynamic = "force-dynamic";
 
@@ -17,10 +19,12 @@ export async function POST(req) {
   if (!body?.variantId) {
     return Response.json({ error: "variantId manquant." }, { status: 400 });
   }
-  const avant = (await getStockMap(true).catch(() => ({})))[body.variantId] ?? null;
-  const map = await setStock(body.variantId, body.stock);
-  const apres = map[body.variantId] ?? null;
+  // Toujours la clé du STOCK (stockId), jamais l'id d'une variante qui partage sa pièce (01/12/2026, voir cleStock.js).
+  const cle = cleStock(body.variantId, await getCatalogAdmin().catch(() => []));
+  const avant = (await getStockMap(true).catch(() => ({})))[cle] ?? null;
+  const map = await setStock(cle, body.stock);
+  const apres = map[cle] ?? null;
   // Journal d'activité (08/11/2026).
-  journaliser({ type: "stock", cible: body.variantId, label: `Stock ${body.variantId}`, avant, apres, source: "produits", retablir: { kind: "stock", variantId: body.variantId, valeur: avant } }).catch(() => {});
-  return Response.json({ ok: true, stock: apres });
+  journaliser({ type: "stock", cible: cle, label: `Stock ${cle}`, avant, apres, source: "produits", retablir: { kind: "stock", variantId: cle, valeur: avant } }).catch(() => {});
+  return Response.json({ ok: true, stock: apres, cle });
 }

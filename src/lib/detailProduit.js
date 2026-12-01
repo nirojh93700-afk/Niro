@@ -117,6 +117,9 @@ export function detaillerCommande(order) {
     const ph = photoCommandee(order, it.slug, premier);
     let suite = ph.image && ph.image !== it.image ? { ...it, image: ph.image, imageProduit: it.image } : it;
     if (ph.autreCouleur) suite = { ...suite, photoAutreCouleur: ph.couleur || premier || true };
+    // Identifiant exact de la variante (01/12/2026) : celui des réglages de la ligne, sinon celui retrouvé par le texte.
+    const vid = it.variantId || specParLigne[idx]?.variantId || d.variantId;
+    if (vid && !suite.variantId) suite = { ...suite, variantId: vid };
     return d.texte && d.texte !== premier ? { ...suite, variantDetail: d.texte } : suite;
   }) : order.items;
   return { ...order, spec, items };

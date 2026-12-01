@@ -69,7 +69,9 @@ export function aRecommander(ventes, produits, maintenant = Date.now(), devisSto
     const n = Number(v.qte) || 1;
     e.total += n;
     if (new Date(v.date).getTime() >= j30) e.d30 += n;
-    const k = v.variante || "—";
+    // D'abord l'identifiant exact de la variante (réglages de la ligne), sinon le texte (anciennes commandes).
+    const row = v.variantId ? rows.find((r) => r.productSlug === v.slug && r.variantId === v.variantId) : null;
+    const k = row ? row.variantTitle : (v.variante || "—");
     e.vendues[k] = (e.vendues[k] || 0) + n;
     if (STATUTS_EN_COURS.has(v.statut || "")) e.enc[k] = (e.enc[k] || 0) + n;
     par.set(v.slug, e);

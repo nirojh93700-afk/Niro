@@ -123,6 +123,11 @@ section("1. Fonctionnement (pages, photos, paiement, catalogue)");
   if (phKo) ko(`audit-photos : ${phKo} photo(s) d'un produit qui n'est pas en vente`);
   else if (phW) warn(`audit-photos : ${phW} photo(s) de produit sans lien vers sa fiche`);
   else ok("audit-photos : toutes les photos de produits mènent à une fiche en vente");
+  // Stock (01/12/2026) : une clé par pièce, chaque vente fait baisser le stock, aucune écriture au mauvais endroit.
+  const st = await lancer("node", ["--import", "./tools/alias-register.mjs", "tools/tests/stock-coherence.mjs"]);
+  const stLigne = (st.out.match(/[✓✗].*$/m) || [""])[0];
+  if (st.code === 0) ok(`stock : ${st.out.includes("NIV_ADMIN_KEY") ? "clés vérifiées (contrôle en ligne sauté, pas de clé)" : stLigne.replace(/^✓ /, "")}`);
+  else ko(`stock : ${(st.out.match(/^✗.*$/gm) || []).slice(0, 5).join(" · ")}`);
   const enErreur = Object.entries(pages).filter(([, r]) => r.status !== 200).map(([u, r]) => `${u.replace(SITE, "")} (${r.status})`);
   enErreur.length ? ko(`${enErreur.length} page(s) du plan du site en erreur : ${liste(enErreur)}`) : ok(`${toutes.length} pages du plan du site répondent 200`);
   if (instables.size) warn(`instabilité passagère : ${instables.size} page(s) ont d'abord répondu en erreur (500 ou coupure) puis normalement à la relecture : ${liste([...instables])}`);

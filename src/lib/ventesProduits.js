@@ -49,6 +49,7 @@ export function venteDeLigne(it, order, bySlug) {
     cliente: order?.customerName || order?.shippingName || order?.customerEmail || "",
     statut: order?.status || "",
     slug: it?.slug || "",
+    variantId: it?.variantId || null,   // identifiant exact (réglages de la ligne) → clé du stock
     produit: product?.name || it?.name || "Article",
     image: it?.image || product?.images?.[0] || "",
     categorie: devis ? "devis" : (product?.category || "autre"),

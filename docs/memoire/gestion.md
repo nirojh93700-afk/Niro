@@ -1331,3 +1331,13 @@
   2. Commandes sur devis (lignes sans produit) : `ventes-produits` renvoie `devisStock` (pièces retirées du stock par stockId). StockId d'un seul modèle → compté comme vente (ex. collier plaque argenté 1FGALXAA) ; stockId commun (blocs de cristal) → compté dans « en cours » commun (ex. DEV-1573 de Lucas : 3 Petits + 1 Moyen).
   3. Blocs de cristal = stock COMMUN au vertical, à l'horizontal et au déjà gravé : « dans l'atelier » = stock + tout l'en-cours de la même pièce (ligne « pièce commune à d'autres produits : N en cours en tout »).
   4. ⚠️ Bug du − / + : il enregistrait sous l'identifiant de la couleur et pas sous la clé du stock (`stockId`) → faux pour le cristal (bloc-cristal-*). Corrigé (POST `variantId: c.sid`). Journal vérifié : aucune correction faite avec ce bouton avant la correction.
+
+## 🔑 CLÉ DU STOCK UNIQUE + CONTRÔLE AUTOMATIQUE DU STOCK — ✅ EN LIGNE LE 01/12/2026 nuit
+- Gérant : « je veux que tu corriges tout et je veux plus encore le même problème… regarde sur Internet… prends un par un dans l'admin, vérifie, compare, corrige ».
+- Modèle des grandes boutiques (Shopify : Disponible + Engagé = En main ; une seule clé par pièce, les lots / pièces communes décomptés sur la pièce) = ce que fait « À recommander » : en stock + en cours = dans l'atelier.
+- Revu un par un : paiement (clé = stockId ✓), webhook Stripe (✓), réception d'achats (✓), page Stock (✓), Inventaire (✓), Recomptage (✓), Fêtes (✓), journal « Rétablir », création de produit (`/api/admin/catalog` écrivait sous `v.id` → corrigé `v.stockId || v.id`), « À recommander » (corrigé).
+- `src/lib/cleStock.js` : `/api/admin/stock` traduit TOUJOURS l'id reçu vers la clé du stock (une variante qui partage sa pièce ne peut plus écrire à côté). Le journal note la vraie clé.
+- Chaque ligne de commande porte `variantId` (pris dans ses réglages) → `ventes-produits` le renvoie → « À recommander » relie les ventes au stock par l'identifiant exact (136 lignes sur 137), le texte seulement pour les anciennes.
+- `npm run test-stock` (`tools/tests/stock-coherence.mjs`, aussi dans `audit-complet`) : clés traduites, aucune NOUVELLE clé de stock lue par personne, aucun stock négatif, chaque article suivi vendu depuis le 10/11 a bien fait baisser le stock (66 vérifiés, 0 erreur le 01/12).
+- Anciennes clés jamais lues gardées (rien effacé) : cristal-h-*/cristal-v-* (10 chacune, les vraies = bloc-cristal-*), sil-*-sans/-texte, gourm-*, rond-*, bougeoir-lotus-grave.
+- ❓ À DEMANDER AU GÉRANT : une commande ANNULÉE ou REMBOURSÉE ne remet pas les pièces en stock (Shopify propose une case « remettre en stock »). Ajouter une case dans l'annulation ? (pièce gravée = perdue, donc sa décision).

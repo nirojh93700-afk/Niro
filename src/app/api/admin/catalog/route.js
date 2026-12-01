@@ -200,7 +200,7 @@ export async function POST(req) {
     // Stock initial par variante (si renseigné).
     for (const v of variants) {
       if (v._stock !== "" && v._stock != null && Number.isFinite(Number(v._stock))) {
-        try { await setStock(v.id, Math.max(0, Math.round(Number(v._stock)))); } catch { /* ignore */ }
+        try { await setStock(v.stockId || v.id, Math.max(0, Math.round(Number(v._stock)))); } catch { /* ignore */ } // clé du stock (cleStock.js)
       }
     }
     return Response.json({ ok: true, slug });
