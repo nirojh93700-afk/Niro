@@ -468,3 +468,11 @@ n'est choisie**. Reproduire ensuite sur vin / flûte / whisky perso (même compo
   accroches « carafe et gobelets isothermes », accueil « Verres, carafes & gobelets gravés ». Le NOM du produit reste « Gobelet isotherme 40 oz ».
 - Bijoux (fiche `ProductDetail` + page devis `DevisPanier`) : la ligne « Sans emballage cadeau » est RETIRÉE (gérant : « retirer la proposition sans
   emballage »). Rien de choisi = pas d'emballage (prix inchangé) ; toucher l'emballage choisi une 2ᵉ fois le retire (phrase sous « Votre emballage »).
+
+## 🔎 PRIX DES VERRES GRAVÉS SUR INTERNET — relevé du 01/12/2026 (demande du gérant, pour décider du prix du tumbler 39 cl)
+- Personello : verre à whisky gravé 12,95 €, verre à boire / long drink (~30 cl) 14,95 € (+ 6,95 € de port).
+- Verre Créations : tumblers / whisky gravés 17,90 € à 26,90 €.
+- Monsieur T-shirt : verres gravés au prénom 20 à 30 €. Artisan du Cristal : gravure main sur cristal 25 € (gravure seule).
+- Ah Tout Graver : verre 40 cl gravé 30 € (1), 22,50 € pièce (2), 10,80 € pièce (6). Amazon : long drink 48 cl gravé 23,95 €.
+- Arnstadt Kristall : long drink en cristal gravé 55,30 € (haut de gamme, allemand).
+→ Nos tumblers 37 / 39 cl à 19,90 € sont dans le milieu. Prix du 39 cl : AU GÉRANT de décider (rien changé).
