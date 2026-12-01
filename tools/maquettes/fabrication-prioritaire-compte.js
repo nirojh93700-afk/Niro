@@ -35,7 +35,9 @@
     set("mq-date", jourTxt(J1));
     all("mq-dmr", hTxt(MR)); all("mq-cdmr", reboursGestion(MR-now));
     all("mq-dlp", hTxt(LP)); all("mq-cdlp", reboursGestion(LP-now));
-    var w=new Date(now); while(w.getDay()!==6 && w.getDay()!==0) w.setDate(w.getDate()+1); do{ w.setDate(w.getDate()+1); }while(!ouvre(w)); all("mq-lundi", jourTxt(w));
+    // Week-end affiché : celui en cours (samedi, ou dimanche avant 18 h), sinon le prochain samedi à midi.
+    var base=new Date(now); if(!(base.getDay()===6 || (base.getDay()===0 && base.getHours()<18))){ do{ base.setDate(base.getDate()+1); }while(base.getDay()!==6); base.setHours(12,0,0,0); }
+    var w=new Date(base); do{ w.setDate(w.getDate()+1); }while(!ouvre(w)); all("mq-lundi", jourTxt(w)); all("mq-merc", jourTxt(jourDepot(base)));
     all("mq-dc", jourTxt(J2)); all("mq-cdc", FIN-now>0 ? rebours(FIN-now) : "—"); }
   maj(); setInterval(maj, 1000);
 })();

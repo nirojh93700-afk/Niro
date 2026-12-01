@@ -23,9 +23,9 @@
   function maj(){var now=new Date(),dep=new Date(now);dep.setDate(dep.getDate()+1);
     var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v;};
     set("mq-a",jour(ajouterOuvres(dep,3)));set("mq-b",jour(ajouterOuvres(dep,5)));set("mq-c",jour(jourDepot(now)));
-    // Du samedi 0 h au dimanche 18 h : la fiche annonce la Prioritaire week-end (17,90 €, déposée le lundi).
+    // Du samedi 0 h au dimanche 18 h : la fiche annonce les deux options (9,90 € → mercredi, 17,90 € → lundi).
     var h=now.getHours(),j=now.getDay(),we=j===6||(j===0&&h<18),c=document.getElementById("mq-c");
     if(we&&c){var l=new Date(now);do{l.setDate(l.getDate()+1);}while(!ouvre(l));var sp=c.closest(".mq-prio").querySelector("span:not(.i)");
-      sp.innerHTML='Vous êtes pressé ? Avec la <b>Prioritaire week-end</b> (+17,90 €, à cocher dans le panier) : <b class="r">déposée chez le transporteur le <span id="mq-c">'+jour(l)+'</span></b>';}}
+      sp.innerHTML='Vous êtes pressé ? Avec la <b>Fabrication prioritaire</b> (+9,90 €) : <b class="r">déposée au plus tard le <span id="mq-c">'+jour(jourDepot(now))+'</span></b><br>Ou avec la <b>Prioritaire week-end</b> (+17,90 €) : <b class="r">déposée le '+jour(l)+'</b> (à cocher dans le panier)';}}
   maj();setInterval(maj,30000);
 })();
