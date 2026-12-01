@@ -17,6 +17,7 @@
 | Verre à cocktail long drink **Lario** (METRO Professional) | AAA0000023243 | 33 cl | **15,7 cm** | **6,3 cm** | 0,285 kg | 12 verres · 3,612 kg · 16,5 × 20 × 26,5 cm (H × L × P) |
 | Verre à whisky Tumbler **Lario** (METRO Professional) | AAA0045442429 (confirmée le 01/12) | 20 cl | **8,35 cm** | **7 cm** | 0,245 kg | 12 verres · 3,192 kg · 17,7 × 15 × 22 cm (H × L × P) |
 | Tumbler **Montese** en cristal (METRO Professional) | AAA0046319226 | 37 cl | (10 cm) | (8,5 cm) | — | 6 verres · mesures pas sur la capture du 01/12 (déjà sur le site : Ø 8,5 × H 10) |
+| Grand tumbler **Montese** en cristal (« verre tumbler / verre bas », METRO Professional) | AAA0047034084 | 39 cl | **14,4 cm** | **7 cm** | — | 6 verres · 0,9681 kg · 15 × 15 × 22 cm · 11,54 € TTC (9,62 € HT) les 6 = 1,92 €/verre (vu le 01/12) |
 
 - Lario 30 cl : fond en verre épais, **non empilable**, lave-vaisselle OK.
 - Pinomaro 21 cl : bord découpé à chaud, lave-vaisselle OK. ⚠️ La fiche Metro se contredit : « Caractéristiques » = H 21,4 cm × Ø 6,3 cm (retenu, = nos anciennes mesures) mais la description dit H 19,8 cm × Ø 7,7 cm → à mesurer à la règle si besoin.
@@ -24,6 +25,8 @@
 - Montese 36 cl : verre en cristal, lave-vaisselle OK ; mesures confirmées par le gérant (= celles qu'on avait).
 - Lario cocktail 17 cl (donné le 01/12) : fond en verre lourd ; mêmes mesures que la fiche du site (≈ 12,5 × 5,2) → confirmées.
 - Lario long drink 33 cl (donné le 01/12) : fond en verre lourd, non empilable. = option « 33 cl » du « Verre à cocktail personnalisé » (19,90 €). Le site ne donnait PAS ses mesures (« grand verre long drink » seulement) → proposé au gérant de les ajouter.
+- Grand tumbler Montese 39 cl (donné le 01/12) : mesures = celles du site. ⚠️ Réf. sur sa capture = AAA0047034084, alors que la note du 28/10 disait AAA0046319222 → retenir AAA0047034084.
+- Flûte Pinomaro 21 cl : le gérant (01/12) « la flûte de champagne, je t’ai donné » → on garde 21,4 × 6,3 cm (= site), plus de doute à lui reposer.
 
 ## 🪛 GOBELET : PLUS DE TOURNEVIS SUR LES PHOTOS — ✅ EN LIGNE LE 30/11/2026
 - Gérant (capture de la fiche) : « T'arriveras à supprimer le tournevis » → retouche montrée → « OK, tu peux remplacer, je veux plus de tournevis dans ce produit ».
