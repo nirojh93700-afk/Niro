@@ -160,3 +160,7 @@
 - Aucune réponse reçue de Mélanie Gomes, Patrick Vasseur, Jessica, Paquet, Aurélie Fournier, Amandine.
 
 - 01/12/2026 12 h 06 : Mélanie Gomes répond « Oui c'est bon » → relais de la commande 0WLUB2DA changé dans Gestion (action « relais ») : Mondial Relay PRESSING DE FARGUES, 27 rue de l'Entre 2 Mers, 33370 Fargues St Hilaire, n° 30295 (ancien gardé dans livraisonAvant). À expédier.
+
+## 😇 PATRICK NESLE (01LZ0V3U, Bracelet Ange doré, bracelet bébé envoyé par erreur) — 01/12/2026
+- Le bracelet bébé envoyé par erreur est revenu à l'atelier le 01/12. Gérant : pas de remise en stock (« c'est pas parti, c'est moi qui me suis trompé »).
+- Mail de remerciement envoyé par le site à 12 h 58 (« envoie ») : retour bien reçu, merci, « Nous espérons que votre Bracelet Ange vous plaira ». Boîte d'envoi OK, aucun rebond. Dossier clos.
