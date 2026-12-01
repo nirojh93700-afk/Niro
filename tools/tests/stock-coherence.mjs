@@ -4,8 +4,7 @@
 // Lecture seule. Usage : NIV_ADMIN_KEY=… npm run test-stock   (sans clé : seuls les contrôles hors ligne tournent)
 import { cleStock } from "@/lib/cleStock";
 import { getCatalogAdmin } from "@/lib/catalog";
-import { lireStockMeta } from "@/lib/stockMeta";
-import { NOEL_STOCK_DEPART } from "@/lib/fetes";
+import { analyserStock, DEPUIS } from "@/lib/gestionnaireStock";
 
 const SITE = process.env.NIV_SITE || "https://nivcreation.fr";
 const KEY = process.env.NIV_ADMIN_KEY || "";
@@ -29,32 +28,21 @@ const [{ stock: map }, prod, { orders }] = await Promise.all([
   fetch(`${SITE}/api/admin/products`, h).then((r) => r.json()),
   fetch(`${SITE}/api/admin/orders`, h).then((r) => r.json()),
 ]);
-const connues = new Set(prod.rows.map((r) => r.stockId || r.variantId));
-for (const k of Object.keys(NOEL_STOCK_DEPART)) connues.add(k); // emballages de fête (Gestion › Fêtes)
-// Anciennes clés relevées le 01/12/2026 : valeurs de départ jamais lues (les vraies sont sous la clé du stock, ex.
-// cristal-h-petit = 10 alors que bloc-cristal-petit = 22). Sans effet ; gardées pour ne rien effacer sans le gérant.
-const ANCIENNES = new Set(["gourm-gravure", "gourm-sans", "sil-argent-sans", "sil-argent-texte", "sil-noire-sans", "sil-noire-texte",
-  "rond-hexagone", "rond-cercle", "rond-coeur", "cristal-h-petit", "cristal-h-moyen", "cristal-h-grand", "cristal-h-xl",
-  "cristal-v-petit", "cristal-v-moyen", "cristal-v-grand", "cristal-v-xl", "bougeoir-lotus-grave"]);
-// 2. Clés de stock que plus aucun produit ne lit (stock « fantôme »).
-const fantomes = Object.keys(map || {}).filter((k) => !connues.has(k) && !ANCIENNES.has(k));
-if (fantomes.length) ko(`NOUVELLE clé de stock lue par aucun produit (écriture au mauvais endroit ?) : ${fantomes.join(", ")}`);
-// 3. Stock négatif ou pas un nombre entier.
-for (const [k, n] of Object.entries(map || {})) if (typeof n !== "number" || n < 0 || !Number.isInteger(n)) ko(`stock invalide ${k} = ${n}`);
-// 4. Commandes payées depuis le 10/11/2026 (date où chaque vente baisse le stock) : chaque article suivi a-t-il baissé le stock ?
-const suivi = new Map(prod.rows.filter((r) => r.stock != null).map((r) => [r.variantId, r.stockId || r.variantId]));
-let lues = 0;
-for (const o of orders || []) {
-  if (o.test || ["annulee", "remboursee"].includes(o.status) || String(o.createdAt) < "2026-11-10") continue;
-  const pris = new Map();
-  for (const [sid, q] of lireStockMeta({ stock: o.stock }) || []) pris.set(sid, (pris.get(sid) || 0) + (Number(q) || 0));
-  for (const s of o.spec || []) {
-    if (!s?.variantId || !suivi.has(s.variantId)) continue;
-    lues++;
-    const sid = suivi.get(s.variantId);
-    if (!pris.has(sid)) ko(`commande ${o.ref} : ${s.variantId} vendu mais le stock « ${sid} » n'a pas baissé`);
-  }
+// Même analyse que l'agent « Gestionnaire de stock » (src/lib/gestionnaireStock.js), sans rien corriger.
+// Catalogue EN LIGNE (produits créés dans Gestion compris), rebâti depuis les lignes de stock de Gestion.
+const parSlug = new Map();
+const cache = new Map((prod.editable || []).map((e) => [e.slug, e]));
+for (const r of prod.rows || []) {
+  const p = parSlug.get(r.productSlug) || { slug: r.productSlug, name: r.productName, category: r.category, hidden: Boolean(cache.get(r.productSlug)?.hidden), variants: [] };
+  p.variants.push({ id: r.variantId, stockId: r.stockId, title: r.variantTitle });
+  parSlug.set(r.productSlug, p);
 }
-console.log(`${lues} articles suivis vérifiés dans les commandes`);
+const a = analyserStock({ map, products: [...parSlug.values()], orders });
+for (const k of a.inconnues) ko(`NOUVELLE clé de stock lue par aucun produit (écriture au mauvais endroit ?) : ${k}`);
+for (const k of a.invalides) ko(`stock invalide ${k}`);
+for (const m of a.manquants) ko(`commande ${m.ref} : vendu mais le stock n'a pas baissé (${m.pieces.map(([s, q]) => s + " ×" + q).join(", ")})`);
+if (a.nonRemises.length) att(`annulées / remboursées sans remise en stock : ${a.nonRemises.map((x) => x.ref).join(", ")}`);
+const lues = (orders || []).filter((o) => !o.test && String(o.createdAt) >= DEPUIS).length;
+console.log(`${lues} commandes vérifiées · ${a.bas.length} stock(s) bas · ${a.ruptures.length} rupture(s) · ${a.enCours} pièce(s) en cours`);
 console.log(erreurs ? `✗ ${erreurs} erreur(s), ${alertes} alerte(s)` : `✓ stock cohérent (${alertes} alerte(s))`);
 process.exit(erreurs ? 1 : 0);

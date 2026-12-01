@@ -53,6 +53,41 @@ function Atelier({ c, onSaved }) {
   );
 }
 
+// 📦 Gestionnaire de stock (01/12/2026) : son dernier passage (toutes les 5 h) + « Vérifier maintenant ».
+function AgentStock() {
+  const [r, setR] = useState(null);
+  const [etat, setEtat] = useState("");
+  useEffect(() => {
+    fetch("/api/admin/gestionnaire-stock", { headers: { "x-admin-key": cleAdmin() }, cache: "no-store" }).then((x) => x.json()).then((d) => setR(d?.rapport || null)).catch(() => {});
+  }, []);
+  const lancer = async () => {
+    setEtat("…");
+    try {
+      const x = await fetch("/api/admin/gestionnaire-stock", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-key": cleAdmin() }, body: JSON.stringify({ action: "lancer" }) });
+      const d = await x.json().catch(() => ({}));
+      if (!x.ok || !d.ok) throw new Error(d.error || "");
+      setR(d.rapport); setEtat("ok");
+    } catch (e) { setEtat(e.message || "Passage impossible pour le moment."); }
+  };
+  const quand = r?.at ? new Date(r.at).toLocaleString("fr-FR", { timeZone: "Europe/Paris", weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }) : "pas encore de passage";
+  const lignes = !r ? ["Il passe toutes les 5 heures : il corrige une vente qui n'aurait pas baissé le stock et signale le reste."] : [
+    r.corrections?.length ? `Corrigé : ${r.corrections.map((c) => `#${c.ref} (${c.pieces.map(([s, q]) => `${s} −${q}`).join(", ")})`).join(" · ")}` : "Toutes les ventes ont bien baissé le stock.",
+    r.ruptures?.length ? `Rupture : ${r.ruptures.map((x) => x.nom + (x.enCours ? ` (${x.enCours} en cours)` : "")).join(" · ")}` : "Aucune rupture sur ce qui se vend.",
+    r.bas?.length ? `Stock bas : ${r.bas.map((x) => `${x.nom} (${x.stock})`).join(" · ")}` : "Aucun stock bas.",
+    `${r.enCours || 0} pièce(s) en cours (vendues, pas expédiées).`,
+    ...(r.nonRemises?.length ? [`Annulées sans remise en stock : ${r.nonRemises.map((x) => "#" + x.ref).join(", ")} (à remettre à la main si les pièces ne sont pas gravées)`] : []),
+    ...([...(r.inconnues || []), ...(r.invalides || [])].length ? [`⚠ À regarder : ${[...(r.inconnues || []), ...(r.invalides || [])].join(", ")}`] : []),
+  ];
+  return (
+    <div className="rc-agent">
+      <div className="rc-agent-h"><b>Gestionnaire de stock</b><span>toutes les 5 h · dernier passage : {quand}</span>
+        <button type="button" className="rc-only" disabled={etat === "…"} onClick={lancer}>{etat === "…" ? "Vérification…" : "Vérifier maintenant"}</button></div>
+      <ul>{lignes.map((l, i) => <li key={i}>{l}</li>)}</ul>
+      {etat && etat !== "…" && etat !== "ok" ? <p className="rc-err">{etat}</p> : null}
+    </div>
+  );
+}
+
 export default function ARecommanderPage() {
   const [ventes, setVentes] = useState(null);
   const [devis, setDevis] = useState([]);
@@ -85,6 +120,7 @@ export default function ARecommanderPage() {
         <p>Vos produits les plus vendus, du plus vendu au moins vendu, avec chaque couleur et son stock. Une couleur qui se vend et qui n&apos;a plus que {SEUIL} pièces ou moins passe en rouge.</p>
       </div>
       {err ? <div className="notice">{err}</div> : null}
+      {!err ? <AgentStock /> : null}
       {!r && !err ? <p>Chargement…</p> : null}
       {r ? (
         <>

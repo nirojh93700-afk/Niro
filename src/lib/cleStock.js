@@ -13,3 +13,17 @@ export function cleStock(id, products) {
   }
   return k; // déjà un stockId (ou une option / boîte / emballage) : inchangé
 }
+
+// Toutes les clés de stock que le site lit (mêmes règles que /api/admin/products) : variantes, options suivies
+// (socles + modèle suivant), boîtes des marque-pages. Sert aux contrôles (« clé que personne ne lit »).
+export function clesConnues(products, { SOCLES = {}, MP_BOITES = {}, autres = [] } = {}) {
+  const k = new Set(autres);
+  for (const p of products || []) {
+    for (const v of p?.variants || []) k.add(v.stockId || v.id);
+    for (const e of p?.engravingPricing?.flatExtras || []) {
+      for (const sid of [e.stockId, ...Object.values(e.stockIdByVariant || {})].filter(Boolean)) { k.add(sid); if (SOCLES[sid]?.suivant) k.add(SOCLES[sid].suivant); }
+    }
+  }
+  if ((products || []).some((p) => p?.marquePages)) for (const b of Object.values(MP_BOITES)) k.add(b.stockId);
+  return k;
+}

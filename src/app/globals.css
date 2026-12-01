@@ -6827,6 +6827,11 @@ tr.open .vp-car{transform:rotate(90deg)}
 .rc-ok{border:0;background:#2b2620;color:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
 .rc-hint{white-space:nowrap}
 .rc-err{color:#b32b2b}
+.rc-agent{background:#fff;border:1px solid #ece3d2;border-left:4px solid #a98935;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+.rc-agent-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.rc-agent-h span{color:#7a7268;font-size:13px}
+.rc-agent-h .rc-only{margin-left:auto}
+.rc-agent ul{margin:8px 0 0;padding-left:18px;display:grid;gap:3px;color:#3a332b}
 .rc-commun{flex-basis:100%;text-align:right;font-weight:400;font-size:12px;color:#1f5fa8}
 .rc-v:has(.rc-save){background:#eef4fc}
 .rc-v:has(.rc-save) .rc-vt{grid-column:1/-1}

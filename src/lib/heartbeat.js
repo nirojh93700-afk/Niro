@@ -15,6 +15,7 @@ import { runProgrammations } from "@/lib/programmations";
 import { runResumeMatin } from "@/lib/resumeMatin";
 import { runIndexNow } from "@/lib/indexNow";
 import { runGardien } from "@/lib/gardien";
+import { runGestionnaireStock } from "@/lib/gestionnaireStock";
 import { syncRemboursementsStripe } from "@/lib/remboursementsStripe";
 import { faireSauvegarde, heureDeLaSauvegarde } from "@/lib/sauvegarde";
 import { setJobNote } from "@/lib/stock";
@@ -110,6 +111,11 @@ export async function maybeRunJobs() {
   try {
     if (await claimJob("gardien", 15 * MIN)) { const r = await runGardien(); out.gardien = r.checks.filter((x) => x.etat !== "ok").map((x) => x.id); }
   } catch (e) { out.gardienError = e.message; }
+  // 📦 Gestionnaire de stock (01/12/2026) : toutes les 5 h, corrige une vente non décomptée et signale stocks bas,
+  // ruptures, pièces à remettre (gestionnaireStock.js).
+  try {
+    if (await claimJob("gestionnaireStock", 5 * 60 * MIN)) { const r = await runGestionnaireStock(); out.gestionnaireStock = { corrections: r.corrections.length, bas: r.bas.length, ruptures: r.ruptures.length }; }
+  } catch (e) { out.gestionnaireStockError = e.message; }
   // IndexNow (24/11/2026) : signale à Bing les pages nouvelles, modifiées ou retirées, une fois par heure.
   try {
     if (await claimJob("indexNow", 60 * MIN)) out.indexNow = await runIndexNow();

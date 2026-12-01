@@ -7,6 +7,7 @@
 import { getSettings, getJobNote, listPendingReplies, getInboxState, getScheduledEmails } from "@/lib/stock";
 import { lireGardien } from "@/lib/gardien";
 import { CLE_RESUME } from "@/lib/resumeMatin";
+import { lireGestionnaireStock } from "@/lib/gestionnaireStock";
 
 const MIN = 60000;
 const jourParis = (t) => new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Paris" }).format(new Date(t));
@@ -95,5 +96,21 @@ export async function rapportAgents(now = Date.now()) {
     agents.push({ id: "resume", nom: "Résumé du matin", icone: "spark", etat: !n.resumeMatin ? "off" : noteResume?.ok === false ? "bad" : "ok", quand: n.resumeMatin ? `chaque matin · ${n.heure || "07:30"}` : "éteint", lignes, href: "/gestion/notifications" });
   }
 
+  // 📦 Gestionnaire de stock (01/12/2026) : toutes les 5 h.
+  {
+    const r = await sur(lireGestionnaireStock());
+    if (!r) agents.push({ id: "stock", nom: "Gestionnaire de stock", icone: "box", nouveau: true, etat: "warn", quand: "toutes les 5 h · pas encore de passage", lignes: ["Son premier passage part à la prochaine visite du site", "Ou « Vérifier maintenant » dans À recommander"], href: "/gestion/a-recommander" });
+    else {
+      const lignes = [];
+      lignes.push(r.corrections?.length ? `${s(r.corrections.length, "vente non décomptée corrigée", "ventes non décomptées corrigées")} : ${r.corrections.slice(0, 3).map((c) => "#" + c.ref).join(", ")}` : "Toutes les ventes ont bien baissé le stock");
+      lignes.push(r.ruptures?.length ? `${s(r.ruptures.length, "rupture")} : ${r.ruptures.slice(0, 2).map((x) => x.nom).join(", ")}${r.ruptures.length > 2 ? "…" : ""}` : "Aucune rupture sur ce qui se vend");
+      lignes.push(r.bas?.length ? `${s(r.bas.length, "stock bas", "stocks bas")} (≤ 2) : ${r.bas.slice(0, 2).map((x) => `${x.nom} (${x.stock})`).join(", ")}${r.bas.length > 2 ? "…" : ""}` : "Aucun stock bas");
+      lignes.push(`${s(r.enCours || 0, "pièce en cours", "pièces en cours")} (vendues, pas expédiées)`);
+      if (r.nonRemises?.length) lignes.push(`${s(r.nonRemises.length, "commande annulée", "commandes annulées")} : pièces pas remises en stock (${r.nonRemises.slice(0, 3).map((x) => "#" + x.ref).join(", ")})`);
+      if (r.inconnues?.length || r.invalides?.length) lignes.push(`⚠ ${[...(r.inconnues || []), ...(r.invalides || [])].slice(0, 3).join(", ")}`);
+      const etat = r.invalides?.length || r.inconnues?.length ? "bad" : r.ruptures?.length || r.bas?.length || r.nonRemises?.length ? "warn" : "ok";
+      agents.push({ id: "stock", nom: "Gestionnaire de stock", icone: "box", nouveau: true, etat, quand: `toutes les 5 h · ${ilYa(r.at, now)}`, lignes, href: "/gestion/a-recommander" });
+    }
+  }
   return { at: now, agents, gardien: garde?.rapport || null };
 }
