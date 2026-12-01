@@ -10,6 +10,11 @@
 
 ## 1. Les changements, du plus récent au plus ancien
 
+### 01/12/2026 — Verre à vin : lots mis à la règle des lots (taux du whisky 30 cl)
+- Gérant : « tu fais ça pour tous les verres, après on verra si on doit modifier ».
+- 36 cl lot de 4 : 63,90 → **64,90 €** (`verre-vin-4`). 47 cl lot de 2 : 39,90 → **41,90 €** (`verre-vin-47-2`) ; lot de 4 : 77,90 → **78,90 €** (`verre-vin-47-4`).
+- Pour revenir : remettre 63.90 / 39.90 / 77.90 sur ces trois variantes.
+
 ### 01/12/2026 — Grand tumbler en cristal 39 cl : 19,90 → 21,90 € à l'unité
 - Gérant (après le relevé des prix sur Internet) : « 21,90 ». `verre-tumbler-39-1` dans `src/lib/products.js`.
 - Lots du 39 cl (règle du gérant = taux du whisky 30 cl) : lot de 2 37,90 → **41,90 €**, lot de 4 71,90 → **78,90 €**. 37 cl inchangé (19,90 / 37,90 / 71,90 €).

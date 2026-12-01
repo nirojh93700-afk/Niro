@@ -472,4 +472,4 @@ Gérant : « il faut que ça soit en règle, tu peux pas faire comme tu veux, il
 - Calcul : lot de 2 = 2 × prix unitaire × 37,90/39,80 ; lot de 4 = 4 × prix unitaire × 71,90/79,60 ; arrondi au prix en ,90 le plus proche.
 - Vérifié le 01/12 : donne exactement les prix en ligne du whisky 30 / 20 cl, de la flûte, du cocktail 33 cl et du tumbler 37 cl.
 - Appliqué au grand tumbler 39 cl (21,90 €) : lot de 2 **41,90 €**, lot de 4 **78,90 €**.
-- Ne suivent PAS la règle (lui demander avant de toucher) : verre à vin 36 cl lot de 4 (63,90 au lieu de 64,90) ; verre à vin 47 cl (39,90 / 77,90 au lieu de 41,90 / 78,90).
+- Verre à vin 36 cl lot de 4 (63,90 → 64,90) et 47 cl (39,90 / 77,90 → 41,90 / 78,90) mis à la règle le 01/12 (« tu fais ça pour tous les verres, après on verra si on doit modifier »). Tous les verres suivent maintenant la règle.
