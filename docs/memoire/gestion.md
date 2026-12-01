@@ -1301,3 +1301,9 @@
 - Constat (1W6XW5OA) : « 0 gravure(s) en plus (+24.90 €) » pour un socle LED (19,90) + un texte (5).
 - Prochaines commandes : `engravingExtra` renvoie `details` (option par option) et le paiement écrit `libelleSupplements(extra)` → « Avec socle LED (+19,90 €) · Texte à graver (+5,00 €) ».
 - Commandes déjà passées : `detaillerCommande` réécrit l'affichage à partir des réglages de la commande (rien changé en base) ; sinon « Options (+X €) ».
+
+## 📈 MAQUETTE « À RECOMMANDER » (Gestion › Stock & achats) — 01/12/2026 — EN ATTENTE DE SON AVIS, RIEN en ligne
+- Gérant : « donne-moi les bijoux les mieux vendus pour que je recommande… fais une page pour les produits les mieux vendus… dis-moi avant de faire » → « Oui » (maquette).
+- Maquette v1 : https://claude.ai/artifact/EUosaUWvphH3ccwj53KSPt — générateur `tools/maquettes/a-recommander.py` (données : `/api/admin/ventes-produits` + stock par couleur `/api/admin/products`, script scratchpad `reco-data.mjs`).
+- Contenu : produits du plus vendu au moins vendu, photo, vendus + 30 derniers jours, chaque couleur vendue avec son stock, alerte rouge si une couleur vendue a ≤ 2 en stock, « autres couleurs en stock », filtres Tout / Bijoux / Verres / Cristal / Autres + « Seulement à recommander ». Verres = « stock non suivi ».
+- Relevé du 01/12 : 39 produits vendus, 5 à recommander (cordon noir/boucle noire 1, gourmette noir 1, collier plaque argenté 2, breloque doré cœur 2, médaillon pivotant argenté 2).
