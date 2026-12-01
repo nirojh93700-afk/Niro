@@ -6,8 +6,9 @@
   function limite(depart){ var d=new Date(depart.getTime()), reste=48*3600e3;
     while(reste>0){ if(!ouvre(d)){ d.setHours(24,0,0,0); continue; } var fin=new Date(d); fin.setHours(24,0,0,0); var dispo=fin-d; if(dispo>=reste){ d=new Date(d.getTime()+reste); reste=0; } else { reste-=dispo; d=fin; } }
     return d; }
-  // Règle du gérant (01/12/2026) : « les commandes reçues le vendredi, ça part lundi » → vendredi = le jour ouvré suivant, même heure.
-  function limiteRegle(depart){ if(depart.getDay()===5 && ouvre(depart)){ var d=new Date(depart.getTime()); do{ d.setDate(d.getDate()+1); }while(!ouvre(d)); return d; } return limite(depart); }
+  // Règle du gérant (01/12/2026) : « les commandes passées jusqu'à vendredi minuit, ça sera expédié lundi » → toute commande
+  // du vendredi (0 h à minuit) est déposée le jour ouvré suivant, au plus tard à la fin de ce jour (23 h 59).
+  function limiteRegle(depart){ if(depart.getDay()===5 && ouvre(depart)){ var d=new Date(depart.getTime()); do{ d.setDate(d.getDate()+1); }while(!ouvre(d)); d.setHours(23,59,0,0); return d; } var r=limite(depart); if(r.getHours()===0&&r.getMinutes()===0) r=new Date(r.getTime()-60e3); return r; }
   var JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"], MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
   function txt(d){ return JOURS[d.getDay()]+" "+d.getDate()+" "+MOIS[d.getMonth()]+" à "+String(d.getHours()).padStart(2,"0")+" h "+String(d.getMinutes()).padStart(2,"0"); }
   function court(d){ return JOURS[d.getDay()].slice(0,3)+". "+d.getDate()+" "+MOIS[d.getMonth()]+" "+String(d.getHours()).padStart(2,"0")+" h "+String(d.getMinutes()).padStart(2,"0"); }
