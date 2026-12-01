@@ -460,3 +460,9 @@ Le 28/10, en ajoutant le grand tumbler 39 cl, je l'ai mis au même prix que le 3
 - Tout prix, toute taille, toute option qu'il n'a pas donné lui-même = je le DIS en clair à part (« ⚠️ prix proposé par moi : … — tu confirmes ? ») et j'attends sa réponse sur CE point.
 - « Mets en ligne » sur une maquette ne vaut pas validation d'un prix que je n'ai pas signalé.
 - Avant de lui répondre sur un produit, relever moi-même ce qui cloche (prix identiques pour des tailles différentes, coût ≠ prix…) au lieu d'attendre qu'il le trouve.
+
+## ⛔ PRIX DES LOTS : UNE SEULE RÈGLE, DÉCIDÉE PAR LE GÉRANT — 01/12/2026
+Gérant : « il faut que ça soit en règle, tu peux pas faire comme tu veux, il faut que tu enregistres ça, c'est pas à toi de décider ».
+- Constat du 01/12 : les lots des verres ont des remises différentes (lot de 2 : −4,8 % à −8,9 % ; lot de 4 : −9,4 % à −11,1 %), mises fiche par fiche.
+- J'avais mis les lots du tumbler 39 cl en recopiant le verre à vin 47 cl (39,90 / 77,90 €) → ANNULÉ, remis à 37,90 / 71,90 € en attendant sa règle.
+- Règle : le pourcentage de remise des lots est le MÊME pour tous les produits d'une famille, et c'est LUI qui le fixe. Je ne recopie pas un autre produit, je ne choisis pas le taux. Avant de créer ou changer un prix de lot : lui montrer le tableau de tous les produits de la famille avec leurs pourcentages.
