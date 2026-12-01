@@ -473,3 +473,7 @@ Gérant : « il faut que ça soit en règle, tu peux pas faire comme tu veux, il
 - Vérifié le 01/12 : donne exactement les prix en ligne du whisky 30 / 20 cl, de la flûte, du cocktail 33 cl et du tumbler 37 cl.
 - Appliqué au grand tumbler 39 cl (21,90 €) : lot de 2 **41,90 €**, lot de 4 **78,90 €**.
 - Verre à vin 36 cl lot de 4 (63,90 → 64,90) et 47 cl (39,90 / 77,90 → 41,90 / 78,90) mis à la règle le 01/12 (« tu fais ça pour tous les verres, après on verra si on doit modifier »). Tous les verres suivent maintenant la règle.
+
+## ⛔ JAMAIS « ON NE FAIT PAS » À UN CLIENT SANS LE GÉRANT — 01/12/2026
+Romuald demandait un cristal en forme de cœur ; pas en vente sur le site → j'ai écrit « nous ne proposons pas de cristal en forme de cœur ». Faux : le gérant en fait (« je te donne la taille du cristal cœur ») ; « c'est à moi, tu m'écoutes moi, tu décides rien de ton côté ».
+- Ce qui n'est pas sur le site n'est PAS « on ne fait pas ». Toute question d'un client sur un produit, une forme, une taille ou un service que je ne trouve pas = je la laisse au gérant, je ne réponds rien à sa place.
