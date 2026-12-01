@@ -15,7 +15,7 @@
 | Verre à vin blanc **Montese** (METRO Professional) | AAA0046782248 | 36 cl | **22 cm** | **8,2 cm** | — | 6 verres · 1,315 kg · 22,1 × 16,8 × 25,3 cm (H × L × P) · 15,25 € HT (« Black Deal » vu le 01/12) |
 | Verre à cocktail **Lario** (METRO Professional) | AAA0045442428 | 17 cl | **12,5 cm** | **5,2 cm** | 0,2 kg | 12 verres · 2,928 kg · 13,4 × 17,3 × 22,7 cm (H × L × P) |
 | Verre à cocktail long drink **Lario** (METRO Professional) | AAA0000023243 | 33 cl | **15,7 cm** | **6,3 cm** | 0,285 kg | 12 verres · 3,612 kg · 16,5 × 20 × 26,5 cm (H × L × P) |
-| Verre à whisky Tumbler **Lario** (METRO Professional) | (AAA0045442429) | 20 cl | **8,35 cm** | **7 cm** | 0,245 kg | 12 verres · 3,192 kg · 17,7 × 15 × 22 cm (H × L × P) |
+| Verre à whisky Tumbler **Lario** (METRO Professional) | AAA0045442429 (confirmée le 01/12) | 20 cl | **8,35 cm** | **7 cm** | 0,245 kg | 12 verres · 3,192 kg · 17,7 × 15 × 22 cm (H × L × P) |
 | Tumbler **Montese** en cristal (METRO Professional) | AAA0046319226 | 37 cl | (10 cm) | (8,5 cm) | — | 6 verres · mesures pas sur la capture du 01/12 (déjà sur le site : Ø 8,5 × H 10) |
 
 - Lario 30 cl : fond en verre épais, **non empilable**, lave-vaisselle OK.
