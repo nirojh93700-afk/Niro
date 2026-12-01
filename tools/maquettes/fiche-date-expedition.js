@@ -6,11 +6,13 @@
   function ouvre(d){var j=d.getDay();return j!==0&&j!==6&&FERIES.indexOf(cle(d))<0;}
   function ajouterOuvres(d,nb){var x=new Date(d);x.setHours(12,0,0,0);var n=0;while(n<nb){x.setDate(x.getDate()+1);if(ouvre(x))n++;}return x;}
   function limite48(depart){var d=new Date(depart.getTime()),reste=48*3600e3;while(reste>0){if(!ouvre(d)){d.setHours(24,0,0,0);continue;}var fin=new Date(d);fin.setHours(24,0,0,0);var dispo=fin-d;if(dispo>=reste){d=new Date(d.getTime()+reste);reste=0;}else{reste-=dispo;d=fin;}}return d;}
+  // Règle du gérant (01/12/2026) : « les commandes reçues le vendredi, ça part lundi » → vendredi = le jour ouvré suivant, même heure.
+  function limiteRegle(depart){ if(depart.getDay()===5 && ouvre(depart)){ var d=new Date(depart.getTime()); do{ d.setDate(d.getDate()+1); }while(!ouvre(d)); return d; } return limite48(depart); }
   var J=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],M=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
   function jour(d){return J[d.getDay()]+" "+d.getDate()+" "+M[d.getMonth()];}
   function heure(d){return jour(d)+" à "+String(d.getHours()).padStart(2,"0")+" h "+String(d.getMinutes()).padStart(2,"0");}
   function maj(){var now=new Date(),dep=new Date(now);dep.setDate(dep.getDate()+1);
     var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v;};
-    set("mq-a",jour(ajouterOuvres(dep,3)));set("mq-b",jour(ajouterOuvres(dep,5)));set("mq-c",heure(limite48(now)));}
+    set("mq-a",jour(ajouterOuvres(dep,3)));set("mq-b",jour(ajouterOuvres(dep,5)));set("mq-c",heure(limiteRegle(now)));}
   maj();setInterval(maj,30000);
 })();

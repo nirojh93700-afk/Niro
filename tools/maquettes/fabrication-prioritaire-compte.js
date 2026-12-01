@@ -6,13 +6,15 @@
   function limite(depart){ var d=new Date(depart.getTime()), reste=48*3600e3;
     while(reste>0){ if(!ouvre(d)){ d.setHours(24,0,0,0); continue; } var fin=new Date(d); fin.setHours(24,0,0,0); var dispo=fin-d; if(dispo>=reste){ d=new Date(d.getTime()+reste); reste=0; } else { reste-=dispo; d=fin; } }
     return d; }
+  // Règle du gérant (01/12/2026) : « les commandes reçues le vendredi, ça part lundi » → vendredi = le jour ouvré suivant, même heure.
+  function limiteRegle(depart){ if(depart.getDay()===5 && ouvre(depart)){ var d=new Date(depart.getTime()); do{ d.setDate(d.getDate()+1); }while(!ouvre(d)); return d; } return limite(depart); }
   var JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"], MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
   function txt(d){ return JOURS[d.getDay()]+" "+d.getDate()+" "+MOIS[d.getMonth()]+" à "+String(d.getHours()).padStart(2,"0")+" h "+String(d.getMinutes()).padStart(2,"0"); }
   function court(d){ return JOURS[d.getDay()].slice(0,3)+". "+d.getDate()+" "+MOIS[d.getMonth()]+" "+String(d.getHours()).padStart(2,"0")+" h "+String(d.getMinutes()).padStart(2,"0"); }
   function rebours(ms){ if(ms<=0) return "⚠ EN RETARD"; var h=Math.floor(ms/3600e3), m=Math.floor(ms%3600e3/60e3), s=Math.floor(ms%60e3/1e3); return h+" h "+String(m).padStart(2,"0")+" min "+String(s).padStart(2,"0")+" s"; }
   var ouverture = new Date();
   var exemple = new Date(ouverture.getTime() - 20*3600e3); // commande d'exemple passée il y a 20 h (Gestion, mail)
-  function maj(){ var now=new Date(), L=limite(now), L2=limite(exemple);
+  function maj(){ var now=new Date(), L=limiteRegle(now), L2=limiteRegle(exemple);
     var set=function(id,v){ var e=document.getElementById(id); if(e) e.textContent=v; };
     set("mq-date", txt(L)); set("mq-cd", rebours(L-now));
     set("mq-mail-date", txt(L2)); set("mq-g-cd", rebours(L2-now));
