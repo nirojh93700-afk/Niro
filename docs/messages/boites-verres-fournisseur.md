@@ -7,7 +7,7 @@ Tailles INTÉRIEURES, arrondies un peu au-dessus (le gérant accepte un peu plus
 | Verre | Hauteur | Diamètre le plus large |
 |---|---|---|
 | Verre à vin 36 cl (Metro Montese, fiche Metro) | 22 cm | 8,2 cm |
-| Verre à vin 47 cl (modèle Cabernet Ballon d'après la photo de la fiche — À VÉRIFIER À LA RÈGLE) | 19,6 cm | 10 cm |
+| Verre à vin 47 cl (Chef & Sommelier Cabernet Vins Jeunes, fiche Metro donnée par le gérant le 01/12/2026) | 22,1 cm | 9,8 cm |
 | Flûte à champagne 21 cl | 21,4 cm | 6,3 cm |
 | Verre à whisky Lario 30 cl | 9,3 cm | 7,9 cm |
 | Tumbler 37 cl | 10 cm | 8,5 cm |
