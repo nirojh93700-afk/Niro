@@ -476,3 +476,10 @@ n'est choisie**. Reproduire ensuite sur vin / flûte / whisky perso (même compo
 - Ah Tout Graver : verre 40 cl gravé 30 € (1), 22,50 € pièce (2), 10,80 € pièce (6). Amazon : long drink 48 cl gravé 23,95 €.
 - Arnstadt Kristall : long drink en cristal gravé 55,30 € (haut de gamme, allemand).
 → Nos tumblers 37 / 39 cl à 19,90 € sont dans le milieu. Prix du 39 cl : AU GÉRANT de décider (rien changé).
+
+## 🔎 REMISES DES LOTS CHEZ LES AUTRES (Internet) — relevé du 01/12/2026 (pour fixer la règle des lots, décision au gérant)
+- Amikado (verre à vin / whisky + prénom) : 14,90 € · 2 = 24,90 € (−16 %) · 4 = 39,90 € (−33 %) · 6 = 49,90 €.
+- Wanapix (whisky) : 1 = 11,01 € · 2 = 19,95 € (−9 %), promo 16,96 €.
+- Your Surprise (tumbler) : 2 = 21,99 € · 4 = 37,99 € (−14 % par rapport à 2 lots de 2).
+- Bois et Mots : tarif dégressif « jusqu'à −30 % » en quantité.
+- Chez nous (whisky 30 cl) : −4,8 % (lot de 2), −9,7 % (lot de 4). → Nos remises de lot sont plus petites ; nos prix à l'unité sont plus hauts.
