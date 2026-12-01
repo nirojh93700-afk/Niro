@@ -12,8 +12,8 @@
 
 ### 01/12/2026 — Grand tumbler en cristal 39 cl : 19,90 → 21,90 € à l'unité
 - Gérant (après le relevé des prix sur Internet) : « 21,90 ». `verre-tumbler-39-1` dans `src/lib/products.js`.
-- Lots du 39 cl NON changés (37,90 / 71,90 €), 37 cl inchangé (19,90 / 37,90 / 71,90 €).
-- Pour revenir : remettre `price: 19.90` sur `verre-tumbler-39-1`.
+- Lots du 39 cl (gérant : « le même taux que les autres verres ») = grille du verre à vin 47 cl, seul autre verre à 21,90 € : lot de 2 37,90 → **39,90 €**, lot de 4 71,90 → **77,90 €**. 37 cl inchangé (19,90 / 37,90 / 71,90 €).
+- Pour revenir : `verre-tumbler-39-1` 19.90, `-39-2` 37.90, `-39-4` 71.90.
 
 ### 19/11/2026 — Gravure : retour aux règles d'AVANT le 15/11 (sauf le carnet)
 - Annulés : « la moins chère offerte » (15/11), « une seule gravure offerte par commande » (bijoux 16/11, verres 18/11), une seule offerte (plaques de
