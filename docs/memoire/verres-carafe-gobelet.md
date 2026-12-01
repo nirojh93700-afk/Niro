@@ -5,6 +5,7 @@
 
 ## 📏 MESURES DES VERRES — DONNÉES PAR LE GÉRANT (fiches Metro), à partir du 01/12/2026 (« je te donne les tailles des verres, tu enregistres pour que tu saches »)
 > ⚠️ 01/12/2026 (gérant fâché : « faut pas que tu fasses des erreurs comme ça ») : le 37 cl et le 39 cl sont les **tumblers en cristal** (`verre-tumbler-cristal-grave`), JAMAIS des « verres à whisky ». Toujours reprendre le nom exact de la fiche du site.
+> ⛔ 01/12/2026 (gérant : « pourquoi tu me poses des questions sans vérifier, je t’ai déjà dit, on enregistre quelque part, tu vérifies avant de dire des conneries ») : AVANT de lui demander une mesure ou une info, chercher dans `docs/memoire/` (Grep) ET dans le code (products.js, pieceAtelier.js). J’avais redemandé le tumbler 37 cl (noté le 28/10) et la flûte (donnée le jour même). Seule mesure vraiment absente : la **carafe** (aucune mesure nulle part).
 > Source = capture de la fiche Metro envoyée par le gérant. Ces mesures REMPLACENT les estimations (boîtes, cartons, port). Les autres verres arrivent ensuite.
 
 | Verre | Réf. Metro | Contenance | Hauteur | Diamètre | Poids d'un verre | Carton Metro |
@@ -16,7 +17,7 @@
 | Verre à cocktail **Lario** (METRO Professional) | AAA0045442428 | 17 cl | **12,5 cm** | **5,2 cm** | 0,2 kg | 12 verres · 2,928 kg · 13,4 × 17,3 × 22,7 cm (H × L × P) |
 | Verre à cocktail long drink **Lario** (METRO Professional) | AAA0000023243 | 33 cl | **15,7 cm** | **6,3 cm** | 0,285 kg | 12 verres · 3,612 kg · 16,5 × 20 × 26,5 cm (H × L × P) |
 | Verre à whisky Tumbler **Lario** (METRO Professional) | AAA0045442429 (confirmée le 01/12) | 20 cl | **8,35 cm** | **7 cm** | 0,245 kg | 12 verres · 3,192 kg · 17,7 × 15 × 22 cm (H × L × P) |
-| Tumbler **Montese** en cristal (METRO Professional) | AAA0046319226 | 37 cl | (10 cm) | (8,5 cm) | — | 6 verres · mesures pas sur la capture du 01/12 (déjà sur le site : Ø 8,5 × H 10) |
+| Tumbler **Montese** en cristal (METRO Professional) | AAA0046319226 | 37 cl | **10 cm** | **8,5 cm** | — | 6 verres · déjà donné par le gérant le 28/10 (fiche Metro), coût 3,30 € |
 | Grand tumbler **Montese** en cristal (« verre tumbler / verre bas », METRO Professional) | AAA0047034084 | 39 cl | **14,4 cm** | **7 cm** | — | 6 verres · 0,9681 kg · 15 × 15 × 22 cm · 11,54 € TTC (9,62 € HT) les 6 = 1,92 €/verre (vu le 01/12) |
 
 - Lario 30 cl : fond en verre épais, **non empilable**, lave-vaisselle OK.
