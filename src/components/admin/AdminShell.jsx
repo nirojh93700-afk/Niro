@@ -98,7 +98,8 @@ const SECTIONS = [
     { id: "materiel", t: "Matériel", href: "/gestion/materiel" },
     { id: "packaging", t: "Emballages vendus", href: "/gestion/emballages" },
     { id: "achats", t: "Achats & factures", href: "/gestion/achats", badge: "rachat" },
-    { id: "recomptage", t: "Stock à recompter", href: "/gestion/recomptage" } ] },
+    { id: "recomptage", t: "Stock à recompter", href: "/gestion/recomptage" },
+    { id: "a-recommander", t: "À recommander", href: "/gestion/a-recommander" } ] },
   { id: "fetes", t: "Fêtes", ic: "spark", tabs: [
     { id: "fetes", t: "Fêtes de l'année", href: "/gestion/fetes" } ] },
   { id: "marketing", t: "Marketing", ic: "mega", tabs: [

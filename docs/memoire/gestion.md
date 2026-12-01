@@ -1302,7 +1302,7 @@
 - Prochaines commandes : `engravingExtra` renvoie `details` (option par option) et le paiement écrit `libelleSupplements(extra)` → « Avec socle LED (+19,90 €) · Texte à graver (+5,00 €) ».
 - Commandes déjà passées : `detaillerCommande` réécrit l'affichage à partir des réglages de la commande (rien changé en base) ; sinon « Options (+X €) ».
 
-## 📈 MAQUETTE « À RECOMMANDER » (Gestion › Stock & achats) — 01/12/2026 — EN ATTENTE DE SON AVIS, RIEN en ligne
+## 📈 « À RECOMMANDER » (Gestion › Stock & achats) — ✅ EN LIGNE LE 01/12/2026 (« Applique ») — page `/gestion/a-recommander`, calcul `src/lib/aRecommander.js`, CSS `.rc-*` (globals.css)
 - Gérant : « donne-moi les bijoux les mieux vendus pour que je recommande… fais une page pour les produits les mieux vendus… dis-moi avant de faire » → « Oui » (maquette).
 - Maquette v1 : https://claude.ai/artifact/EUosaUWvphH3ccwj53KSPt — générateur `tools/maquettes/a-recommander.py` (données : `/api/admin/ventes-produits` + stock par couleur `/api/admin/products`, script scratchpad `reco-data.mjs`).
 - Contenu : produits du plus vendu au moins vendu, photo, vendus + 30 derniers jours, chaque couleur vendue avec son stock, alerte rouge si une couleur vendue a ≤ 2 en stock, « autres couleurs en stock », filtres Tout / Bijoux / Verres / Cristal / Autres + « Seulement à recommander ». Verres = « stock non suivi ».

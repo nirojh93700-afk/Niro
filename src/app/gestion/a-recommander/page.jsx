@@ -1,0 +1,82 @@
+"use client";
+
+// Gestion → Stock & achats → « À recommander » (01/12/2026, gérant : « fais une page pour les produits les mieux vendus,
+// comme ça je recommande facilement » ; maquette https://claude.ai/artifact/EUosaUWvphH3ccwj53KSPt, « applique »).
+// Calcul : src/lib/aRecommander.js, sur /api/admin/ventes-produits + /api/admin/products (lecture seule). CSS .rc-* (globals.css).
+import { useEffect, useMemo, useState } from "react";
+import { aRecommander, SEUIL } from "@/lib/aRecommander";
+
+const FAMILLES = ["Tout", "Bijoux", "Verres", "Cristal", "Autres"];
+
+export default function ARecommanderPage() {
+  const [ventes, setVentes] = useState(null);
+  const [produits, setProduits] = useState(null);
+  const [err, setErr] = useState("");
+  const [f, setF] = useState("Tout");
+  const [seulement, setSeulement] = useState(false);
+
+  useEffect(() => {
+    let k = "";
+    try { k = sessionStorage.getItem("niv-admin-key") || ""; } catch { /* navigation privée */ }
+    if (!k) { setErr("Mot de passe de Gestion demandé : ouvrez d'abord l'accueil de Gestion."); return; }
+    const h = { headers: { "x-admin-key": k }, cache: "no-store" };
+    Promise.all([
+      fetch("/api/admin/ventes-produits", h).then((r) => (r.ok ? r.json() : Promise.reject(new Error("Ventes illisibles pour le moment.")))),
+      fetch("/api/admin/products", h).then((r) => (r.ok ? r.json() : Promise.reject(new Error("Stock illisible pour le moment.")))),
+    ]).then(([v, p]) => { setVentes(Array.isArray(v?.ventes) ? v.ventes : []); setProduits(p || {}); })
+      .catch((e) => setErr(e.message || "Données illisibles pour le moment."));
+  }, []);
+
+  const r = useMemo(() => (ventes && produits ? aRecommander(ventes, produits) : null), [ventes, produits]);
+  const liste = (r?.produits || []).filter((x) => (f === "Tout" || x.famille === f) && (!seulement || x.alerte));
+
+  return (
+    <div className="rc">
+      <div className="rc-head">
+        <h1>À recommander</h1>
+        <p>Vos produits les plus vendus, du plus vendu au moins vendu, avec chaque couleur et son stock. Une couleur qui se vend et qui n&apos;a plus que {SEUIL} pièces ou moins passe en rouge.</p>
+      </div>
+      {err ? <div className="notice">{err}</div> : null}
+      {!r && !err ? <p>Chargement…</p> : null}
+      {r ? (
+        <>
+          <div className="rc-kpis">
+            <div className="rc-kpi"><span>Produits</span><b>{r.produits.length}</b></div>
+            <div className="rc-kpi bad"><span>À recommander</span><b>{r.aRecommander}</b></div>
+            <div className="rc-kpi"><span>Ventes</span><b>{r.ventes}</b></div>
+          </div>
+          <div className="rc-bar">
+            <div className="rc-seg">
+              {FAMILLES.map((x) => <button key={x} type="button" className={f === x ? "on" : ""} onClick={() => setF(x)}>{x}</button>)}
+            </div>
+            <button type="button" className={`rc-only${seulement ? " on" : ""}`} onClick={() => setSeulement((s) => !s)}>Seulement à recommander</button>
+          </div>
+          <div className="rc-list">
+            {liste.map((x) => (
+              <article key={x.slug} className="rc-card" data-alerte={x.alerte ? "1" : "0"}>
+                <div className="rc-rank">{r.produits.indexOf(x) + 1}</div>
+                <img className="rc-ph" src={x.image} alt="" loading="lazy" />
+                <div className="rc-body">
+                  <div className="rc-h"><b>{x.nom}</b>{x.alerte ? <span className="rc-alert">À recommander</span> : null}</div>
+                  <div className="rc-k"><span><b>{x.total}</b> vendus</span><span><b>{x.d30}</b> sur 30 jours</span><span className="rc-f">{x.famille}</span></div>
+                  <div className="rc-vars">
+                    {x.couleurs.map((c) => (
+                      <div key={c.t} className={`rc-v${c.bas ? " low" : ""}`}>
+                        <span className="rc-vn">{c.t.length < 46 ? c.t : `${c.t.slice(0, 44)}…`}</span>
+                        <span className="rc-vq">{c.n} vendu{c.n > 1 ? "s" : ""}</span>
+                        <span className="rc-vs">{c.stock == null ? <i>stock non suivi</i> : c.bas ? <b className="bad">{c.stock} en stock</b> : `${c.stock} en stock`}</span>
+                      </div>
+                    ))}
+                    {x.autres.length ? <div className="rc-autres">Autres couleurs en stock : {x.autres.map((a) => `${a.t} : ${a.s}`).join(" · ")}</div> : null}
+                  </div>
+                </div>
+              </article>
+            ))}
+            {!liste.length ? <p>Aucun produit pour ce choix.</p> : null}
+          </div>
+          <p className="rc-note">Ventes lues dans les commandes payées (devis compris quand le produit est connu). Le stock est celui de Gestion › Stock : il est juste si les quantités y sont à jour. Les verres n&apos;ont pas de stock suivi sur le site.</p>
+        </>
+      ) : null}
+    </div>
+  );
+}
