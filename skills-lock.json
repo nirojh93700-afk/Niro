@@ -225,7 +225,7 @@
     },
     "dev": {
       "source": "microsoft/playwright-cli",
-      "commit": "0083b63cac8b784c3fe163785b481c4734edbe26",
+      "commit": "bca79d3697a752a0b7fbfaeb09bcff18b9dab0a2",
       "sourceType": "github",
       "skillPath": ".claude/skills/dev/SKILL.md",
       "computedHash": "c3841c205df161cd03481590ed0839849e5a7cb0886ccf603c4ecea25c775fed"
@@ -463,7 +463,7 @@
     },
     "impeccable": {
       "source": "pbakaus/impeccable",
-      "commit": "e133001fee028d577d3640aecc107f4d6805cf34",
+      "commit": "d0a9235405a0e7878f6dc674679806d580fd5d8e",
       "sourceType": "github",
       "skillPath": ".agents/skills/impeccable/SKILL.md",
       "computedHash": "234be67eac266e5641ca94c04a1e13a8bc8d811ae6913db63a899cac5fc7fd41"
@@ -599,7 +599,7 @@
     },
     "playwright-cli": {
       "source": "microsoft/playwright-cli",
-      "commit": "0083b63cac8b784c3fe163785b481c4734edbe26",
+      "commit": "bca79d3697a752a0b7fbfaeb09bcff18b9dab0a2",
       "sourceType": "github",
       "skillPath": "skills/playwright-cli/SKILL.md",
       "computedHash": "54c3f1e47b2566ecc3a2c1515823f77f4609edfe8029351924311dafc0d2ba66"
