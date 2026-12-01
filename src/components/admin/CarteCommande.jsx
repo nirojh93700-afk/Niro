@@ -226,6 +226,8 @@ export default function CarteCommande({ o, pos, inBoard = false, unread = false,
   const [flagPick, setFlagPick] = useState(false);
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [cancelNotify, setCancelNotify] = useState(Boolean(o.customerEmail));
+  const [remettre, setRemettre] = useState(false); // « Remettre les pièces en stock » (01/12/2026), jamais cochée d'office
+  const aRemettre = Boolean(o?.stock && !o?.stockRemis && String(o.stock) !== "[]");
   const [rates, setRates] = useState(false);
   const [colis, setColis] = useState(false);
   const [pc, setPc] = useState(o.photosColis || []);
@@ -346,8 +348,8 @@ export default function CarteCommande({ o, pos, inBoard = false, unread = false,
       {confirmCancel ? (
         <div className="fq-confirm">
           <Ic n="alert" />
-          <span>Annuler la commande <b>#{ref}</b> ? Elle ne comptera plus dans le chiffre d&apos;affaires (aucun remboursement : « Rembourser » est dans la fiche).{o.customerEmail ? <label style={{ display: "block", marginTop: 4 }}><input type="checkbox" checked={cancelNotify} onChange={(e) => setCancelNotify(e.target.checked)} /> Prévenir la cliente par e-mail</label> : null}</span>
-          <span className="r"><button type="button" className="fq-btn sm" onClick={() => setConfirmCancel(false)}>Non</button><button type="button" className="fq-btn sm danger" onClick={() => { setConfirmCancel(false); onStatus(o, "annulee", { notifyCustomer: cancelNotify && Boolean(o.customerEmail) }, { texte: "annulée" }); }}>Oui, annuler</button></span>
+          <span>Annuler la commande <b>#{ref}</b> ? Elle ne comptera plus dans le chiffre d&apos;affaires (aucun remboursement : « Rembourser » est dans la fiche).{o.customerEmail ? <label style={{ display: "block", marginTop: 4 }}><input type="checkbox" checked={cancelNotify} onChange={(e) => setCancelNotify(e.target.checked)} /> Prévenir la cliente par e-mail</label> : null}{aRemettre ? <label style={{ display: "block", marginTop: 4 }}><input type="checkbox" checked={remettre} onChange={(e) => setRemettre(e.target.checked)} /> Remettre les pièces en stock (pas si elles sont déjà gravées)</label> : null}</span>
+          <span className="r"><button type="button" className="fq-btn sm" onClick={() => setConfirmCancel(false)}>Non</button><button type="button" className="fq-btn sm danger" onClick={() => { setConfirmCancel(false); onStatus(o, "annulee", { notifyCustomer: cancelNotify && Boolean(o.customerEmail), restock: remettre && aRemettre }, { texte: remettre && aRemettre ? "annulée, pièces remises en stock" : "annulée" }); }}>Oui, annuler</button></span>
         </div>
       ) : null}
 

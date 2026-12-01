@@ -11,6 +11,7 @@ import { sansAncienHebergeur } from "@/lib/photosLocales";
 import { joindreSuivis } from "@/lib/suiviColis";
 import { normaliserRetour, RETOUR_ETAT } from "@/lib/retours";
 import { journaliser } from "@/lib/journal";
+import { remettreEnStock, reprendreDuStock } from "@/lib/remiseStock";
 import { regrouperComplements } from "@/lib/commandeLiee";
 import { rattacherCommande, detacherCommande, suivreCommandeOrigine } from "@/lib/commandeLieeServeur";
 
@@ -66,7 +67,7 @@ export async function POST(req) {
   } catch {
     return Response.json({ error: "Requête invalide." }, { status: 400 });
   }
-  const { id, status, tracking, notifyCustomer } = body || {};
+  const { id, status, tracking, notifyCustomer, restock } = body || {};
 
   // Marquer / démarquer une commande comme "test" (exclue des statistiques).
   if (id && typeof body?.test === "boolean") {
@@ -319,6 +320,14 @@ export async function POST(req) {
       if (o) await reverseCagnotteForOrder(o);
     } catch { /* l'annulation reste valable même si l'ajustement échoue */ }
   }
+  // Case « Remettre les pièces en stock » (01/12/2026) ; une commande rétablie reprend ces pièces.
+  let stockRemis = null;
+  if (ok && status === "annulee" && restock === true) {
+    try { stockRemis = await remettreEnStock(await getSiteOrder(id)); } catch (e) { stockRemis = { ok: false, error: e.message }; }
+  }
+  if (ok && status !== "annulee" && avantStatut?.status === "annulee" && avantStatut?.stockRemis) {
+    try { await reprendreDuStock(await getSiteOrder(id)); } catch { /* le statut reste changé */ }
+  }
 
   // E-mail au client (expédition avec suivi, ou annulation), si demandé et possible.
   let emailed = false;
@@ -352,7 +361,7 @@ export async function POST(req) {
       }
     }
   }
-  return Response.json({ ok, emailed });
+  return Response.json({ ok, emailed, stockRemis });
 }
 
 // Supprime définitivement une commande (ex : commande de test).

@@ -1,4 +1,5 @@
 import Stripe from "stripe";
+import { remettreEnStock } from "@/lib/remiseStock";
 import { isAdmin, reverseCagnotteForOrder, reduireCashbackRemboursementPartiel } from "@/lib/stock";
 import { getSiteOrder, updateSiteOrderStatus, updateSiteOrder } from "@/lib/firebase";
 
@@ -76,7 +77,10 @@ export async function POST(req) {
     // celle qui avait été dépensée. Ne bloque jamais le remboursement.
     let cagnotte = null;
     try { cagnotte = await reverseCagnotteForOrder(order); } catch { /* l'argent est déjà rendu */ }
-    return Response.json({ ok: true, cagnotte });
+    // Case « Remettre les pièces en stock » (01/12/2026), seulement pour un remboursement total.
+    let stockRemis = null;
+    if (body?.restock === true) { try { stockRemis = await remettreEnStock(order); } catch (e) { stockRemis = { ok: false, error: e.message }; } }
+    return Response.json({ ok: true, cagnotte, stockRemis });
   } catch (e) {
     console.error("Remboursement Stripe:", e.message);
     return Response.json({ error: e.message || "Échec du remboursement." }, { status: 500 });

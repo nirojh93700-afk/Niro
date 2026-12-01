@@ -414,7 +414,10 @@ export default function GestionPage({ onglet = "" } = {}) {
     if (o.customerEmail) {
       notifyCustomer = window.confirm(`Envoyer un e-mail à ${o.customerEmail} pour la prévenir de l'annulation ?`);
     }
-    await setOrderStatus(o.id, "annulee", { notifyCustomer });
+    // « Remettre les pièces en stock » (01/12/2026) : jamais d'office, une pièce gravée est perdue.
+    const restock = Boolean(o.stock && !o.stockRemis && String(o.stock) !== "[]")
+      && window.confirm("Remettre les pièces de cette commande en stock ?\n(Non si elles sont déjà gravées.)");
+    await setOrderStatus(o.id, "annulee", { notifyCustomer, restock });
   }
 
   async function deleteOrder(o) {

@@ -63,6 +63,8 @@ function verrou(o) {
   const t = o.createdAt ? new Date(o.createdAt).getTime() : 0;
   return t > 0 && Date.now() - t > 24 * 3600 * 1000;
 }
+// Pièces retirées du stock au paiement et pas encore remises (case « Remettre les pièces en stock », 01/12/2026).
+const piecesARemettre = (o) => Boolean(o?.stock && !o?.stockRemis && String(o.stock) !== "[]");
 function remboursement(o) {
   const st = statutDe(o);
   if (st === "remboursee") return { txt: "Déjà remboursée", tone: "grey" };
@@ -107,6 +109,7 @@ export default function FicheCommandePage() {
   const [toast, setToast] = useState("");
   const [livNotify, setLivNotify] = useState(true);
   const [cancelNotify, setCancelNotify] = useState(true);
+  const [remettre, setRemettre] = useState(false); // « Remettre les pièces en stock » (01/12/2026), jamais cochée d'office
   const [note, setNote] = useState("");
   const [geste, setGeste] = useState("");
   const toastT = useRef(null);
@@ -182,7 +185,7 @@ export default function FicheCommandePage() {
     setBusy(true); setConfirm("");
     try {
       const montant = String(montantRemb || "").trim();
-      const r = await fetch("/api/admin/refund", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-key": key }, body: JSON.stringify({ id: o.id, ...(montant ? { amount: montant } : {}) }) });
+      const r = await fetch("/api/admin/refund", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-key": key }, body: JSON.stringify({ id: o.id, ...(montant ? { amount: montant } : { restock: remettre && piecesARemettre(o) }) }) });
       const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || "Échec du remboursement.");
       if (d.partiel) {
         setOrders((os) => os.map((x) => (x.id === o.id ? { ...x, rembourse: d.rembourse } : x)));
@@ -273,9 +276,9 @@ export default function FicheCommandePage() {
   ) : confirm === "liv" ? (
     <div className="fc-confirm">Marquer <b>#{refDe(o)}</b> livrée ? {o.customerEmail ? <label style={{ display: "flex", gap: 6, alignItems: "center" }}><input type="checkbox" checked={livNotify} onChange={(e) => setLivNotify(e.target.checked)} /> envoyer la demande d&apos;avis à {o.customerEmail}</label> : null}<button type="button" className="fc-btn sm pri" disabled={busy} onClick={() => setStatus(o, "livree", { notifyCustomer: livNotify && Boolean(o.customerEmail) })}>Oui, livrée</button><button type="button" className="fc-btn sm" onClick={() => setConfirm("")}>Non</button></div>
   ) : confirm === "cancel" ? (
-    <div className="fc-confirm" style={{ background: "var(--ash-bad-bg)", borderColor: "#f0c4bd" }}>{verrou(o) ? "⚠️ Fabrication lancée ou 24 h dépassées : normalement plus annulable côté cliente. " : ""}Annuler la commande <b>#{refDe(o)}</b> ? Elle ne comptera plus dans le chiffre d&apos;affaires (aucun remboursement : utilise « Rembourser » pour ça). {o.customerEmail ? <label style={{ display: "flex", gap: 6, alignItems: "center" }}><input type="checkbox" checked={cancelNotify} onChange={(e) => setCancelNotify(e.target.checked)} /> prévenir la cliente</label> : null}<button type="button" className="fc-btn sm danger" disabled={busy} onClick={() => setStatus(o, "annulee", { notifyCustomer: cancelNotify && Boolean(o.customerEmail) })}>Oui, annuler la commande</button><button type="button" className="fc-btn sm" onClick={() => setConfirm("")}>Non</button></div>
+    <div className="fc-confirm" style={{ background: "var(--ash-bad-bg)", borderColor: "#f0c4bd" }}>{verrou(o) ? "⚠️ Fabrication lancée ou 24 h dépassées : normalement plus annulable côté cliente. " : ""}Annuler la commande <b>#{refDe(o)}</b> ? Elle ne comptera plus dans le chiffre d&apos;affaires (aucun remboursement : utilise « Rembourser » pour ça). {o.customerEmail ? <label style={{ display: "flex", gap: 6, alignItems: "center" }}><input type="checkbox" checked={cancelNotify} onChange={(e) => setCancelNotify(e.target.checked)} /> prévenir la cliente</label> : null}{piecesARemettre(o) ? <label style={{ display: "flex", gap: 6, alignItems: "center" }}><input type="checkbox" checked={remettre} onChange={(e) => setRemettre(e.target.checked)} /> Remettre les pièces en stock <small style={{ color: "var(--muted, #7a7268)" }}>(pas si elles sont déjà gravées)</small></label> : null}<button type="button" className="fc-btn sm danger" disabled={busy} onClick={() => setStatus(o, "annulee", { notifyCustomer: cancelNotify && Boolean(o.customerEmail), restock: remettre && piecesARemettre(o) })}>Oui, annuler la commande</button><button type="button" className="fc-btn sm" onClick={() => setConfirm("")}>Non</button></div>
   ) : confirm === "refund" ? (
-    <div className="fc-confirm" style={{ background: "var(--ash-bad-bg)", borderColor: "#f0c4bd" }}>{verrou(o) ? "⚠️ Produit personnalisé en fabrication ou 24 h dépassées : normalement PAS remboursable. " : ""}{Number(o.rembourse) > 0 ? <>Déjà remboursé : <b>{formatEuro(o.rembourse)}</b>. </> : null}Montant à rendre sur la carte de la cliente (Stripe) : <input inputMode="decimal" value={montantRemb} onChange={(e) => setMontantRemb(e.target.value)} placeholder={`tout (${formatEuro(Math.max(0, (Number(total) || 0) - (Number(o.rembourse) || 0)))})`} style={{ width: 140, padding: "6px 8px", border: "1px solid var(--line)", borderRadius: 8, font: "inherit" }} /> €, vide = tout. Un remboursement partiel réduit le cashback dans la même proportion. Irréversible. <button type="button" className="fc-btn sm danger" disabled={busy} onClick={rembourser}>{String(montantRemb).trim() ? `Rembourser ${montantRemb} €` : "Tout rembourser"}</button><button type="button" className="fc-btn sm" onClick={() => setConfirm("")}>Non</button></div>
+    <div className="fc-confirm" style={{ background: "var(--ash-bad-bg)", borderColor: "#f0c4bd" }}>{verrou(o) ? "⚠️ Produit personnalisé en fabrication ou 24 h dépassées : normalement PAS remboursable. " : ""}{Number(o.rembourse) > 0 ? <>Déjà remboursé : <b>{formatEuro(o.rembourse)}</b>. </> : null}Montant à rendre sur la carte de la cliente (Stripe) : <input inputMode="decimal" value={montantRemb} onChange={(e) => setMontantRemb(e.target.value)} placeholder={`tout (${formatEuro(Math.max(0, (Number(total) || 0) - (Number(o.rembourse) || 0)))})`} style={{ width: 140, padding: "6px 8px", border: "1px solid var(--line)", borderRadius: 8, font: "inherit" }} /> €, vide = tout. Un remboursement partiel réduit le cashback dans la même proportion. Irréversible. {!String(montantRemb).trim() && piecesARemettre(o) ? <label style={{ display: "flex", gap: 6, alignItems: "center" }}><input type="checkbox" checked={remettre} onChange={(e) => setRemettre(e.target.checked)} /> Remettre les pièces en stock <small style={{ color: "var(--muted, #7a7268)" }}>(pas si elles sont déjà gravées)</small></label> : null}<button type="button" className="fc-btn sm danger" disabled={busy} onClick={rembourser}>{String(montantRemb).trim() ? `Rembourser ${montantRemb} €` : "Tout rembourser"}</button><button type="button" className="fc-btn sm" onClick={() => setConfirm("")}>Non</button></div>
   ) : confirm === "delete" ? (
     <div className="fc-confirm" style={{ background: "var(--ash-bad-bg)", borderColor: "#f0c4bd" }}>Supprimer définitivement <b>#{refDe(o)}</b> ? À réserver aux commandes de test. Irréversible. <button type="button" className="fc-btn sm danger" onClick={supprimer}>Oui, supprimer</button><button type="button" className="fc-btn sm" onClick={() => setConfirm("")}>Non</button></div>
   ) : confirm === "devis" ? (
@@ -466,6 +469,7 @@ export default function FicheCommandePage() {
                 {o.deliveredAt ? <li className="ok">Livrée<small>{dateFr(o.deliveredAt)}</small></li> : null}
                 {st === "annulee" ? <li className="bad">Annulée</li> : null}
                 {st === "remboursee" ? <li className="bad">Remboursée (Stripe)</li> : null}
+                {o.stockRemis ? <li className="gold">Pièces remises en stock<small>{dateFr(o.stockRemis)}</small></li> : null}
                 {o.livraisonCorrigeeDe ? <li className="gold">Adresse de livraison corrigée dans Gestion<small>avant : {[o.livraisonCorrigeeDe.shippingName, o.livraisonCorrigeeDe.line1].filter(Boolean).join(", ")}</small></li> : null}
                 {o.emailCorrigeDe ? <li className="gold">E-mail corrigé<small>avant : {o.emailCorrigeDe}</small></li> : null}
               </ul>
