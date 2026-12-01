@@ -40,15 +40,15 @@ module.exports = async (p) => {
 .mq-notif{background:#f2f2f7;border-radius:14px;padding:10px 12px;font-size:.88rem}`;
     document.head.appendChild(st);
     const bar = document.createElement("div"); bar.className = "mq-bar";
-    bar.innerHTML = "<b>MAQUETTE</b>v2 · Option « 🚀 Fabrication prioritaire » à 9,90 € — rien n'est en ligne";
+    bar.innerHTML = "<b>MAQUETTE</b>v3 · Option « 🚀 Fabrication prioritaire » à 9,90 €, 48 h ouvrées — rien n'est en ligne";
     document.body.prepend(bar);
     const sum = document.querySelector(".cart-summary");
     const box = document.createElement("div"); box.className = "mq-prio";
     box.innerHTML = `<span class="mq-tag">Nouveau</span>
 <label><input type="checkbox" id="mq-cb" checked><span><span class="p">+9,90 €</span><span class="t">🚀 Fabrication prioritaire</span><br>
-<span style="font-size:.88rem">Votre commande passe en tête de l'atelier : elle est <strong>gravée et expédiée sous 24 h ouvrées</strong> (du lundi au vendredi, hors jours fériés).</span></span></label>
-<ul><li>La fabrication démarre tout de suite (la « fabrication immédiate » est cochée pour vous) : la commande ne peut plus être modifiée.</li><li>Si nous devons vous envoyer un aperçu à valider, les 24 h partent de votre validation.</li><li>Exemple : commandée mardi à 12 h → déposée chez le transporteur au plus tard mercredi à 12 h. Commandée vendredi à 12 h → lundi à 12 h.</li></ul>
-<div class="liv">🚚 Le délai de livraison dépend ensuite du transporteur choisi : il ne dépend pas de nous.</div>`;
+<span style="font-size:.88rem">Votre commande passe en tête de l'atelier : elle est <strong>gravée et déposée chez le transporteur sous 48 h ouvrées</strong> (du lundi au vendredi, hors jours fériés).</span></span></label>
+<ul><li>La fabrication démarre tout de suite (la « fabrication immédiate » est cochée pour vous) : la commande ne peut plus être modifiée.</li><li>Si nous devons vous envoyer un aperçu à valider, les 48 h partent de votre validation.</li><li>Exemple : commandée mardi à 12 h → déposée au plus tard jeudi à 12 h. Commandée vendredi à 12 h → mardi à 12 h.</li><li>Vérifiez bien votre texte avant de commander : la gravure reprend exactement ce que vous avez écrit.</li><li><strong>Si nous dépassons ce délai, les 9,90 € vous sont remboursés.</strong></li></ul>
+<div class="liv">🚚 Le délai de livraison dépend ensuite du transporteur choisi : il ne dépend pas de nous (ni les retards, grèves ou incidents du transporteur).</div>`;
     const rows = sum.querySelectorAll(".summary-row");
     const totalEl = sum.querySelector(".summary-total");
     const ligne = document.createElement("div"); ligne.className = "summary-row"; ligne.id = "mq-ligne";
@@ -61,7 +61,7 @@ module.exports = async (p) => {
 <div class="mq-box mq-wide"><h4>📩 Le mail « Nouvelle commande » que VOUS recevez</h4>
  <p class="mq-sub">Objet du mail : <b>🚀 PRIORITAIRE — Commande 0XXXXXXX — Audrey Martinez (40,71 €)</b></p>
  <div class="mq-gmail">
-  <div class="mq-urg">🚀 COMMANDE PRIORITAIRE — payée 9,90 €<br><span>À EXPÉDIER AVANT : mercredi 2 déc. à 23 h 33 (24 h ouvrées)</span></div>
+  <div class="mq-urg">🚀 COMMANDE PRIORITAIRE — payée 9,90 €<br><span>À DÉPOSER AVANT : jeudi 3 déc. à 23 h 33 (48 h ouvrées)</span></div>
   <p class="mq-g-t">Produits de la commande…</p>
   <div class="mq-imm">⚡ <b>Fabrication immédiate demandée</b> — la cliente a renoncé au délai de 24 h. Tu peux lancer la fabrication tout de suite (commande verrouillée).</div>
   <p class="mq-g-t">Livraison : Point relais Mondial Relay…</p>
@@ -70,14 +70,14 @@ module.exports = async (p) => {
 </div>
 <div class="mq-box mq-wide"><h4>📋 Dans Gestion — file de production (les 3 cas côte à côte)</h4>
  <div class="mq-cards">
-  <div class="mq-c mq-c-prio"><span class="mq-badge">🚀 PRIORITAIRE · avant mer. 2 déc. 23 h 33</span><b>#0XXXXXXX</b> · Audrey Martinez<small>Verre tumbler en cristal gravé · toujours en tête de la file</small></div>
+  <div class="mq-c mq-c-prio"><span class="mq-badge">🚀 PRIORITAIRE · avant jeu. 3 déc. 23 h 33</span><b>#0XXXXXXX</b> · Audrey Martinez<small>Verre tumbler en cristal gravé · toujours en tête de la file</small></div>
   <div class="mq-c mq-c-imm"><span class="mq-badge2">⚡ Fabrication immédiate</span><b>#0YYYYYYY</b> · cliente qui a renoncé aux 24 h<small>délai normal : 3 à 5 jours ouvrés</small></div>
   <div class="mq-c"><b>#0ZZZZZZZ</b> · commande normale<small>délai normal : 3 à 5 jours ouvrés</small></div>
  </div>
- <p class="mq-sub">Rouge = payé pour aller vite. Doré = simplement pas de délai de modification. Sur l'accueil de Gestion : une case « 🚀 Prioritaires à expédier » avec le compte à rebours.</p>
+ <p class="mq-sub">Rouge = payé pour aller vite. Doré = simplement pas de délai de modification. Sur l'accueil de Gestion : une case « 🚀 Prioritaires à expédier » avec le compte à rebours. Si l'heure est dépassée : la carte affiche « ⚠ EN RETARD — rembourser les 9,90 € » avec un bouton qui fait le remboursement partiel.</p>
 </div>
-<div class="mq-box"><h4>📱 Notification sur votre téléphone</h4><div class="mq-notif"><b>🚀 PRIORITAIRE — nouvelle commande</b><br>Audrey Martinez · 40,71 € · à expédier avant mer. 2 déc. 23 h 33</div></div>
-<div class="mq-box"><h4>✉️ Dans l'e-mail de confirmation de la cliente</h4><div class="mq-mail"><strong>🚀 Fabrication prioritaire</strong><br>Votre commande sera gravée et expédiée sous 24 h ouvrées. Le délai de livraison dépend ensuite du transporteur, il ne dépend pas de nous.</div></div>`;
+<div class="mq-box"><h4>📱 Notification sur votre téléphone</h4><div class="mq-notif"><b>🚀 PRIORITAIRE — nouvelle commande</b><br>Audrey Martinez · 40,71 € · à déposer avant jeu. 3 déc. 23 h 33</div></div>
+<div class="mq-box"><h4>✉️ Dans l'e-mail de confirmation de la cliente</h4><div class="mq-mail"><strong>🚀 Fabrication prioritaire</strong><br>Votre commande sera gravée et déposée chez le transporteur sous 48 h ouvrées (sinon, les 9,90 € vous sont remboursés). Le délai de livraison dépend ensuite du transporteur, il ne dépend pas de nous.</div></div>`;
     (document.querySelector("main") || document.body).appendChild(g);
   });
 };
