@@ -22,17 +22,32 @@ module.exports = async (p) => {
 .mq-badge{display:inline-block;background:#b32b2b;color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.05em;border-radius:999px;padding:3px 10px;margin-right:6px}
 .mq-card{border:2px solid #b32b2b;border-radius:12px;padding:10px 12px;margin-top:6px;background:#fff8f7}
 .mq-card small{display:block;color:var(--ink-soft)}
-.mq-mail{border-left:4px solid #b8860b;background:#fbf3e6;border-radius:8px;padding:10px 12px}`;
+.mq-mail{border-left:4px solid #b8860b;background:#fbf3e6;border-radius:8px;padding:10px 12px}
+.mq-wide{grid-column:1/-1}
+.mq-sub{font-size:.84rem;color:var(--ink-soft);margin:6px 0}
+.mq-gmail{background:#202124;color:#e8eaed;border-radius:12px;padding:14px;font-size:.9rem}
+.mq-urg{background:#c62828;color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:.02em;border-radius:10px;padding:14px 16px;text-align:center;box-shadow:0 0 0 3px #ff8a80 inset}
+.mq-urg span{display:block;font-weight:700;font-size:.92rem;margin-top:4px}
+.mq-g-t{opacity:.7;margin:10px 2px}
+.mq-imm{border:1px solid #5f5333;background:#2b2618;border-radius:10px;padding:10px 12px}
+.mq-cards{display:grid;gap:8px}
+.mq-c{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.mq-c small{display:block;color:var(--ink-soft)}
+.mq-c-prio{border:2px solid #c62828;background:#fff3f2;box-shadow:inset 6px 0 0 #c62828}
+.mq-c-imm{border-color:#e2c67e;background:#fffaf0}
+.mq-badge{display:inline-block;background:#c62828;color:#fff;font-weight:800;font-size:.74rem;border-radius:999px;padding:3px 10px;margin-right:6px}
+.mq-badge2{display:inline-block;background:#f3e3b5;color:#5c4500;font-weight:700;font-size:.74rem;border-radius:999px;padding:3px 10px;margin-right:6px}
+.mq-notif{background:#f2f2f7;border-radius:14px;padding:10px 12px;font-size:.88rem}`;
     document.head.appendChild(st);
     const bar = document.createElement("div"); bar.className = "mq-bar";
-    bar.innerHTML = "<b>MAQUETTE</b>Option « Fabrication prioritaire » à 9,90 € — rien n'est en ligne";
+    bar.innerHTML = "<b>MAQUETTE</b>v2 · Option « 🚀 Fabrication prioritaire » à 9,90 € — rien n'est en ligne";
     document.body.prepend(bar);
     const sum = document.querySelector(".cart-summary");
     const box = document.createElement("div"); box.className = "mq-prio";
     box.innerHTML = `<span class="mq-tag">Nouveau</span>
-<label><input type="checkbox" id="mq-cb" checked><span><span class="p">+9,90 €</span><span class="t">⚡ Fabrication prioritaire</span><br>
+<label><input type="checkbox" id="mq-cb" checked><span><span class="p">+9,90 €</span><span class="t">🚀 Fabrication prioritaire</span><br>
 <span style="font-size:.88rem">Votre commande passe en tête de l'atelier : elle est <strong>gravée et expédiée sous 24 h ouvrées</strong> (du lundi au vendredi, hors jours fériés).</span></span></label>
-<ul><li>La fabrication démarre tout de suite : la commande ne peut plus être modifiée.</li><li>Si nous devons vous envoyer un aperçu à valider, les 24 h partent de votre validation.</li></ul>
+<ul><li>La fabrication démarre tout de suite (la « fabrication immédiate » est cochée pour vous) : la commande ne peut plus être modifiée.</li><li>Si nous devons vous envoyer un aperçu à valider, les 24 h partent de votre validation.</li></ul>
 <div class="liv">🚚 Le délai de livraison dépend ensuite du transporteur choisi : il ne dépend pas de nous.</div>`;
     const rows = sum.querySelectorAll(".summary-row");
     const totalEl = sum.querySelector(".summary-total");
@@ -42,9 +57,27 @@ module.exports = async (p) => {
     const tot = totalEl.querySelector("span:last-child"); tot.firstChild.textContent = "40,71 €";
     totalEl.parentNode.insertBefore(box, totalEl.nextSibling);
     const g = document.createElement("div"); g.className = "mq-gest";
-    g.innerHTML = `<div class="mq-box"><h4>Dans l'e-mail de confirmation</h4><div class="mq-mail"><strong>⚡ Fabrication prioritaire</strong><br>Votre commande sera gravée et expédiée sous 24 h ouvrées. Le délai de livraison dépend ensuite du transporteur.</div></div>
-<div class="mq-box"><h4>Dans Gestion (file de production)</h4><div class="mq-card"><span class="mq-badge">⚡ PRIORITAIRE</span><b>#0XXXXXXX</b> · Bracelet Gourmette doré « Lucas »<small>À expédier au plus tard : demain (24 h ouvrées) · en tête de la file</small></div>
-<p style="margin:8px 0 0;font-size:.84rem;color:var(--ink-soft)">Les commandes prioritaires passent toujours en premier, avec leur propre date limite. Le mail d'alerte à l'atelier commence par « ⚡ PRIORITAIRE ».</p></div>`;
+    g.innerHTML = `
+<div class="mq-box mq-wide"><h4>📩 Le mail « Nouvelle commande » que VOUS recevez</h4>
+ <p class="mq-sub">Objet du mail : <b>🚀 PRIORITAIRE — Commande 0XXXXXXX — Audrey Martinez (40,71 €)</b></p>
+ <div class="mq-gmail">
+  <div class="mq-urg">🚀 COMMANDE PRIORITAIRE — payée 9,90 €<br><span>À EXPÉDIER AVANT : mercredi 2 déc. à 23 h 33 (24 h ouvrées)</span></div>
+  <p class="mq-g-t">Produits de la commande…</p>
+  <div class="mq-imm">⚡ <b>Fabrication immédiate demandée</b> — la cliente a renoncé au délai de 24 h. Tu peux lancer la fabrication tout de suite (commande verrouillée).</div>
+  <p class="mq-g-t">Livraison : Point relais Mondial Relay…</p>
+ </div>
+ <p class="mq-sub">Le bandeau rouge 🚀 est tout en haut du mail, avant tout le reste. L'encadré ⚡ (gratuit) reste comme aujourd'hui.</p>
+</div>
+<div class="mq-box mq-wide"><h4>📋 Dans Gestion — file de production (les 3 cas côte à côte)</h4>
+ <div class="mq-cards">
+  <div class="mq-c mq-c-prio"><span class="mq-badge">🚀 PRIORITAIRE · avant mer. 2 déc. 23 h 33</span><b>#0XXXXXXX</b> · Audrey Martinez<small>Verre tumbler en cristal gravé · toujours en tête de la file</small></div>
+  <div class="mq-c mq-c-imm"><span class="mq-badge2">⚡ Fabrication immédiate</span><b>#0YYYYYYY</b> · cliente qui a renoncé aux 24 h<small>délai normal : 3 à 5 jours ouvrés</small></div>
+  <div class="mq-c"><b>#0ZZZZZZZ</b> · commande normale<small>délai normal : 3 à 5 jours ouvrés</small></div>
+ </div>
+ <p class="mq-sub">Rouge = payé pour aller vite. Doré = simplement pas de délai de modification. Sur l'accueil de Gestion : une case « 🚀 Prioritaires à expédier » avec le compte à rebours.</p>
+</div>
+<div class="mq-box"><h4>📱 Notification sur votre téléphone</h4><div class="mq-notif"><b>🚀 PRIORITAIRE — nouvelle commande</b><br>Audrey Martinez · 40,71 € · à expédier avant mer. 2 déc. 23 h 33</div></div>
+<div class="mq-box"><h4>✉️ Dans l'e-mail de confirmation de la cliente</h4><div class="mq-mail"><strong>🚀 Fabrication prioritaire</strong><br>Votre commande sera gravée et expédiée sous 24 h ouvrées. Le délai de livraison dépend ensuite du transporteur, il ne dépend pas de nous.</div></div>`;
     (document.querySelector("main") || document.body).appendChild(g);
   });
 };
