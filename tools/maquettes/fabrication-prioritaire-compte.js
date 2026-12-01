@@ -7,7 +7,7 @@
     return d; }
   // Règle validée par le gérant le 02/12/2026 (« écris bien les règles », pour qu'on ne dise pas qu'on triche) :
   // 48 h ouvrées comptées à partir de la validation de la commande (sans sam./dim./fériés ; le week-end, départ lundi 0 h).
-  // Si ces 48 h se terminent après 18 h (fermeture de La Poste), le dépôt a lieu le jour ouvré suivant.
+  // Si ces 48 h se terminent après 18 h, le dépôt a lieu le jour ouvré suivant (= « heure limite de commande : 18 h », texte client).
   // Exception du gérant (01/12) : commande du vendredi (0 h à minuit) → déposée le jour ouvré suivant (lundi).
   // Renvoie le JOUR du dépôt (0 h). Gestion : ce jour-là avant 18 h (La Poste) ou 19 h (Mondial Relay).
   function jourDepot(depart){ var d;
