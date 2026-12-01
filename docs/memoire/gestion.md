@@ -2,6 +2,12 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 🥃 MAQUETTE « VERRES À GRAVER » (Gestion › Commandes) — 01/12/2026 — EN ATTENTE DE SON AVIS, RIEN en ligne
+- Gérant : « dans admin, il faut que je voie combien il y a de commandes par verre ». Maquette v1 : https://claude.ai/artifact/6hYSAKJT7Ph4SUCzerrKnU
+- Nouveau sous-onglet « Verres à graver » (après Atelier) : 4 chiffres (pièces à graver, commandes, types de verre, le plus urgent), filtre Tout / À préparer / En gravure, une carte par type (photo, nombre de verres, nombre de commandes) qui s'ouvre sur ses commandes du plus urgent au moins urgent (date limite, référence, client, ce qu'il faut graver, quantité, statut).
+- Comptage : lot de 2 / 4 = 2 / 4 verres ; devis lus ligne par ligne (« 4 verres à whisky… » = 4) ; devis de rajout payés comptés (2e verre de Frédéric Floret) ; carafe comptée à part. Données du 01/12 : whisky 30 cl 20 (11 commandes), vin 36 cl 2, vin 47 cl 1, tumbler 37 cl 1, carafe 1.
+- Générateur : `tools/maquettes/verres-a-graver.py <css Gestion> <verres.json> <sortie>` ; calcul `scratchpad/verres-maq/calc.mjs` (à porter en `src/lib/verresAGraver.js` au « applique »).
+
 ## 🥤 GOBELET : PRÊT À GRAVER + MORCEAUX SÉPARÉS DANS LA FICHE COMMANDE — 30/11/2026 — ✅ EN LIGNE (gérant : « c'est juste pour admin … Pousse alors »)
 - Fait : `src/components/admin/GobeletMorceaux.jsx`, branché dans `ApercuPapeterie` (gobelet, pas sur la fiche imprimée). Tout est refait dans le navigateur à partir des champs (`gobeletListe`) : marche aussi pour les commandes d'avant, rien écrit au serveur. Dessins / cadres / lettres en noir sur blanc, chaque texte dans son écriture (200 px), photo d'origine + photo en points (700 px). « Tout télécharger » = .zip (`zipStore`) : 1-pret-a-graver/ (fichiers assemblés de la commande), 2-morceaux/, LISEZ-MOI.txt (côté, endroit, écriture). Essayé en local : 1 fichier + le zip (8 fichiers) téléchargés.
 - Gérant : « si j'ai une commande pour le gobelet dans admin je veux exactement ce qu'elle veut … tu prépares, tu me le donnes et que moi j'ai accès aussi de mon côté pour télécharger », puis « préparer, et [les morceaux] pour que je le fasse moi-même si tu l'as mal fait » → reformulé, « Oui ».
