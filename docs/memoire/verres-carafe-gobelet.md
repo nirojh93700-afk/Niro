@@ -3,6 +3,15 @@
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
 
+## 📏 MESURES DES VERRES — DONNÉES PAR LE GÉRANT (fiches Metro), à partir du 01/12/2026 (« je te donne les tailles des verres, tu enregistres pour que tu saches »)
+> Source = capture de la fiche Metro envoyée par le gérant. Ces mesures REMPLACENT les estimations (boîtes, cartons, port). Les autres verres arrivent ensuite.
+
+| Verre | Réf. Metro | Contenance | Hauteur | Diamètre | Poids d'un verre | Carton Metro |
+|---|---|---|---|---|---|---|
+| Verre à whisky Tumbler **Lario** (METRO Professional) | AAA0000163284 | 30 cl | **9,3 cm** | **7,9 cm** | 0,333 kg | 12 verres · 4,092 kg · 19,9 × 16,8 × 24,7 cm (H × L × P) |
+
+- Lario 30 cl : fond en verre épais, **non empilable**, lave-vaisselle OK.
+
 ## 🪛 GOBELET : PLUS DE TOURNEVIS SUR LES PHOTOS — ✅ EN LIGNE LE 30/11/2026
 - Gérant (capture de la fiche) : « T'arriveras à supprimer le tournevis » → retouche montrée → « OK, tu peux remplacer, je veux plus de tournevis dans ce produit ».
 - Les 4 photos `public/produits/gobelet-{creme,blanc,marine,rose}-accessoires.jpg` : tournevis effacé (fond blanc, le reste intact). Aucun texte du produit ne parlait du tournevis (vérifié products.js, productInfo, guides, page en ligne). Ne jamais remettre de tournevis sur ce produit.
