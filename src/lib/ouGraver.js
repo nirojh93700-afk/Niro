@@ -12,6 +12,7 @@ export const ZONES = {
   "bracelet-homme-plaque-4.jpg": [0.56, 0.34, 0.32, 0.14, -8],
   "bracelet-homme-plaque-3.jpg": [0.56, 0.33, 0.32, 0.14, -8],
   "bracelet-gourmette-plaque-1.jpg": [0.66, 0.64, 0.36, 0.1, -34],
+  "bracelet-gourmette-plaque-dore-ext.jpg": [0.625, 0.61, 0.21, 0.05, -33], // photo du doré donnée par le gérant le 01/12/2026
   "bracelet-gourmette-plaque-5.jpg": [0.62, 0.56, 0.32, 0.09, -24],
   "bracelet_cuir_tresse_a_graver_argente.jpg": [0.42, 0.4, 0.67, 0.12, 113],
   "bracelet_cuir_tresse_a_graver_dore.jpg": [0.45, 0.33, 0.58, 0.12, 122],

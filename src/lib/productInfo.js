@@ -1481,7 +1481,7 @@ Un souci à la réception ?
     returns: "Bijou gravé à la commande dans notre atelier, puis envoyé en lettre suivie.\nPièce personnalisée : pas de droit de rétractation (art. L221-28 du Code de la consommation). Un défaut de fabrication ou une erreur de notre part est bien sûr pris en charge.",
   },
   "bracelet-gourmette-plaque": {
-    material: "Acier inoxydable 304. Doré : finition dorée. Noir : finition noire.\nChaîne gourmette à mailles épaisses, plaque lisse gravable, fermoir mousqueton.\nPoids : environ 15 g.",
+    material: "Acier inoxydable 304. Doré : finition dorée. Noir : finition noire.\nChaîne gourmette à mailles épaisses, plaque lisse gravable, fermoir mousqueton et chaînette d'extension (doré et noir) pour régler la longueur.\nPoids : environ 15 g.",
     usage: "Gravure sur la plaque (25 caractères environ) : +3 €. Laissez le champ vide pour un bracelet sans gravure.\n\nMettez parfum, crème et laque avant votre bijou. Retirez-le pour la douche, la piscine, la mer et le sport : le chlore, le sel et le savon abîment surtout les finitions dorées.\nEntretien : essuyez-le avec un chiffon doux et sec après l'avoir porté ; s'il a été mouillé, séchez-le bien. Rangez-le à part, dans sa pochette, pour qu'il ne se raye pas.",
     returns: "Bijou gravé à la commande dans notre atelier, puis envoyé en lettre suivie.\nPièce personnalisée : pas de droit de rétractation (art. L221-28 du Code de la consommation). Un défaut de fabrication ou une erreur de notre part est bien sûr pris en charge.",
   },

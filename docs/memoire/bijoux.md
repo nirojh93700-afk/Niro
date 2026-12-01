@@ -174,3 +174,9 @@
   chaîne 50 + 5 cm, 11 g · **argenté seulement (photo noire écartée), stock 5** · barré 21,90 € → payé 19,71 € (code 23,90) · gravure
   4 faces, 15 caractères, **1re face remplie offerte, chaque face en plus +3 €** (exception à la règle bijoux du 18/10). Au « applique » :
   option `textesOfferts: 1` dans `engravingPrice.js` (+ textesPrix, prixPremiereGravure), fiche `products.js`, `productInfo.js`, `productDates.js`.
+
+## 🔗 GOURMETTE À PLAQUE : NOUVELLE PHOTO DU DORÉ + CHAÎNETTE D'EXTENSION — ✅ EN LIGNE LE 01/12/2026 soir
+- Gérant : « je t'ai donné une photo, tu dois la remplacer sur le site, et dans la description tu dois dire qu'il y a une extension pour le noir et pour celui-là » ; « tu touches pas la photo du noir » ; « même où il y a toutes les photos, tu enlèves cette photo aussi ».
+- `bracelet-gourmette-plaque-1.jpg` retirée de la fiche (galerie + modèle Doré) → `bracelet-gourmette-plaque-dore-ext.jpg` (sa photo). Photo du noir inchangée.
+- Description : « Le doré comme le noir ont une chaînette d'extension au fermoir : la longueur se règle au poignet. » + Matières. Longueur de la chaînette NON écrite (inconnue).
+- Zone « où graver » ajoutée pour la nouvelle photo dans `ouGraver.js` ; vignettes refaites.

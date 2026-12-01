@@ -329,13 +329,14 @@ export const products = [
       { key: "texte", label: "Texte à graver sur la plaque (+3 €)", placeholder: "Ex. Thomas", maxLength: 25, optional: true },
       { key: "police", type: "font", label: "Police de gravure", optional: true },
     ],
-    images: ["/produits/bracelet-gourmette-plaque-1.jpg", "/produits/bracelet-gourmette-plaque-2.jpg", "/produits/bracelet-gourmette-plaque-3.jpg", "/produits/bracelet-gourmette-plaque-4.jpg", "/produits/bracelet-gourmette-plaque-5.jpg", "/produits/bracelet-gourmette-plaque-6.jpg", "/produits/bracelet-gourmette-plaque-7.jpg"],
+    images: ["/produits/bracelet-gourmette-plaque-dore-ext.jpg", "/produits/bracelet-gourmette-plaque-2.jpg", "/produits/bracelet-gourmette-plaque-3.jpg", "/produits/bracelet-gourmette-plaque-4.jpg", "/produits/bracelet-gourmette-plaque-5.jpg", "/produits/bracelet-gourmette-plaque-6.jpg", "/produits/bracelet-gourmette-plaque-7.jpg"],
     variants: [
-      { id: "bracelet-gourmette-plaque-dore", title: "Doré", price: 33.90, stockId: "bracelet-gourmette-plaque-dore", image: "/produits/bracelet-gourmette-plaque-1.jpg" },
+      { id: "bracelet-gourmette-plaque-dore", title: "Doré", price: 33.90, stockId: "bracelet-gourmette-plaque-dore", image: "/produits/bracelet-gourmette-plaque-dore-ext.jpg" },
       { id: "bracelet-gourmette-plaque-noir", title: "Noir", price: 33.90, stockId: "bracelet-gourmette-plaque-noir", image: "/produits/bracelet-gourmette-plaque-5.jpg" },
     ],
     descriptionHtml: `<p>Une <strong>gourmette à mailles épaisses</strong> et sa <strong>plaque lisse</strong> : le bracelet d'identité classique, en acier inoxydable, doré ou noir.</p>
-<p>Gravez sur la plaque un prénom, une date qui compte ou quelques mots. Un cadeau qui se porte tous les jours, pour lui comme pour elle.</p>`,
+<p>Gravez sur la plaque un prénom, une date qui compte ou quelques mots. Un cadeau qui se porte tous les jours, pour lui comme pour elle.</p>
+<p>Le doré comme le noir ont une <strong>chaînette d'extension</strong> au fermoir : la longueur se règle au poignet.</p>`,
   },
   {
     slug: "bracelet-homme-acier-silicone",
