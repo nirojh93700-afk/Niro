@@ -37,7 +37,12 @@ module.exports = async (p) => {
 .mq-c-imm{border-color:#e2c67e;background:#fffaf0}
 .mq-badge{display:inline-block;background:#c62828;color:#fff;font-weight:800;font-size:.74rem;border-radius:999px;padding:3px 10px;margin-right:6px}
 .mq-badge2{display:inline-block;background:#f3e3b5;color:#5c4500;font-weight:700;font-size:.74rem;border-radius:999px;padding:3px 10px;margin-right:6px}
-.mq-notif{background:#f2f2f7;border-radius:14px;padding:10px 12px;font-size:.88rem}`;
+.mq-notif{background:#f2f2f7;border-radius:14px;padding:10px 12px;font-size:.88rem}
+.mq-cd{margin-top:10px;background:#1d1811;color:#f3e8d3;border-radius:10px;padding:10px 12px;font-size:.86rem;display:grid;gap:2px}
+.mq-cd b{color:#fff;font-size:1rem}
+.mq-cd #mq-cd{color:#e2c67e;font-variant-numeric:tabular-nums}
+.mq-cd-r{color:#cfc3a8}
+#mq-g-cd{font-style:normal;font-variant-numeric:tabular-nums}`;
     document.head.appendChild(st);
     const bar = document.createElement("div"); bar.className = "mq-bar";
     bar.innerHTML = "<b>MAQUETTE</b>v3 · Option « 🚀 Fabrication prioritaire » à 9,90 €, 48 h ouvrées — rien n'est en ligne";
@@ -47,7 +52,8 @@ module.exports = async (p) => {
     box.innerHTML = `<span class="mq-tag">Nouveau</span>
 <label><input type="checkbox" id="mq-cb" checked><span><span class="p">+9,90 €</span><span class="t">🚀 Fabrication prioritaire</span><br>
 <span style="font-size:.88rem">Votre commande passe en tête de l'atelier : elle est <strong>gravée et déposée chez le transporteur sous 48 h ouvrées</strong> (du lundi au vendredi, hors jours fériés).</span></span></label>
-<ul><li>La fabrication démarre tout de suite (la « fabrication immédiate » est cochée pour vous) : la commande ne peut plus être modifiée.</li><li>Si nous devons vous envoyer un aperçu à valider, les 48 h partent de votre validation.</li><li>Exemple : commandée mardi à 12 h → déposée au plus tard jeudi à 12 h. Commandée vendredi à 12 h → mardi à 12 h.</li><li>Vérifiez bien votre texte avant de commander : la gravure reprend exactement ce que vous avez écrit.</li><li><strong>Si nous dépassons ce délai, les 9,90 € vous sont remboursés.</strong></li></ul>
+<ul><li>La fabrication démarre tout de suite (la « fabrication immédiate » est cochée pour vous) : la commande ne peut plus être modifiée.</li><li>Si nous devons vous envoyer un aperçu à valider, les 48 h partent de votre validation.</li><li>Exemples : commandée mardi à 12 h → déposée au plus tard jeudi à 12 h. Commandée vendredi à 12 h → mardi à 12 h (le samedi et le dimanche ne comptent pas). Commandée samedi ou dimanche → le délai démarre lundi matin.</li><li>Vérifiez bien votre texte avant de commander : la gravure reprend exactement ce que vous avez écrit.</li><li><strong>Si nous dépassons ce délai, les 9,90 € vous sont remboursés.</strong></li></ul>
+<div class="mq-cd"><span class="mq-cd-l">⏱ Si vous commandez maintenant, votre colis sera déposé au plus tard le</span><b id="mq-date">…</b><span class="mq-cd-r">(la date se met à jour toute seule ; le compte à rebours démarre dès le paiement, dans votre espace client et dans Gestion)</span></div>
 <div class="liv">🚚 Le délai de livraison dépend ensuite du transporteur choisi : il ne dépend pas de nous (ni les retards, grèves ou incidents du transporteur).</div>`;
     const rows = sum.querySelectorAll(".summary-row");
     const totalEl = sum.querySelector(".summary-total");
@@ -61,7 +67,7 @@ module.exports = async (p) => {
 <div class="mq-box mq-wide"><h4>📩 Le mail « Nouvelle commande » que VOUS recevez</h4>
  <p class="mq-sub">Objet du mail : <b>🚀 PRIORITAIRE — Commande 0XXXXXXX — Audrey Martinez (40,71 €)</b></p>
  <div class="mq-gmail">
-  <div class="mq-urg">🚀 COMMANDE PRIORITAIRE — payée 9,90 €<br><span>À DÉPOSER AVANT : jeudi 3 déc. à 23 h 33 (48 h ouvrées)</span></div>
+  <div class="mq-urg">🚀 COMMANDE PRIORITAIRE — payée 9,90 €<br><span>À DÉPOSER AVANT : <i id="mq-mail-date">…</i> (48 h ouvrées)</span></div>
   <p class="mq-g-t">Produits de la commande…</p>
   <div class="mq-imm">⚡ <b>Fabrication immédiate demandée</b> — la cliente a renoncé au délai de 24 h. Tu peux lancer la fabrication tout de suite (commande verrouillée).</div>
   <p class="mq-g-t">Livraison : Point relais Mondial Relay…</p>
@@ -70,13 +76,14 @@ module.exports = async (p) => {
 </div>
 <div class="mq-box mq-wide"><h4>📋 Dans Gestion — file de production (les 3 cas côte à côte)</h4>
  <div class="mq-cards">
-  <div class="mq-c mq-c-prio"><span class="mq-badge">🚀 PRIORITAIRE · avant jeu. 3 déc. 23 h 33</span><b>#0XXXXXXX</b> · Audrey Martinez<small>Verre tumbler en cristal gravé · toujours en tête de la file</small></div>
+  <div class="mq-c mq-c-prio"><span class="mq-badge">🚀 PRIORITAIRE · reste <i id="mq-g-cd">…</i></span><b>#0XXXXXXX</b> · Audrey Martinez<small>Verre tumbler en cristal gravé · à déposer avant <i class="mq-d2">…</i> · toujours en tête de la file</small></div>
   <div class="mq-c mq-c-imm"><span class="mq-badge2">⚡ Fabrication immédiate</span><b>#0YYYYYYY</b> · cliente qui a renoncé aux 24 h<small>délai normal : 3 à 5 jours ouvrés</small></div>
   <div class="mq-c"><b>#0ZZZZZZZ</b> · commande normale<small>délai normal : 3 à 5 jours ouvrés</small></div>
  </div>
  <p class="mq-sub">Rouge = payé pour aller vite. Doré = simplement pas de délai de modification. Sur l'accueil de Gestion : une case « 🚀 Prioritaires à expédier » avec le compte à rebours. Si l'heure est dépassée : la carte affiche « ⚠ EN RETARD — rembourser les 9,90 € » avec un bouton qui fait le remboursement partiel.</p>
 </div>
-<div class="mq-box"><h4>📱 Notification sur votre téléphone</h4><div class="mq-notif"><b>🚀 PRIORITAIRE — nouvelle commande</b><br>Audrey Martinez · 40,71 € · à déposer avant jeu. 3 déc. 23 h 33</div></div>
+<div class="mq-box"><h4>📱 Notification sur votre téléphone</h4><div class="mq-notif"><b>🚀 PRIORITAIRE — nouvelle commande</b><br>Audrey Martinez · 40,71 € · à déposer avant <i class="mq-d2">…</i></div></div>
+<div class="mq-box"><h4>👤 Dans l'espace client (suivi de la commande)</h4><div class="mq-mail"><strong>🚀 Fabrication prioritaire</strong><br>Votre colis sera déposé chez le transporteur dans <b class="mq-cd2">…</b><br><small>au plus tard <i class="mq-d2">…</i></small></div></div>
 <div class="mq-box"><h4>✉️ Dans l'e-mail de confirmation de la cliente</h4><div class="mq-mail"><strong>🚀 Fabrication prioritaire</strong><br>Votre commande sera gravée et déposée chez le transporteur sous 48 h ouvrées (sinon, les 9,90 € vous sont remboursés). Le délai de livraison dépend ensuite du transporteur, il ne dépend pas de nous.</div></div>`;
     (document.querySelector("main") || document.body).appendChild(g);
   });
