@@ -428,6 +428,7 @@
 - **Socle en option** : soit fiche séparée (simple), soit 2e variation « Socle » + prix varient sur les 2 variations = 8 prix totaux (détaillé dans la recette).
 
 ## 🎬 RECETTE VIDÉO PUB (à refaire pareil à chaque demande de vidéo)
+> ⛔⛔ 01/12/2026 (vidéos 85-86, gérant : « il faut que je te répète combien de fois : quand tu mets des verres, il faut que tu mettes les verres GRAVÉS, enregistre ça ») : **tout verre / tumbler / flûte / cocktail / carafe montré dans une vidéo = une photo où la GRAVURE se voit**. Jamais de verre vierge, jamais une photo d'ambiance où le verre n'est pas gravé.
 > ⛔ 30/11/2026 : **5 TAGS MAXIMUM** (gérant : « pourquoi tu me donnes autant de tags ? ») — Instagram n'accepte plus que 5 hashtags par post / reel depuis déc. 2025 ; même 5 pour TikTok. Remplace le « format fixe » à 10 tags ci-dessous.
 > ⛔ 30/11/2026 (vidéos 81-84) : TOUJOURS ouvrir sur une VRAIE meilleure vente (lire les ventes), changer le premier produit à chaque vidéo et mélanger ; pas de carnet sans sa demande ; jamais de photo avec des tailles / mesures écrites ; pas de QR d'exemple (il ouvre le lien d'exemple Spotify).
 > Quand l'utilisatrice demande une vidéo/pub, produire CE style par défaut. Si elle dit « améliore », améliorer sur cette base.

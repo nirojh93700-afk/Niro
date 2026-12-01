@@ -32,6 +32,7 @@
 - Écritures par clé, jamais en bloc (`crystalZones`, réglages par produit) ; lecture **fraîche** pour toute action en boucle (cache 60 s = doublons) ; stock seulement par `modifierStock`.
 - Lignes de commande ↔ réglages : `apparierSpec`, jamais `find` sur le slug. Photo d'un article commandé : `photoCommandee`. Toute photo de l'accueil passe par `LienPhoto`. Suivi de colis : `lienSuivi(n, order)` / `numerosSuivi`.
 - Nouveau produit : procédure `guide-technique.md` §10 (packaging, `productInfo`, `productDates`, une photo par couleur, guide « Idées & conseils », `npm run vignettes`, **zone « où graver » dans `src/lib/ouGraver.js` + `npm run test-ou-graver`**).
+- **Vidéos** : recette `mails-agents-marketing.md` « RECETTE VIDÉO PUB ». **Un verre dans une vidéo = TOUJOURS un verre GRAVÉ** (jamais vierge ni simple photo d'ambiance sans gravure — 01/12, « combien de fois il faut que je te répète »). Ouvrir sur une vraie meilleure vente, 5 tags max, pas de photo avec mesures.
 - « Vérifie mon site / fais un audit » = `npm run audit-complet` (détail `regles.md`). Dépôt à garder sous ~440 Mo, ne pas commiter les maquettes lourdes ni les vidéos.
 - Réseau bloqué = politique de l'environnement, jamais de contournement ; un artifact « maquette » se publie par l'outil Artifact.
 
