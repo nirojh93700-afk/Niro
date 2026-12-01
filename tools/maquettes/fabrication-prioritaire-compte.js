@@ -48,6 +48,9 @@
   var onP=document.getElementById("mq-on-prio"), onW=document.getElementById("mq-on-we");
   var boxP=document.querySelector(".cart-summary .mq-prio"), boxW=(document.querySelector(".mq-lundi")||{closest:function(){return null;}}).closest(".mq-box");
   var bascule=function(){ if(boxP) boxP.hidden=!onP.checked; if(boxW) boxW.hidden=!onW.checked;
+    // Les règles de chaque option ne parlent que des options allumées (les CGV, elles, ne bougent pas).
+    document.querySelectorAll(".mq-si-we").forEach(function(e){ e.hidden=!onW.checked; });
+    document.querySelectorAll(".mq-si-prio").forEach(function(e){ e.hidden=!onP.checked; });
     if(!onP.checked && cb && cb.checked){ cb.checked=false; cb.dispatchEvent(new Event("change")); } };
   if(onP && onW){ onP.addEventListener("change", bascule); onW.addEventListener("change", bascule); }
   maj(); setInterval(maj, 1000);
