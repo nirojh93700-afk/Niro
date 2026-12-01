@@ -171,3 +171,11 @@
 - Le gérant a fait deux dessins au trait ; je leur ai retiré les deux ronds du bord (`scratchpad/odrey/*-sans-ronds.png`). Aperçu des deux faces côte à côte : /api/img/CwmS7Y5Qevyeg0BHvglP.
 - 14 h 28 : mail avec l'aperçu envoyé (« envoie »), sans prix ; « DWS » n'est pas sur les dessins. Boîte d'envoi OK, aucun rebond. Attend sa réponse.
 - Même jour : Patrick Vasseur (1S3LYM4Y) a validé ses cristaux, mail « on lance la gravure + socle 19,90 € ? » envoyé ; Sarah Malfondet : devis DEV-1581 (verre à vin 36 cl « Ingrid, Born to Ride », 26,90 € = 17,90 + dessin 6 + 2 textes 3+3 − 3 offerts) envoyé.
+
+## 🗂️ COMMANDES DU 01/12/2026 AU SOIR — rangées à 19 h 15 (gérant : « j'ai eu d'autres commandes, tu ranges bien »)
+- 0YQQ7KYT (SOTO, collier cœur recto-verso doré) : « Mon p'tit cœur 🖤 » / « 17.06.2025 », Great Vibes — ⚠️ emoji 🖤 dans le texte.
+- 05AQUABG (Yosvany Sotolongo Santana, collier enveloppe doré, ESPAGNOL) : « Te queremos mucho 💜 » / « Laïli y Maïla », Allura — ⚠️ emoji 💜.
+- 0D4KXHDK (Alysson Van Cappellen, BELGIQUE, verre à whisky modèle Jack Daniel's) : « Meilleur Parrain », Great Vibes.
+- 1SXSZMQL (Laura Noel, bracelet cordon noir) : « Rafael », Cinzel.
+- 04LQWRRC (Nathalie Audoux, déco de Noël cristal) : « Mon Premier Noël » + « Télïo - 2026 » — ⚠️ « ï » à vérifier.
+- 0AFFVZK6 (Sylvain Houssin) = DEV-1579 payé, verre à vin 36 cl « Jessie 40 ans ».
