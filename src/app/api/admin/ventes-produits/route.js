@@ -18,6 +18,6 @@ export async function GET(req) {
   if (!orders) return Response.json({ ok: false, error: "Commandes illisibles pour le moment." }, { status: 503 });
   const bySlug = Object.fromEntries((catalog || []).map((p) => [p.slug, p]));
   const detaillees = orders.map((o) => { try { return detaillerCommande(o); } catch { return o; } });
-  const ventes = ventesDesCommandes(detaillees, bySlug).map(({ details, statut, orderId, image, ...v }) => ({ ...v, id: orderId }));
+  const ventes = ventesDesCommandes(detaillees, bySlug).map(({ details, orderId, image, ...v }) => ({ ...v, id: orderId })); // statut gardé : « en cours » de À recommander (01/12)
   return Response.json({ ok: true, ventes, commandesLues: orders.length, at: new Date().toISOString() });
 }

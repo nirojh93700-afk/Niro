@@ -2,6 +2,7 @@
 
 // Gestion → Stock & achats → « À recommander » (01/12/2026, gérant : « fais une page pour les produits les mieux vendus,
 // comme ça je recommande facilement » ; maquette https://claude.ai/artifact/EUosaUWvphH3ccwj53KSPt, « applique »).
+// v2 « en cours » + « dans l'atelier » (01/12/2026 soir, maquette https://claude.ai/artifact/18GXCuCmjkaqBoF9dd86BV, « OK applique »).
 // Calcul : src/lib/aRecommander.js, sur /api/admin/ventes-produits + /api/admin/products (lecture seule). CSS .rc-* (globals.css).
 import { useEffect, useMemo, useState } from "react";
 import { aRecommander, SEUIL } from "@/lib/aRecommander";
@@ -14,6 +15,7 @@ export default function ARecommanderPage() {
   const [err, setErr] = useState("");
   const [f, setF] = useState("Tout");
   const [seulement, setSeulement] = useState(false);
+  const [seulEnCours, setSeulEnCours] = useState(false);
 
   useEffect(() => {
     let k = "";
@@ -28,7 +30,7 @@ export default function ARecommanderPage() {
   }, []);
 
   const r = useMemo(() => (ventes && produits ? aRecommander(ventes, produits) : null), [ventes, produits]);
-  const liste = (r?.produits || []).filter((x) => (f === "Tout" || x.famille === f) && (!seulement || x.alerte));
+  const liste = (r?.produits || []).filter((x) => (f === "Tout" || x.famille === f) && (!seulement || x.alerte) && (!seulEnCours || x.enCours > 0));
 
   return (
     <div className="rc">
@@ -43,28 +45,37 @@ export default function ARecommanderPage() {
           <div className="rc-kpis">
             <div className="rc-kpi"><span>Produits</span><b>{r.produits.length}</b></div>
             <div className="rc-kpi bad"><span>À recommander</span><b>{r.aRecommander}</b></div>
+            <div className="rc-kpi enc"><span>En cours</span><b>{r.enCours}</b></div>
             <div className="rc-kpi"><span>Ventes</span><b>{r.ventes}</b></div>
+          </div>
+          <div className="rc-legend">
+            <span><b>En cours</b> = payé, pas encore expédié (à préparer + en gravure)</span>
+            <span><b>En stock</b> = ce qui reste à vendre (les commandes en cours sont déjà retirées au paiement)</span>
+            <span><b>Dans l&apos;atelier</b> = en stock + en cours, les pièces que vous avez encore chez vous</span>
           </div>
           <div className="rc-bar">
             <div className="rc-seg">
               {FAMILLES.map((x) => <button key={x} type="button" className={f === x ? "on" : ""} onClick={() => setF(x)}>{x}</button>)}
             </div>
             <button type="button" className={`rc-only${seulement ? " on" : ""}`} onClick={() => setSeulement((s) => !s)}>Seulement à recommander</button>
+            <button type="button" className={`rc-only rc-enc${seulEnCours ? " on" : ""}`} onClick={() => setSeulEnCours((s) => !s)}>Seulement en cours</button>
           </div>
           <div className="rc-list">
             {liste.map((x) => (
-              <article key={x.slug} className="rc-card" data-alerte={x.alerte ? "1" : "0"}>
+              <article key={x.slug} className="rc-card" data-alerte={x.alerte ? "1" : "0"} data-enc={x.enCours ? "1" : "0"}>
                 <div className="rc-rank">{r.produits.indexOf(x) + 1}</div>
                 <img className="rc-ph" src={x.image} alt="" loading="lazy" />
                 <div className="rc-body">
                   <div className="rc-h"><b>{x.nom}</b>{x.alerte ? <span className="rc-alert">À recommander</span> : null}</div>
-                  <div className="rc-k"><span><b>{x.total}</b> vendus</span><span><b>{x.d30}</b> sur 30 jours</span><span className="rc-f">{x.famille}</span></div>
+                  <div className="rc-k"><span><b>{x.total}</b> vendus</span><span><b>{x.d30}</b> sur 30 jours</span>{x.enCours ? <span className="rc-encp"><b>{x.enCours}</b> en cours</span> : null}<span className="rc-f">{x.famille}</span></div>
                   <div className="rc-vars">
                     {x.couleurs.map((c) => (
                       <div key={c.t} className={`rc-v${c.bas ? " low" : ""}`}>
                         <span className="rc-vn">{c.t.length < 46 ? c.t : `${c.t.slice(0, 44)}…`}</span>
                         <span className="rc-vq">{c.n} vendu{c.n > 1 ? "s" : ""}</span>
+                        <span className="rc-ve">{c.enc ? <b className="enc">{c.enc} en cours</b> : <span className="zero">0 en cours</span>}</span>
                         <span className="rc-vs">{c.stock == null ? <i>stock non suivi</i> : c.bas ? <b className="bad">{c.stock} en stock</b> : `${c.stock} en stock`}</span>
+                        <span className="rc-vt">{c.atelier != null ? `${c.atelier} dans l'atelier` : ""}</span>
                       </div>
                     ))}
                     {x.autres.length ? <div className="rc-autres">Autres couleurs en stock : {x.autres.map((a) => `${a.t} : ${a.s}`).join(" · ")}</div> : null}

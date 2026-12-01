@@ -4,8 +4,12 @@
 // Calcul PUR : les ventes (/api/admin/ventes-produits) + le stock par couleur et les photos (/api/admin/products)
 // → les produits du plus vendu au moins vendu, chaque couleur vendue avec son stock, alerte si ≤ SEUIL.
 // Utilisé par Gestion › Stock & achats › À recommander (/gestion/a-recommander).
+// v2 (01/12/2026 soir, maquette https://claude.ai/artifact/18GXCuCmjkaqBoF9dd86BV, « OK applique ») : « en cours » par couleur
+// = payé, pas encore expédié (statut vide, à préparer, en gravure). Le stock baisse au paiement (webhook Stripe), donc
+// « dans l'atelier » = en stock + en cours.
 // =============================================================================
 export const SEUIL = 2;
+export const STATUTS_EN_COURS = new Set(["", "a_preparer", "en_gravure"]);
 const SUIVI_HORS_FAMILLE = new Set(["carnet-a5-grave", "piece-ronde-laiton"]);
 const FAM = { bijoux: "Bijoux", verres: "Verres", cristal: "Cristal" };
 export const famille = (c) => FAM[c] || "Autres";
@@ -26,13 +30,14 @@ export function aRecommander(ventes, produits, maintenant = Date.now()) {
     const p = cat.get(v.slug);
     const e = par.get(v.slug) || {
       slug: v.slug, nom: p.name || v.produit, cat: v.categorie || p.category || "", famille: famille(v.categorie || p.category),
-      image: (p.overrideImages && p.overrideImages[0]) || (p.baseImages && p.baseImages[0]) || "", total: 0, d30: 0, vendues: {},
+      image: (p.overrideImages && p.overrideImages[0]) || (p.baseImages && p.baseImages[0]) || "", total: 0, d30: 0, vendues: {}, enc: {},
     };
     const n = Number(v.qte) || 1;
     e.total += n;
     if (new Date(v.date).getTime() >= j30) e.d30 += n;
     const k = v.variante || "—";
     e.vendues[k] = (e.vendues[k] || 0) + n;
+    if (STATUTS_EN_COURS.has(v.statut || "")) e.enc[k] = (e.enc[k] || 0) + n;
     par.set(v.slug, e);
   }
   const liste = [];
@@ -43,11 +48,14 @@ export function aRecommander(ventes, produits, maintenant = Date.now()) {
     const couleurs = Object.entries(e.vendues).sort((a, b) => b[1] - a[1]).map(([t, n]) => {
       const st = stock.find((x) => memeVariante(x.t, t));
       const s = st ? st.s : null;
-      return { t, n, stock: suivi && s != null ? s : null, bas: suivi && s != null && s <= SEUIL };
+      const enc = e.enc[t] || 0;
+      const stockSuivi = suivi && s != null ? s : null;
+      return { t, n, enc, stock: stockSuivi, atelier: stockSuivi != null ? stockSuivi + enc : null, bas: suivi && s != null && s <= SEUIL };
     });
     const autres = suivi ? stock.filter((x) => x.s != null && !Object.keys(e.vendues).some((t) => memeVariante(x.t, t))) : [];
-    liste.push({ ...e, couleurs, autres, alerte: couleurs.some((c) => c.bas) });
+    const enCours = couleurs.reduce((t, c) => t + c.enc, 0);
+    liste.push({ ...e, couleurs, autres, enCours, alerte: couleurs.some((c) => c.bas) });
   }
   liste.sort((a, b) => b.total - a.total || b.d30 - a.d30);
-  return { produits: liste, aRecommander: liste.filter((x) => x.alerte).length, ventes: liste.reduce((t, x) => t + x.total, 0) };
+  return { produits: liste, aRecommander: liste.filter((x) => x.alerte).length, ventes: liste.reduce((t, x) => t + x.total, 0), enCours: liste.reduce((t, x) => t + x.enCours, 0) };
 }
