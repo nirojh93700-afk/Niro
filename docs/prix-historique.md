@@ -10,6 +10,11 @@
 
 ## 1. Les changements, du plus récent au plus ancien
 
+### 01/12/2026 — Grand tumbler en cristal 39 cl : 19,90 → 21,90 € à l'unité
+- Gérant (après le relevé des prix sur Internet) : « 21,90 ». `verre-tumbler-39-1` dans `src/lib/products.js`.
+- Lots du 39 cl NON changés (37,90 / 71,90 €), 37 cl inchangé (19,90 / 37,90 / 71,90 €).
+- Pour revenir : remettre `price: 19.90` sur `verre-tumbler-39-1`.
+
 ### 19/11/2026 — Gravure : retour aux règles d'AVANT le 15/11 (sauf le carnet)
 - Annulés : « la moins chère offerte » (15/11), « une seule gravure offerte par commande » (bijoux 16/11, verres 18/11), une seule offerte (plaques de
   naissance, numéro de table, coffrets de marque-pages, 16/11), « le moins cher compris » du support (15/11). Carnet : inchangé (16/11).

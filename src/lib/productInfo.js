@@ -783,8 +783,8 @@ Défaut technique ou de gravure
     material: `Verre à cocktail, forme haute
 
 - Deux tailles au choix, verrerie professionnelle :
-  · 17 cl : hauteur environ 12,5 cm, diamètre environ 5,2 cm ;
-  · 33 cl : grand verre long drink.
+  · 17 cl : hauteur 12,5 cm, diamètre 5,2 cm ;
+  · 33 cl : grand verre long drink, hauteur 15,7 cm, diamètre 6,3 cm.
 - Surface lisse idéale pour une gravure laser nette et précise, sur la face ou au fond du verre.
 - Va au lave-vaisselle (la gravure ne s'efface pas).`,
     usage: `Personnalisation

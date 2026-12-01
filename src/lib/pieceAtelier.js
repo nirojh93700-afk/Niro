@@ -19,8 +19,8 @@ const PIECES = {
     : WHISKY),
   "verre-a-whisky-fete-des-peres": () => WHISKY,
   "verre-a-cocktail-grave": (t) => (t === "33"
-    ? { nom: "Verre à cocktail 33 cl", ref: "Grand verre long drink 33 cl (Metro)", mesures: "grand verre haut" }
-    : { nom: "Verre à cocktail 17 cl", ref: "Verre à cocktail Lario 17 cl (Metro)", mesures: "forme haute, ≈ Ø 5,2 × H 12,5 cm" }),
+    ? { nom: "Verre à cocktail 33 cl", ref: "Verre à cocktail long drink Lario 33 cl (Metro, réf. AAA0000023243)", mesures: "Ø 6,3 × H 15,7 cm, grand verre haut" }
+    : { nom: "Verre à cocktail 17 cl", ref: "Verre à cocktail Lario 17 cl (Metro)", mesures: "forme haute, Ø 5,2 × H 12,5 cm" }),
   "verre-a-vin-grave": (t) => (t === "47"
     ? { nom: "Verre à vin 47 cl", ref: "Chef & Sommelier Cabernet Vins Jeunes 47 cl (Metro)", mesures: "Ø 9,8 × H 22,1 cm, coupe ronde" }
     : { nom: "Verre à vin 36 cl", ref: "Verre à vin Montese 36 cl, cristal (Metro)", mesures: "Ø 8,2 × H 22 cm, coupe tulipe" }),
