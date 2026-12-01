@@ -584,3 +584,7 @@
   (branché dans `applyOverride` du catalogue, `getImageOverrides`, `GET /api/admin/orders`). `cdn.shopify.com` retiré de `next.config.js`.
 - `tools/audit-site.mjs` signale en ❌ toute photo encore hébergée hors du site. ⛔ Ne jamais remettre une photo hébergée ailleurs que dans
   le site (`public/` ou `/api/img/<id>` des téléversements de Gestion).
+
+## 💶 PRIX DONNÉ À GOOGLE = PRIX À L'OUVERTURE DE LA FICHE — ✅ EN LIGNE LE 01/12/2026 (« Corrige le prix de la plaque musique pour Google », 9115464e)
+- `prixOuverture` (catalog.js) prend `varianteOuverture` du produit s'il existe. Plaque musique : `varianteOuverture: "musique-plaque-m"` (le créateur s'ouvre sur Plaque Moyenne) → Google (JSON-LD + flux-google.xml) reçoit 19,90 € au lieu de 14,90 €. Vérifié en ligne.
+- Tout créateur qui s'ouvre sur une autre option que la première : lui donner `varianteOuverture`.
