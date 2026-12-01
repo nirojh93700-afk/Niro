@@ -9,11 +9,11 @@
   // Règle validée par le gérant le 02/12/2026 (« écris bien les règles », pour qu'on ne dise pas qu'on triche) :
   // 48 h ouvrées comptées à partir de la validation de la commande (sans sam./dim./fériés ; le week-end, départ lundi 0 h).
   // Si ces 48 h se terminent après 18 h (fermeture de La Poste), le dépôt a lieu le jour ouvré suivant.
-  // Exception du gérant : commande du vendredi AVANT 18 h → déposée le jour ouvré suivant (lundi). Du vendredi 18 h au
+  // Exception du gérant : commande du vendredi AVANT 20 h → déposée le jour ouvré suivant (lundi). Du vendredi 20 h au
   // dimanche 18 h, c'est l'option « Prioritaire week-end » (17,90 €, déposée le lundi) qui est proposée (02/12/2026).
   // Renvoie le JOUR du dépôt (0 h). Gestion : ce jour-là avant 18 h (La Poste) ou 19 h (Mondial Relay).
   function jourDepot(depart){ var d;
-    if(depart.getDay()===5 && depart.getHours()<18 && ouvre(depart)){ d=new Date(depart.getTime()); do{ d.setDate(d.getDate()+1); }while(!ouvre(d)); }
+    if(depart.getDay()===5 && depart.getHours()<20 && ouvre(depart)){ d=new Date(depart.getTime()); do{ d.setDate(d.getDate()+1); }while(!ouvre(d)); }
     else { d=limite48(depart); var apres=d.getHours()>18 || (d.getHours()===18 && (d.getMinutes()>0 || d.getSeconds()>0));
       if(!ouvre(d) || apres){ do{ d.setDate(d.getDate()+1); }while(!ouvre(d)); } }
     d.setHours(0,0,0,0); return d; }
@@ -23,8 +23,8 @@
   function maj(){var now=new Date(),dep=new Date(now);dep.setDate(dep.getDate()+1);
     var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v;};
     set("mq-a",jour(ajouterOuvres(dep,3)));set("mq-b",jour(ajouterOuvres(dep,5)));set("mq-c",jour(jourDepot(now)));
-    // Du vendredi 18 h au dimanche 18 h : la fiche annonce la Prioritaire week-end (17,90 €, déposée le lundi).
-    var h=now.getHours(),j=now.getDay(),we=(j===5&&h>=18)||j===6||(j===0&&h<18),c=document.getElementById("mq-c");
+    // Du vendredi 20 h au dimanche 18 h : la fiche annonce la Prioritaire week-end (17,90 €, déposée le lundi).
+    var h=now.getHours(),j=now.getDay(),we=(j===5&&h>=20)||j===6||(j===0&&h<18),c=document.getElementById("mq-c");
     if(we&&c){var l=new Date(now);do{l.setDate(l.getDate()+1);}while(!ouvre(l));var sp=c.closest(".mq-prio").querySelector("span:not(.i)");
       sp.innerHTML='Vous êtes pressé ? Avec la <b>Prioritaire week-end</b> (+17,90 €, à cocher dans le panier) : <b class="r">déposée chez le transporteur le <span id="mq-c">'+jour(l)+'</span></b>';}}
   maj();setInterval(maj,30000);
