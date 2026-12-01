@@ -56,6 +56,7 @@
 - **Mélanie Gomes** (0WLUB2DA, carnet marron) : a dit « Oui c'est bon » le 01/12 → point relais changé dans Gestion : Pressing de Fargues, Mondial Relay n° 30295. À expédier (en retard d'un jour).
 - **Sylvain Houssin** (verre à vin « Jessie 40 ans ») : **DEV-1579 payé** (36 cl) → commande **0AFFVZK6** du 01/12, à graver (son image est rangée dans la commande). DEV-1580 annulé.
 - **« Verres à graver »** (Gestion › Commandes + accueil de Gestion) : ✅ en ligne le 01/12. Détail `gestion.md`.
+- **Théa** (soaresthea@gmail.com, verre à whisky portrait, dessin de l'Arbre blanc du Gondor + écriture elfique) : question « taille réelle : 3D ou aperçu ? » → réponse envoyée le 02/12 à 0 h 12 par /api/reply (« image adaptée au verre, ni trop grande ni trop petite… taille précise sur demande »). Pas encore de commande.
 - Autres dossiers clients ouverts (Marie-Agnès Berthet, Florence Le Gentilhomme, David Sjoberg, Renélise Saint-Auret, Lucas Rual, Domitille…) : `clients.md` ; tout ce qui attend : `docs/EN-ATTENTE.md`.
 
 ## Sommaire de la mémoire (`docs/memoire/`)
