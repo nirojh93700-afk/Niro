@@ -1400,3 +1400,15 @@ chaîne acier (1re vente) n'a qu'une photo avec des mesures écrites → pas uti
 **Vidéo 85 — Vos préférés** (Tumbler en cristal, Verre à whisky gravé, Collier plaque acier, Cristal photo 3D, Bracelet cordon, Grand tumbler en cristal, Collier cœur, Bracelet prénom)
 **Vidéo 86 — Verres pros, gravés à votre nom** (Verre à vin, Verre à whisky, Flûte à champagne, Tumbler en cristal, Verre à cocktail)
 **Vidéo 87 — Bijoux gravés à son prénom** (Collier plaque acier, Bracelet prénom, Médaillon pivotant, Bracelet gourmette, Bracelet cœur, Collier cœur, Bracelet cuir, Collier Papillon)
+
+## 01/12/2026 soir — vidéo 88 « accrocheuse » (gérant : « fais-moi une vidéo bien accrochante, regarde sur Internet comment on fait »)
+Script : `python3 tools/video/video_88_accroche.py <polices> <sortie> [--apercu]` — 14,4 s, vertical, sans son (mettre un son tendance dans l'appli).
+Recherche du 01/12 appliquée : produit gravé dès la 1re image (pas de carte d'intro), phrase d'accroche écrite en gros dès 0,1 s, coupes ~1,6 s
+avec flash, barre de progression, question finale pour faire commenter. Ouverture = verre à whisky portrait (vraie meilleure vente).
+
+**Vidéo 88 — Ce cadeau, personne d'autre ne l'aura** (Verre à whisky photo, Collier 3 cœurs, Cristal photo 3D, Verre à whisky gravé, Cristal des amis, Cristal du couple)
+> 🎁 Ce cadeau, personne d'autre ne l'aura ✨ Sa photo, son prénom, vos souvenirs… gravés dans notre atelier en France 💛
+> 🎄 Tu l'offrirais à qui ? Dis-le en commentaire 👇
+> 👉 nivcreation.fr
+
+#nivcreation #cadeaunoel #cadeaupersonnalise #cristalphoto #ideecadeau
