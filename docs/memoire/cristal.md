@@ -256,3 +256,7 @@
   `socle-led-rectangle-noir`, photo, texte), petit et grand chacun de son côté ; appliqué dans `getCatalog` (fiches + paiement),
   page `/cristaux-graves`, lignes de stock dans Gestion. Le jour où le gérant a les adaptateurs : `ADAPTATEUR_NOIR_FOURNI = true`.
   `npm run test-socles`.
+
+## 💖 CRISTAL EN CŒUR — 01/12/2026 (gérant : « je fais des cristal en cœur, j'ai des stocks », « c'est juste que j'ai pas mis sur le site »)
+- Taille donnée par le gérant : **100 × 100 × 50 mm** (10 × 10 × 5 cm). Pas en vente sur le site. Prix : pas encore donné.
+- ⛔ Ne jamais dire à un client « on ne fait pas de cœur » (erreur du 01/12 avec Romuald).
