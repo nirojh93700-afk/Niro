@@ -1283,7 +1283,7 @@
 - ⛔ Gérant : « oublie pas que tu dois enlever les remboursements ». Méthode retenue : une commande remboursée sort du chiffre du mois où elle a été PAYÉE (Gestion le fait déjà). Octobre a donc déjà été déclaré SANS Dorian Fagot (0HJ7N3LV, 78,32 €) ni Diane Cook (0AYWFAHI, 78,21 €) → ne PAS les retirer une 2e fois en novembre.
 - Novembre (à déclarer avant le 31/12) : relire le chiffre de Gestion › Comptabilité le jour même (4 418,19 € au 30/11 à 21 h, remboursées déjà retirées : Elise 0W2UWAED…) et revérifier les remboursements faits entre-temps (ex. Léane Bizot 1KC9OWWQ si remboursée).
 
-## 🚨 BASE DE DONNÉES FIRESTORE OUVERTE À TOUT INTERNET — TROUVÉ LE 01/12/2026 (test des « 14 failles », vidéo envoyée par le gérant)
+## 🚨 BASE DE DONNÉES FIRESTORE OUVERTE À TOUT INTERNET — TROUVÉ LE 01/12/2026 — ✅ FERMÉE LE 01/12 (règles « if false » publiées par le gérant ; vérifié : 403 partout, site + Gestion OK ; l'ancienne règle « if true » disait « ton app fonctionne sans connexion Google » : une autre appli écrivait backup/master, dernière fois le 23/10/2026) (test des « 14 failles », vidéo envoyée par le gérant)
 - Sans aucune clé, `https://firestore.googleapis.com/v1/projects/niv-creation/databases/(default)/documents/<collection>` répond 200 et donne les documents :
   siteOrders (noms, e-mails, téléphones, adresses des clients), siteQuotes, siteUploads (photos des clients), siteConfig (29 documents : adminAuth, bat, comms, cagnotte, journal…), backup/master. Écriture NON testée (jamais tester une écriture sur la vraie base), probablement ouverte aussi (règles « mode test »).
 - Le site n'utilise QUE firebase-admin côté serveur (aucun SDK Firebase dans le navigateur) → des règles « tout refuser » ne cassent rien.
