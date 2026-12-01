@@ -3873,7 +3873,7 @@ export const products = [
     tailles: {
       label: "Taille du verre",
       options: [
-        { id: "36", title: "36 cl", sub: "coupe tulipe, cristal",
+        { id: "36", title: "36 cl", sub: "Ø 8,2 × H 22 cm, coupe tulipe, cristal",
           image: "/produits/verre_vin_vierge.jpg",
           gallery: [
             "/produits/verre_vin_geniet.jpg",
@@ -3883,7 +3883,7 @@ export const products = [
             "/produits/verre_vin_vierge.jpg",
             "/produits/verre_vin_set.jpg",
           ] },
-        { id: "47", title: "47 cl", sub: "coupe ronde, vins rouges",
+        { id: "47", title: "47 cl", sub: "Ø 9,8 × H 22,1 cm, coupe ronde, vins rouges",
           image: "/produits/verre_vin_47_vierge.jpg",
           gallery: [
             "/produits/verre_vin_47_ambiance.jpg",
@@ -4056,7 +4056,7 @@ export const products = [
       { id: "verre-vin-47-2", stockId: "verre-vin-47-2", taille: "47", title: "Lot de 2", price: 39.90, weight: 1000, ...VIN_47_APERCU },
       { id: "verre-vin-47-4", stockId: "verre-vin-47-4", taille: "47", title: "Lot de 4", price: 77.90, weight: 1800, ...VIN_47_APERCU },
     ],
-    descriptionHtml: `<div class="pd2"><p class="pd2-lead"><strong>Un verre à vin de restaurant, gravé à votre façon dans notre atelier.</strong></p><p class="pd2-occ">À offrir pour un mariage, un anniversaire, une crémaillère, ou à garder pour soi.</p><h3>Deux tailles</h3><div class="pd2-sizes"><div class="pd2-size"><b>36 cl</b><span>coupe tulipe, en cristal.</span></div><div class="pd2-size"><b>47 cl</b><span>grande coupe ronde, pour les vins rouges.</span></div></div><h3>Quatre façons de le graver</h3><div class="pd2-ways"><div class="pd2-way"><p class="pd2-wt"><i>1</i><b>Un modèle</b></p><span>30 dessins numérotés, avec vos prénoms si vous le souhaitez.</span></div><div class="pd2-way"><p class="pd2-wt"><i>2</i><b>Une lettre fleurie</b></p><span>votre initiale, avec un prénom au milieu.</span></div><div class="pd2-way"><p class="pd2-wt"><i>3</i><b>Votre texte</b></p><span>un prénom, une date, un message, dans l’une de nos 8 écritures.</span></div><div class="pd2-way"><p class="pd2-wt"><i>4</i><b>Votre photo ou votre logo</b></p><span>un dessin, une photo, le logo de votre bar ou de votre entreprise.</span></div></div><h3>Bon à savoir</h3><table class="pd2-spec"><tbody><tr><th>Formats</th><td>À l’unité, par 2 ou par 4, dans les deux tailles.</td></tr><tr><th>Gravure</th><td>Gravure laser permanente : elle résiste au lave-vaisselle.</td></tr><tr><th>Aperçu</th><td>L’aperçu de votre gravure s’affiche sur le verre avant de commander.</td></tr><tr><th>Emballage</th><td>Emballage protégé, gravé en France dans notre atelier.</td></tr><tr><th>Livraison</th><td>Livraison offerte dès 60 € d’achat.</td></tr></tbody></table></div>`,
+    descriptionHtml: `<div class="pd2"><p class="pd2-lead"><strong>Un verre à vin de restaurant, gravé à votre façon dans notre atelier.</strong></p><p class="pd2-occ">À offrir pour un mariage, un anniversaire, une crémaillère, ou à garder pour soi.</p><h3>Deux tailles</h3><div class="pd2-sizes"><div class="pd2-size"><b>36 cl</b><span>coupe tulipe, en cristal, Ø 8,2 × H 22 cm.</span></div><div class="pd2-size"><b>47 cl</b><span>grande coupe ronde, pour les vins rouges, Ø 9,8 × H 22,1 cm.</span></div></div><h3>Quatre façons de le graver</h3><div class="pd2-ways"><div class="pd2-way"><p class="pd2-wt"><i>1</i><b>Un modèle</b></p><span>30 dessins numérotés, avec vos prénoms si vous le souhaitez.</span></div><div class="pd2-way"><p class="pd2-wt"><i>2</i><b>Une lettre fleurie</b></p><span>votre initiale, avec un prénom au milieu.</span></div><div class="pd2-way"><p class="pd2-wt"><i>3</i><b>Votre texte</b></p><span>un prénom, une date, un message, dans l’une de nos 8 écritures.</span></div><div class="pd2-way"><p class="pd2-wt"><i>4</i><b>Votre photo ou votre logo</b></p><span>un dessin, une photo, le logo de votre bar ou de votre entreprise.</span></div></div><h3>Bon à savoir</h3><table class="pd2-spec"><tbody><tr><th>Formats</th><td>À l’unité, par 2 ou par 4, dans les deux tailles.</td></tr><tr><th>Gravure</th><td>Gravure laser permanente : elle résiste au lave-vaisselle.</td></tr><tr><th>Aperçu</th><td>L’aperçu de votre gravure s’affiche sur le verre avant de commander.</td></tr><tr><th>Emballage</th><td>Emballage protégé, gravé en France dans notre atelier.</td></tr><tr><th>Livraison</th><td>Livraison offerte dès 60 € d’achat.</td></tr></tbody></table></div>`,
     voletVerres: [["Gravure", "Quatre façons de graver : un modèle (30 dessins numérotés), une lettre fleurie, votre texte dans l’une de nos 8 écritures, ou votre photo ou votre logo. L’aperçu se met à jour pendant que vous choisissez."], ["Modèles", "Sur un modèle, les prénoms et la date sont gravés dans l’écriture du modèle."], ["Entretien", "Va au lave-vaisselle : la gravure ne bouge pas. Évitez les chocs contre l’évier."]],
   },
   {

@@ -22,8 +22,8 @@ const PIECES = {
     ? { nom: "Verre à cocktail 33 cl", ref: "Grand verre long drink 33 cl (Metro)", mesures: "grand verre haut" }
     : { nom: "Verre à cocktail 17 cl", ref: "Verre à cocktail Lario 17 cl (Metro)", mesures: "forme haute, ≈ Ø 5,2 × H 12,5 cm" }),
   "verre-a-vin-grave": (t) => (t === "47"
-    ? { nom: "Verre à vin 47 cl", ref: "Grand verre à vin 47 cl, coupe ronde (Metro)", mesures: "coupe ronde, pour les vins rouges" }
-    : { nom: "Verre à vin 36 cl", ref: "Verre à vin Montese 36 cl, cristal (Metro)", mesures: "coupe tulipe" }),
+    ? { nom: "Verre à vin 47 cl", ref: "Chef & Sommelier Cabernet Vins Jeunes 47 cl (Metro)", mesures: "Ø 9,8 × H 22,1 cm, coupe ronde" }
+    : { nom: "Verre à vin 36 cl", ref: "Verre à vin Montese 36 cl, cristal (Metro)", mesures: "Ø 8,2 × H 22 cm, coupe tulipe" }),
   "flute-a-champagne-gravee": () => ({ nom: "Flûte à champagne 21 cl", ref: "Flûte Pinomaro 21 cl (Metro)", mesures: "Ø 6,3 × H 21,4 cm" }),
   "verre-tumbler-cristal-grave": (t) => (t === "39"
     ? { nom: "Grand tumbler 39 cl", ref: "Montese High Tumbler 39 cl, cristal (Metro)", mesures: "Ø 7 × H 14,4 cm" }
