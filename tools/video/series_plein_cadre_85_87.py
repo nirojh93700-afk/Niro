@@ -2,6 +2,8 @@
 # VIDÉOS 85, 86, 87 (01/12/2026, gérant : « fais-moi des vidéos ») — même style que 82-84.
 # Ouvertures = vraies meilleures ventes lues le 01/12 (tumbler cristal, verre à vin, collier plaque acier) ; le bracelet homme chaîne
 # acier (1re vente) n'a qu'une photo avec des mesures écrites → pas mis. 86 = « verres professionnels » (mention ajoutée le 01/12).
+# v2 (01/12, gérant : « quand tu mets des verres, il faut que tu mettes les verres GRAVÉS ») : plus aucun verre vierge ni photo
+# d'ambiance sans gravure.
 # Ancien en-tête : VIDÉOS 82, 83, 84 (30/11/2026) — gérant : « continue, fais encore deux ou trois vidéos » (après la 81 « nouveautés & préférés »).
 # Style NEUF « plein cadre » : chaque photo occupe l'écran sur un fond flou fait de la même photo, léger zoom lent, barre de progression
 # dorée en haut, nom du produit qui monte dans un bandeau en bas, petite phrase. Touche de Noël discrète (paillettes dorées, ligne
@@ -38,7 +40,7 @@ P = "public/"
 VIDEOS = {
     85: dict(slug="nos-meilleures-ventes", titre=("Vos préférés", "nos meilleures ventes"), fond=(46, 40, 34), accent=OR_CLAIR,
              fin=("Vos cadeaux de Noël,", "gravés à votre nom"), items=[
-        ("produits/verre_tumbler_37_whisky.jpg", "Tumbler en cristal", "Le préféré de nos clients"),
+        ("produits/verre_tumbler_37_ex_fee.jpg", "Tumbler en cristal", "Le préféré de nos clients"),
         ("produits/verre_whisky_papa_monde_moustache.jpg", "Verre à whisky gravé", "Le cadeau des papas"),
         ("produits/collier_plaque_a_graver_dore.jpg", "Collier plaque acier", "Un prénom, une date"),
         ("produits/cristal-h-famille.jpg", "Cristal photo 3D", "Toute la famille réunie"),
@@ -48,12 +50,12 @@ VIDEOS = {
         ("produits/nihao/bracelet-plaque-breloque-porte-dore-1.jpg", "Bracelet prénom", "Avec sa breloque cœur")]),
     86: dict(slug="verres-professionnels", titre=("Verres pros", "gravés à votre nom"), fond=(36, 42, 46), accent=OR_CLAIR,
              fin=("Verres de restaurant,", "gravés pour vous"), items=[
-        ("produits/verre_vin_ambiance.jpg", "Verre à vin", "Le verre des restaurants"),
-        ("produits/verre_a_whisky_grave_ambiance.jpg", "Verre à whisky", "Épais, avec un fond lourd"),
+        ("produits/verre_vin_exemple_dale.jpg", "Verre à vin gravé", "Le verre des restaurants"),
+        ("produits/verre_a_whisky_exemple_face.jpg", "Verre à whisky gravé", "Votre photo, gravée"),
         ("produits/flute-grav-01.jpg", "Flûte à champagne", "Pour trinquer à deux"),
-        ("produits/verre_tumbler_37_ambiance.jpg", "Tumbler en cristal", "Pour l'eau, le vin ou un cocktail"),
-        ("produits/verre_a_cocktail_garni.jpg", "Verre à cocktail", "Pour vos plus beaux cocktails"),
-        ("produits/verre_vin_exemple_dale.jpg", "Verre à vin gravé", "Votre initiale, votre date"),
+        ("produits/verre_tumbler_37_ex_photo.jpg", "Tumbler en cristal", "Une photo d'enfance"),
+        ("produits/verre_a_cocktail_ex_texte.jpg", "Verre à cocktail", "Votre mot, gravé"),
+        ("produits/verre_a_whisky_card.jpg", "Verre à whisky", "Épais, avec un fond lourd"),
         ("produits/verre_tumbler_37_ex_maries.jpg", "Tumbler en cristal", "Pour un mariage"),
         ("produits/verre_a_cocktail_ex_colombes.jpg", "Verre à cocktail", "Vos prénoms, gravés")]),
     87: dict(slug="bijoux-a-graver", titre=("Bijoux gravés", "à son prénom"), fond=(70, 50, 52), accent=(244, 206, 196),
