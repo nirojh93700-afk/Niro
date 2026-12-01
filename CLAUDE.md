@@ -50,6 +50,7 @@
 - **Maquette « Créez votre médaillon livre »** (v1, https://claude.ai/artifact/LtvtnPZqdxXUXKqr74Y2JP, rien en ligne) : attend son avis. Détail `bijoux.md`.
 - **Jessica Gonzalez** (jgonzalez114@neuf.fr, verre à vin « Sema-péro ») : devis DEV-1577 (36 cl, 23,90 €) et DEV-1578 (47 cl, 27,90 €) envoyés le 30/11 à 14 h 32 avec l'image corrigée. Détail `clients.md`.
 - **Rapport du soir** (demandé le 01/12) : tâche `trig_014ZDjskuhPutKMVb2CzovzN`, tous les soirs à 22 h 04 (Paris) dans cette session : commandes du jour + à préparer, fautes, rangement, mails des 24 h → `docs/rapports/rapport-AAAA-MM-JJ.md` (commit local). Rien envoyé, rien sur le site, aucun message au gérant. Quand il dit **« rapport »** : lui donner celui de la veille (le faire s'il manque). L'ancienne routine `trig_01MAmZ49Sv3UXTYS869BNCUC` reste arrêtée.
+- **Maquette « À recommander » v2** (colonne « en cours » + « dans l'atelier », https://claude.ai/artifact/18GXCuCmjkaqBoF9dd86BV, rien en ligne) : attend son avis. Détail `gestion.md`.
 - **Mélanie Gomes** (0WLUB2DA, carnet marron) : a dit « Oui c'est bon » le 01/12 → point relais changé dans Gestion : Pressing de Fargues, Mondial Relay n° 30295. À expédier (en retard d'un jour).
 - **Sylvain Houssin** (verre à vin « Jessie 40 ans ») : **DEV-1579 payé** (36 cl) → commande **0AFFVZK6** du 01/12, à graver (son image est rangée dans la commande). DEV-1580 annulé.
 - **« Verres à graver »** (Gestion › Commandes + accueil de Gestion) : ✅ en ligne le 01/12. Détail `gestion.md`.

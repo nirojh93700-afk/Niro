@@ -1312,3 +1312,10 @@
 - Tâche programmée `trig_014ZDjskuhPutKMVb2CzovzN`, « Rapport du soir Niv Création », `CRON_TZ=Europe/Paris 4 22 * * *`, elle revient dans la session du gérant.
 - Elle lit toutes les commandes du jour + celles à préparer / en gravure (texte gravé, emoji, « ... », police, image rangée, adresse, point relais, options payées, date limite), lit Gmail des 24 h (lecture seule), range ce qui se range sans envoi, écrit `docs/rapports/rapport-AAAA-MM-JJ.md` et le commit en local.
 - Jamais : envoi client, changement du site, push, message au gérant. Il demande « rapport » le lendemain → je lui donne le rapport de la veille, court et en français simple.
+
+## 📦 MAQUETTE « À RECOMMANDER » v2 : « EN COURS » PAR COULEUR — 01/12/2026 soir — EN ATTENTE DE SON AVIS, RIEN en ligne
+- Gérant : « tu dois dire combien de bracelets en cours… à préparer, en préparation… tu mets un total, c'est pas expédié… comme ça je peux calculer combien de stock il me reste ».
+- Maquette https://claude.ai/artifact/18GXCuCmjkaqBoF9dd86BV (générateur `tools/maquettes/a-recommander-v2.py`, données vraies : commandes « à préparer » + « en gravure »).
+- Par couleur : vendus · **en cours** (bleu) · en stock · **dans l'atelier = en stock + en cours**. Case « En cours » en haut (41 le 01/12), bouton « Seulement en cours », par produit « N en cours ».
+- Fait vérifié dans le code : le stock de Gestion **baisse au paiement** (webhook Stripe `decrementMany`), donc « en stock » a déjà retiré les commandes en cours.
+- Pour l'appliquer : `/api/admin/ventes-produits` doit garder `statut` (aujourd'hui retiré), `aRecommander` compte `enc` par variante (statut "", a_preparer, en_gravure), page + CSS comme la maquette.
