@@ -12,8 +12,9 @@
   var J=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],M=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
   function jour(d){return J[d.getDay()]+" "+d.getDate()+" "+M[d.getMonth()];}
   function heure(d){return jour(d)+" à "+String(d.getHours()).padStart(2,"0")+" h "+String(d.getMinutes()).padStart(2,"0");}
+  function jourClient(d){ var x=new Date(d.getTime()); if(x.getHours()<8){ do{ x.setDate(x.getDate()-1); }while(!ouvre(x)); } return x; }
   function maj(){var now=new Date(),dep=new Date(now);dep.setDate(dep.getDate()+1);
     var set=function(id,v){var e=document.getElementById(id);if(e)e.textContent=v;};
-    set("mq-a",jour(ajouterOuvres(dep,3)));set("mq-b",jour(ajouterOuvres(dep,5)));set("mq-c",heure(limiteRegle(now)));}
+    set("mq-a",jour(ajouterOuvres(dep,3)));set("mq-b",jour(ajouterOuvres(dep,5)));set("mq-c",jour(jourClient(limiteRegle(now))));}
   maj();setInterval(maj,30000);
 })();

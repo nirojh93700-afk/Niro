@@ -12,12 +12,15 @@
   var JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"], MOIS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
   function txt(d){ return JOURS[d.getDay()]+" "+d.getDate()+" "+MOIS[d.getMonth()]+" à "+String(d.getHours()).padStart(2,"0")+" h "+String(d.getMinutes()).padStart(2,"0"); }
   function court(d){ return JOURS[d.getDay()].slice(0,3)+". "+d.getDate()+" "+MOIS[d.getMonth()]+" "+String(d.getHours()).padStart(2,"0")+" h "+String(d.getMinutes()).padStart(2,"0"); }
+  function jourClient(d){ var x=new Date(d.getTime()); if(x.getHours()<8){ do{ x.setDate(x.getDate()-1); }while(!ouvre(x)); } return x; }
+  // Heure limite qui tombe la nuit (avant 8 h) = le colis doit partir la veille ouvrée : limite ramenée à 23 h 59 ce jour-là.
+  function effectif(d){ if(d.getHours()>=8) return d; var x=jourClient(d); x.setHours(23,59,0,0); return x; }
   function rebours(ms){ if(ms<=0) return "⚠ EN RETARD"; var h=Math.floor(ms/3600e3), m=Math.floor(ms%3600e3/60e3), s=Math.floor(ms%60e3/1e3); return h+" h "+String(m).padStart(2,"0")+" min "+String(s).padStart(2,"0")+" s"; }
   var ouverture = new Date();
   var exemple = new Date(ouverture.getTime() - 20*3600e3); // commande d'exemple passée il y a 20 h (Gestion, mail)
-  function maj(){ var now=new Date(), L=limiteRegle(now), L2=limiteRegle(exemple);
+  function maj(){ var now=new Date(), L=effectif(limiteRegle(now)), L2=effectif(limiteRegle(exemple));
     var set=function(id,v){ var e=document.getElementById(id); if(e) e.textContent=v; };
-    set("mq-date", txt(L)); set("mq-cd", rebours(L-now));
+    set("mq-date", JOURS[jourClient(L).getDay()]+" "+jourClient(L).getDate()+" "+MOIS[jourClient(L).getMonth()]); set("mq-cd", rebours(L-now));
     set("mq-mail-date", txt(L2)); set("mq-g-cd", rebours(L2-now));
     document.querySelectorAll(".mq-d2").forEach(function(e){ e.textContent=court(L2); }); document.querySelectorAll(".mq-cd2").forEach(function(e){ e.textContent=rebours(L2-now); }); }
   maj(); setInterval(maj, 1000);
