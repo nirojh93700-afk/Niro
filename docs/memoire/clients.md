@@ -158,3 +158,5 @@
 - DEV-1580 (Sylvain, 47 cl) : ANNULÉ le 01/12 (gérant : « supprime » ; l'accès assistant ne peut pas supprimer).
 - 1EQWKW6R (Natacha Morel, modèle Fête des pères) : fausse alerte rouge « oublié : aucun » à l'atelier (motif « aucun » compté par `oubliesAtelier`) — ✅ corrigé et en ligne le 01/12 (de346f94).
 - Aucune réponse reçue de Mélanie Gomes, Patrick Vasseur, Jessica, Paquet, Aurélie Fournier, Amandine.
+
+- 01/12/2026 12 h 06 : Mélanie Gomes répond « Oui c'est bon » → relais de la commande 0WLUB2DA changé dans Gestion (action « relais ») : Mondial Relay PRESSING DE FARGUES, 27 rue de l'Entre 2 Mers, 33370 Fargues St Hilaire, n° 30295 (ancien gardé dans livraisonAvant). À expédier.
