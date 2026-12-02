@@ -3,7 +3,7 @@
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
 ## 💖 CŒUR EN CRISTAL 10 × 10 × 5 cm SUR DEMANDE — PRIX DU GÉRANT, 02/12/2026
-- ✅ 02/12 23 h 13 : Romuald a PAYÉ DEV-1587 → commande **1OW5K3HB** (121,30 € = 114,80 + Mondial Relay 6,50 €, Ressourcerie Labri, Val-de-Reuil) ; il a répondu « oui cela me convient, je viens de confirmer » (alerte ise2fftd8bjx7l1sf09z941u8vc76spbmx6omxbk). Aperçu promis dès la commande validée.
+- ✅ 02/12 23 h 13 : Romuald a PAYÉ DEV-1587 → commande **1OW5K3HB** (121,30 € = 114,80 + Mondial Relay 6,50 €, Ressourcerie Labri, Val-de-Reuil) ; il a répondu « oui cela me convient, je viens de confirmer » (alerte ise2fftd8bjx7l1sf09z941u8vc76spbmx6omxbk). Aperçu promis dès la commande validée. 02/12 23 h 25 : mail de remerciement ENVOYÉ par send-client-email (l'alerte /api/reply était « déjà traitée ») : commande bien reçue + « Nous vous enverrons un aperçu de la gravure avant de la réaliser ».
 - Pas sur le site ; se vend par devis. Prix donnés par le gérant le 02/12/2026 : **89,90 €** le cœur (il avait d'abord dit 79,90 €, puis « OK » pour 89,90 €), socle LED **+19,90 €** → **109,80 €** avec socle.
 - Repère concurrent (capture du gérant, masterpics.fr, Cyber Monday) : cœur Petit 8×6,5×3,5 = 99 € (barré 129), Moyen 10×9×6 = 139 € (barré 199), Large 16×13×8 = 199 € (barré 249) ; arrière-plan +10 €.
 - 1er client : Romuald (romualdbotte6@gmail.com), photo de ses deux lapins.
