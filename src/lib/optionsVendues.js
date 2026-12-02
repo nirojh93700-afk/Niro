@@ -217,6 +217,7 @@ export function optionsCommande(order) {
     const options = s ? optionsArticle(s) : optionsDepuisDetails(it.details);
     return {
       nom: String(it.name || s?.name || "Article"),
+      slug: String(it.slug || s?.slug || ""),
       variantTitle: s?.variantDetail || s?.variantTitle || "",
       quantite: Number(it.quantity) || 1,
       prix: Number(it.total ?? it.subtotal) || 0,
@@ -259,4 +260,104 @@ export function emballagesDuDetail(detail, bibliotheque) {
     }
     return { nom, prix, emballage, candidats };
   });
+}
+
+// -----------------------------------------------------------------------------
+// PLUSIEURS EXEMPLAIRES : TOUT EST À FAIRE N FOIS (02/12/2026, gérant, commande 0VF9G0CY : 4 bracelets gourmette
+// avec un sac cadeau chacun ; la fiche écrivait « Emballage : Sac cadeau (+1.70 €) » sans le nombre — « nulle part
+// dans la commande t'as mis 4 sacs… il faut que ça soit en détail »). Maquette appliquée :
+// https://claude.ai/artifact/7fb7c9UhaYv2Xt91wRYAj5. Une ligne de commande × N = N gravures (le même texte) et
+// N emballages (1 par pièce) : on écrit le nombre et « N × prix = total ».
+// -----------------------------------------------------------------------------
+const FEMININS = new Set(["bague", "plaque", "carafe", "décoration", "decoration", "lettre", "montre", "boîte", "boite", "coque", "gourde", "tasse", "planche", "pyramide", "étiquette", "médaille", "chaîne", "chaine", "gourmette", "bougie", "lampe", "flûte", "coupe", "pièce", "clé", "horloge", "boucle", "broche", "pince", "pochette", "enveloppe", "housse", "maisonnette", "fleur", "suspension", "trousse"]);
+
+/** « bracelet » → « bracelets », « cristal » → « cristaux », « marque-pages » → « marque-pages ». */
+export function pluriel(mot) {
+  const m = String(mot || "");
+  if (!m || /[sxz]$/i.test(m)) return m;
+  if (/al$/i.test(m)) return m.replace(/al$/i, "aux");
+  if (/eau$/i.test(m)) return `${m}x`;
+  return `${m}s`;
+}
+
+/** Le nom court d'une pièce : le 1er mot du produit, en minuscules (« Bracelet Gourmette… » → « bracelet »). */
+export function nomPiece(nom, variante = "") {
+  if (/lot de/i.test(String(variante || ""))) return "lot"; // « 3 × lot de 4 » : 3 lots, pas 3 verres
+  return String(nom || "pièce").trim().split(/\s+/)[0].toLowerCase() || "pièce";
+}
+
+/** Le 1er mot pluriel, le reste tel quel : « Sac cadeau » → « sacs cadeau ». */
+function plurielNom(nom) {
+  const [a, ...r] = String(nom || "").trim().toLowerCase().split(/\s+/);
+  return [pluriel(a), ...r].join(" ");
+}
+
+const feminin = (mot) => FEMININS.has(String(mot || "").toLowerCase());
+
+/** « Sac cadeau (+1.70 €) » → { nom: "Sac cadeau", prix: 1.7 } (prix null si absent). */
+export function emballageNomPrix(detail) {
+  const t = String(detail || "").trim();
+  const m = t.match(/^(.*?)\s*\(\s*\+\s*([\d.,]+)\s*€\s*\)/);
+  if (m) return { nom: m[1].trim(), prix: parseFloat(m[2].replace(",", ".")) };
+  return { nom: t.replace(/\s*\(.*$/, "").trim(), prix: null };
+}
+
+/**
+ * Une option « vendue en plus » écrite pour N exemplaires (encadré « Vendu en plus »).
+ * @returns {{ fort: string, avant: string, apres: string, montant: string }} — `fort` en rouge gras.
+ */
+export function optionPourQuantite(op, q, nomProduit, variante = "") {
+  const n = Number(q) || 1;
+  const piece = nomPiece(nomProduit, variante);
+  const fois = (m) => (m > 0 ? `${n} × ${euro(m)} = ${euro(n * m)}` : "");
+  if (n <= 1) return { avant: op.detail || "", fort: "", apres: "", montant: op.montant > 0 ? `+${euro(op.montant)}` : "" };
+  if (op.libelle === "Emballage") {
+    const e = emballageNomPrix(op.detail);
+    return { avant: "", fort: `${n} × ${e.nom}`, apres: ` — 1 par ${piece}`, montant: e.prix ? fois(e.prix) : "" };
+  }
+  if (op.physique) return { avant: op.detail || "", fort: ` — ${n} au total`, apres: ` (1 par ${piece})`, montant: fois(op.montant) };
+  return { avant: `${op.detail || ""} — `, fort: `sur les ${n} ${pluriel(piece)}`, apres: "", montant: fois(op.montant) };
+}
+
+/** Encadré « ⚠️ N exemplaires — tout est à faire N fois » sous l'article de la fiche commande. */
+export function resumeExemplaires(options, q, nomProduit, aUneGravure = false, variante = "") {
+  const n = Number(q) || 1;
+  if (n <= 1) return [];
+  const piece = nomPiece(nomProduit, variante);
+  const pieces = pluriel(piece);
+  const lignes = [];
+  const objets = []; // comme la maquette : les gravures d'abord, puis ce qui va dans le colis
+  let gravure = false;
+  for (const op of options || []) {
+    if (op.libelle === "Emballage") objets.push(`🎁 ${n} ${plurielNom(emballageNomPrix(op.detail).nom)} — 1 par ${piece}`);
+    else if (op.physique) objets.push(`📦 ${n} × ${op.libelle}${op.detail && op.detail !== "oui" ? ` : ${op.detail}` : ""} — 1 par ${piece}`);
+    else if (/^«/.test(String(op.detail || ""))) { gravure = true; lignes.push(`✒️ ${n} gravures ${op.detail} — le même texte sur les ${n} ${pieces}`); }
+    else { gravure = true; lignes.push(`✒️ ${op.libelle}${op.detail && op.detail !== "oui" ? ` : ${op.detail}` : ""} — sur les ${n} ${pieces}`); }
+  }
+  if (!gravure && aUneGravure) lignes.unshift(`✒️ La même gravure sur les ${n} ${pieces} (voir le détail ci-dessous)`);
+  return [...lignes, ...objets];
+}
+
+/** « Dans le colis : 4 Bracelets …, chacun dans son sac cadeau → 4 sacs cadeau · 1 Collier …, sans emballage ». */
+export function contenuColis(order) {
+  // Seulement les vrais produits du site (une ligne de devis « 5 inscriptions… » n'est pas une pièce à emballer).
+  const articles = optionsCommande(order).articles.filter((a) => a.slug && getProductBySlug(a.slug));
+  if (!articles.some((a) => a.quantite > 1)) return "";
+  return articles.map((a) => {
+    const [premier, ...reste] = String(a.nom).trim().split(/\s+/);
+    const lot = /lot de/i.test(String(a.variantTitle || ""));
+    const nom = a.quantite > 1 && !lot ? [pluriel(premier), ...reste].join(" ") : a.nom;
+    const variante = a.variantTitle ? ` (${String(a.variantTitle).toLowerCase()})` : "";
+    const emb = a.options.find((o) => o.libelle === "Emballage");
+    let suite = ", sans emballage";
+    if (emb) {
+      const e = emballageNomPrix(emb.detail).nom;
+      const em = e.toLowerCase();
+      const son = feminin(em.split(/\s+/)[0]) ? "sa" : "son";
+      suite = a.quantite > 1
+        ? `, ${feminin(nomPiece(a.nom)) ? "chacune" : "chacun"} dans ${son} ${em} → ${a.quantite} ${plurielNom(e)}`
+        : `, dans ${son} ${em}`;
+    }
+    return lot && a.quantite > 1 ? `${a.quantite} × ${a.nom}${variante}${suite}` : `${a.quantite} ${nom}${variante}${suite}`;
+  }).join(" · ");
 }

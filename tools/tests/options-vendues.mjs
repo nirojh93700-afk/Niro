@@ -88,5 +88,25 @@ check("nom de livraison : une adresse dans le nom reste gérée à part (pas de 
 check("nom de livraison : faute de frappe sur le nom = même personne, pas d'alerte", nomLivraisonDifferent({ customerName: "Vinthusan Vimalanathan", shippingName: "Vimalanthan" }).different === false);
 check("nom de livraison : deux noms vraiment différents restent signalés", nomLivraisonDifferent({ customerName: "Olivier Chesta", shippingName: "Archis Alexandre" }).different === true);
 
+
+// Plusieurs exemplaires (02/12/2026, commande 0VF9G0CY) : 4 sacs, 4 gravures, écrits en clair.
+{
+  const ov = await import("@/lib/optionsVendues");
+  const emb = { libelle: "Emballage", detail: "Sac cadeau (+1.70 €)", montant: 0, physique: true };
+  const txt = { libelle: "Texte à graver sur la plaque", detail: "« Azélie 18/11/26 »", montant: 3, physique: false };
+  const e = ov.optionPourQuantite(emb, 4, "Bracelet Gourmette à plaque gravée");
+  check("4 exemplaires : « 4 × Sac cadeau — 1 par bracelet · 4 × 1,70 € = 6,80 € »", e.fort === "4 × Sac cadeau" && e.apres === " — 1 par bracelet" && e.montant === "4 × 1,70 € = 6,80 €");
+  const t = ov.optionPourQuantite(txt, 4, "Bracelet Gourmette à plaque gravée");
+  check("4 exemplaires : gravure « sur les 4 bracelets · 4 × 3,00 € = 12,00 € »", t.fort === "sur les 4 bracelets" && t.montant === "4 × 3,00 € = 12,00 €");
+  check("1 exemplaire : rien ne change (+3,00 €)", ov.optionPourQuantite(txt, 1, "Bracelet").montant === "+3,00 €");
+  const r = ov.resumeExemplaires([emb, txt], 4, "Bracelet Gourmette à plaque gravée", true);
+  check("encadré : 4 sacs cadeau + 4 gravures même texte", r[0] === "✒️ 4 gravures « Azélie 18/11/26 » — le même texte sur les 4 bracelets" && r[1] === "🎁 4 sacs cadeau — 1 par bracelet");
+  check("lot de 4 pris 3 fois : on compte des lots, pas des verres", ov.nomPiece("Verre à vin gravé", "36 cl · lot de 4") === "lot");
+  check("pluriels : cristaux, bracelets, marque-pages", ov.pluriel("cristal") === "cristaux" && ov.pluriel("bracelet") === "bracelets" && ov.pluriel("marque-pages") === "marque-pages");
+  const colis = ov.contenuColis({ items: [{ name: "Bracelet Gourmette à plaque gravée", slug: "bracelet-gourmette-plaque", quantity: 4, total: 117.04 }, { name: "Collier Papillon", slug: "collier-papillon", quantity: 1, total: 16.11 }], spec: [{ slug: "bracelet-gourmette-plaque", name: "Bracelet Gourmette à plaque gravée", variantDetail: "Noir", packaging: "Sac cadeau (+1.70 €)", fields: {} }, { slug: "collier-papillon", name: "Collier Papillon", variantDetail: "Rose et turquoise", fields: {} }] });
+  check("colis : « 4 Bracelets …, chacun dans son sac cadeau → 4 sacs cadeau · 1 Collier …, sans emballage »", colis === "4 Bracelets Gourmette à plaque gravée (noir), chacun dans son sac cadeau → 4 sacs cadeau · 1 Collier Papillon (rose et turquoise), sans emballage");
+  check("colis : rien si toutes les pièces sont seules", ov.contenuColis({ items: [{ name: "Collier Papillon", slug: "collier-papillon", quantity: 1 }], spec: [] }) === "");
+}
+
 console.log(`\n${n - ko}/${n} vérifications au vert`);
 process.exit(ko ? 1 : 0);

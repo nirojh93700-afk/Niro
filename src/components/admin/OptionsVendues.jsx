@@ -5,7 +5,7 @@
 // coffret, socle, date, 2e face, lot… et le mode de livraison (express en rouge).
 // Demande du gérant, 02/10/2026 : « il faut que ça soit bien précisé, faut pas
 // que je me trompe ». Calcul dans src/lib/optionsVendues.js.
-import { optionsCommande } from "@/lib/optionsVendues";
+import { optionsCommande, optionPourQuantite } from "@/lib/optionsVendues";
 import { formatEuro } from "@/lib/format";
 import PhotosEmballage from "@/components/admin/PhotosEmballage";
 import VarBadge from "@/components/admin/VarBadge";
@@ -34,8 +34,14 @@ export default function OptionsVendues({ order, papier = false }) {
               {a.options.map((o, j) => (
                 <li key={j} className={o.physique ? "ov-phys" : ""}>
                   <span className="ov-puce">{o.physique ? "📦" : "✒️"}</span>
-                  <b>{o.libelle}</b>{o.detail ? ` : ${o.detail}` : ""}
-                  {o.montant > 0 ? <span className="ov-montant">+{formatEuro(o.montant)}</span> : null}
+                  {a.quantite > 1 ? (() => {
+                    // Plusieurs exemplaires (02/12/2026) : « 4 × Sac cadeau — 1 par bracelet · 4 × 1,70 € = 6,80 € ».
+                    const q = optionPourQuantite(o, a.quantite, a.nom, a.variantTitle);
+                    return <><b>{o.libelle}</b>{" : "}{q.avant}{q.fort ? <b className="ov-fort">{q.fort}</b> : null}{q.apres}{q.montant ? <span className="ov-montant">{q.montant}</span> : null}</>;
+                  })() : <>
+                    <b>{o.libelle}</b>{o.detail ? ` : ${o.detail}` : ""}
+                    {o.montant > 0 ? <span className="ov-montant">+{formatEuro(o.montant)}</span> : null}
+                  </>}
                   {o.libelle === "Emballage" ? <PhotosEmballage detail={o.detail} petit={papier} /> : null}
                   {o.noel ? <PhotosNoel texte={o.noel} petit={papier} /> : null}
                 </li>

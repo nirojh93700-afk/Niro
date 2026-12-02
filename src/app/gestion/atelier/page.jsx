@@ -25,7 +25,7 @@ import FicheDevis from "@/components/admin/FicheDevis";
 import HistoriqueCommande from "@/components/admin/HistoriqueCommande";
 import ImagesEchangees from "@/components/admin/ImagesEchangees";
 import { lignesDevis } from "@/lib/devisGravure";
-import { optionsArticle, livraisonCommande } from "@/lib/optionsVendues";
+import { optionsArticle, livraisonCommande, optionPourQuantite } from "@/lib/optionsVendues";
 import { formatEuro } from "@/lib/format";
 import PhotosEmballage from "@/components/admin/PhotosEmballage";
 import { PhotosNoel } from "@/components/admin/OptionsVendues";
@@ -364,8 +364,13 @@ export default function AtelierPage() {
                             {opts.map((op, j) => (
                               <li key={j} className={op.physique ? "ov-phys" : ""}>
                                 <span className="ov-puce">{op.physique ? "📦" : "✒️"}</span>
-                                <b>{op.libelle}</b>{op.detail ? ` : ${op.detail}` : ""}
-                                {op.montant > 0 ? <span className="ov-montant">+{formatEuro(op.montant)}</span> : null}
+                                {qte > 1 ? (() => {
+                                  const q = optionPourQuantite(op, qte, item.name, item.variantDetail || item.variantTitle);
+                                  return <><b>{op.libelle}</b>{" : "}{q.avant}{q.fort ? <b className="ov-fort">{q.fort}</b> : null}{q.apres}{q.montant ? <span className="ov-montant">{q.montant}</span> : null}</>;
+                                })() : <>
+                                  <b>{op.libelle}</b>{op.detail ? ` : ${op.detail}` : ""}
+                                  {op.montant > 0 ? <span className="ov-montant">+{formatEuro(op.montant)}</span> : null}
+                                </>}
                                 {op.libelle === "Emballage" ? <PhotosEmballage detail={op.detail} petit /> : null}
                                 {op.noel ? <PhotosNoel texte={op.noel} petit /> : null}
                               </li>

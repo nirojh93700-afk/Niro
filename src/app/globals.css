@@ -6891,3 +6891,8 @@ tr.open .vp-car{transform:rotate(90deg)}
 .dx-i{font-size:.9rem}
 .dx-l b{color:var(--ink,#2b2620);font-weight:600}
 .dx-l b.dx-r{color:#a8322d}
+/* Plusieurs exemplaires : sacs et gravures en clair (02/12/2026, maquette https://claude.ai/artifact/7fb7c9UhaYv2Xt91wRYAj5). */
+.fc-exemplaires{display:block;background:#fff4d6;border:1.5px solid #d9a520;color:#5a3d00;border-radius:8px;padding:6px 10px;margin:6px 0;font-size:.88rem;font-weight:700;line-height:1.4}
+.fc-exemplaires span{display:block}
+.ov-fort{color:#b32b2b}
+@media print{.fc-exemplaires{background:#fff;border-color:#000;color:#000}.ov-fort{color:#000}}

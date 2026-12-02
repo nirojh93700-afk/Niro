@@ -44,6 +44,7 @@ import { lienSuivi, numerosSuivi } from "@/lib/suiviColis";
 import { paysDeLaCommande } from "@/lib/paysLivraison";
 import { nomLivraisonDifferent, nomLivraison, nomAffiche } from "@/lib/nomLivraison";
 import { getProductBySlug } from "@/lib/products";
+import { optionsArticle, resumeExemplaires, contenuColis, pluriel, nomPiece } from "@/lib/optionsVendues";
 import { formatEuro } from "@/lib/format";
 import { FLAGS, CONTROLES, estActive, estFinie, estPartie, modeDe, statutDe, statutInfo, chipsDe, cadeauTexte, ordreTraitement, positions, euro, dateFr, refDe, hrefFiche, adresseLigne } from "@/lib/fileCommandes";
 
@@ -429,7 +430,18 @@ export default function FicheCommandePage() {
                   <div>
                     <div className="nm"><span className="q">{it.quantity}×</span>{it.name}{(s?.variantDetail || it.variantDetail) ? <VarBadge texte={s?.variantDetail || it.variantDetail} /> : null}</div>
                     {it.photoAutreCouleur ? <div style={{ margin: "4px 0", padding: "5px 9px", borderRadius: 8, background: "#fdecec", border: "1px solid #e3a1a1", color: "#8f1f1f", fontSize: "0.82rem", fontWeight: 700 }}>⚠️ La photo ne montre pas la couleur commandée. Couleur à prendre : {typeof it.photoAutreCouleur === "string" ? it.photoAutreCouleur : (s?.variantDetail || it.variantDetail || "voir l'option")}</div> : null}
-                    {it.details ? <div className="fc-sub">{it.details}</div> : null}
+                    {(() => {
+                      // Plusieurs exemplaires (02/12/2026, commande 0VF9G0CY « nulle part t'as mis 4 sacs ») : le nombre de
+                      // pièces, de gravures et d'emballages écrit en clair (maquette https://claude.ai/artifact/7fb7c9UhaYv2Xt91wRYAj5).
+                      const q = Number(it.quantity) || 1;
+                      if (q <= 1 || !s) return it.details ? <div className="fc-sub">{it.details}</div> : null;
+                      const variante = s.variantDetail || it.variantDetail || "";
+                      const lignesQ = resumeExemplaires(optionsArticle(s), q, it.name, Boolean(s.personalization), variante);
+                      return <>
+                        <div className="fc-sub">{variante ? `${variante} — ` : ""}<b>{q} {pluriel(nomPiece(it.name, variante))}</b></div>
+                        <div className="fc-exemplaires">⚠️ {q} exemplaires — tout est à faire {q} fois :{lignesQ.map((l, j) => <span key={j}>{l}</span>)}</div>
+                      </>;
+                    })()}
                     {it.personalization && !s ? <div className="fc-sub"><Ic n="pen" /> {it.personalization}</div> : null}
                     {/* Tout ce qu'il faut graver, face par face, avec les images à télécharger (16/11/2026, carnet 1IQXA36I :
                         « ils sont où les textes que je dois graver… je vois rien »). */}
@@ -452,6 +464,7 @@ export default function FicheCommandePage() {
               {blocMode}
               {o.relaisPoint ? <div className="fc-row"><Ic n="pin" /><b>Point relais choisi :</b> {o.relaisPoint}<Copier texte={o.relaisPoint} onToast={montrer} /></div> : null}
               {o.shippingAddress ? <div className="fc-row"><Ic n="home" /><span>{o.relaisPoint ? "Coordonnées : " : "Étiquette : "}{adresseLigne(o)}</span><Copier texte={adresseLigne(o)} label="copier l'adresse" onToast={montrer} /></div> : null}
+              {contenuColis(o) ? <div className="fc-exemplaires">🎁 Dans le colis : {contenuColis(o)}</div> : null}
               {!finie ? <BarriereErreur origine="conditionnement"><BlocConditionnement o={o} mat={mat} onOpen={() => setCondOpen(true)} /></BarriereErreur> : null}
               <div id="fc-colis" className="fc-colis">
                 <div className="fc-row"><b>📷 Photos du colis</b><PastillePhotosColis photos={o.photosColis} /><span className="faint">au moment d&apos;emballer : la preuve en cas de « colis vide » ou de litige</span></div>
