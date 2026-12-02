@@ -9,7 +9,16 @@
 - Maquette v1 https://claude.ai/artifact/7fb7c9UhaYv2Xt91wRYAj5 (captures de la vraie fiche en ligne, 1280 / 390, source `scratchpad/maquette-sacs/build.cjs`) : encadré jaune « ⚠️ 4 exemplaires — tout est à faire 4 fois » sous l'article (4 gravures, même texte ; 4 sacs, 1 par bracelet) ; « Vendu en plus » : « 4 × Sac cadeau — 1 par bracelet · 4 × 1,70 € = 6,80 € », gravure « sur les 4 bracelets · 4 × 3,00 € = 12,00 € » ; « Emballage & envoi » : ce qui va dans le colis.
 - À construire au « applique » : `src/lib/optionsVendues.js` + `OptionsVendues.jsx` (quantité × option), ligne de l'article de `gestion/commande/[ref]/page.jsx`, FicheAtelier / FichePapier, page Atelier.
 
-## 🚀 MAQUETTE « FABRICATION PRIORITAIRE SUR LA PAGE DU DEVIS » — 02/12/2026 — EN ATTENTE DE SON AVIS, RIEN en ligne
+## 🚀 FABRICATION PRIORITAIRE SUR LA PAGE DU DEVIS — ✅ EN LIGNE LE 02/12/2026 soir (gérant : « je t'ai dit d'ajouter » + « il faut que ça disparaisse quand j'enlève l'option, pousse tout »)
+- Fait : `DocumentActions.jsx` (case `PrioritaireChoix` sous le mode de livraison, seulement sur un devis avec choix de livraison ; ligne 🚀 au récapitulatif et au total), `api/quote-pay` (revérifie interrupteurs de Gestion › Réglages, 18 h, vacances ; ligne Stripe `metadata.prio` ; `prioritaire` / `prioJour` en metadata), webhook inchangé sauf la recopie sur la commande d'origine d'un devis « port seul ». Interrupteur éteint dans Gestion → la case disparaît des devis ET le paiement la refuse (même réglage que le panier, lu par /api/shipping-config).
+
+## 📦 DEVIS « FRAIS DE LIVRAISON SEULS » (`portSeul`) — ✅ EN LIGNE LE 02/12/2026 soir (Julia, 0VSLDGHL : « tu donnes le choix à la cliente de choisir quel mode de livraison »)
+- Pour une commande DÉJÀ payée sans port : POST /api/admin/quotes avec `portSeul: true`, `commandeLiee: "<réf>"`, une ligne à 0 € rattachée au produit (`variantId` + `weight`) dont le texte NE nomme PAS le produit (ex. « Votre commande n° 0VSLDGHL, déjà réglée ») sinon « Verres à graver » le compte deux fois. Code promo bloqué d'office, pas de panier / options / quantité.
+- Page du devis : message « déjà réglée, ce lien sert seulement à régler sa livraison », choix domicile / point relais (+ Express sur Stripe), 🚀 possible. Paiement accepté à 0 € d'articles (ligne Stripe à 0 €, API Stripe ≥ 2023-08-16).
+- Payé : la petite commande se range sous l'originale (`rattacherCommande`) et la livraison choisie (mode, prix, point relais, adresse, 🚀) est recopiée sur la commande d'origine (`portPayePar`).
+- `src/lib/devisRajout.js` (`estPortSeul`), `api/admin/quotes`, `api/quote-pay`, `document/[id]/page.jsx`, `devisPanier.js`, webhook.
+
+## 🚀 MAQUETTE « FABRICATION PRIORITAIRE SUR LA PAGE DU DEVIS » — 02/12/2026 — (appliquée le soir même, voir au-dessus)
 - Demande du gérant (dictée) : « Dans le devis, ils envoient la possibilité de sélectionner graveur à 48 heures » → compris : proposer la 🚀 sur `/document/<id>`.
 - Aujourd'hui : l'option n'existe qu'au panier (un devis mis au panier la propose déjà) ; « Accepter et payer en ligne » (quote-pay) ne la propose pas.
 - Maquette v1 https://claude.ai/artifact/NCXGBzWWvR7n9bxjY8Sz4h : même case que le panier (`PrioritaireChoix`), sous le mode de livraison, avant « J'ai un code promo » ; ligne « 🚀 Fabrication prioritaire 9,90 € » au récapitulatif (exemple DEV-1582 : 104,80 → 114,70 €). Captures faites sur la vraie page en ligne (390 / 1280), source `scratchpad/maquette-devis-prio/build.cjs`.
