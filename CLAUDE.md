@@ -100,6 +100,7 @@
 - 💡 CHAQUE NOUVEAU PRODUIT = SON PARAGRAPHE DANS « IDÉES & CONSEILS », TOUJOURS 
 
 ### `docs/memoire/clients.md` — Clients : dossiers, devis, réclamations, points de surveillance
+- 🥃 PATRICIA BUCLON (0TUJIYRI, 4 verres photo gravés au fond) — 02/12/2026
 - 🍷 JESSICA GONZALEZ — VERRE À VIN « SEMA-PÉRO » — DEVIS DEV-1577 / DEV-1578 (30/11/2026)
 - 🍷 FRANÇOISE DECURNINGE (08JDPD0R) — 30/11/2026 : promis expédié le 30/11
 - 🥃 MARIE-AGNÈS BERTHET : DEVIS DEV-1572 ENVOYÉ LE 28/11/2026 À 20 H 12
