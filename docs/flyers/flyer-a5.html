@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Flyer Niv Création A5</title>
+<style>
+@font-face{font-family:"Playfair";src:url("file:///home/user/Niro/src/app/fonts/playfair-display-ef05b3.woff2") format("woff2");font-weight:500 700}
+@font-face{font-family:"Inter";src:url("file:///home/user/Niro/src/app/fonts/inter-260c81.woff2") format("woff2");font-weight:400 700}
+@font-face{font-family:"Vibes";src:url("file:///home/user/Niro/src/app/fonts/great-vibes-51c0e8.woff2") format("woff2")}
+:root{--cream:#faf6ef;--cream2:#f1e8d8;--ink:#2b2620;--soft:#6a6052;--gold:#c2a14e;--gold2:#a98935}
+@page{size:154mm 216mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#ddd}
+.page{width:154mm;height:216mm;position:relative;overflow:hidden;background:var(--cream);font-family:Inter,sans-serif;color:var(--ink);page-break-after:always}
+/* grain papier */
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .47  0 0 0 0 .35  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.safe{position:absolute;inset:11mm 11mm}
+/* ---------- RECTO ---------- */
+.hero{position:absolute;left:0;right:0;top:0;height:128mm;background:url("file:///home/user/Niro/public/produits/cristal-h-famille.jpg") center 42%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,38,32,.55) 0%,rgba(43,38,32,0) 30%,rgba(43,38,32,0) 62%,rgba(250,246,239,1) 100%)}
+.logo{position:absolute;top:10mm;left:0;right:0;text-align:center;z-index:2;color:#fff}
+.logo b{font-family:Playfair,serif;font-weight:600;font-size:17pt;letter-spacing:.32em}
+.logo span{display:block;font-size:6.4pt;letter-spacing:.42em;margin-top:1.2mm;opacity:.9}
+.tag{position:absolute;z-index:2;top:110mm;left:11mm;background:var(--ink);color:#f3e7c6;font-size:6.6pt;letter-spacing:.18em;text-transform:uppercase;padding:2.2mm 3.4mm;border-radius:20mm;transform:rotate(-3deg)}
+.titre{position:absolute;left:11mm;right:11mm;top:121mm;z-index:2}
+.titre h1{font-family:Playfair,serif;font-weight:600;font-size:31pt;line-height:1.02;letter-spacing:-.01em}
+.titre h1 em{font-family:Vibes,cursive;font-style:normal;font-weight:400;color:var(--gold2);font-size:40pt;letter-spacing:0;display:inline-block;transform:translateY(2mm)}
+.titre p{margin-top:5mm;font-size:9.4pt;line-height:1.5;color:var(--soft);max-width:112mm}
+.vignettes{position:absolute;left:11mm;right:11mm;top:171mm;display:flex;gap:3.5mm}
+.vignettes div{flex:1;height:26mm;border-radius:3mm;background:center/cover;box-shadow:0 1.2mm 3mm rgba(43,38,32,.18)}
+.bas{position:absolute;left:11mm;right:11mm;bottom:8.5mm;display:flex;justify-content:space-between;align-items:center;font-size:7.4pt;color:var(--soft);letter-spacing:.06em;border-top:.3mm solid rgba(169,137,53,.45);padding-top:3mm}
+.bas b{color:var(--ink);font-weight:600;letter-spacing:.12em}
+/* ---------- VERSO ---------- */
+.v-entete{position:absolute;left:11mm;right:11mm;top:11mm;display:flex;justify-content:space-between;align-items:flex-end}
+.v-entete h2{font-family:Playfair,serif;font-weight:600;font-size:19pt;line-height:1.05}
+.v-entete h2 em{font-family:Vibes,cursive;font-style:normal;font-weight:400;color:var(--gold2);font-size:25pt}
+.v-entete small{font-size:6.6pt;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);text-align:right;line-height:1.6}
+.grille{position:absolute;left:11mm;right:11mm;top:30mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3.6mm}
+.carte{background:#fff;border-radius:3mm;overflow:hidden;box-shadow:0 .8mm 2.4mm rgba(43,38,32,.12)}
+.carte .ph{height:30mm;background:center/cover}
+.carte .tx{padding:2.2mm 2.4mm 2.6mm}
+.carte h3{font-family:Playfair,serif;font-weight:600;font-size:8.2pt;line-height:1.15;min-height:6.5mm}
+.carte .px{margin-top:1.2mm;font-size:6.8pt;color:var(--soft)}
+.carte .px b{color:var(--gold2);font-size:8.2pt;font-weight:700}
+.etapes{position:absolute;left:11mm;right:11mm;top:133mm;background:var(--ink);color:#efe6d4;border-radius:4mm;padding:5mm 5mm 5.4mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.etapes div{font-size:7.2pt;line-height:1.45}
+.etapes i{font-style:normal;font-family:Playfair,serif;color:var(--gold);font-size:17pt;display:block;line-height:1;margin-bottom:1.6mm}
+.etapes b{display:block;color:#fff;font-size:7.8pt;margin-bottom:.8mm;letter-spacing:.02em}
+.cta{position:absolute;left:11mm;right:11mm;top:167mm;display:flex;gap:6mm;align-items:center}
+.qr{width:31mm;height:31mm;background:#fff;padding:2.4mm;border-radius:3mm;box-shadow:0 .8mm 2.4mm rgba(43,38,32,.14)}
+.qr img{width:100%;height:100%;display:block}
+.cta h4{font-family:Playfair,serif;font-weight:600;font-size:15pt;line-height:1.1}
+.cta p{margin-top:2mm;font-size:8pt;line-height:1.5;color:var(--soft)}
+.cta .url{display:inline-block;margin-top:2.6mm;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;font-weight:600;font-size:8.4pt;letter-spacing:.06em;padding:2mm 4mm;border-radius:20mm}
+</style></head><body>
+
+<!-- RECTO -->
+<section class="page">
+  <div class="hero"></div>
+  <div class="logo"><b>NIV CRÉATION</b><span>ATELIER DE PERSONNALISATION</span></div>
+  <div class="tag">♥ Merci pour votre commande</div>
+  <div class="titre">
+    <h1>Vos plus beaux souvenirs, <em>gravés</em> pour toujours.</h1>
+    <p>Pour vos prochains cadeaux : cristal photo 3D, verres et bijoux personnalisés avec une photo, un prénom, une date ou un petit mot, gravés dans notre atelier en France.</p>
+  </div>
+  <div class="vignettes">
+    <div style="background-image:url('file:///home/user/Niro/public/produits/verre_a_whisky_exemple_face.jpg')"></div>
+    <div style="background-image:url('file:///home/user/Niro/public/produits/verre_vin_geniet.jpg')"></div>
+    <div style="background-image:url('file:///home/user/Niro/public/produits/verre_tumbler_37_ex_photo.jpg');background-size:150%;background-position:55% 40%"></div>
+    <div style="background-image:url('file:///home/user/Niro/public/produits/bracelet-cordon-plaque-4.jpg')"></div>
+  </div>
+  <div class="bas"><b>NIVCREATION.FR</b><span>Instagram @nivcreation.fr</span></div>
+</section>
+
+<!-- VERSO -->
+<section class="page">
+  <div class="v-entete">
+    <h2>Un cadeau <em>unique</em>,<br>fait pour lui, pour elle.</h2>
+    <small>Nos meilleures<br>ventes</small>
+  </div>
+  <div class="grille">
+    <div class="carte"><div class="ph" style="background-image:url('file:///home/user/Niro/public/produits/cristal-h-famille.jpg')"></div><div class="tx"><h3>Cristal photo 3D</h3><div class="px">dès <b>39,90 €</b></div></div></div>
+    <div class="carte"><div class="ph" style="background-image:url('file:///home/user/Niro/public/produits/verre_a_whisky_exemple_face.jpg')"></div><div class="tx"><h3>Verre à whisky photo</h3><div class="px">dès <b>19,90 €</b></div></div></div>
+    <div class="carte"><div class="ph" style="background-image:url('file:///home/user/Niro/public/produits/verre_vin_geniet.jpg')"></div><div class="tx"><h3>Verre à vin gravé</h3><div class="px">dès <b>17,90 €</b></div></div></div>
+    <div class="carte"><div class="ph" style="background-image:url('file:///home/user/Niro/public/produits/flute-grav-01.jpg')"></div><div class="tx"><h3>Flûte à champagne</h3><div class="px">dès <b>17,90 €</b></div></div></div>
+    <div class="carte"><div class="ph" style="background-image:url('file:///home/user/Niro/public/produits/verre_tumbler_37_ex_photo.jpg');background-size:150%;background-position:55% 40%"></div><div class="tx"><h3>Verre tumbler en cristal</h3><div class="px">dès <b>19,90 €</b></div></div></div>
+    <div class="carte"><div class="ph" style="background-image:url('file:///home/user/Niro/public/produits/bracelet-cordon-plaque-4.jpg')"></div><div class="tx"><h3>Bracelet cordon gravé</h3><div class="px">dès <b>17,91 €</b></div></div></div>
+  </div>
+  <div class="etapes">
+    <div><i>1</i><b>Choisissez</b>votre création sur nivcreation.fr</div>
+    <div><i>2</i><b>Personnalisez</b>avec votre photo, un prénom, une date ou un petit mot</div>
+    <div><i>3</i><b>On grave</b>dans notre atelier en France, puis on vous l'envoie</div>
+  </div>
+  <div class="cta">
+    <div class="qr"><img src="qr.svg" alt="QR code nivcreation.fr"></div>
+    <div>
+      <h4>Scannez et créez<br>votre cadeau</h4>
+      <p>Paiement sécurisé · Livraison à domicile ou en point relais</p>
+      <span class="url">nivcreation.fr</span>
+    </div>
+  </div>
+  <div class="bas"><b>NIV CRÉATION</b><span>contact.nivcreation@gmail.com · @nivcreation.fr</span></div>
+</section>
+</body></html>

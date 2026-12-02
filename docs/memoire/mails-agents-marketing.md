@@ -2,6 +2,12 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+
+## 📄 FLYER À GLISSER DANS LES COLIS — A5 RECTO-VERSO — 02/12/2026 soir (v2, en attente de son avis)
+- Source : `docs/flyers/flyer-a5.html` + `qr.svg` (QR → https://nivcreation.fr/?utm_source=flyer) ; rendu `node docs/flyers/rendu.cjs` → PDF 154 × 216 mm (A5 + 3 mm de fond perdu) + recto / verso PNG.
+- Recto : cristal photo 3D « Toujours ensemble » en grand, « ♥ Merci pour votre commande », « Vos plus beaux souvenirs, *gravés* pour toujours », 4 vignettes. Verso : « Nos meilleures ventes » (relevé des commandes : cristal 39,90 · whisky photo 19,90 · vin 17,90 · flûte 17,90 · tumbler cristal 19,90 · bracelet cordon 17,91, prix de prix-fiche du 02/12), 3 étapes, QR, contact.
+- ⛔ Gérant (02/12) : **dans un flyer / une pub, UNIQUEMENT des produits GRAVÉS, JAMAIS une photo avec des mesures** (« je t'ai déjà dit les règles… pas des trucs non gravés et pas avec des textes avec les mesures ») ; **pas le carnet** ; **les meilleures ventes**. Écartés : bracelet cœur T-bar (cœurs vierges), bracelet homme chaîne (photo avec mesures), verre whisky « ambiance » (vierge).
+
 ## 🍸 MAQUETTE « RELANCES DES RESTAURANTS & BARS » — ✅ ENREGISTRÉE TELLE QUELLE LE 25/11/2026 (« Enregistre mais pas en ligne ») = VERSION 1, RIEN en ligne
 - https://claude.ai/artifact/8BBWNozScuBLQW7Xv692Fn · `python3 tools/maquettes/relances-prospects.py <dossier css de Gestion> <sortie>` (classes `.ash-*` / `.ph-*` du site, seul `.rl-*` est neuf).
 - Gestion › Clients › Restaurants & bars : 4 chiffres (à relancer aujourd'hui, en attente, ont répondu, taux), rappel du jour, filtres, une ligne par établissement avec frise 1er mail · J+3 · J+7 · J+14, « Relancer (J+n) » (message prérempli à relire, « Envoyer la relance » / « Ne plus relancer »), « Demain », « Relancer les N du jour » (l'un après l'autre) ; en bas les 3 messages de relance modifiables (actifs ou non) et 5 réponses aux objections avec « Copier ». AUCUNE relance ne part seule ; une réponse ou un « STOP » arrête les relances. Établissements = exemples.

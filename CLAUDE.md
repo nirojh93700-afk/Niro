@@ -35,6 +35,7 @@
 - Écritures par clé, jamais en bloc (`crystalZones`, réglages par produit) ; lecture **fraîche** pour toute action en boucle (cache 60 s = doublons) ; stock seulement par `modifierStock`.
 - Lignes de commande ↔ réglages : `apparierSpec`, jamais `find` sur le slug. Photo d'un article commandé : `photoCommandee`. Toute photo de l'accueil passe par `LienPhoto`. Suivi de colis : `lienSuivi(n, order)` / `numerosSuivi`.
 - Nouveau produit : procédure `guide-technique.md` §10 (packaging, `productInfo`, `productDates`, une photo par couleur, guide « Idées & conseils », `npm run vignettes`, **zone « où graver » dans `src/lib/ouGraver.js` + `npm run test-ou-graver`**).
+- **Flyers / pubs / vidéos : seulement des produits GRAVÉS, jamais une photo avec des mesures** (02/12, flyer des colis : `docs/flyers/`).
 - **Vidéos** : recette `mails-agents-marketing.md` « RECETTE VIDÉO PUB ». **Un verre dans une vidéo = TOUJOURS un verre GRAVÉ** (jamais vierge ni simple photo d'ambiance sans gravure — 01/12, « combien de fois il faut que je te répète »). Ouvrir sur une vraie meilleure vente, 5 tags max, pas de photo avec mesures.
 - « Vérifie mon site / fais un audit » = `npm run audit-complet` (détail `regles.md`). Dépôt à garder sous ~440 Mo, ne pas commiter les maquettes lourdes ni les vidéos.
 - Réseau bloqué = politique de l'environnement, jamais de contournement ; un artifact « maquette » se publie par l'outil Artifact.
@@ -322,6 +323,7 @@
 - 🖼️ PLUS AUCUNE PHOTO NI LOGO CHEZ SHOPIFY — 17/10/2026 (« fais tout pour qu'on ne parle plus…
 
 ### `docs/memoire/mails-agents-marketing.md` — E-mails, agents IA, newsletter, offres, avis, prospection, vidéos, Etsy
+- 📄 FLYER À GLISSER DANS LES COLIS — A5 RECTO-VERSO — 02/12/2026 (règle : seulement du gravé, jamais de photo avec mesures)
 - 🍸 MAQUETTE « RELANCES DES RESTAURANTS & BARS » — ✅ ENREGISTRÉE TELLE QUELLE LE 25/11/2026 («…
 - 🪔 MAQUETTE « GRAVURE EN TAMOUL » — 06/11/2026  — EN ATTENTE DE SON AVIS, RIEN en ligne
 - ⭐ AVIS DES BIJOUX SANS AVIS + 4 AVIS CORRIGÉS — 02/11/2026 
