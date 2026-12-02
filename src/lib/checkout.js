@@ -15,7 +15,9 @@ export async function startCheckout(items, postalCode = "", promoCode = "", deli
     packaging: Array.isArray(i.packaging) ? i.packaging : [], // emballages payants choisis (ids)
     packagingNoel: i.packagingNoel && i.packagingNoel.id ? { id: String(i.packagingNoel.id), couleur: i.packagingNoel.couleur || null } : undefined, // 🎄 emballage de Noël (recalculé au paiement)
     spec: i.spec || null, // réglages détaillés (fiche atelier)
-    devis: i.devis && i.devis.id ? { id: String(i.devis.id), n: i.devis.n || undefined } : undefined, // devis payé avec le panier (prix relu au serveur)
+    // Devis payé avec le panier (prix relu au serveur). Les options cochées sur la page du devis (socle, texte)
+    // partent aussi : avant le 02/12/2026 elles se perdaient ici (DEV-1582, Romuald : 114,80 € au panier, 89,90 € chez Stripe).
+    devis: i.devis && i.devis.id ? { id: String(i.devis.id), n: i.devis.n || undefined, options: i.devis.options && typeof i.devis.options === "object" ? i.devis.options : undefined } : undefined,
   }));
 
   // D'où vient la cliente (Google, Instagram, lien marqué…) : facultatif, jamais bloquant.
