@@ -14,6 +14,13 @@
 - 02/12 soir : **DEV-1586 PAYÉ** — Point relais Mondial Relay LOCKER 24/7 ALDI, 6 route de Villecloye, 55600 Montmédy (4,90 €), sans 🚀. Livraison recopiée automatiquement sur 0VSLDGHL (`portPayePar` DEV-1586 / 1FASGQ2Y). À graver et expédier en point relais.
 - 02/12 18 h 09 : mail « Merci pour votre règlement » envoyé (merci + excuses + « sera envoyée au point relais que vous avez choisi »), send-client-email.
 
+## 💍 AURELIE VILANOVA (aurelietahyna@hotmail.fr) — bracelet cœur, 4 prénoms — 02/12/2026
+- Demande (02/12 2 h 33) : bracelet cœur, recto « tatie d'amour ❤️ », verso « tahyna kahys Liana Leandro » (26 caractères, le site en accepte 20).
+- Gérant : « sur tous ces bracelets, on peut pas mettre tous ses noms… ils peuvent juste prendre un collier ». Réponse envoyée le 02/12 à 18 h 54 par /api/reply : excuses, impossible sur nos bracelets, proposition du collier médaillon cœur ouvrable (5 faces) avec le lien, sans prix.
+
+## 🥃 THÉA (soaresthea@gmail.com) — emballage cadeau — 02/12/2026
+- 17 h 56 : « faites-vous une boîte / emballage cadeau ? » (verre à whisky, pas encore de commande). Gérant : boîte en bois Zeller 20 × 20 × 9,5 cm (Amazon 15,46 €, verre 30 cl couché) — prix non fixé. Réponse prête (« pour combien de verres ce serait ? », `scratchpad/mails02/thea-boite-2026-12-02-1842b.txt`), en attente d'un « envoie » seul.
+
 ## 🎣 ERIC DEMMER (0MLQ62ZW, verre à whisky portrait 30 cl, carpe + « Kévin » face, « Le verre est vide mon copain » fond) — 02/12/2026
 - Aperçu de la carpe (photo d'écran du gérant nettoyée) `/api/img/APOPGJFxN15Ov0LXMYbT`. Mail envoyé le 02/12 à 14 h 44 par send-client-email (« blanc mat, d'aspect givré », « cet aperçu vous convient ? »). Attente de son accord. Alerte Gestion « date dans l'image » : aucune date vue dans le dessin.
 
