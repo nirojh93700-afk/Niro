@@ -169,7 +169,7 @@ export default async function DocumentPage({ params }) {
             <p style={{ marginTop: 20, fontSize: "0.88rem", color: "var(--ink-soft)", whiteSpace: "pre-line", background: "var(--cream)", padding: 12, borderRadius: 8 }}>{q.note}</p>
           ) : null}
 
-          {!isFacture && (
+          {!isFacture && !portSeul && (
             <p style={{ marginTop: 16, fontSize: "0.82rem", color: "var(--ink-soft)" }}>
               Devis valable 30 jours. La fabrication démarre après acceptation et paiement.
             </p>
