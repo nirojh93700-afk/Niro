@@ -262,7 +262,7 @@ export default function QuotesAdmin({ adminKey }) {
                         <input type="checkbox" checked={Boolean(it.boite)} onChange={(e) => setItems(items.map((x, j) => j === i ? { ...x, boite: e.target.checked } : x))} /> en boîte rigide (colis)
                       </span>
                     ) : null}
-                    <span>{a || Number(it.weight) > 0 ? "" : "sans article ni poids : pas de choix de livraison pour le client"}</span>
+                    <span>{a || Number(it.weight) > 0 ? "" : items.some((x) => ARTICLES_SITE.some((y) => y.id === x.variantId)) ? "gravure / option : suit le colis de l'article du site (0 g)" : "sans article ni poids : pas de choix de livraison pour le client"}</span>
                   </label>
                 );
               })()}

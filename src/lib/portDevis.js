@@ -22,11 +22,17 @@ import { EXPRESS_START } from "@/lib/shipping";
 import { vacationActive } from "@/lib/vacation";
 
 const PRODUIT_LIBRE = { letter: false, freeShipping: false, freeShipThreshold: 0, category: "", pickup: false };
+// Ligne de service sans produit ni poids (gravure, option, préparation…) dans un devis qui a un produit du site
+// (02/12/2026, DEV-1583 de Julia : sa ligne « Gravure » sans poids avait fait disparaître le choix de livraison).
+// Elle ne pèse rien et ne change ni le nombre de colis / de verres, ni la gratuité : seul son prix compte
+// pour les seuils de livraison offerte, comme au panier.
+export const PRODUIT_SERVICE = { letter: true, freeShipping: true, freeShipThreshold: 0, category: "", pickup: true };
 
 // Lignes au format du calcul partagé, ou null si le port ne peut pas être calculé.
 export function lignesPort(items, index) {
   const tout = Array.isArray(items) ? items : [];
   if (!tout.length || tout.some((it) => estLignePort(it?.desc))) return null; // ligne livraison déjà saisie à la main
+  const aUnProduit = tout.some((it) => it?.variantId && index && index.get(it.variantId));
   const lignes = [];
   for (const it of tout) {
     const m = it?.variantId && index ? index.get(it.variantId) : null;
@@ -37,6 +43,8 @@ export function lignesPort(items, index) {
       unitGrams = poidsSaisi || Number(m.variant.weight) || Number(m.product.weight) || 200; // même repli que le panier
     } else if (poidsSaisi) {
       product = PRODUIT_LIBRE; unitGrams = poidsSaisi;
+    } else if (aUnProduit) {
+      product = PRODUIT_SERVICE; unitGrams = 0; // gravure / option sans poids : suit le colis du produit
     } else return null;
     lignes.push({
       product, unitGrams, unitPrice: Number(it.price) || 0, quantity: Math.max(1, Number(it.qty) || 1),

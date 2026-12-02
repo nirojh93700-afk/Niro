@@ -5,6 +5,7 @@
 // ⛔ Le prix du devis n'est JAMAIS celui du navigateur : `/api/checkout` relit le devis et passe ici.
 import { estLignePort } from "@/lib/remiseDevis";
 import { PRODUCT_DATES } from "@/lib/productDates";
+import { PRODUIT_SERVICE } from "@/lib/portDevis";
 
 const PRODUIT_LIBRE = { letter: false, freeShipping: false, freeShipThreshold: 0, category: "", pickup: false };
 
@@ -37,7 +38,7 @@ export function lignesDevisPanier(items, index) {
     } else if (poids) {
       product = principal ? principal.product : PRODUIT_LIBRE; unitGrams = poids;
     } else if (principal) {
-      product = principal.product; unitGrams = 0;
+      product = PRODUIT_SERVICE; unitGrams = 0; // ne compte pas un verre / un colis de plus (02/12/2026)
     } else return null;
     lignes.push({
       product, unitGrams, unitPrice: Number(it?.price) || 0, quantity: Math.max(1, Number(it?.qty) || 1),
