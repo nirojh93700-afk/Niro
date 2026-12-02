@@ -11,6 +11,7 @@
 // =============================================================================
 import { useEffect, useState } from "react";
 import { PRIO, optionsDisponibles, jourDepot, jourTexte } from "@/lib/prioritaire";
+import { numJour, ajouterOuvres } from "@/lib/delaiCommande";
 import { formatEuro } from "@/lib/format";
 
 const LIV = "🚚 Cette option concerne la fabrication et le dépôt du colis. Le délai d'acheminement du transporteur s'ajoute ensuite : il vous est indiqué au choix du mode de livraison. Vos droits en cas de retard de livraison restent entiers.";
@@ -37,6 +38,8 @@ export default function PrioritaireChoix({ value, onChange, desactive = false })
   if (!dispo.length) return null;
   const semaineOn = reglage?.semaine !== false, weekendOn = reglage?.weekend !== false;
   const choisir = (k, coche) => onChange(coche ? k : "");
+  // Date normale la plus proche (même calcul que la fiche produit : 24 h pour modifier, puis 3 à 5 jours ouvrés).
+  const normale = jourTexte(ajouterOuvres(numJour(now) + 1, 3));
 
   return (
     <div className="pc-wrap">
@@ -48,7 +51,7 @@ export default function PrioritaireChoix({ value, onChange, desactive = false })
             <span>
               <span className="pc-p">+{formatEuro(PRIO.semaine.prix)}</span>
               <span className="pc-t">🚀 {PRIO.semaine.nom}</span><br />
-              <span className="pc-d">Gravée et déposée chez le transporteur <strong>au plus tard le {jourTexte(jourDepot("semaine", now))}</strong></span>
+              <span className="pc-d">Gravée et déposée chez le transporteur <strong>au plus tard le {jourTexte(jourDepot("semaine", now))}</strong> au lieu du {normale}</span>
             </span>
           </label>
           <details className="pc-det">
