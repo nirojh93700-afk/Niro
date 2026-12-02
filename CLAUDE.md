@@ -58,6 +58,7 @@
 - **Sylvain Houssin** (verre à vin « Jessie 40 ans ») : **DEV-1579 payé** (36 cl) → commande **0AFFVZK6** du 01/12, à graver (son image est rangée dans la commande). DEV-1580 annulé.
 - **« Verres à graver »** (Gestion › Commandes + accueil de Gestion) : ✅ en ligne le 01/12. Détail `gestion.md`.
 - **Théa** (soaresthea@gmail.com, verre à whisky portrait, dessin de l'Arbre blanc du Gondor + écriture elfique) : question « taille réelle : 3D ou aperçu ? » → réponse envoyée le 02/12 à 0 h 12 par /api/reply (« image adaptée au verre, ni trop grande ni trop petite… taille précise sur demande »). Pas encore de commande.
+- **Romuald** (romualdbotte6@gmail.com) : cœur en cristal 10×10×5 à 89,90 € (+19,90 € socle LED = 109,80 €, prix du gérant 02/12) ; brouillon `scratchpad/romuald/mail-2026-12-02-1200.txt`, pas envoyé (photos du cœur ?). **Manon de Joux** : verre whisky 30 cl « Olive » 19,90 €, brouillon prêt, pas envoyé.
 - Autres dossiers clients ouverts (Marie-Agnès Berthet, Florence Le Gentilhomme, David Sjoberg, Renélise Saint-Auret, Lucas Rual, Domitille…) : `clients.md` ; tout ce qui attend : `docs/EN-ATTENTE.md`.
 
 ## Sommaire de la mémoire (`docs/memoire/`)
@@ -233,6 +234,7 @@
 - 🥤 « GOBELETS » AU PLURIEL + PLUS DE « SANS EMBALLAGE » SUR LES BIJOUX — ✅ EN LIGNE LE 07/11/…
 
 ### `docs/memoire/cristal.md` — Cristal photo 3D, cristaux déjà gravés, socles
+- 💖 CŒUR EN CRISTAL 10 × 10 × 5 cm SUR DEMANDE — PRIX DU GÉRANT, 02/12/2026
 - 🎄 DÉCORATION DE NOËL RONDE EN CRISTAL GRAVÉE — ✅ EN LIGNE LE 09/11/2026 (« Mets en cristal e…
 - 🧾 DEVIS DE CRISTAL : SOCLE ET TEXTE À COCHER PAR LA CLIENTE — 06/11/2026 
 - 💎 CRISTAL À DOMICILE = 14,90 € MINIMUM, TOUTES TAILLES — 05/11/2026, PRÉPARÉ, À POUSSER SUR…

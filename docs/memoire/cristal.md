@@ -2,6 +2,11 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 💖 CŒUR EN CRISTAL 10 × 10 × 5 cm SUR DEMANDE — PRIX DU GÉRANT, 02/12/2026
+- Pas sur le site ; se vend par devis. Prix donnés par le gérant le 02/12/2026 : **89,90 €** le cœur (il avait d'abord dit 79,90 €, puis « OK » pour 89,90 €), socle LED **+19,90 €** → **109,80 €** avec socle.
+- Repère concurrent (capture du gérant, masterpics.fr, Cyber Monday) : cœur Petit 8×6,5×3,5 = 99 € (barré 129), Moyen 10×9×6 = 139 € (barré 199), Large 16×13×8 = 199 € (barré 249) ; arrière-plan +10 €.
+- 1er client : Romuald (romualdbotte6@gmail.com), photo de ses deux lapins.
+
 ## 🎄 DÉCORATION DE NOËL RONDE EN CRISTAL GRAVÉE — ✅ EN LIGNE LE 09/11/2026 (« Mets en cristal et applique »)
 - Fiche `decoration-noel-verre-gravee` (slug gardé), nom « Décoration de Noël en cristal gravée », catégorie `deco`, rayon « Décoration de Noël » de
   l'univers Cristal (`univers.js`), carte + paragraphe dans le guide « Cristal photo 3D » (`guide-cristal-3d.html`). Stock non suivi (illimité) tant qu'il
