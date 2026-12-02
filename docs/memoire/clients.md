@@ -34,6 +34,7 @@
 - Gérant : « les points noirs c'est le plateau, ça va être enlevé » ; recadrage fait sur LES PHOTOS DU CLIENT (pas sur les dessins) : `scratchpad/buclon/Verre2-photo-recadree.jpg` (−7 % à droite), `Verre4-photo-recadree.jpg` (−16,7 % à gauche, −6 % à droite). Image du mail : `/api/img/FERKq06Tft5MCPT1huKg`.
 - Mail envoyé le 02/12 à 13 h 03 par /api/reply (alerte rmx5v5oci6gcv) : points noirs pas gravés + photos recadrées « ci-dessus » + « ce recadrage vous convient ? ». Attente de son accord avant de graver. L'alerte plus ancienne (rmx5v2731zoop, « verres 3 et 4 » par erreur) reste ouverte.
 - 02/12 20 h 40 (alerte `0vnaas7v1tncv7tfzohfgpmi2p7fdquxmx6j6mlm`) : elle envoie SES photos 2 et 4 encore recadrées (`/api/img/Cjko0o18xGMSS4JAxtDU` = verre 2, 4 personnes ; `/api/img/obqIceiytauZ8irwpPRb` = verre 4, 4 personnes) → « vous pouvez lancer la gravure » ; demande une livraison le 17/12 au plus tard. Réponse : à décider par le gérant (aucune date promise sans lui).
+- 02/12 21 h (gérant : « remplace l'ancien par les nouveaux qu'elle nous a envoyés ») : photos des verres 2 et 4 REMPLACÉES dans la commande (action `photoVerre` de /api/admin/orders, en ligne le 02/12) ; anciennes gardées dans `photosRemplacees` (i6mhm6Rl… et 5eJ74ZtD…). Verres 1 et 3 inchangés.
 
 ## 📋 RAPPORT DU SOIR 01/12/2026 (docs/rapports/rapport-2026-12-01.md)
 - 05AXXT2S : « Papy marche 01/07/26 ma mémoir » coupé à 30 lettres (manque le « e ») — à trancher.

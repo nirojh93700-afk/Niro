@@ -2,6 +2,9 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 🖼️ REMPLACER LA PHOTO D'UN VERRE PAR CELLE RENVOYÉE PAR LE CLIENT — ✅ EN LIGNE LE 02/12/2026 (« pousse »)
+- POST /api/admin/orders `{action:"photoVerre", id, ligne, verre (0 = verre 1), src:"/api/img/<id>"}` → remplace `spec[ligne].perGlass[verre].photo` (verre 1 : aussi fields.photo / photoSrc / artwork) ; ancienne photo gardée dans `photosRemplacees` + journal. Pas encore de bouton dans l'écran (API seulement). 1re utilisation : 0TUJIYRI (Patricia Buclon), verres 2 et 4.
+
 ## 🎁 NOMBRE DE SACS ET DE GRAVURES EN CLAIR SUR LA FICHE COMMANDE — ✅ EN LIGNE LE 02/12/2026 (« Applique et pousse les notes »)
 - Construit : `optionsVendues.js` (`optionPourQuantite`, `resumeExemplaires`, `contenuColis`, `pluriel`, `nomPiece` — « lot de N » compté en lots), `OptionsVendues.jsx` (fiche atelier écran + papier), Atelier (`gestion/atelier`), fiche commande (encadré jaune `.fc-exemplaires` sous l'article + « 🎁 Dans le colis » dans Emballage & envoi). Tests : `npm run test-options` (57/57). Vérifié en local sur la vraie commande 0VF9G0CY.
 - Gérant (commande 0VF9G0CY, 4 bracelets gourmette noirs « Azélie 18/11/26 », sac cadeau) : « Nulle part dans la commande t'as mis 4 sacs… il faut que ça soit en détail pour la commande ».
