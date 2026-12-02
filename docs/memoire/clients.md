@@ -12,6 +12,7 @@
 
 - 02/12 17 h 38 : mail « Votre commande — frais de livraison » envoyé par send-client-email (problème sur le site, excuses, lien du devis port seul **DEV-1586** https://nivcreation.fr/document/FDvDLt97jHrZ0rOw7Ouz, sans prix : elle choisit domicile / relais / express / 🚀). Brouillons refusés : 11,90 € fixe (DEV-1585, jamais envoyé, gérant : « tu la laisses choisir la livraison »). DEV-1584 = devis de calcul, annulé.
 - 02/12 soir : **DEV-1586 PAYÉ** — Point relais Mondial Relay LOCKER 24/7 ALDI, 6 route de Villecloye, 55600 Montmédy (4,90 €), sans 🚀. Livraison recopiée automatiquement sur 0VSLDGHL (`portPayePar` DEV-1586 / 1FASGQ2Y). À graver et expédier en point relais.
+- 02/12 18 h 09 : mail « Merci pour votre règlement » envoyé (merci + excuses + « sera envoyée au point relais que vous avez choisi »), send-client-email.
 
 ## 🎣 ERIC DEMMER (0MLQ62ZW, verre à whisky portrait 30 cl, carpe + « Kévin » face, « Le verre est vide mon copain » fond) — 02/12/2026
 - Aperçu de la carpe (photo d'écran du gérant nettoyée) `/api/img/APOPGJFxN15Ov0LXMYbT`. Mail envoyé le 02/12 à 14 h 44 par send-client-email (« blanc mat, d'aspect givré », « cet aperçu vous convient ? »). Attente de son accord. Alerte Gestion « date dans l'image » : aucune date vue dans le dessin.
