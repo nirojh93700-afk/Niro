@@ -10,6 +10,7 @@
 
 ## Le gérant et la boutique
 - Le gérant est **un homme** (Nirojh). Boutique Niv Création, nivcreation.fr, gravure et découpe laser, atelier en France. Il dicte souvent : relire ses phrases au sens.
+- **Ne pas s'excuser ni dire « c'est ma faute »** (02/12 : « j'ai plus envie de te répéter des trucs 10 000 fois ») : corriger, ranger la règle, et l'appliquer. **Avant d'écrire tout mail client : relire les règles 3 à 7 ci-dessous ET `regles.md` sur le produit concerné (verre, cristal, bijou).**
 - Réponses courtes, en français simple. Ne pas lui répéter les rappels SIRET / légal / médiateur. Médiateur = **CM2C** (adhésion 10/11/2026) : ne jamais dire qu'il n'y en a pas.
 - Gmail = **LECTURE SEULE**. Un mail client part **seulement par le site** (`/api/admin/send-client-email`, `/api/reply/<jeton>` d'une alerte « [À valider] », `/api/admin/scheduled`, `/api/admin/bat`). Jamais par les outils Gmail.
 
