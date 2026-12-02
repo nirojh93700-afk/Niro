@@ -100,6 +100,7 @@
 - 💡 CHAQUE NOUVEAU PRODUIT = SON PARAGRAPHE DANS « IDÉES & CONSEILS », TOUJOURS 
 
 ### `docs/memoire/clients.md` — Clients : dossiers, devis, réclamations, points de surveillance
+- 🎣 ERIC DEMMER (0MLQ62ZW, verre à whisky portrait, carpe) — 02/12/2026
 - 🥃 SYLVIANIE LE ROUX (019LYMBG, verre à whisky portrait 30 cl, face + fond) — 02/12/2026
 - 🥃 PATRICIA BUCLON (0TUJIYRI, 4 verres photo gravés au fond) — 02/12/2026
 - 🍷 JESSICA GONZALEZ — VERRE À VIN « SEMA-PÉRO » — DEVIS DEV-1577 / DEV-1578 (30/11/2026)

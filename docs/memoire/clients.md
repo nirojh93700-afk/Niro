@@ -5,6 +5,9 @@
 
 
 
+## 🎣 ERIC DEMMER (0MLQ62ZW, verre à whisky portrait 30 cl, carpe + « Kévin » face, « Le verre est vide mon copain » fond) — 02/12/2026
+- Aperçu de la carpe (photo d'écran du gérant nettoyée) `/api/img/APOPGJFxN15Ov0LXMYbT`. Mail envoyé le 02/12 à 14 h 44 par send-client-email (« blanc mat, d'aspect givré », « cet aperçu vous convient ? »). Attente de son accord. Alerte Gestion « date dans l'image » : aucune date vue dans le dessin.
+
 ## 🥃 SYLVIANIE LE ROUX (019LYMBG, verre à whisky portrait 30 cl, face + fond) — 02/12/2026
 - Face : photo d'un homme au verre de whisky (préparée par le gérant en noir et blanc, style dessin) ; fond : monogramme « M — MARC » (texte dans un visuel : rien payé en plus, signalé au gérant, décision à lui).
 - Aperçu `/api/img/PvgAoAbwGf6OJIRG6HwA` (recadré de la photo d'écran du gérant, carré de sélection retiré). Mail envoyé le 02/12 à 14 h 40 par send-client-email : aperçu + « Sur le verre, la gravure ressort en blanc mat, d'aspect givré » + « cet aperçu vous convient ? ». Gérant : « Dis pas que ça sera encore mieux » (phrase « la gravure réelle rend encore mieux » retirée de ce mail). Attente de son accord avant de graver.
