@@ -104,6 +104,34 @@ export async function POST(req) {
     return Response.json({ ok, patch });
   }
 
+  // 🖼️ Remplacer la photo d'un verre par une photo envoyée ensuite par le client (02/12/2026, 0TUJIYRI :
+  // « remplace l'ancien par les nouveaux qu'elle nous a envoyés »). { action:"photoVerre", id, ligne, verre, src }
+  // src = /api/img/<id> déjà rangée. L'ancienne photo est gardée dans `photosRemplacees` (rien n'est perdu).
+  if (id && body?.action === "photoVerre") {
+    const order = await getSiteOrder(id);
+    const src = String(body.src || "");
+    const li = Number(body.ligne) || 0;
+    const vi = Number(body.verre);
+    if (!order) return Response.json({ ok: false, error: "Commande introuvable." }, { status: 404 });
+    if (!/^\/api\/img\/[A-Za-z0-9]{10,40}$/.test(src)) return Response.json({ ok: false, error: "Photo invalide." }, { status: 400 });
+    const spec = Array.isArray(order.spec) ? order.spec.map((s) => ({ ...s })) : [];
+    const ligne = spec[li];
+    if (!ligne || !Array.isArray(ligne.perGlass) || !Number.isInteger(vi) || !ligne.perGlass[vi]) return Response.json({ ok: false, error: "Verre introuvable." }, { status: 400 });
+    const avant = ligne.perGlass[vi].photo || "";
+    ligne.perGlass = ligne.perGlass.map((g, i) => (i === vi ? { ...g, photo: src } : g));
+    if (vi === 0) {
+      ligne.fields = { ...(ligne.fields || {}), photo: src };
+      if (ligne.photoSrc === avant) ligne.photoSrc = src;
+      if (ligne.artworkImageFond === avant) ligne.artworkImageFond = src;
+      if (ligne.artworkImage === avant) ligne.artworkImage = src;
+    }
+    spec[li] = ligne;
+    const photosRemplacees = [...(order.photosRemplacees || []), { at: Date.now(), ligne: li, verre: vi + 1, avant, apres: src }];
+    const ok = await updateSiteOrder(id, { spec, photosRemplacees });
+    journaliser({ type: "commande", cible: id, label: `#${order.ref || id} : photo du verre ${vi + 1} remplacée`, avant, apres: src }).catch(() => {});
+    return Response.json({ ok, avant, apres: src });
+  }
+
   // 🚀 Fabrication prioritaire (02/12/2026) : aperçu à faire valider → compte à rebours en pause ; aperçu validé →
   // nouvelle date de dépôt (CGV 5 bis, calcul dans src/lib/prioritaire.js). Rien d'autre n'est modifiable.
   if (id && body?.action === "prioApercu") {
