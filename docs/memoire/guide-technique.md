@@ -389,3 +389,8 @@ Modèles 3D (.glb) téléversables · suivi de colis (admin + cliente + e-mail) 
 (annuler/supprimer/rembourser/livrée + filtres/recherche) · assistant (masquer, prix, textes,
 ajout/suppression, stock, promos) · boutique rangée par thème · remise rapide par catégorie ·
 prix conseillé · bouton accueil « Idées cadeaux ».
+
+## ⛔ MISE EN LIGNE EN ÉCHEC « spec.traffic: may not contain more than 2000 tags per-project per-region » — 02/12/2026 23 h 17
+- Cause : chaque mise en ligne Firebase App Hosting ajoute une « étiquette » (tag) de trafic au service Cloud Run ; au bout de 2000, plus aucune mise en ligne ne passe (site figé sur la version d'avant, il marche quand même). Ce n'est PAS le code : la construction locale passe.
+- Remède (Cloud Shell de la console Google Cloud, projet niv-creation) : `gcloud run services list --region europe-west4` puis `gcloud run services update-traffic <service> --region europe-west4 --clear-tags` (le trafic reste sur la version en ligne), puis relancer une mise en ligne. Je n'ai pas d'accès Google Cloud depuis la session (gcloud sans identifiants) : c'est le gérant qui lance.
+- Prévention : moins de petites mises en ligne (règle « notes en commit local, pousser en une fois »).
