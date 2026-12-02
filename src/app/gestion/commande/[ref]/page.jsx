@@ -334,7 +334,7 @@ export default function FicheCommandePage() {
       <div className="fc-head">
         <div className="row1">
           <Link className="fc-back" href="/gestion/commandes"><Ic n="back" /> Commandes</Link>
-          <div className="fc-ref"><h1>#{refDe(o)}</h1><Copier texte={refDe(o)} onToast={montrer} /><span className="who"><b>{nomAffiche(o)}</b> · {dateFr(o.createdAt)} · {formatEuro(total)}{pos[o.id] ? ` · n° ${pos[o.id]} dans la file` : ""}</span></div>
+          <div className="fc-ref"><h1>#{refDe(o)}</h1><Copier texte={refDe(o)} onToast={montrer} /><span className="who"><b>{nomAffiche(o)}</b> · {dateFr(o.createdAt)} · {formatEuro(total)} · livraison {port > 0 ? formatEuro(port) : "offerte"}{pos[o.id] ? ` · n° ${pos[o.id]} dans la file` : ""}</span></div>
           <div className="fc-nav">
             {voisines.prev ? <Link className="fc-ibtn" href={hrefFiche(voisines.prev)} title="Commande précédente (K)"><Ic n="back" /></Link> : <button type="button" className="fc-ibtn" disabled><Ic n="back" /></button>}
             {voisines.next ? <Link className="fc-ibtn" href={hrefFiche(voisines.next)} title="Commande suivante (J)"><Ic n="next" /></Link> : <button type="button" className="fc-ibtn" disabled><Ic n="next" /></button>}
@@ -514,6 +514,7 @@ export default function FicheCommandePage() {
           <Carte id="fc-livraison" ic="truck" titre="Livraison" h3 droite={<button type="button" className="fc-lnk" onClick={() => { setBoxtal(true); document.getElementById("fc-envoi")?.scrollIntoView({ behavior: "smooth" }); }}>corriger</button>}>
             <div className="cb">
               {blocMode}
+              <div className="fc-sub" style={{ fontWeight: 700 }}>💶 Livraison payée par le client : {port > 0 ? formatEuro(port) : "offerte"}{o.shippingMethod ? ` (${o.shippingMethod})` : ""}</div>
               <div className="fc-addr" style={{ marginTop: 10 }}>
                 {pays.etranger ? <span className="fc-pill bad" style={{ marginBottom: 6 }}>{pays.drapeau} À ENVOYER EN {pays.nom.toUpperCase()}</span> : <span className="faint">{pays.drapeau} {pays.nom}</span>}
                 {o.shippingAddress ? <><b>{nomLivraison(o).complet || o.shippingName || o.customerName}</b>{o.shippingCompany ? <>{o.shippingCompany}<br /></> : null}{o.shippingAddress.line1}<br />{o.shippingAddress.line2 ? <>{o.shippingAddress.line2}<br /></> : null}{o.shippingAddress.postal_code} {o.shippingAddress.city}<br />{o.shippingAddress.country}<Copier texte={adresseLigne(o)} label="copier l'adresse" onToast={montrer} /></> : <div className="faint">Pas d&apos;adresse enregistrée{mode.k === "retrait" ? " (retrait à l'atelier)" : ""}.</div>}
