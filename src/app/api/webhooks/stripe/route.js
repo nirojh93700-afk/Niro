@@ -936,6 +936,7 @@ ${escapeHtml(formatAddress(shipping) || formatAddress(customer))}</p>
             relaisPoint: session.metadata?.relaisPoint || "",
             ...(shipping?.address ? { shippingAddress: shipping.address, shippingName: shipping.name || lien.parent.shippingName || "" } : {}),
             portPayePar: { quote: quote.number || "", ref: orderRef || "" },
+            ...(prioInfo ? { prioritaire: prioInfo } : {}), // 🚀 prise avec la livraison : le compte à rebours suit la commande d'origine
           });
         }
       } catch (e) { console.error("Rattachement devis:", e.message); }

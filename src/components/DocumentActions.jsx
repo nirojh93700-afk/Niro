@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import RelaisPicker from "@/components/RelaisPicker";
 import { provenancePourPaiement } from "@/lib/provenance";
 import { useDevisChoix, choixPourServeur } from "@/lib/devisChoixStore";
+import PrioritaireChoix from "@/components/PrioritaireChoix";
+import { PRIO } from "@/lib/prioritaire";
 
 const euro = (n) => new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(n || 0);
 const prixPort = (n) => (n === 0 ? "Offerte" : euro(n));
@@ -34,6 +36,10 @@ export default function DocumentActions({ id, type, status, clientEmail = "", to
   const [relais, setRelais] = useState(null);
   const [tarifs, setTarifs] = useState(null); // { poids, domicile, relaisOk, relaisDes }
   const [portRelais, setPortRelais] = useState(null);
+  // 🚀 Fabrication prioritaire sur le devis (02/12/2026, maquette https://claude.ai/artifact/NCXGBzWWvR7n9bxjY8Sz4h) :
+  // même case qu'au panier, jamais cochée d'office ; prix et date revérifiés par api/quote-pay.
+  const [prio, setPrio] = useState("");
+  const prixPrio = peutLivrer && prio && PRIO[prio] ? PRIO[prio].prix : 0;
 
   useEffect(() => {
     if (!peutLivrer) return;
@@ -60,7 +66,7 @@ export default function DocumentActions({ id, type, status, clientEmail = "", to
 
   const port = !peutLivrer ? null : method === "relais" ? (relais ? portRelais : null) : (tarifs ? tarifs.domicile : null);
   const remise = promo ? promo.remise : 0;
-  const total = peutLivrer && port != null ? Math.round((totalArticles - remise + port) * 100) / 100 : null;
+  const total = peutLivrer && port != null ? Math.round((totalArticles - remise + port + prixPrio) * 100) / 100 : null;
   const bloque = texteVide || (peutLivrer && (!tarifs || (method === "relais" && !relais) || port == null));
 
   async function appliquer(codeForce) {
@@ -102,6 +108,7 @@ export default function DocumentActions({ id, type, status, clientEmail = "", to
           ...avecN,
           ...(promo ? { promoCode: promo.code, promoEmail: promo.email } : {}),
           ...(peutLivrer ? { deliveryMethod: method, ...(method === "relais" ? { relaisPoint: relais } : {}) } : {}),
+          ...(prixPrio ? { prioritaire: prio } : {}),
           ...(provenance ? { provenance } : {}), // d'où vient la cliente (facultatif)
         }),
       });
@@ -149,6 +156,7 @@ export default function DocumentActions({ id, type, status, clientEmail = "", to
           )}
         </div>
       )}
+      {peutLivrer && <PrioritaireChoix value={prio} onChange={setPrio} />}
       {peutCode && (
         <div className="doc-promo no-print" style={{ marginBottom: 16 }}>
           {!ouvert && !promo ? (
@@ -190,6 +198,7 @@ export default function DocumentActions({ id, type, status, clientEmail = "", to
             ["Articles", euro(totalArticles)],
             ...(remise ? [[`Remise ${promo.code} (${promo.label})`, `−${euro(remise)}`]] : []),
             [method === "relais" ? "Livraison en point relais" : "Livraison à domicile", port == null ? "à choisir" : prixPort(port)],
+            ...(prixPrio ? [[`🚀 ${PRIO[prio].nom}`, euro(prixPrio)]] : []),
           ].map(([l, v], i) => (
             <div key={i} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "8px 0", borderBottom: "1px dashed #e7d3a1", fontSize: "0.9rem" }}>
               <span style={{ color: "var(--ink-soft)" }}>{l}</span><b style={{ whiteSpace: "nowrap" }}>{v}</b>

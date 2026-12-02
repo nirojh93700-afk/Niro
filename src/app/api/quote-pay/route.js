@@ -8,6 +8,8 @@ import { livraisonActive, portDevis } from "@/lib/portDevis";
 import { devisEffectif } from "@/lib/devisEffectif";
 import { nettoyerProvenance, compacterProvenance } from "@/lib/provenance";
 import { estRajout, estPortSeul } from "@/lib/devisRajout";
+import { PRIO, optionsDisponibles as prioOptions, jourDepot, jourTexte } from "@/lib/prioritaire";
+import { vacationActive } from "@/lib/vacation";
 
 export const dynamic = "force-dynamic";
 
@@ -62,6 +64,17 @@ export async function POST(req) {
     countries = ["FR", "MC"];
     if (r.relaisFull) relaisMeta = { relaisPoint: r.relaisFull };
   }
+  // 🚀 Fabrication prioritaire choisie sur la page du devis (02/12/2026) : revérifiée ici comme dans api/checkout
+  // (interrupteurs de Gestion, heure de Paris, jamais en vacances, seulement avec un choix de livraison).
+  const prioDemande = Object.prototype.hasOwnProperty.call(PRIO, String(body?.prioritaire || "")) ? String(body.prioritaire) : "";
+  let prioJour = null;
+  if (prioDemande) {
+    const reglages = await getSettings();
+    if (!shippingOpts || vacationActive(reglages?.vacation) || !prioOptions(reglages, Date.now()).includes(prioDemande)) {
+      return Response.json({ error: `L'option « ${PRIO[prioDemande].nom} » n'est plus proposée en ce moment. Rechargez la page pour voir les options du moment.` }, { status: 409 });
+    }
+    prioJour = jourDepot(prioDemande, Date.now());
+  }
   let discounts, promoMeta = {};
   const promoCode = String(body?.promoCode || "").trim().toUpperCase();
   if (promoCode && q0.sansCodePromo === true) return Response.json({ error: "Ce devis ne peut pas être cumulé avec un code promo." }, { status: 400 });
@@ -92,14 +105,29 @@ export async function POST(req) {
       ...(rajout ? {} : { phone_number_collection: { enabled: true }, shipping_address_collection: { allowed_countries: countries } }),
       ...(shippingOpts ? { shipping_options: shippingOpts } : {}),
       ...(discounts ? { discounts } : {}),
-      line_items: q.items.map((it) => ({
-        quantity: it.qty,
-        price_data: {
-          currency: "eur",
-          unit_amount: toCents(it.price),
-          product_data: { name: it.desc },
-        },
-      })),
+      line_items: [
+        ...q.items.map((it) => ({
+          quantity: it.qty,
+          price_data: {
+            currency: "eur",
+            unit_amount: toCents(it.price),
+            product_data: { name: it.desc },
+          },
+        })),
+        // 🚀 Ligne de l'option, à part (même forme qu'au panier : le webhook la reconnaît par metadata.prio).
+        ...(prioDemande ? [{
+          quantity: 1,
+          price_data: {
+            currency: "eur",
+            unit_amount: toCents(PRIO[prioDemande].prix),
+            product_data: {
+              name: `🚀 ${PRIO[prioDemande].nom}`,
+              description: `Gravée et déposée chez le transporteur au plus tard le ${jourTexte(prioJour)}`,
+              metadata: { prio: prioDemande },
+            },
+          },
+        }] : []),
+      ],
       // `stock` : les articles du stock vendus par ce devis → le webhook les décompte
       // (même mécanisme que la boutique). Les lignes sans stockId ne touchent à rien.
       metadata: {
@@ -109,6 +137,7 @@ export async function POST(req) {
         ...promoMeta,
         ...relaisMeta,
         ...(provMeta ? { prov: provMeta } : {}), // d'où vient la cliente (facultatif)
+        ...(prioDemande ? { prioritaire: prioDemande, prioJour: String(prioJour) } : {}),
         ...decouperStock(stockPairs),
       },
       success_url: `${siteUrl}/merci?session_id={CHECKOUT_SESSION_ID}`,
