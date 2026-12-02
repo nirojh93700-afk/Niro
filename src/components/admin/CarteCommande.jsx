@@ -244,7 +244,7 @@ export default function CarteCommande({ o, pos, inBoard = false, unread = false,
   const finie = estFinie(o);
   const ref = refDe(o);
   const fiche = hrefFiche(o);
-  const cls = ["fq-card", active && mode.k === "express" ? "express" : "", selected ? "sel" : "", focus ? "focus" : "", o.test ? "test" : ""].filter(Boolean).join(" ");
+  const cls = ["fq-card", active && o.prioritaire ? "prio" : "", active && mode.k === "express" ? "express" : "", selected ? "sel" : "", focus ? "focus" : "", o.test ? "test" : ""].filter(Boolean).join(" ");
   const specParLigne = apparierSpec(o.items, o.spec);
   const lignes = (o.items || []).map((it, i) => ({ it, s: specParLigne[i] })).filter(({ it }) => !/livraison|point relais|retrait/i.test(it.name || ""));
   const suivi = o.tracking ? lienSuivi(o.tracking, o) : null;
@@ -276,7 +276,7 @@ export default function CarteCommande({ o, pos, inBoard = false, unread = false,
         {mode.k === "relais" && o.relaisPoint ? <><span className="dot">·</span><span>{o.relaisPoint}</span></> : null}
         {pays.etranger ? <><span className="dot">·</span><b style={{ color: "var(--ash-bad)" }}>{pays.drapeau} {pays.nom}</b></> : null}
       </div>
-      {chips.length || venue ? <div className="fq-chips">{chips.map((c) => <Pill key={c.k} tone={c.tone} ic={{ express: "bolt", immediate: "bolt", pays: "flag", reponse: "mail", cadeau: "gift", dateimage: "alert", alerte: "alert", surmesure: "pen", emailfix: "mail", test: "tag" }[c.k]}>{c.lib}</Pill>)}{venue ? <span className="fq-pill line pv-src" title="D'où vient la cliente"><i style={{ background: venue.couleur }} />Venue de : <b>{venue.nom}</b>{venue.extra ? ` · ${venue.extra}` : ""}</span> : null}</div> : null}
+      {chips.length || venue ? <div className="fq-chips">{chips.map((c) => <Pill key={c.k} tone={c.tone} ic={{ prio: "bolt", express: "bolt", immediate: "bolt", pays: "flag", reponse: "mail", cadeau: "gift", dateimage: "alert", alerte: "alert", surmesure: "pen", emailfix: "mail", test: "tag" }[c.k]}>{c.lib}</Pill>)}{venue ? <span className="fq-pill line pv-src" title="D'où vient la cliente"><i style={{ background: venue.couleur }} />Venue de : <b>{venue.nom}</b>{venue.extra ? ` · ${venue.extra}` : ""}</span> : null}</div> : null}
       {!inBoard && o.shippingAddress ? <div className="fq-adr">{mode.k === "relais" ? "Coordonnées : " : "Étiquette : "}{adresseLigne(o)}</div> : null}
 
       <ul className="fq-items">

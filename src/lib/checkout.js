@@ -5,7 +5,7 @@ import { provenancePourPaiement } from "@/lib/provenance";
 
 // Envoie le panier au serveur pour créer une session Stripe Checkout,
 // puis redirige le client vers la page de paiement sécurisée Stripe.
-export async function startCheckout(items, postalCode = "", promoCode = "", delivery = null, country = "FR", useCagnotte = false, promoEmail = "", cadeau = "", promoCode2 = "") {
+export async function startCheckout(items, postalCode = "", promoCode = "", delivery = null, country = "FR", useCagnotte = false, promoEmail = "", cadeau = "", promoCode2 = "", prioritaire = "") {
   const payload = items.map((i) => ({
     variantId: i.variantId,
     quantity: i.quantity,
@@ -40,6 +40,7 @@ export async function startCheckout(items, postalCode = "", promoCode = "", deli
       relaisPoint: delivery?.relais || null,
       useCagnotte: Boolean(useCagnotte), // payer une partie avec la cagnotte fidélité
       cadeau, // préférence de cadeau d'attente choisie sur le panier (mode délai allongé)
+      prioritaire: prioritaire || "", // 🚀 option payante choisie au panier ("semaine" / "weekend"), revérifiée par le serveur
       provenance, // d'où vient la cliente (absent = rien, le paiement se fait comme avant)
     }),
   });

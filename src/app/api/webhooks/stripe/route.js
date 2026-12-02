@@ -22,6 +22,7 @@ import { LOGO_URL } from "@/lib/photosLocales";
 import { paysDeLaCommande } from "@/lib/paysLivraison";
 import { pasUnNomDePersonne, nomManquant, texteNomManquant } from "@/lib/nomLivraison";
 import { lireProvenanceCompacte } from "@/lib/provenance";
+import { PRIO, prioPourCommande, jourTexte as prioJourTexte, transporteurPrio } from "@/lib/prioritaire";
 
 // Webhook Stripe : reçoit l'événement "paiement réussi" et envoie à la
 // boutique un e-mail récapitulatif (produits + perso + adresse de livraison).
@@ -438,8 +439,18 @@ export async function POST(req) {
       })
       .join("");
 
-    // Choix « lancement de la fabrication » (à part, pas une personnalisation).
-    const immediateStart =
+    // 🚀 Fabrication prioritaire (02/12/2026, CGV 5 bis) : type + jour promis au panier (metadata posées par api/checkout).
+    const prioType = Object.prototype.hasOwnProperty.call(PRIO, String(session.metadata?.prioritaire || "")) ? String(session.metadata.prioritaire) : "";
+    let prioInfo = null;
+    if (prioType) {
+      prioInfo = prioPourCommande(prioType, (Number(session.created) || Date.now() / 1000) * 1000);
+      const jPromis = Number(session.metadata?.prioJour);
+      if (jPromis > 0) { prioInfo.jour = jPromis; prioInfo.jourTexte = prioJourTexte(jPromis); }
+    }
+    const prioPrix = prioType ? `${PRIO[prioType].prix.toFixed(2).replace(".", ",")} €` : "";
+
+    // Choix « lancement de la fabrication » (à part, pas une personnalisation). Option 🚀 = fabrication immédiate d'office.
+    const immediateStart = Boolean(prioType) ||
       (session.custom_fields || []).find((f) => f.key === "fabrication")?.dropdown?.value === "immediate";
 
     const customFields = (session.custom_fields || [])
@@ -456,6 +467,8 @@ export async function POST(req) {
       .join("");
 
     const shippingRateName = session.shipping_cost?.shipping_rate?.display_name || "—";
+    // 🚀 Heure de fermeture du transporteur choisi (18 h La Poste, 19 h Mondial Relay) pour le bandeau et la notification.
+    const prioTransp = transporteurPrio({ shippingMethod: shippingRateName, relaisPoint: session.metadata?.relaisPoint || "" });
     const shippingAmount = session.shipping_cost?.amount_total ?? 0;
     const orderRef = (session.payment_intent || session.id || "").toString().slice(-8).toUpperCase();
 
@@ -658,6 +671,7 @@ export async function POST(req) {
 
     const paysAlerte = paysDeLaCommande({ shippingAddress: shipping?.address || customer?.address || null });
     const ownerBody = `
+        ${prioInfo ? `<div style="background:#c62828;color:#fff;font-weight:bold;font-size:18px;letter-spacing:.02em;border-radius:10px;padding:14px 16px;text-align:center;margin:0 0 16px;box-shadow:inset 0 0 0 3px #ff8a80;">🚀 COMMANDE PRIORITAIRE${prioType === "weekend" ? " WEEK-END" : ""} — payée ${prioPrix}<br><span style="display:block;font-size:15px;margin-top:4px;">À DÉPOSER AVANT : ${escapeHtml(prioInfo.jourTexte)} à ${prioTransp.ferme} h — fermeture ${prioTransp.ferme === 19 ? "du point Mondial Relay" : "de La Poste"}</span></div>` : ""}
         <p style="margin:0 0 16px;">Réf. commande : <strong>${escapeHtml(orderRef)}</strong></p>
         ${imageBlock}
         ${oublisBlock}
@@ -712,7 +726,7 @@ ${escapeHtml(formatAddress(shipping) || formatAddress(customer))}</p>
     const ownerEmail = process.env.CONTACT_EMAIL || "contact.nivcreation@gmail.com";
     await sendEmail({
       to: ownerEmail,
-      subject: `${alertesImage.length || nomAVerifier.manquant ? "⚠️ " : ""}${nomAVerifier.manquant ? "NOM MANQUANT · " : ""}${nomsLangues(languesDeLaCommande({ spec: specItems })) ? `🌐 ${nomsLangues(languesDeLaCommande({ spec: specItems }))} · ` : ""}${paysAlerte.etranger ? `${paysAlerte.drapeau} ${paysAlerte.nom.toUpperCase()} · ` : ""}🛎️ Commande ${orderRef} — ${customer.name || "Client"} (${euro(session.amount_total, currency)})`,
+      subject: `${prioInfo ? `🚀 PRIORITAIRE${prioType === "weekend" ? " WEEK-END" : ""} — ` : ""}${alertesImage.length || nomAVerifier.manquant ? "⚠️ " : ""}${nomAVerifier.manquant ? "NOM MANQUANT · " : ""}${nomsLangues(languesDeLaCommande({ spec: specItems })) ? `🌐 ${nomsLangues(languesDeLaCommande({ spec: specItems }))} · ` : ""}${paysAlerte.etranger ? `${paysAlerte.drapeau} ${paysAlerte.nom.toUpperCase()} · ` : ""}🛎️ Commande ${orderRef} — ${customer.name || "Client"} (${euro(session.amount_total, currency)})`,
       html,
       replyTo: customer.email || undefined,
     });
@@ -766,6 +780,7 @@ ${escapeHtml(formatAddress(shipping) || formatAddress(customer))}</p>
             <strong style="color:${BRAND.gold};font-size:17px;">Total payé : ${euro(session.amount_total, currency)}</strong>
           </p>
 
+          ${prioInfo ? `<p style="background:#fbf3e6;padding:14px;border-radius:10px;border-left:4px solid #b8860b;margin-top:18px;"><strong>🚀 ${escapeHtml(PRIO[prioType].nom)}</strong><br>Votre commande sera gravée et déposée chez le transporteur au plus tard le <strong>${escapeHtml(prioInfo.jourTexte)}</strong> (sinon, les ${prioPrix} vous sont remboursés). Le délai d'acheminement du transporteur s'ajoute ensuite.</p>` : ""}
           ${customFields ? `${clientSection("Votre personnalisation")}${customFields}` : ""}
           ${vacationBlock}
           ${referralBlock}
@@ -878,7 +893,10 @@ ${escapeHtml(formatAddress(shipping) || formatAddress(customer))}</p>
       relaisPoint: session.metadata?.relaisPoint || "",
       alerteInterne, // geste promis au client (affiché en rouge dans Gestion)
       immediateStart,
-      items: (session.line_items?.data || []).map((li) => ({
+      // 🚀 Fabrication prioritaire : { type, nom, prix, payeLe, jour, jourTexte } (compte à rebours de Gestion : src/lib/prioritaire.js).
+      ...(prioInfo ? { prioritaire: prioInfo } : {}),
+      // La ligne de l'option n'est pas un article à graver : elle reste hors de la liste (montant dans `prioritaire.prix`).
+      items: (session.line_items?.data || []).filter((li) => !li.price?.product?.metadata?.prio).map((li) => ({
         name: (li.price?.product?.name || li.description || "").replace(li.price?.product?.metadata?.qte ? / × \d+$/ : /$^/, ""),
         details: li.price?.product?.description || "",
         slug: li.price?.product?.metadata?.slug || "", // pour le lien avis direct
@@ -897,8 +915,8 @@ ${escapeHtml(formatAddress(shipping) || formatAddress(customer))}</p>
     try {
       const express = /express|chronopost/i.test(shippingRateName || "");
       await envoyerAlerteAdmin({
-        title: `${express ? "⚡ Commande EXPRESS" : "🛎️ Nouvelle commande"} #${orderRef}`,
-        body: `${customer.name || customer.email || "Cliente"} · ${((session.amount_total || 0) / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" })}${quote ? ` · devis ${quote.number || ""}` : ""}`,
+        title: `${prioInfo ? `🚀 PRIORITAIRE${prioType === "weekend" ? " WEEK-END" : ""} — nouvelle commande` : express ? "⚡ Commande EXPRESS" : "🛎️ Nouvelle commande"} #${orderRef}`,
+        body: `${customer.name || customer.email || "Cliente"} · ${((session.amount_total || 0) / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" })}${quote ? ` · devis ${quote.number || ""}` : ""}${prioInfo ? ` · ${prioTransp.nom} · à déposer avant ${prioInfo.jourTexte} ${prioTransp.ferme} h` : ""}`,
         url: `/gestion/commandes?q=${encodeURIComponent(orderRef)}`,
         tag: `commande-${orderRef}`,
         type: "commande",

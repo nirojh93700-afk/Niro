@@ -454,6 +454,10 @@ export async function POST(req) {
     }
     patch.notifications = out;
   }
+  // 🚀 Fabrication prioritaire (02/12/2026) : deux interrupteurs, rien d'autre (prix fixés par le gérant dans src/lib/prioritaire.js).
+  if (body.prioritaire && typeof body.prioritaire === "object") {
+    patch.prioritaire = { semaine: body.prioritaire.semaine !== false, weekend: body.prioritaire.weekend !== false };
+  }
   // 🛡️ Gardien du site (16/11/2026) : où il prévient d'un problème. Seules ces 4 cases, rien d'autre.
   if (body.gardien && typeof body.gardien === "object") {
     const g = body.gardien;

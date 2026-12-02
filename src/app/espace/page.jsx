@@ -4,6 +4,7 @@ import { getSiteOrders } from "@/lib/firebase";
 import { getCagnotte, getSettings } from "@/lib/stock";
 import { lienSuiviClient, numerosSuivi } from "@/lib/suiviColis";
 import EspaceLogin from "@/components/EspaceLogin";
+import { etatPrio, instantParis, texteReste } from "@/lib/prioritaire";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Mon espace", robots: { index: false, follow: false } };
@@ -99,6 +100,20 @@ export default async function EspacePage({ searchParams }) {
             <span style={{ fontSize: 11, fontWeight: 700, padding: "4px 10px", borderRadius: 999, background: statusChip(active.status).bg, color: statusChip(active.status).c }}>{statusChip(active.status).t}</span>
           </div>
           <Timeline status={active.status} />
+          {/* 🚀 Fabrication prioritaire (02/12/2026) : la date promise, au jour près (jamais l'heure de fermeture). */}
+          {(() => {
+            const e = etatPrio(active);
+            if (!e || ["parti", "annulee"].includes(e.etat)) return null;
+            const reste = instantParis(e.jour + 1, 0) - Date.now();
+            return (
+              <div style={{ marginTop: 14, borderLeft: "4px solid #b8860b", background: "#fbf3e6", borderRadius: 8, padding: "10px 12px", fontSize: 14 }}>
+                <strong>🚀 {e.nom}</strong><br />
+                {e.etat === "apercu"
+                  ? <>Nous attendons votre accord sur l&apos;aperçu : la date de dépôt sera calculée dès votre réponse.</>
+                  : <>Votre colis sera déposé chez le transporteur au plus tard le <b>{e.jourTexte}</b>{reste > 0 ? <><br /><small style={{ color: "#7a7060" }}>il reste {texteReste(reste)}</small></> : null}</>}
+              </div>
+            );
+          })()}
           <div style={{ marginTop: 16, textAlign: "center" }}>
             {active.tracking ? (
               <>

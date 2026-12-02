@@ -118,6 +118,8 @@ const SECTIONS = [
     { id: "reglages", t: "Boutique", href: "/gestion/parametres" },
     { id: "apparence", t: "Apparence du site", href: "/gestion/apparence" },
     { id: "livraison", t: "Livraison", href: "/gestion/livraison" },
+    // 02/12/2026 : les deux options payantes 🚀 (9,90 € / week-end 17,90 €), allumées ou éteintes par le gérant.
+    { id: "fabrication-prioritaire", t: "Fabrication prioritaire", href: "/gestion/fabrication-prioritaire" },
     { id: "agents", t: "Équipe d'agents", href: "/gestion/agents" },
     // 08/11/2026 : les 4 sous-onglets neufs de la maquette « idées rangées » — tous dans Réglages.
     { id: "programmations", t: "Programmations", href: "/gestion/programmations" },

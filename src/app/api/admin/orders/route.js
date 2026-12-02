@@ -104,6 +104,22 @@ export async function POST(req) {
     return Response.json({ ok, patch });
   }
 
+  // 🚀 Fabrication prioritaire (02/12/2026) : aperçu à faire valider → compte à rebours en pause ; aperçu validé →
+  // nouvelle date de dépôt (CGV 5 bis, calcul dans src/lib/prioritaire.js). Rien d'autre n'est modifiable.
+  if (id && body?.action === "prioApercu") {
+    const order = await getSiteOrder(id);
+    if (!order?.prioritaire) return Response.json({ ok: false, error: "Commande non prioritaire." }, { status: 404 });
+    const ap = { ...(order.prioritaire.apercu || {}) };
+    if (body.etat === "attendu") { ap.attendu = true; delete ap.valideLe; }
+    else if (body.etat === "valide") { ap.attendu = true; ap.valideLe = new Date().toISOString(); }
+    else if (body.etat === "aucun") { delete ap.attendu; delete ap.valideLe; }
+    else return Response.json({ ok: false, error: "État inconnu." }, { status: 400 });
+    const prioritaire = { ...order.prioritaire, apercu: ap };
+    const ok = await updateSiteOrder(id, { prioritaire });
+    journaliser({ type: "commande", cible: id, label: `🚀 #${order.ref || id} : ${body.etat === "attendu" ? "aperçu à faire valider (pause)" : body.etat === "valide" ? "aperçu validé par le client" : "plus d'aperçu attendu"}`, avant: order.prioritaire.apercu || null, apres: ap }).catch(() => {});
+    return Response.json({ ok, prioritaire });
+  }
+
   // ↩ Demande de retour (24/11/2026) : déclarer, faire avancer (accepté, reçu, remboursé, échangé, refusé) ou retirer.
   // Rangée sur la commande (champ `retour`). Aucun e-mail, aucun remboursement : le remboursement reste le bouton
   // « Rembourser » de « Plus d'actions ».

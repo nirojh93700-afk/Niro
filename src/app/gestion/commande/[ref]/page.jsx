@@ -33,6 +33,7 @@ import { FormExpedition, Pill, LiensSuivi } from "@/components/admin/CarteComman
 import { RefaireDevis, CrediterCagnotte } from "@/components/admin/ActionsCommande";
 import PhotosColis, { PastillePhotosColis } from "@/components/admin/PhotosColis";
 import DossierPreuve from "@/components/admin/DossierPreuve";
+import PrioBloc from "@/components/admin/PrioBloc";
 import BlocRetour from "@/components/admin/BlocRetour";
 import EcranAllume from "@/components/admin/EcranAllume";
 import { chargerAvecCache } from "@/components/admin/adminCache";
@@ -260,7 +261,9 @@ export default function FicheCommandePage() {
     && Math.abs(Date.parse(x.createdAt || 0) - Date.parse(o.createdAt || 0)) <= 30 * 86400000);
   const total = Number(o.total) || 0, remise = Number(o.discount) || 0, cagnotte = Number(o.cagnotteUsed) || 0;
   const lignesTotal = (o.items || []).reduce((s, it) => s + (Number(it.subtotal ?? it.total) || 0), 0);
-  const sousTotal = Number(o.subtotal) || lignesTotal;
+  // 🚀 L'option prioritaire est comprise dans le sous-total Stripe : on la montre à part (02/12/2026).
+  const prioPrix = o.prioritaire ? Number(o.prioritaire.prix) || 0 : 0;
+  const sousTotal = (Number(o.subtotal) || lignesTotal + prioPrix) - prioPrix;
   const port = o.shippingPrice != null ? Number(o.shippingPrice) : Math.max(0, total - lignesTotal);
 
   let primary = null;
@@ -355,6 +358,14 @@ export default function FicheCommandePage() {
       {error ? <div className="notice" style={{ marginTop: 10 }}>{error}</div> : null}
 
       {alertes.length ? <div className="fc-alerts">{alertes.map((a) => <div key={a.k} className={`fc-alert ${a.tone}`}><Ic n={a.ic} /><span>{a.txt}</span>{a.jump ? <button type="button" className="fc-btn sm act" onClick={() => document.getElementById(a.jump)?.scrollIntoView({ behavior: "smooth" })}>Voir</button> : null}</div>)}</div> : null}
+
+      {o.prioritaire ? <PrioBloc o={o} busy={busy}
+        onRembourser={(prix) => { setMenu(false); setMontantRemb(String(prix)); setConfirm("refund"); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+        onApercu={async (etat) => {
+          setBusy(true);
+          try { const d = await api({ id: o.id, action: "prioApercu", etat }); setOrders((os) => os.map((x) => (x.id === o.id ? { ...x, prioritaire: d.prioritaire } : x))); montrer(etat === "attendu" ? "Compte à rebours en pause (aperçu)" : etat === "valide" ? "Aperçu validé : nouvelle date calculée" : "Pause retirée"); }
+          catch (e) { montrer("Échec : " + e.message); } finally { setBusy(false); }
+        }} /> : null}
 
       <BarriereErreur origine="recap-gravure"><ResumeAGraver lignes={lignes} /></BarriereErreur>
 
@@ -504,6 +515,7 @@ export default function FicheCommandePage() {
                 <tr><td>Sous-total produits{remise > 0 || cagnotte > 0 ? " (avant remise)" : ""}</td><td>{formatEuro(sousTotal)}</td></tr>
                 {remise > 0 ? <tr className="neg"><td>Remise{o.promoCode ? ` — code ${o.promoCode}${o.promoCode2 ? ` + ${o.promoCode2}` : ""}` : ""}</td><td>−{formatEuro(remise)}</td></tr> : null}
                 {cagnotte > 0 ? <tr className="neg"><td>Cagnotte fidélité utilisée</td><td>−{formatEuro(cagnotte)}</td></tr> : null}
+                {prioPrix > 0 ? <tr><td>🚀 {o.prioritaire.nom || "Fabrication prioritaire"}</td><td>{formatEuro(prioPrix)}</td></tr> : null}
                 <tr><td>Livraison{o.shippingMethod ? ` — ${o.shippingMethod}` : ""}</td><td>{port > 0 ? formatEuro(port) : "Offerte"}</td></tr>
                 <tr className="tot"><td>Total payé</td><td>{formatEuro(total)}</td></tr>
               </tbody></table>

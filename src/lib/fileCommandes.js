@@ -4,6 +4,7 @@
 // mode d'envoi, ordre de traitement, état de la date limite, filtres, tri.
 // Aucune donnée inventée : tout est lu dans la commande telle que l'API la rend.
 // =============================================================================
+import { etatPrio, texteReste } from "./prioritaire.js";
 import { delaiCommande, jourFr } from "@/lib/delaiCommande";
 import { pastilleClientASurveiller } from "@/lib/clientsASurveiller";
 import { paysDeLaCommande } from "@/lib/paysLivraison";
@@ -59,9 +60,29 @@ export function modeDe(o) {
 export const estExpress = (o) => modeDe(o).k === "express";
 export const estUrgent = (o) => Boolean(o?.immediateStart) || (o?.flags || []).includes("urgent") || estExpress(o);
 
-// Ordre de traitement : Express / urgentes d'abord, puis les premières arrivées (FIFO).
+// 🚀 Fabrication prioritaire (02/12/2026) : commande payée pour partir vite, toujours en tête de la file.
+export const estPrio = (o) => Boolean(o?.prioritaire) && estActive(o);
+const limitePrio = (o) => etatPrio(o)?.limite || Infinity;
+
+// Ordre de traitement : 🚀 prioritaires d'abord (la plus proche de sa limite en premier), puis Express / urgentes,
+// puis les premières arrivées (FIFO).
 export function ordreTraitement(a, b) {
-  return (estUrgent(b) - estUrgent(a)) || (Date.parse(a.createdAt || 0) - Date.parse(b.createdAt || 0));
+  return (estPrio(b) - estPrio(a)) || (estPrio(a) && estPrio(b) ? limitePrio(a) - limitePrio(b) : 0)
+    || (estUrgent(b) - estUrgent(a)) || (Date.parse(a.createdAt || 0) - Date.parse(b.createdAt || 0));
+}
+
+/** Pastille 🚀 d'une commande prioritaire : état, limite, compte à rebours, retard → remboursement. */
+export function pastillePrio(o, maintenant = Date.now()) {
+  const e = etatPrio(o, maintenant);
+  if (!e) return null;
+  const quand = `${e.jourTexte} ${e.transporteur.ferme} h (${e.transporteur.nom})`;
+  const nom = e.type === "weekend" ? "PRIORITAIRE WEEK-END" : "PRIORITAIRE";
+  const prix = `${e.prix.toFixed(2).replace(".", ",")} €`;
+  if (e.etat === "parti") return { k: "prio", tone: e.aTemps ? "ok" : "warn", lib: `🚀 ${nom} · ${e.aTemps ? "déposée à temps" : "déposée après la limite"}${!e.aTemps && !e.rembourse ? ` · rembourser les ${prix}` : ""}`, e };
+  if (e.etat === "annulee") return { k: "prio", tone: "grey", lib: `🚀 ${nom} · commande annulée`, e };
+  if (e.etat === "apercu") return { k: "prio", tone: "bad", lib: `🚀 ${nom} · ⏸ en pause : aperçu à faire valider${e.type === "weekend" ? " (à envoyer ce week-end)" : ""}`, e };
+  if (e.etat === "retard") return { k: "prio", tone: "bad", lib: e.rembourse ? `🚀 ${nom} · en retard · ${prix} remboursés` : `⚠ EN RETARD — rembourser les ${prix} (limite : ${quand})`, e };
+  return { k: "prio", tone: "bad", lib: `🚀 ${nom} · ${e.etat === "dernier" ? "⚠ dernier dépôt possible · " : ""}à déposer avant ${quand} · reste ${texteReste(e.reste)}`, e };
 }
 export function positions(orders) {
   const pos = {};
@@ -101,6 +122,8 @@ export function cadeauTexte(o) {
 export function chipsDe(o, unread = false) {
   const c = [];
   const pays = paysDeLaCommande(o);
+  const pp = pastillePrio(o);
+  if (pp) c.push(pp);
   if (estExpress(o) && estActive(o)) c.push({ k: "express", tone: "bad", lib: "Express · à graver en priorité" });
   else if (o.immediateStart && estActive(o)) c.push({ k: "immediate", tone: "bad", lib: "Fabrication immédiate demandée" });
   if (pays.etranger) c.push({ k: "pays", tone: "bad", lib: `${pays.drapeau} À envoyer en ${pays.nom.toUpperCase()} · affranchir international` });

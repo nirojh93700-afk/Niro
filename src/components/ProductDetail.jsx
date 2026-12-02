@@ -62,6 +62,7 @@ import Glass3D from "./Glass3D";
 import ZoomThumb from "./ZoomThumb";
 import TrustSection from "./TrustSection";
 import WishlistButton from "@/components/WishlistButton";
+import DatesExpedition from "@/components/DatesExpedition";
 import AlertePrix from "@/components/AlertePrix";
 import GobeletComposer from "./GobeletComposer";
 import GobeletPreview from "./GobeletPreview";
@@ -2410,6 +2411,8 @@ export default function ProductDetail({ product, realisations = [] }) {
           {ajoutBloque && !soldOut && (
             <p className="prc-addhint">{parcoursBloque ? parcours.manque : langueManque}</p>
           )}
+          {/* 📦 / 🚀 Dates d'expédition (02/12/2026) : deux petites lignes, rien si épuisé ou en mode vacances. */}
+          {!soldOut ? <DatesExpedition /> : null}
           {/* Pour celle qui hésite : garder la création sans l'acheter tout de suite. */}
           <WishlistButton
             slug={product.slug}

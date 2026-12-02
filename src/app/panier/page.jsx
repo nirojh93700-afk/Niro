@@ -10,6 +10,8 @@ import { startCheckout } from "@/lib/checkout";
 import FreeShippingBar from "@/components/FreeShippingBar";
 import CadeauChoix from "@/components/CadeauChoix";
 import RelaisPicker from "@/components/RelaisPicker";
+import PrioritaireChoix from "@/components/PrioritaireChoix";
+import { PRIO } from "@/lib/prioritaire";
 
 // Pays d'Europe où le point relais (Mondial Relay) est disponible.
 const EU_RELAIS_COUNTRIES = ["BE", "LU", "NL", "ES", "PT", "IT"];
@@ -57,6 +59,8 @@ export default function CartPage() {
   const [cadeau, setCadeau] = useState("surprise");
   const [cadeau2, setCadeau2] = useState("surprise");
   const isFrance = country === "FR" || country === "MC";
+  // 🚀 Fabrication prioritaire (02/12/2026) : "" (aucune, par défaut — jamais cochée d'office), "semaine" ou "weekend".
+  const [prio, setPrio] = useState("");
 
   // L'option point relais s'affiche uniquement si elle est activée dans l'admin.
   useEffect(() => {
@@ -108,6 +112,7 @@ export default function CartPage() {
   // Point relais dispo : France, ou pays d'Europe desservis par Mondial Relay.
   const relaisPossible = relaisEnabled && (isFrance || EU_RELAIS_COUNTRIES.includes(country));
   const retraitPossible = isFrance && hasPickup;
+  const prioActif = deliveryMethod === "retrait" && retraitPossible ? "" : prio;
 
   // Lien d'affiliation : si le client est arrivé via le lien d'un ambassadeur
   // (?ref=CODE mémorisé), on applique son code automatiquement (30 jours).
@@ -190,11 +195,13 @@ export default function CartPage() {
       if (method === "relais" && !relaisPossible) method = "domicile";
       if (method === "retrait" && !retraitPossible) method = "domicile";
       const delivery = { method, relais: method === "relais" ? relais : null };
+      // Retrait en main propre : pas de dépôt chez un transporteur → pas d'option prioritaire.
+      const prioEffectif = method === "retrait" ? "" : prio;
       // Cagnotte et code promo sont exclusifs (un seul coupon Stripe). Si la cagnotte
       // est cochée, elle a la priorité et le code promo n'est pas envoyé.
       const wantCagnotte = Boolean(useCagnotte && cagnotteUsable > 0);
       // ≥ 80 € = deux cadeaux → on envoie les deux préférences (« femme+homme »).
-      await startCheckout(items, postalCode, wantCagnotte ? "" : (appliques[0]?.code || ""), delivery, country, wantCagnotte, promoEmail.trim().toLowerCase(), total >= 80 ? `${cadeau}+${cadeau2}` : cadeau, wantCagnotte ? "" : (appliques[1]?.code || ""));
+      await startCheckout(items, postalCode, wantCagnotte ? "" : (appliques[0]?.code || ""), delivery, country, wantCagnotte, promoEmail.trim().toLowerCase(), total >= 80 ? `${cadeau}+${cadeau2}` : cadeau, wantCagnotte ? "" : (appliques[1]?.code || ""), prioEffectif);
     } catch (e) {
       setError(e.message);
       setLoading(false);
@@ -278,14 +285,21 @@ export default function CartPage() {
               <span>−{formatEuro(cagnotteUsable)}</span>
             </div>
           )}
+          {prioActif ? (
+            <div className="summary-row">
+              <span>{PRIO[prioActif].nom}</span>
+              <span>{formatEuro(PRIO[prioActif].prix)}</span>
+            </div>
+          ) : null}
           <div className="summary-row">
             <span>Livraison</span>
             <span>Calculée au paiement</span>
           </div>
           <div className="summary-total">
             <span>Total</span>
-            <span>{formatEuro(useCagnotte && cagnotteUsable > 0 ? Math.max(0, total - cagnotteUsable) : total)}<span style={{ fontSize: "0.7rem", fontWeight: 400, color: "var(--ink-soft)" }}> + livraison</span></span>
+            <span>{formatEuro((useCagnotte && cagnotteUsable > 0 ? Math.max(0, total - cagnotteUsable) : total) + (prioActif ? PRIO[prioActif].prix : 0))}<span style={{ fontSize: "0.7rem", fontWeight: 400, color: "var(--ink-soft)" }}> + livraison</span></span>
           </div>
+          <PrioritaireChoix value={prio} onChange={setPrio} desactive={deliveryMethod === "retrait" && retraitPossible} />
 
           <div style={{ marginTop: 18 }}>
             <label htmlFor="cart-country" style={{ display: "block", fontSize: "0.92rem", fontWeight: 600, marginBottom: 8 }}>

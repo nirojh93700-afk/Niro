@@ -7,7 +7,7 @@ export const metadata = {
 };
 
 const html = `
-<p><em>Dernière mise à jour : novembre 2026</em></p>
+<p><em>Dernière mise à jour : 2 décembre 2026</em></p>
 
 <h3>1. Identification du vendeur</h3>
 <p>Niv Création — Atelier de personnalisation<br>Entreprise individuelle (micro-entrepreneur) — Niv Création<br>E-mail : <a href="mailto:contact.nivcreation@gmail.com">contact.nivcreation@gmail.com</a><br>Téléphone : <a href="tel:+33766153102">07 66 15 31 02</a><br>SIRET : 105 914 774 00010<br>Siège social : 6 rue d'Armaillé, 75017 Paris</p>
@@ -26,8 +26,18 @@ const html = `
 <li>Fabrication : 3 à 5 jours ouvrés selon le produit</li>
 <li>Vous disposez de 24 h pour modifier votre commande avant le lancement de la fabrication (ou choisissez « fabrication immédiate » au paiement pour un démarrage direct)</li>
 <li>Une fois prête, la commande est expédiée en colis suivi ; le délai de livraison dépend ensuite du transporteur</li>
+<li>Option Fabrication prioritaire : voir l&apos;article 5 bis</li>
 </ul>
 <p>Les frais de livraison dépendent du mode choisi (domicile, point relais, Express) et du poids du colis. Ils sont affichés dans le panier avant le paiement. Livraison offerte dès 45 € pour les bijoux et dès 60 € pour les verres et carafes.</p>
+
+<h3>5 bis. Fabrication prioritaire (options payantes)</h3>
+<p><b>Options proposées.</b> Lorsqu&apos;elles sont proposées sur le site (Niv Création peut les proposer ou les retirer à tout moment, sans effet sur les commandes déjà passées), deux options facultatives peuvent être ajoutées à une commande, uniquement si le client coche lui-même la case correspondante dans le panier (aucune case n&apos;est cochée d&apos;office) : la « Fabrication prioritaire » à 9,90 € et la « Prioritaire week-end » à 17,90 €, proposée du samedi 0 h au dimanche 18 h. Prix en euros, TVA non applicable, art. 293 B du CGI.</p>
+<p><b>Notre engagement.</b> La commande est gravée et déposée chez le transporteur au plus tard à la date affichée dans le panier avant le paiement, puis rappelée dans l&apos;e-mail de confirmation.</p>
+<p><b>Calcul de la date.</b> Les jours ouvrés sont du lundi au vendredi, hors jours fériés. Fabrication prioritaire : commande validée (paiement accepté) avant 18 h un jour ouvré, dépôt au plus tard 2 jours ouvrés après ; validée après 18 h, le calcul part du jour ouvré suivant ; commande du vendredi, jusqu&apos;à minuit, dépôt le lundi ; commande du samedi ou du dimanche, le calcul part du lundi. Prioritaire week-end : commande du samedi 0 h au dimanche 18 h, dépôt le lundi (le jour ouvré suivant si le lundi est férié).</p>
+<p><b>Aperçu à valider.</b> Lorsqu&apos;un aperçu de la gravure doit être validé, le délai court à partir de l&apos;accord du client. Pour la Prioritaire week-end, l&apos;aperçu est envoyé pendant le week-end ; validé le samedi ou le dimanche, le colis est déposé le lundi ; validé plus tard, il est déposé le jour ouvré qui suit l&apos;accord.</p>
+<p><b>Commande non modifiable.</b> Choisir une option lance la fabrication immédiatement : la commande ne peut plus être modifiée après le paiement. Le client vérifie son texte, sa photo et son adresse avant de payer.</p>
+<p><b>Retard de notre part.</b> Si le colis n&apos;est pas déposé à la date annoncée, le prix de l&apos;option (9,90 € ou 17,90 €) est remboursé en totalité, sur le moyen de paiement utilisé, sans démarche du client. Ce remboursement ne s&apos;applique pas lorsque le retard vient d&apos;une information manquante ou erronée fournie par le client, ou d&apos;un cas de force majeure (article 1218 du Code civil).</p>
+<p><b>Livraison et droits du client.</b> L&apos;option porte sur la fabrication et le dépôt du colis. Le délai d&apos;acheminement du transporteur s&apos;ajoute ; il est indiqué lors du choix du mode de livraison. Ce remboursement s&apos;ajoute aux droits du client et ne les remplace pas : les règles légales sur la livraison (articles L216-1 et suivants du Code de la consommation) et les garanties légales (article 7) s&apos;appliquent pleinement.</p>
 
 <h3>6. Droit de rétractation</h3>
 <p><strong>Articles personnalisés :</strong> conformément à l'article L221-28 du Code de la consommation, le droit de rétractation ne s'applique pas aux produits personnalisés ou confectionnés selon les spécifications du consommateur (articles gravés ou découpés sur mesure, photo ou texte fournis par le client).</p>

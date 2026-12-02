@@ -9,6 +9,7 @@ import { Ico } from "@/components/admin/AdminShell";
 import { nomAffiche } from "@/lib/nomLivraison";
 import AgentsAccueil from "@/components/admin/AgentsAccueil";
 import { verresAGraver } from "@/lib/verresAGraver";
+import { etatPrio, texteReste } from "@/lib/prioritaire";
 
 // =============================================================================
 // ACCUEIL DE GESTION — « version B », téléphone d'abord (maquette Gestion moderne
@@ -120,6 +121,16 @@ export default function AccueilB({
   // ---- « À faire » : un point par sujet, groupé par urgence, chacun avec son pourquoi ----
   const items = [];
   const add = (x) => items.push(x);
+  // 🚀 Prioritaires à expédier (02/12/2026) : tout en haut, avec le compte à rebours jusqu'à la fermeture du transporteur.
+  const prios = actifs.map((o) => ({ o, e: etatPrio(o, now) })).filter((x) => x.e).sort((a, b) => a.e.limite - b.e.limite);
+  if (prios.length) {
+    const retard = prios.filter((x) => x.e.etat === "retard" && !x.e.rembourse);
+    add({ id: "prio", g: "urgent", c: "t-bad", ic: "bolt",
+      b: `🚀 ${plur(prios.length, "commande")} prioritaire${prios.length > 1 ? "s" : ""} à expédier${retard.length ? ` · ${retard.length} en retard (rembourser l'option)` : ""}`,
+      s: liste(prios.map((x) => `${x.o.ref || ""} · ${x.e.etat === "apercu" ? "⏸ aperçu à valider" : x.e.etat === "retard" ? "⚠ EN RETARD" : `avant ${x.e.jourTexte} ${x.e.transporteur.ferme} h · reste ${texteReste(x.e.reste)}`}`)),
+      a: "Ouvrir", href: `/gestion/commandes?q=${encodeURIComponent(prios[0].o.ref || "")}`,
+      why: "Option payante (CGV 5 bis) : le colis doit être déposé avant la fermeture du transporteur le jour promis (18 h La Poste, 19 h Mondial Relay). Sinon, l'option est remboursée." });
+  }
   if (express.length) add({ id: "express", g: "urgent", c: "t-bad", ic: "bolt",
     b: `${plur(express.length, "commande")} Express à graver en priorité`,
     s: liste(express.map((o) => `${o.ref || ""} · ${prenom(nom(o))} · ${depuis(new Date(o.createdAt).getTime(), now)}`)),

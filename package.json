@@ -54,6 +54,7 @@
     "test-cumul": "node tools/tests/cumul-codes.mjs",
     "test-visibilite": "node --import ./tools/alias-register.mjs tools/tests/visibilite.mjs",
     "test-delai": "node --import ./tools/alias-register.mjs tools/tests/delai-commande.test.mjs",
+    "test-prioritaire": "node --import ./tools/alias-register.mjs tools/tests/prioritaire.mjs",
     "test-date-image": "node --import ./tools/alias-register.mjs tools/tests/date-image.test.mjs",
     "test-traduction": "node --import ./tools/alias-register.mjs tools/tests/traduction-gravure.mjs",
     "test-provenance": "node --import ./tools/alias-register.mjs tools/tests/provenance.mjs",

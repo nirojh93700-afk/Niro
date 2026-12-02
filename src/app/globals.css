@@ -6845,3 +6845,49 @@ tr.open .vp-car{transform:rotate(90deg)}
 @media (max-width:640px){.rc-card{grid-template-columns:72px minmax(0,1fr)}.rc-rank{display:none}.rc-ph{width:72px;height:72px}
  .rc-v{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rc-vn{grid-column:1/-1;font-weight:600}.rc-vt{grid-column:1/-1;justify-content:flex-start}.rc-save{justify-content:flex-start}.rc-hint{white-space:normal}.rc-kpi b{font-size:22px}.rc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* ===== 🚀 Fabrication prioritaire (02/12/2026) — réglages Gestion, panier, fiche, file de Gestion ===== */
+.fp-box{border:1px solid var(--line);border-radius:16px;background:var(--card,#fffdf8);padding:4px 18px}
+.fp-sw{display:flex;gap:14px;align-items:flex-start;padding:14px 0;cursor:pointer;position:relative}
+.fp-sw + .fp-sw{border-top:1px solid var(--line)}
+.fp-sw input{position:absolute;opacity:0;pointer-events:none}
+.fp-sw-b{flex-shrink:0;width:46px;height:27px;border-radius:999px;background:#cfc6b6;position:relative;transition:background .2s;margin-top:2px}
+.fp-sw-b::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.fp-sw input:checked + .fp-sw-b{background:#2e7d32}
+.fp-sw input:checked + .fp-sw-b::after{left:22px}
+.fp-sw input:focus-visible + .fp-sw-b{outline:2px solid var(--gold-dark,#a98935);outline-offset:2px}
+.fp-sw small{display:block;color:var(--ink-soft);margin-top:3px;line-height:1.45}
+.fp-msg{background:#f2f7ef;border:1px solid #c9dcc0;border-radius:10px;padding:9px 12px;font-size:.9rem}
+.fp-note{font-size:.86rem;color:var(--ink-soft);margin-top:14px;line-height:1.5}
+/* Panier : options 🚀 (mêmes styles que la maquette v23) */
+.pc-wrap{display:grid;gap:14px;margin-top:18px}
+.pc-box{position:relative;border:1.5px solid var(--gold-dark,#b8860b);background:rgba(184,134,11,.07);border-radius:12px;padding:14px 14px 12px}
+.pc-box.on{background:rgba(184,134,11,.13)}
+.pc-tag{position:absolute;top:-10px;left:12px;background:#d6b25a;color:#1d1811;font-size:.64rem;font-weight:800;letter-spacing:.06em;padding:2px 9px;border-radius:999px;text-transform:uppercase}
+.pc-box label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.pc-box input{margin-top:3px;width:18px;height:18px;accent-color:#b8860b;flex-shrink:0}
+.pc-t{font-weight:700}
+.pc-p{float:right;font-weight:700;color:var(--gold-dark,#b8860b);margin-left:8px}
+.pc-d{font-size:.88rem}
+.pc-det summary{cursor:pointer;font-weight:700;color:var(--gold-dark,#b8860b);margin-top:10px;font-size:.88rem}
+.pc-det[open] summary{margin-bottom:4px}
+.pc-det ul{margin:8px 0 0;padding-left:18px;font-size:.84rem;color:var(--ink-soft);display:grid;gap:3px}
+.pc-liv{margin-top:8px;font-size:.82rem;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+/* Gestion : carte 🚀 prioritaire = rouge, toujours en tête (02/12/2026) */
+.fq-card.prio{border:2px solid #c62828;border-left-width:6px;border-left-color:#c62828;background:#fff3f2}
+/* Fiche commande : bloc 🚀 */
+.fc-prio{margin:12px 0;border:2px solid #c62828;border-left-width:6px;background:#fff3f2;border-radius:12px;padding:12px 14px;display:grid;gap:5px}
+.fc-prio-t{font-weight:800;color:#c62828;letter-spacing:.02em}
+.fc-prio-t span{font-weight:600;color:var(--ink-soft);letter-spacing:0}
+.fc-prio-l{font-weight:600}
+.fc-prio.retard .fc-prio-l,.fc-prio.dernier .fc-prio-l{color:#b32b2b}
+.fc-prio.parti{border-color:#9cc8a6;background:#f2f9f3}
+.fc-prio.parti .fc-prio-t{color:#2f7a45}
+.fc-prio-s{font-size:.86rem;color:var(--ink-soft)}
+.fc-prio-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+/* Fiche produit : dates d'expédition, discrètes (maquette v10) */
+.dx-dates{margin:10px 0 4px;display:grid;gap:3px;font-size:.84rem;color:var(--ink-soft)}
+.dx-l{display:flex;gap:7px;align-items:baseline}
+.dx-i{font-size:.9rem}
+.dx-l b{color:var(--ink,#2b2620);font-weight:600}
+.dx-l b.dx-r{color:#a8322d}

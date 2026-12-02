@@ -1,5 +1,6 @@
 import { getSettings } from "@/lib/stock";
 import { resolveShippingConfig } from "@/lib/shipping";
+import { reglagePrioritaire } from "@/lib/prioritaire";
 import { vacationActive, vacationMessage, vacationGiftMessage, cadeauColisActif } from "@/lib/vacation";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +25,8 @@ export async function GET() {
       // 🎁 Cadeau dans chaque colis ? { text, viaVacances } ou null (le panier
       // affiche alors le choix Surprise / femme / homme — voir CadeauChoix).
       cadeau: cadeauColisActif(settings),
+      // 🚀 Fabrication prioritaire : interrupteurs de Gestion (les dates se calculent avec src/lib/prioritaire.js).
+      prioritaire: reglagePrioritaire(settings),
     },
     { headers: { "Cache-Control": "public, max-age=60" } }
   );

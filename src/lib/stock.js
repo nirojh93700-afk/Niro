@@ -2864,6 +2864,9 @@ export async function getSettings(fresh = false) {
     // 🎁 Cadeau dans chaque colis, indépendant du mode vacances (voir
     // cadeauColisActif dans src/lib/vacation.js). Éteint tant qu'il n'est pas coché.
     cadeauColis: { enabled: false, text: "", until: "", ...(s.cadeauColis || {}) },
+    // 🚀 Fabrication prioritaire (02/12/2026) : deux interrupteurs séparés, allumés tant que le gérant ne les éteint pas
+    // (Gestion › Réglages). Voir src/lib/prioritaire.js.
+    prioritaire: { semaine: s.prioritaire?.semaine !== false, weekend: s.prioritaire?.weekend !== false },
     // Offre « gravure offerte » : e-mail ciblé aux inscrites SANS commande,
     // inscrites depuis plus de `minJours` jours. Rien sur le site (cf.
     // src/lib/offreGravure.js). Éteinte par défaut.

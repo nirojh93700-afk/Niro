@@ -17,6 +17,7 @@ import { readSession, SESSION_COOKIE } from "@/lib/customerAuth";
 import { cookies } from "next/headers";
 import { saveOrderSpec, creerCreation } from "@/lib/firebase";
 import { vacationActive, cadeauColisActif } from "@/lib/vacation";
+import { PRIO, optionsDisponibles, jourDepot, jourTexte } from "@/lib/prioritaire";
 import { engravingExtra, prixPremiereGravure, libelleSupplements } from "@/lib/engravingPrice";
 import { prixGravureVerres, estRegleVerres, detailEnTexte } from "@/lib/prixVerres";
 import { packagingExtra } from "@/lib/packaging";
@@ -140,6 +141,14 @@ export async function POST(req) {
   const variantIndex = await buildVariantIndex();
   const promos = await stripBijouxPromos(await getPromos()); // bijoux : remise permanente uniquement
   const settings = await getSettings().catch(() => ({}));
+  // 🚀 Fabrication prioritaire (02/12/2026, CGV 5 bis) : revérifiée ici (interrupteurs de Gestion, heure de Paris,
+  // mode vacances, retrait en main propre). Une option qui n'est plus proposée est refusée avec un message clair.
+  const prioDemande = Object.prototype.hasOwnProperty.call(PRIO, String(body?.prioritaire || "")) ? String(body.prioritaire) : "";
+  const prioMaintenant = Date.now();
+  if (prioDemande && (vacationActive(settings?.vacation) || deliveryMethod === "retrait" || !optionsDisponibles(settings, prioMaintenant).includes(prioDemande))) {
+    return Response.json({ error: `L'option « ${PRIO[prioDemande].nom} » n'est plus proposée en ce moment. Rechargez le panier pour voir les options du moment.` }, { status: 409 });
+  }
+  const prioJour = prioDemande ? jourDepot(prioDemande, prioMaintenant) : null;
 
   // Normalise l'URL du site : ajoute https:// si oublié dans la variable
   // d'environnement, et retombe sur l'origine de la requête en dernier recours.
@@ -615,7 +624,10 @@ export async function POST(req) {
         const coupon = await stripe.coupons.create(
           seul.type === "fixed"
             ? { amount_off: Math.round(seul.value * 100), currency: "eur", duration: "once", name: `Code ${seulCode}` }
-            : { percent_off: Math.min(100, seul.value), duration: "once", name: `Code ${seulCode}` }
+            : prioDemande
+              // 🚀 Option prioritaire : la remise en % ne porte que sur les articles (jamais sur l'option) → montant fixe.
+              ? { amount_off: Math.round(etatPort.subtotal * Math.min(100, seul.value)), currency: "eur", duration: "once", name: `Code ${seulCode}` }
+              : { percent_off: Math.min(100, seul.value), duration: "once", name: `Code ${seulCode}` }
         );
         discounts = [{ coupon: coupon.id }];
         remisePort = remisePourPort(etatPort.subtotal, [seul]);
@@ -654,6 +666,21 @@ export async function POST(req) {
   try { provMeta = compacterProvenance(nettoyerProvenance(body?.provenance)); } catch { provMeta = ""; }
 
   try {
+    // 🚀 Ligne de l'option, à part (hors seuil de livraison offerte, hors remise en %).
+    if (prioDemande) {
+      lineItems.push({
+        quantity: 1,
+        price_data: {
+          currency: "eur",
+          unit_amount: toCents(PRIO[prioDemande].prix),
+          product_data: {
+            name: `🚀 ${PRIO[prioDemande].nom}`,
+            description: `Gravée et déposée chez le transporteur au plus tard le ${jourTexte(prioJour)}`,
+            metadata: { prio: prioDemande },
+          },
+        },
+      });
+    }
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       line_items: lineItems,
@@ -679,6 +706,8 @@ export async function POST(req) {
         ...(cadeauChoisi && cadeauColisActif(settings) ? { cadeauChoix: cadeauChoisi } : {}),
         // D'où vient la cliente (Google, Instagram, lien marqué…) : JSON compact, rangé sur la commande par le webhook.
         ...(provMeta ? { prov: provMeta } : {}),
+        // 🚀 Fabrication prioritaire : type + jour de dépôt promis (numéro de jour, heure de Paris).
+        ...(prioDemande ? { prioritaire: prioDemande, prioJour: String(prioJour) } : {}),
       },
       locale: "fr",
       currency: "eur",
@@ -686,7 +715,8 @@ export async function POST(req) {
       // lien de reprise (e-mail de relance envoyé par notre webhook).
       expires_at: Math.floor(Date.now() / 1000) + 3 * 60 * 60,
       after_expiration: { recovery: { enabled: true } },
-      ...(discounts ? { discounts } : { allow_promotion_codes: true }),
+      // Avec l'option 🚀, pas de code saisi sur la page Stripe (une remise en % y toucherait l'option) : le code se met au panier.
+      ...(discounts ? { discounts } : { allow_promotion_codes: !prioDemande }),
       billing_address_collection: "auto",
       phone_number_collection: { enabled: true },
       // On collecte toujours l'adresse : Stripe n'affiche/ne facture les frais de
@@ -712,7 +742,8 @@ export async function POST(req) {
       }),
       // Mode vacances : plus aucun champ → on omet custom_fields (Stripe
       // refuse une liste vide).
-      custom_fields: vacationActive(settings?.vacation) ? undefined : [
+      // 🚀 Avec l'option prioritaire, la fabrication démarre forcément tout de suite : pas de question « lancement ».
+      custom_fields: vacationActive(settings?.vacation) || prioDemande ? undefined : [
         // ⛔ Case libre « Précisions de personnalisation (gravure) » RETIRÉE le
         // 24/09/2026 (rappel du gérant : « je t'ai déjà dit d'enlever cette
         // case »). C'était la même case que « Message ou date à graver »,
