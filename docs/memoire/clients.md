@@ -37,6 +37,11 @@
 - 02/12 21 h (gérant : « remplace l'ancien par les nouveaux qu'elle nous a envoyés ») : photos des verres 2 et 4 REMPLACÉES dans la commande (action `photoVerre` de /api/admin/orders, en ligne le 02/12) ; anciennes gardées dans `photosRemplacees` (i6mhm6Rl… et 5eJ74ZtD…). Verres 1 et 3 inchangés.
 - 02/12 22 h 14 (gérant : « tu dis qu'on fait par ordre d'arrivée » puis « envoie ») : réponse ENVOYÉE par /api/reply (photos 2 et 4 bien reçues et gravées ; commandes préparées par ordre d'arrivée ; mail de suivi à l'expédition ; aucune date promise). Vérifié boîte d'envoi, aucun rebond.
 
+## 🎄 LAURA BEAUMIER (laura.beaumier@gmail.com) — 5 DÉCORATIONS DE NOËL EN CRISTAL, ANNONCE DE GROSSESSE — 02/12/2026
+- Mail direct du 02/12 22 h 27 : pieds de bébé (son dessin bleu) au centre, au-dessus « Joyeux Noël Papi & Mamie » (×2), « … Tata », « … Tonton & Tata », « … mes cousins » ; en dessous « J'arrive en 2027 » + petit cœur ; devis avec boîtes.
+- Gérant : « boîte est offert » + « fais-moi pour toutes les boules » → **DEV-1588** (id 7BFxShcYs5RGvg443ERP) : 5 × « Ma photo ou mon logo » 21,90 (deco-noel-verre-photo, 120 g) + 5 × 2ᵉ ligne 3 € + 5 boîtes à 0 € (60 g) = **124,50 €**. Cœur compté dans la ligne (rien en plus). Livraison visible sur la page (relais 4,90 / domicile 19,90 / express 14,90).
+- Mail préparé `scratchpad/beaumier/mail-2026-12-02-*.txt` (send-client-email, pas de jeton /api/reply car mail direct) — attend « envoie ».
+
 ## 📋 RAPPORT DU SOIR 02/12/2026 (docs/rapports/rapport-2026-12-02.md)
 - 09BNFVFG (Viertel, déco cristal) : « Noêl » au lieu de « Noël » — à trancher. 0HTY8GNK (carnet) : « réussites! » sans espace.
 - 1S3LYM4Y (Vasseur) : date limite d'expédition atteinte le 02/12, toujours en gravure.
