@@ -4,7 +4,9 @@
 import { GUIDES_BLOCS, GUIDES_META, GUIDES_HTML } from "./guidesContent";
 
 // Ordre d'affichage sur /idees + titre & description pour Google.
-export const GUIDES = [
+// 02/12/2026 (gérant : « je veux plus voir l'USB, tu les masques partout sur le site ») : un guide `masque: true`
+// disparaît partout (liste /idees, page, plan du site, llms.txt, « autres guides », lien sous les fiches).
+const TOUS_LES_GUIDES = [
   {
     slug: "cadeau-femme-personnalise",
     auto: { category: "bijoux", subcategory: "femme" },
@@ -82,6 +84,7 @@ export const GUIDES = [
   },
   {
     slug: "cle-usb-personnalisee-gravee",
+    masque: true,
     auto: { motCle: /cl(é|e) usb|usb/i },
     nav: "Clé USB gravée",
     title: "Clé USB personnalisée gravée — mariage, photographe, souvenirs",
@@ -146,6 +149,7 @@ export const GUIDES = [
       "Marque-page en bois gravé d'un prénom, d'un dessin ou d'une photo, ou en métal doré d'après Van Gogh et Monet : comment choisir et quoi faire graver.",
   },
 ];
+export const GUIDES = TOUS_LES_GUIDES.filter((g) => !g.masque);
 
 export const GUIDE_SLUGS = GUIDES.map((g) => g.slug);
 

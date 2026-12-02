@@ -50,7 +50,7 @@ export const UNIVERS = [
     accroche: "Votre photo gravée au laser à l'intérieur d'un bloc de cristal.",
     rayons: [{ nom: "Blocs photo 3D", slugs: ["cristal-photo-3d-vertical", "cristal-photo-3d-horizontal"] },
              { nom: "Cristaux déjà gravés", slugs: ["cristal-deja-grave"] },
-             { nom: "Porte-clés & USB", slugs: ["porte-cles-cristal-led-coeur", "porte-cles-cristal-led-rectangle", "cle-usb-cristal-3d"] },
+             { nom: "Porte-clés", slugs: ["porte-cles-cristal-led-coeur", "porte-cles-cristal-led-rectangle", "cle-usb-cristal-3d"] },
              { nom: "Décoration de Noël", slugs: ["decoration-noel-verre-gravee"] }] },
   { id: "verres", nom: "Verres & Carafes & Gobelets", short: "Verres & Carafes & Gobelets", pourqui: true, img: "/produits/verre_a_whisky_exemple_face.jpg",
     accroche: "Verres à whisky, à cocktail, à vin, flûtes, carafe et gobelets isothermes, gravés à la commande.",
@@ -84,7 +84,7 @@ export const UNIVERS = [
              { nom: "Bureau", slugs: ["support-telephone-bois-grave", "support-telephone-bois-ajoure", "porte-stylo-coq-coupe-du-monde",
                                      "porte-stylo-portugal-coupe-du-monde", "porte-stylo-argentine-coupe-du-monde", "porte-stylo-espagne-coupe-du-monde"] }] },
   { id: "cadeaux", nom: "Petits cadeaux", short: "Petits cadeaux", pourqui: true, img: "/produits/cle_usb_en_bois_4gb_avec_boite_en_bois.jpg",
-    accroche: "Clés USB, porte-clés, musique à scanner et pièce à graver, personnalisés ou prêts à offrir.",
+    accroche: "Porte-clés, musique à scanner et pièce à graver, personnalisés ou prêts à offrir.",
     rayons: [{ nom: "Porte-clés & pièce à graver", slugs: ["plaque-musique-a-scanner", "porte-cles-cuir-a-graver", "piece-ronde-laiton", "porte-cles-cristal-led-coeur", "porte-cles-cristal-led-rectangle"] },
              { nom: "Clés USB", slugs: ["cle-usb-personnalisee", "cle-usb-bois-coffret", "cle-usb-cristal-3d"] }] },
 ];

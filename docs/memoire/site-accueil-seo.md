@@ -118,6 +118,11 @@
   recharge, et `hidden` n'est envoyé que si la case a changé. `saveProductEditAtomic` lit maintenant en frais et n'écrit que
   `overrides` + `promos`. La veilleuse ronde garde `retire: true` (masquée quoi que dise Gestion : retirer cette ligne pour la remettre).
 
+## 🔌 PLUS AUCUNE CLÉ USB SUR LE SITE — 02/12/2026 soir (gérant : « je veux plus voir l'USB, tu les masques partout sur le site »)
+- Les 3 produits masqués dans Gestion (catalog edit `hidden: true`) : cle-usb-personnalisee, cle-usb-bois-coffret, cle-usb-cristal-3d → fiches en 404, photos et liens disparus partout.
+- Code : guide « Clé USB gravée » (`cle-usb-personnalisee-gravee`) marqué `masque: true` dans `src/lib/guides.js` (GUIDES filtré : /idees, page, plan du site, llms.txt) ; rayon cristal « Porte-clés & USB » → « Porte-clés » ; accroche « Petits cadeaux » et descriptions Google des catégories cadeaux / cristal sans « clé USB ». Tuile « Petits cadeaux » : photo de la clé en bois remplacée toute seule (sécurité du 02/12).
+- Gardé : « câble USB » des socles LED (pas une clé USB). Pour les remettre : décocher « masqué » dans Gestion + enlever `masque: true` du guide.
+
 ## 🖼️ PHOTOS DE PRODUITS : TOUJOURS CLIQUABLES, JAMAIS UN PRODUIT MASQUÉ — 22/10/2026 (gérant : « quand je te demande de faire une audit… je peux même pas cliquer sur les photos pour aller dans les articles, et il y a un article que j'ai même pas mis, t'as laissé la photo »)
 - « Nos coups de cœur » (ex « Nos réalisations », bas de CHAQUE fiche, `TrustSection.jsx`) montrait 4 photos fixes, sans lien, dont la Lampe Arbre de Vie MASQUÉE.
   Maintenant : `REALISATIONS` (candidats) + `realisationsVisibles(catalogue, slug)` côté serveur (`produit/[handle]/page.jsx`) → seulement
