@@ -2,6 +2,12 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 🎁 MAQUETTE « NOMBRE DE SACS ET DE GRAVURES EN CLAIR SUR LA FICHE COMMANDE » — 02/12/2026 — EN ATTENTE DE SON AVIS, RIEN en ligne
+- Gérant (commande 0VF9G0CY, 4 bracelets gourmette noirs « Azélie 18/11/26 », sac cadeau) : « Nulle part dans la commande t'as mis 4 sacs… il faut que ça soit en détail pour la commande ».
+- Aujourd'hui : « Emballage : Sac cadeau (+1.70 €) » et « Texte… +3,00 € » = prix À L'UNITÉ, sans le nombre (la ligne a quantité 4 : 4 sacs et 4 gravures payés).
+- Maquette v1 https://claude.ai/artifact/7fb7c9UhaYv2Xt91wRYAj5 (captures de la vraie fiche en ligne, 1280 / 390, source `scratchpad/maquette-sacs/build.cjs`) : encadré jaune « ⚠️ 4 exemplaires — tout est à faire 4 fois » sous l'article (4 gravures, même texte ; 4 sacs, 1 par bracelet) ; « Vendu en plus » : « 4 × Sac cadeau — 1 par bracelet · 4 × 1,70 € = 6,80 € », gravure « sur les 4 bracelets · 4 × 3,00 € = 12,00 € » ; « Emballage & envoi » : ce qui va dans le colis.
+- À construire au « applique » : `src/lib/optionsVendues.js` + `OptionsVendues.jsx` (quantité × option), ligne de l'article de `gestion/commande/[ref]/page.jsx`, FicheAtelier / FichePapier, page Atelier.
+
 ## 🚀 MAQUETTE « FABRICATION PRIORITAIRE SUR LA PAGE DU DEVIS » — 02/12/2026 — EN ATTENTE DE SON AVIS, RIEN en ligne
 - Demande du gérant (dictée) : « Dans le devis, ils envoient la possibilité de sélectionner graveur à 48 heures » → compris : proposer la 🚀 sur `/document/<id>`.
 - Aujourd'hui : l'option n'existe qu'au panier (un devis mis au panier la propose déjà) ; « Accepter et payer en ligne » (quote-pay) ne la propose pas.

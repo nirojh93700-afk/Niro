@@ -59,6 +59,7 @@
 - **« Verres à graver »** (Gestion › Commandes + accueil de Gestion) : ✅ en ligne le 01/12. Détail `gestion.md`.
 - **Théa** (soaresthea@gmail.com, verre à whisky portrait, dessin de l'Arbre blanc du Gondor + écriture elfique) : question « taille réelle : 3D ou aperçu ? » → réponse envoyée le 02/12 à 0 h 12 par /api/reply (« image adaptée au verre, ni trop grande ni trop petite… taille précise sur demande »). Pas encore de commande.
 - **Romuald** (romualdbotte6@gmail.com) : cœur en cristal 10×10×5 à 89,90 € (+19,90 € socle LED = 109,80 €, prix du gérant 02/12) ; devis **DEV-1582** (89,90 €, socle à cocher +19,90 €) : mail avec le lien du devis envoyé le 02/12 à 12 h 38 par /api/reply (sans photo du cœur, gérant : « y a pas de photo » ; aperçu promis dès la commande validée). Sa photo des lapins = `/api/img/fayLr2qMyPyrfTQyOnMp` (01/12). **Manon de Joux** : verre whisky 30 cl « Olive » 19,90 € (gravure offerte), réponse envoyée le 02/12 à 12 h 37 par /api/reply (lien vers la fiche, elle commande seule).
+- **Maquette « sacs et gravures en clair » sur la fiche commande** (v1 https://claude.ai/artifact/7fb7c9UhaYv2Xt91wRYAj5, rien en ligne) : attend son avis. Détail `gestion.md`.
 - **Maquette 🚀 sur la page du devis** (v1 https://claude.ai/artifact/NCXGBzWWvR7n9bxjY8Sz4h, rien en ligne) : attend son avis. Détail `gestion.md`.
 - Autres dossiers clients ouverts (Marie-Agnès Berthet, Florence Le Gentilhomme, David Sjoberg, Renélise Saint-Auret, Lucas Rual, Domitille…) : `clients.md` ; tout ce qui attend : `docs/EN-ATTENTE.md`.
 
@@ -115,6 +116,7 @@
 - 13. À FAIRE PAR L'UTILISATRICE — liste consolidée (maj 24/06/2026)
 
 ### `docs/memoire/gestion.md` — Gestion (admin) : écrans, fonctions, API
+- 🎁 MAQUETTE « NOMBRE DE SACS ET DE GRAVURES EN CLAIR SUR LA FICHE COMMANDE » — 02/12/2026
 - 🚀 MAQUETTE « FABRICATION PRIORITAIRE SUR LA PAGE DU DEVIS » — 02/12/2026
 - 🥤 GOBELET : PRÊT À GRAVER + MORCEAUX SÉPARÉS DANS LA FICHE COMMANDE — ✅ EN LIGNE LE 30/11/2026
 - 📍 « OÙ GRAVER » POUR TOUS LES PRODUITS DANS GESTION + GARDE-FOU — 29/11/2026…
