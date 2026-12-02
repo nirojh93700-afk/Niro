@@ -10,6 +10,8 @@
 - Devis **DEV-1583** (17,90 flûte unité `flute-1` + 9,00 gravure = 26,90 €). Aperçu du gérant `/api/img/zs1V4P6syMXobAuHafHM`. Mail + aperçu + lien du devis envoyés le 02/12 à 16 h 17 par /api/reply.
 - ⚠️ Payé le 02/12 à 17 h 03 → commande **0VSLDGHL**, 26,90 € **SANS frais de port** (ma ligne « Gravure » du devis n'avait ni `variantId` ni `weight` → livraison non calculée ; les autres devis portent `weight: 1` sur ces lignes). Adresse : 15 rue Maryse Bastié, 55600 Montmédy (domicile). Décision du gérant : port offert ou devis de rajout.
 
+- 02/12 17 h 38 : mail « Votre commande — frais de livraison » envoyé par send-client-email (problème sur le site, excuses, lien du devis port seul **DEV-1586** https://nivcreation.fr/document/FDvDLt97jHrZ0rOw7Ouz, sans prix : elle choisit domicile / relais / express / 🚀). Brouillons refusés : 11,90 € fixe (DEV-1585, jamais envoyé, gérant : « tu la laisses choisir la livraison »). DEV-1584 = devis de calcul, annulé.
+
 ## 🎣 ERIC DEMMER (0MLQ62ZW, verre à whisky portrait 30 cl, carpe + « Kévin » face, « Le verre est vide mon copain » fond) — 02/12/2026
 - Aperçu de la carpe (photo d'écran du gérant nettoyée) `/api/img/APOPGJFxN15Ov0LXMYbT`. Mail envoyé le 02/12 à 14 h 44 par send-client-email (« blanc mat, d'aspect givré », « cet aperçu vous convient ? »). Attente de son accord. Alerte Gestion « date dans l'image » : aucune date vue dans le dessin.
 
