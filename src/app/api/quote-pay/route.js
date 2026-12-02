@@ -7,7 +7,7 @@ import { getSettings } from "@/lib/stock";
 import { livraisonActive, portDevis } from "@/lib/portDevis";
 import { devisEffectif } from "@/lib/devisEffectif";
 import { nettoyerProvenance, compacterProvenance } from "@/lib/provenance";
-import { estRajout } from "@/lib/devisRajout";
+import { estRajout, estPortSeul } from "@/lib/devisRajout";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +27,9 @@ export async function POST(req) {
   // Devis de rajout (27/11/2026) : payé tel quel, sans nombre modifiable, option, livraison ni code promo.
   const rajout = estRajout(q0);
   const { q, index, app } = rajout ? await devisEffectif({ ...q0, qte: null }) : await devisEffectif(q0, body?.n, body?.options);
-  if (!(q.total > 0)) return Response.json({ error: "Montant invalide." }, { status: 400 });
+  // Frais de livraison seuls (02/12/2026) : articles à 0 €, seule la livraison choisie est payée.
+  const portSeul = estPortSeul(q0);
+  if (!(q.total > 0) && !portSeul) return Response.json({ error: "Montant invalide." }, { status: 400 });
 
   function resolveSiteUrl() {
     const raw = (process.env.NEXT_PUBLIC_SITE_URL || "").trim().replace(/\/$/, "");
@@ -49,6 +51,7 @@ export async function POST(req) {
   // Livraison choisie par le client sur le lien du devis (03/10/2026) : prix recalculé ICI,
   // côté serveur, d'après le poids des lignes. Devis sans poids = comportement d'avant.
   let shippingOpts, relaisMeta = {}, countries = SHIPPING_COUNTRIES;
+  if (portSeul && !livraisonActive(q.items, index)) return Response.json({ error: "Livraison indisponible." }, { status: 400 });
   if (!rajout && livraisonActive(q.items, index)) {
     const method = body?.deliveryMethod === "relais" ? "relais" : "domicile";
     const r = portDevis(q, await getSettings(), index, method, body?.relaisPoint);

@@ -130,6 +130,10 @@ export async function POST(req) {
   if (rajout && !nettoyerRef(body.commandeLiee)) return Response.json({ error: "Un devis de rajout a besoin du numéro de la commande qu'il complète." }, { status: 400 });
   if (rajout && items.length && fraisRajout(body.fraisLivraison) > 0) items.push({ desc: LIGNE_FRAIS_RAJOUT, qty: 1, price: fraisRajout(body.fraisLivraison) });
   if (!items.length) return Response.json({ error: "Ajoute au moins une ligne." }, { status: 400 });
+  // Frais de livraison seuls d'une commande déjà payée (02/12/2026) : lignes à 0 € rattachées au produit.
+  const portSeul = type === "devis" && !rajout && body.portSeul === true;
+  if (portSeul && !nettoyerRef(body.commandeLiee)) return Response.json({ error: "Indique la commande dont ce devis règle la livraison." }, { status: 400 });
+  if (portSeul && items.some((it) => !it.variantId && !it.weight)) return Response.json({ error: "Chaque ligne doit être rattachée à un produit ou avoir un poids." }, { status: 400 });
   const total = Math.round(items.reduce((s, it) => s + it.qty * it.price, 0) * 100) / 100;
 
   const data = {
@@ -146,6 +150,7 @@ export async function POST(req) {
     ...(nettoyerRef(body.commandeLiee) ? { commandeLiee: nettoyerRef(body.commandeLiee) } : {}),
     ...(type === "devis" && body.sansCodePromo === true ? { sansCodePromo: true } : {}),
     ...(rajout ? { rajout: true } : {}),
+    ...(portSeul ? { portSeul: true, sansCodePromo: true } : {}),
     ...(!rajout && nettoyerQte(body.qte) && items.some((it) => it.suit) ? { qte: nettoyerQte(body.qte) } : {}),
   };
   const created = await createQuote(data);

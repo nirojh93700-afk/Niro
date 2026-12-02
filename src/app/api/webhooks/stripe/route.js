@@ -926,7 +926,19 @@ ${escapeHtml(formatAddress(shipping) || formatAddress(customer))}</p>
     // Devis « complète la commande n° … » (18/11/2026) : le paiement se range sous la commande d'origine,
     // plus de deuxième carte dans la file. Jamais bloquant.
     if (quote?.commandeLiee && newOrderId && typeof newOrderId === "string") {
-      try { await rattacherCommande(newOrderId, quote.commandeLiee); } catch (e) { console.error("Rattachement devis:", e.message); }
+      try {
+        const lien = await rattacherCommande(newOrderId, quote.commandeLiee);
+        // Frais de livraison seuls (02/12/2026) : la livraison choisie et payée devient celle de la commande d'origine.
+        if (quote.portSeul === true && lien?.ok && lien.parent?.id) {
+          await updateSiteOrder(lien.parent.id, {
+            shippingMethod: shippingRateName,
+            shippingPrice: (shippingAmount || 0) / 100,
+            relaisPoint: session.metadata?.relaisPoint || "",
+            ...(shipping?.address ? { shippingAddress: shipping.address, shippingName: shipping.name || lien.parent.shippingName || "" } : {}),
+            portPayePar: { quote: quote.number || "", ref: orderRef || "" },
+          });
+        }
+      } catch (e) { console.error("Rattachement devis:", e.message); }
     }
 
     // Journalise l'e-mail de confirmation dans le fil de la commande (suivi admin,

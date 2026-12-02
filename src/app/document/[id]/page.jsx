@@ -10,7 +10,7 @@ import DevisPanier from "@/components/DevisPanier";
 import { getCatalog } from "@/lib/catalog";
 import { donneesPanier } from "@/lib/devisPanier";
 import { optionsDisponibles } from "@/lib/devisOptions";
-import { estRajout } from "@/lib/devisRajout";
+import { estRajout, estPortSeul } from "@/lib/devisRajout";
 import DevisOptions, { DevisLignesOptions, DevisTotalOptions } from "@/components/DevisOptions";
 
 export const dynamic = "force-dynamic";
@@ -35,12 +35,14 @@ export default async function DocumentPage({ params }) {
   const index = await indexVariantes();
   // Devis de rajout (27/11/2026) : ni choix de livraison, ni code promo, ni emballage, ni options.
   const rajout = estRajout(q);
+  // Frais de livraison seuls d'une commande déjà payée (02/12/2026) : seulement le choix de livraison et le paiement.
+  const portSeul = estPortSeul(q);
   const avecChoix = !rajout && !isFacture && q.status !== "paye" && livraisonActive(q.items, index);
   // Devis dont la cliente choisit le nombre de pièces (01/11/2026) : page interactive.
-  const cfg = !rajout && !isFacture && q.status !== "paye" ? configQuantite(q, index) : null;
-  const panier = rajout ? null : donneesPanier(q, index, await getCatalog().catch(() => []));
+  const cfg = !rajout && !portSeul && !isFacture && q.status !== "paye" ? configQuantite(q, index) : null;
+  const panier = rajout || portSeul ? null : donneesPanier(q, index, await getCatalog().catch(() => []));
   // Options à cocher (socle, texte) sur un devis de cristal à nombre fixe (06/11/2026).
-  const opts = cfg || rajout ? null : optionsDisponibles(q, index);
+  const opts = cfg || rajout || portSeul ? null : optionsDisponibles(q, index);
   const actions = <DocumentActions id={q.id} type={q.type} status={q.status} clientEmail={q.client?.email || ""} totalArticles={q.total} livraison={avecChoix} options={Boolean(opts)} rajout={rajout} sansCode={q.sansCodePromo === true} />;
 
   return (
@@ -85,7 +87,7 @@ export default async function DocumentPage({ params }) {
             <p style={{ marginTop: 20, fontSize: "0.88rem", color: "var(--ink-soft)", whiteSpace: "pre-line", background: "var(--cream)", padding: 12, borderRadius: 8 }}>{q.note}</p>
           ) : null}
 
-          {!isFacture && (
+          {!isFacture && !portSeul && (
             <p style={{ marginTop: 16, fontSize: "0.82rem", color: "var(--ink-soft)" }}>
               Devis valable 30 jours. La fabrication démarre après acceptation et paiement.
             </p>
@@ -150,6 +152,12 @@ export default async function DocumentPage({ params }) {
           <div style={{ textAlign: "right", fontSize: "0.78rem", color: "var(--ink-soft)" }}>
             TVA non applicable, art. 293 B du CGI
           </div>
+
+          {portSeul ? (
+            <p style={{ marginTop: 20, fontSize: "0.9rem", background: "#fbf4e6", border: "1px solid #e7d3a1", padding: "10px 12px", borderRadius: 8 }}>
+              Votre commande n° <strong>{q.commandeLiee}</strong> est déjà réglée : ce lien sert seulement à régler sa livraison. Choisissez ci-dessous votre mode de livraison.
+            </p>
+          ) : null}
 
           {rajout ? (
             <p style={{ marginTop: 20, fontSize: "0.9rem", background: "#fbf4e6", border: "1px solid #e7d3a1", padding: "10px 12px", borderRadius: 8 }}>

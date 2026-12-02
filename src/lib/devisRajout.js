@@ -20,3 +20,14 @@ export function fraisRajout(v) {
   const n = Math.round((parseFloat(String(v ?? "").replace(",", ".")) || 0) * 100) / 100;
   return n > 0 && n <= 500 ? n : 0;
 }
+
+// DEVIS « FRAIS DE LIVRAISON SEULS » (02/12/2026, commande 0VSLDGHL de Julia : port oublié sur DEV-1583 ;
+// gérant : « tu donnes le choix à la cliente de choisir quel mode de livraison elle veut »).
+// La commande est déjà payée, il ne manque que la livraison. Le devis porte `portSeul: true`, la commande
+// d'origine (`commandeLiee`) et une ligne à 0 € rattachée au produit déjà payé (variantId + poids), dont le
+// texte ne nomme pas le produit (sinon il serait compté une 2ᵉ fois dans « Verres à graver »).
+// Sur le lien : la cliente choisit domicile / point relais (Express au paiement), comme un devis normal ;
+// pas de code promo, pas de panier, pas d'options. Payé, sa livraison est recopiée sur la commande d'origine.
+export function estPortSeul(q) {
+  return Boolean(q && q.portSeul === true && q.type !== "facture" && q.rajout !== true && nettoyerRef(q.commandeLiee));
+}
