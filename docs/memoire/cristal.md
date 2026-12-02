@@ -7,6 +7,7 @@
 - Repère concurrent (capture du gérant, masterpics.fr, Cyber Monday) : cœur Petit 8×6,5×3,5 = 99 € (barré 129), Moyen 10×9×6 = 139 € (barré 199), Large 16×13×8 = 199 € (barré 249) ; arrière-plan +10 €.
 - 1er client : Romuald (romualdbotte6@gmail.com), photo de ses deux lapins.
 - 02/12 18 h 20 : socle du cœur = **socle LED carré** (photo donnée par le gérant, `/api/img/A3h1I5ueq2bPhkiixgoq`) — ⛔ gérant : « tu dois l'utiliser QUE pour ce devis » : cette photo sert seulement au devis / mail de Romuald, jamais sur le site ni pour un autre client. Nouveau devis complet **DEV-1587** (cœur 89,90 + socle carré 19,90 + texte « Canelle&Caramel » 5 € = 114,80 €, poids du socle mis à 550 g faute de mieux) ; DEV-1582 **annulé** le 02/12 à 18 h 20 (son accord). Réponse envoyée à Romuald le 02/12 à 18 h 21 par /api/reply (photo du socle carré en tête, lien DEV-1587, sans prix ; il choisit sa livraison sur la page). L'alerte en double (même message, jeton 59io7e…) reste ouverte.
+- 02/12 20 h 19 : relance envoyée (send-client-email) : « Pouvez-vous nous dire s'il vous convient ? » + lien DEV-1587 (gérant : « tu demandes si c'est bon ou pas »). DEV-1587 non payé au moment de l'envoi.
 
 ## 🎄 DÉCORATION DE NOËL RONDE EN CRISTAL GRAVÉE — ✅ EN LIGNE LE 09/11/2026 (« Mets en cristal et applique »)
 - Fiche `decoration-noel-verre-gravee` (slug gardé), nom « Décoration de Noël en cristal gravée », catégorie `deco`, rayon « Décoration de Noël » de
