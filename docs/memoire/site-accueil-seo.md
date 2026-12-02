@@ -127,6 +127,15 @@
 - ✅ **CONTRÔLE AJOUTÉ À L'AUDIT : `npm run audit-photos`** (`tools/audit-photos.mjs`, `--site` possible) : lit tout le plan du site, signale
   ❌ toute photo d'un produit qui n'est pas en vente et ⚠️ toute photo de produit sans lien vers sa fiche (hors galerie de la fiche et tuiles
   de choix). ⛔ **« Vérifie mon site » / « fais un audit » = `npm run audit-complet`** (il lance aussi audit-site et audit-photos), voir la règle du 05/11 en tête de fichier.
+- 🔴 **02/12/2026, 20 h 29 — ENCORE UNE PHOTO DE PRODUIT MASQUÉ** (capture du gérant : « pourquoi t'as mis cette image le produit il est masqué,
+  je veux que tu fasses une audite pour voir s'il y a d'autres problèmes comme ça ») : la tuile **« Maison & Déco »** de l'accueil (« Nos univers »)
+  montrait le **photophore fée** (`/produits/photophore-fee-1.jpg`, produit `photophore-fee-bois` MASQUÉ). Cause : la photo de chaque univers est
+  ÉCRITE EN DUR dans `src/lib/univers.js` (`img:`) et ne regarde pas si le produit est en vente. `audit-photos` le trouvait, mais il n'avait pas été lancé.
+  Audit du 02/12 (171 pages, 7 produits masqués : pyramide cristal, trophée cristal, lampe PSG, arbre de vie lumineux, veilleuse arbre de vie ronde,
+  bougeoir mandala, photophore fée) : ❌ tuile Maison & Déco de l'accueil · ❌ grande photo en tête de `/boutique/maison` (même photo, sans lien) ·
+  ❌ image de partage (og:image) du guide `/idees/deco-lumineuse-bois` = arbre de vie lumineux masqué. Aucun lien vers une fiche masquée, rien d'autre.
+  ⛔ **RÈGLE : toute photo fixe du site (tuile d'univers, en-tête de page, image de partage, guide) doit montrer un produit EN VENTE** — dès qu'un
+  produit est masqué, vérifier les photos fixes qui le montrent (`npm run audit-photos` après chaque masquage).
 
 ## 📊 ÉTUDE DE MARCHÉ DU CATALOGUE — 26/09/2026 (constat, RIEN appliqué)
 > Demande du gérant : « fais une étude de marché par rapport à ses produits ». Dossier
