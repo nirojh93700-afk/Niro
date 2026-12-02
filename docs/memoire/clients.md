@@ -37,6 +37,11 @@
 - 02/12 21 h (gérant : « remplace l'ancien par les nouveaux qu'elle nous a envoyés ») : photos des verres 2 et 4 REMPLACÉES dans la commande (action `photoVerre` de /api/admin/orders, en ligne le 02/12) ; anciennes gardées dans `photosRemplacees` (i6mhm6Rl… et 5eJ74ZtD…). Verres 1 et 3 inchangés.
 - 02/12 22 h 14 (gérant : « tu dis qu'on fait par ordre d'arrivée » puis « envoie ») : réponse ENVOYÉE par /api/reply (photos 2 et 4 bien reçues et gravées ; commandes préparées par ordre d'arrivée ; mail de suivi à l'expédition ; aucune date promise). Vérifié boîte d'envoi, aucun rebond.
 
+## ⛵ LINDA MINIER (linda.minier85@gmail.com) — TUMBLER EN CRISTAL, BATEAU « HUGO » — 02/12/2026
+- Demande sur mesure du 02/12 22 h 35 (fiche tumbler, alerte /api/reply `xwraqphomd8g9ir3f5xti47raycnegadmx6na4od`) : « je veux juste le bateau gravé en blanc avec les écritures qui ressortent » + photo du bateau (`/api/img/uQ3MorV6qG2xChlM8HlM`) + capture ChatGPT blanc sur fond noir (`/api/img/xh4ZW6L7se6c4MxmfWgW`).
+- Gérant : « c'est payant, c'est un énorme travail » (dessin pas offert) ; il a fait le dessin à graver par IA → `/api/img/A7r8ICYH9LcBRXWZ42Mn` (recadré). Mail expliquant le rendu (blanc mat givré sur verre transparent, pas de fond noir, aperçu) : `scratchpad/minier/mail-2026-12-02-2253.txt`, rendu montré, PAS envoyé.
+- « Prépare le devis » → **DEV-1590** (id jBFJZ0ZJLsRZPft730dm) : tumbler 37 cl 19,90 + gravure bateau + « Hugo » + « LS 660422 » 8 € (prix PROPOSÉ PAR MOI, règle 3 éléments +8 €, non validé en toutes lettres) = **27,90 €**. Livraison visible (relais 4,90 / domicile 11,90 / express 14,90). Pas envoyé.
+
 ## 🎄 LAURA BEAUMIER (laura.beaumier@gmail.com) — 5 DÉCORATIONS DE NOËL EN CRISTAL, ANNONCE DE GROSSESSE — 02/12/2026
 - Mail direct du 02/12 22 h 27 : pieds de bébé (son dessin bleu) au centre, au-dessus « Joyeux Noël Papi & Mamie » (×2), « … Tata », « … Tonton & Tata », « … mes cousins » ; en dessous « J'arrive en 2027 » + petit cœur ; devis avec boîtes.
 - Gérant : « boîte est offert » + « fais-moi pour toutes les boules » → **DEV-1588** (id 7BFxShcYs5RGvg443ERP) : 5 × « Ma photo ou mon logo » 21,90 (deco-noel-verre-photo, 120 g) + 5 × 2ᵉ ligne 3 € + 5 boîtes à 0 € (60 g) = **124,50 €**. Cœur compté dans la ligne (rien en plus). Livraison visible sur la page (relais 4,90 / domicile 19,90 / express 14,90).
