@@ -2,6 +2,12 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## ⛔⛔⛔ DEVIS SANS FRAIS DE PORT = MA FAUTE, PLUS JAMAIS — 02/12/2026 (gérant, très en colère : « tu recommences plus, je veux plus d'erreur, tu enregistres c'est la dernière fois »)
+- DEV-1583 (Julia Chanca, flûte) : ma ligne « Gravure de votre modèle » n'avait ni `variantId` ni `weight` → le site n'a pas calculé de livraison → payé 26,90 € SANS port (commande 0VSLDGHL). L'atelier a payé le port.
+- **Avant de créer un devis** : chaque ligne a un `variantId` OU un `weight` (≥ 1 g ; ligne de gravure/option = `weight: 1`, comme DEV-1575/1576/1579).
+- **Après l'avoir créé, AVANT de le montrer ou de l'envoyer** : ouvrir la page `/document/<id>` et vérifier que « Mode de livraison » + un prix à domicile apparaissent. Sans ça, on ne l'envoie pas.
+- Vérifié le 02/12 : aucun autre devis ouvert dans ce cas.
+
 ## ⛔⛔ UN « ENVOIE » = UN SEUL MAIL — 01/12/2026 (gérant, très fâché : « pourquoi t'as envoyé les trois ? je t'ai juste dit on voit pour le verre »)
 - J'avais préparé 3 mails (Patrick Vasseur, Sarah Malfondet, Oh!drey) et écrit « écris envoie pour qu'ils partent tous les trois » ; il a répondu « Envoie » en pensant au verre (et au cristal) → la pièce d'Oh!drey est partie sans son accord.
 - Désormais : un seul mail à la fois. Plusieurs brouillons → lui demander lequel ; n'envoyer QUE celui qu'il nomme ou celui dont on vient de parler. Ne pas lui répéter « écris envoie » à la fin de chaque message.
