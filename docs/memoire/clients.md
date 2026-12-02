@@ -41,6 +41,7 @@
 - Demande sur mesure du 02/12 22 h 35 (fiche tumbler, alerte /api/reply `xwraqphomd8g9ir3f5xti47raycnegadmx6na4od`) : « je veux juste le bateau gravé en blanc avec les écritures qui ressortent » + photo du bateau (`/api/img/uQ3MorV6qG2xChlM8HlM`) + capture ChatGPT blanc sur fond noir (`/api/img/xh4ZW6L7se6c4MxmfWgW`).
 - Gérant : « c'est payant, c'est un énorme travail » (dessin pas offert) ; il a fait le dessin à graver par IA → `/api/img/A7r8ICYH9LcBRXWZ42Mn` (recadré). Mail expliquant le rendu (blanc mat givré sur verre transparent, pas de fond noir, aperçu) : `scratchpad/minier/mail-2026-12-02-2253.txt`, rendu montré, PAS envoyé.
 - « Prépare le devis » → **DEV-1590** (id jBFJZ0ZJLsRZPft730dm) : tumbler 37 cl 19,90 + gravure bateau + « Hugo » + « LS 660422 » 8 € (prix PROPOSÉ PAR MOI, règle 3 éléments +8 €, non validé en toutes lettres) = **27,90 €**. Livraison visible (relais 4,90 / domicile 11,90 / express 14,90). Pas envoyé.
+- Mail ENVOYÉ le 02/12 à 22 h 57 par /api/reply avec le dessin (`/api/img/A7r8ICYH9LcBRXWZ42Mn`) : aperçu, pas de fond noir, dessin complet en blanc mat d'aspect givré sur verre transparent, « ce dessin vous convient ? ». Sans prix ni devis (DEV-1590 non envoyé).
 
 ## 🎄 LAURA BEAUMIER (laura.beaumier@gmail.com) — 5 DÉCORATIONS DE NOËL EN CRISTAL, ANNONCE DE GROSSESSE — 02/12/2026
 - Mail direct du 02/12 22 h 27 : pieds de bébé (son dessin bleu) au centre, au-dessus « Joyeux Noël Papi & Mamie » (×2), « … Tata », « … Tonton & Tata », « … mes cousins » ; en dessous « J'arrive en 2027 » + petit cœur ; devis avec boîtes.
