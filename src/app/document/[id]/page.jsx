@@ -29,6 +29,18 @@ export const metadata = { robots: { index: false } };
 export default async function DocumentPage({ params }) {
   const q = await getQuote(params.id);
   if (!q) notFound();
+  // Devis annulé (02/12/2026) : plus de paiement, plus de panier, un message à la place.
+  if (q.status === "annule" && q.type !== "facture") {
+    return (
+      <section className="section">
+        <div className="container" style={{ maxWidth: 720 }}>
+          <div className="notice" style={{ marginTop: 24 }}>
+            Le devis {q.number || ""} a été annulé : il ne peut plus être réglé. Utilisez le dernier lien que nous vous avons envoyé, ou écrivez-nous depuis la page Contact.
+          </div>
+        </div>
+      </section>
+    );
+  }
   const isFacture = q.type === "facture";
   const titre = isFacture ? "Facture" : "Devis";
   // Devis dont chaque ligne a un poids : le client choisit sa livraison sur cette page.

@@ -24,6 +24,8 @@ export async function POST(req) {
   const q0 = await getQuote(id);
   if (!q0) return Response.json({ error: "Document introuvable." }, { status: 404 });
   if (q0.status === "paye") return Response.json({ error: "Ce document est déjà payé." }, { status: 400 });
+  // Devis annulé (02/12/2026, DEV-1582 : annulé et remplacé par DEV-1587, mais encore payable par l'ancien lien).
+  if (q0.status === "annule") return Response.json({ error: "Ce devis a été annulé. Utilisez le dernier lien que nous vous avons envoyé, ou écrivez-nous." }, { status: 400 });
   // Devis à quantité modifiable (01/11/2026) : lignes et total RECALCULÉS ici pour le nombre choisi
   // (prix des lots de la fiche, gravure pièce par pièce) — jamais un prix venu du navigateur.
   // Devis de rajout (27/11/2026) : payé tel quel, sans nombre modifiable, option, livraison ni code promo.
