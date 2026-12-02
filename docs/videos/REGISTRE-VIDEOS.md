@@ -1412,3 +1412,30 @@ avec flash, barre de progression, question finale pour faire commenter. Ouvertur
 > 👉 nivcreation.fr
 
 #nivcreation #cadeaunoel #cadeaupersonnalise #cristalphoto #ideecadeau
+
+## 02/12/2026 soir — vidéos 89, 90, 91 « Fabrication prioritaire » (gérant : « fais-moi des vidéos avec la livraison qu'on a mis en place ce matin »)
+Script : `python3 tools/video/prioritaire_89_91.py <polices> <sortie> 89|90|91 [--apercu]` — même style que la 88 (14 s, vertical, sans son).
+Textes = CGV article 5 bis seulement (dépôt en 2 jours ouvrés, commande avant 18 h ; week-end → déposé lundi ; date affichée avant de payer ;
+option remboursée si retard de notre part ; « délai du transporteur en plus · CGV art. 5 bis » à la fin). Pas de prix. Que des produits GRAVÉS :
+bracelet homme et bracelet prénom écartés (plaque vierge sur la photo).
+
+**Vidéo 89 — Tu es pressé ? Fabrication prioritaire** (Collier cœur gravé, Verre à whisky photo, Cristal photo 3D, Support téléphone gravé, Verre à vin gravé)
+> 🚀 Tu es pressé pour Noël ? Coche la Fabrication prioritaire dans le panier : on grave tout de suite et ton colis est déposé en 2 jours ouvrés ✨
+> 📅 La date exacte est affichée avant de payer. En retard de notre part ? L'option est remboursée 💛
+> 👉 nivcreation.fr
+
+#nivcreation #cadeaunoel #cadeaupersonnalise #gravure #ideecadeau
+
+**Vidéo 90 — Commandé ce week-end ? Il part lundi** (Verre à whisky photo, Tumbler en cristal, Cristal photo 3D, Collier enveloppe, Flûte à champagne)
+> 🚀 Tu commandes samedi ou dimanche (jusqu'à 18 h) ? Avec la Prioritaire week-end, ton cadeau gravé est déposé chez le transporteur lundi ✨
+> 🎁 En retard de notre part ? L'option est remboursée 💛
+> 👉 nivcreation.fr
+
+#nivcreation #cadeaunoel #cadeaupersonnalise #gravure #ideecadeau
+
+**Vidéo 91 — Ton cadeau gravé en priorité, en 3 étapes** (Tumbler en cristal, Cristal photo 3D, Collier enveloppe, Verre à vin gravé, Carafe gravée)
+> 1️⃣ Personnalise ton cadeau 2️⃣ Coche la Fabrication prioritaire dans le panier 3️⃣ On grave et on dépose ton colis à la date annoncée 🚀
+> ✍️ Vérifie bien ton texte : on lance la gravure tout de suite 💛
+> 👉 nivcreation.fr
+
+#nivcreation #cadeaunoel #cadeaupersonnalise #gravure #ideecadeau
