@@ -2,6 +2,12 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 🚀 MAQUETTE « FABRICATION PRIORITAIRE SUR LA PAGE DU DEVIS » — 02/12/2026 — EN ATTENTE DE SON AVIS, RIEN en ligne
+- Demande du gérant (dictée) : « Dans le devis, ils envoient la possibilité de sélectionner graveur à 48 heures » → compris : proposer la 🚀 sur `/document/<id>`.
+- Aujourd'hui : l'option n'existe qu'au panier (un devis mis au panier la propose déjà) ; « Accepter et payer en ligne » (quote-pay) ne la propose pas.
+- Maquette v1 https://claude.ai/artifact/NCXGBzWWvR7n9bxjY8Sz4h : même case que le panier (`PrioritaireChoix`), sous le mode de livraison, avant « J'ai un code promo » ; ligne « 🚀 Fabrication prioritaire 9,90 € » au récapitulatif (exemple DEV-1582 : 104,80 → 114,70 €). Captures faites sur la vraie page en ligne (390 / 1280), source `scratchpad/maquette-devis-prio/build.cjs`.
+- À construire au « applique » : DocumentActions.jsx (case + total), api/quote-pay (contrôle serveur, ligne Stripe metadata.prio, prioritaire/prioJour en metadata comme api/checkout), webhook (déjà prêt si les mêmes métadonnées).
+
 ## 🥃 « VERRES À GRAVER » (Gestion › Commandes) — 01/12/2026 — CONSTRUIT (« OK ça tu peux le faire » + « aussi sur la page d'accueil »), en attente du « pousse »
 - Gérant : « dans admin, il faut que je voie combien il y a de commandes par verre ». Maquette v1 : https://claude.ai/artifact/6hYSAKJT7Ph4SUCzerrKnU
 - Nouveau sous-onglet « Verres à graver » (après Atelier) : 4 chiffres (pièces à graver, commandes, types de verre, le plus urgent), filtre Tout / À préparer / En gravure, une carte par type (photo, nombre de verres, nombre de commandes) qui s'ouvre sur ses commandes du plus urgent au moins urgent (date limite, référence, client, ce qu'il faut graver, quantité, statut).
