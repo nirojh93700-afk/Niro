@@ -312,7 +312,7 @@ export const GUIDES_META = {
     "h1": "Lampes et décorations en bois personnalisées",
     "eyebrow": "Guide décoration · Niv Création",
     "chapo": "Du bois découpé au laser, une lumière chaude et des prénoms gravés : des objets de décoration qui prennent tout leur sens une fois la nuit tombée.",
-    "image": "/produits/arbre-vie-lumineux-2.jpg",
+    "image": "/produits/veilleuse-prenom-1.jpg",
     "faq": [
       {
         "q": "Combien de prénoms peut-on faire graver ?",

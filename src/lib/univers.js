@@ -67,7 +67,7 @@ export const UNIVERS = [
     rayons: [{ nom: "Numéros de table", regle: (p) => p.subcategory === "tables" },
              { nom: "Décor de table & menus", slugs: ["etiquette-serviette-initiales", "ronds-de-serviette-bois", "porte-serviettes-bois-fleur", "porte-serviettes-colombes", "menu-de-mariage-bois-grave"] },
              { nom: "Verres de réception", slugs: ["flute-a-champagne-gravee", "carafe-a-whisky-gravee", "verre-a-vin-grave"] }] },
-  { id: "maison", nom: "Maison & Déco", short: "Maison & Déco", img: "/produits/photophore-fee-1.jpg",
+  { id: "maison", nom: "Maison & Déco", short: "Maison & Déco", img: "/produits/veilleuse-prenom-1.jpg",
     accroche: "Lampes, veilleuses et bougeoirs gravés, pour une lumière qui vous ressemble.",
     rayons: [{ nom: "Lampes & veilleuses", slugs: ["arbre-de-vie-lumineux", "veilleuse-arbre-de-vie-ronde", "veilleuse-arbre-de-vie-prenom", "lampe-led-paris-saint-germain"] },
              { nom: "Bougeoirs", slugs: ["bougeoir-mandala-bois", "photophore-fee-bois", "bougeoir-fleur-de-lotus"] }] },
@@ -205,6 +205,13 @@ export function rangerCatalogue(catalog) {
   const photos = new Map();
   for (const p of catalog) for (const i of [p.cardImage, imageDe(p), ...(p.images || [])]) if (i && !photos.has(i)) photos.set(i, p.slug);
   const lienPhoto = (img) => { const c = cartes.get(photos.get(img)); return c ? { href: c.href, name: c.name } : null; };
+  // 02/12/2026 (capture du gérant : la tuile « Maison & Déco » montrait le photophore fée MASQUÉ) : si la photo prévue
+  // d'un univers n'est celle d'aucun produit en vente, on prend la photo de la première création en vente de l'univers.
+  for (const u of univers) {
+    if (lienPhoto(u.img)) continue;
+    const c = u.rayons.flatMap((r) => r.slugs).map((x) => cartes.get(x)).find((x) => x && x.image);
+    if (c) u.img = c.image;
+  }
   return { univers, boutique, home, cartes: [...cartes.values()], carteDe, lienPhoto, getUnivers: (id) => (id === "boutique" ? boutique : univers.find((u) => u.id === id) || null) };
 }
 

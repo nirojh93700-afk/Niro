@@ -8,7 +8,7 @@
 // nouveau produit de la catégorie s'ajoute tout seul en bas (règles `auto`).
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getGuide, GUIDES, GUIDE_SLUGS, produitsEnPlus } from "@/lib/guides";
+import { getGuide, GUIDES, GUIDE_SLUGS, produitsEnPlus, imageGuideVisible } from "@/lib/guides";
 import { getCatalog } from "@/lib/catalog";
 import { guideHtmlComplet, grilleHtml, repartirNouveaux } from "@/lib/guideHtml";
 import FavorisHydrate from "@/components/FavorisHydrate";
@@ -22,6 +22,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const g = getGuide(params.slug);
   if (!g) return { title: "Guide introuvable" };
+  // Image de partage : jamais la photo d'un produit masqué (02/12/2026, arbre de vie lumineux masqué).
+  const cat = await getCatalog().catch(() => null);
+  const image = cat && cat.length ? imageGuideVisible(g, new Set(cat.map((p) => p.slug))) : g.image;
   return {
     title: g.titreGoogle || g.title,
     description: g.description,
@@ -31,7 +34,7 @@ export async function generateMetadata({ params }) {
       description: g.description,
       url: `/idees/${g.slug}`,
       type: "article",
-      images: g.image ? [g.image] : undefined,
+      images: image ? [image] : undefined,
     },
   };
 }
