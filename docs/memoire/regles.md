@@ -6,6 +6,8 @@
 ## 📥 FICHIER À GRAVER PRÉPARÉ = RANGÉ DANS LA COMMANDE DE GESTION, PAS SEULEMENT DANS LE DÉPÔT — 03/12/2026
 - Gérant (0LMVYQYP, Marie-Agnès Berthet) : « Pourquoi tu l'as pas mis dans la commande ? » Les SVG étaient seulement dans `docs/commandes/<RÉF>/`, invisibles pour lui dans Gestion.
 - Règle : tout SVG à graver que je prépare se range AUSSI dans la commande : POST `/api/admin/fichiers-gravure` `{action:"valider", orderId, ref, imageId, src, largeurMm, cadre:{w,h}, paths}` (tracés absolus M/L/Z seulement ; un SVG potrace se convertit avec `tools/potrace-vers-gestion.mjs <svg> <sortie.json>` : courbes aplaties, 10 unités/mm). Il apparaît dans la fiche commande « ✂️ Fichiers SVG à graver — validés » avec « ⬇ Télécharger le SVG ».
+- Fichier lourd (> ~650 Ko) refusé par la base : `DEC=1 PAS=1.5 node tools/potrace-vers-gestion.mjs …` (courbes découpées tous les 0,15 mm), qualité vérifiée en grand.
+- 03/12 vers 23 h 30 (« vas-y ») : rangés aussi dans 019LYMBG (fond MARC 45 mm), 0AV6PBQA (55), 0TPVFSUY (45), 12S1VBFS (55 verres / 70 carafe / 150 boîte), 1EQWKW6R (texte 37 mm dans un cadre de 55), 1IAXCKHL (40), 1XIZ5BKM (castor 55 + husky « Martin » 33 ; brouillons husky-assis / husky-trait laissés de côté).
 - 0LMVYQYP fait le 03/12 à 23 h : face 61 mm (`/api/img/SJOY2LxJ4fOQuDKIORkG`) + fond 40 mm (`/api/img/mQZsSYwxbSYbuACZCsgf`).
 
 ## 💬 NE REMERCIER QUE POUR CE QUE LE CLIENT A DIT DANS CE MESSAGE — 03/12/2026

@@ -6,7 +6,8 @@ const vb = s.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).slice(1).map(Number); // e
 const tr = s.match(/translate\(([-\d.]+),([-\d.]+)\) scale\(([-\d.]+),([-\d.]+)\)/).slice(1).map(Number);
 const PT_MM = 25.4 / 72, U = 10; // 10 unités par mm
 const T = (x, y) => [((tr[0] + x * tr[2]) * PT_MM * U), ((tr[1] + y * tr[3]) * PT_MM * U)];
-const f = (n) => (Math.round(n * 100) / 100).toString();
+const DEC = Number(process.env.DEC ?? 2), PAS = Number(process.env.PAS ?? 0); // PAS > 0 : segments adaptés (en 1/10 mm) pour alléger un fichier lourd
+const f = (n) => (Math.round(n * 10 ** DEC) / 10 ** DEC).toString();
 const paths = [];
 for (const m of s.matchAll(/<path d="([^"]+)"/g)) {
   const toks = m[1].match(/[a-zA-Z]|-?\d*\.?\d+(?:e-?\d+)?/g);
@@ -22,7 +23,9 @@ for (const m of s.matchAll(/<path d="([^"]+)"/g)) {
     if (C === "C") {
       let a = [num(), num(), num(), num(), num(), num()];
       if (rel) a = a.map((v, k) => v + (k % 2 ? cy : cx));
-      const [x1, y1, x2, y2, x, y] = a, N = 10;
+      const [x1, y1, x2, y2, x, y] = a;
+      const lg = (() => { const p = [[cx, cy], [x1, y1], [x2, y2], [x, y]].map(([u, v]) => T(u, v)); let L = 0; for (let k = 1; k < 4; k++) L += Math.hypot(p[k][0] - p[k - 1][0], p[k][1] - p[k - 1][1]); return L; })();
+      const N = PAS > 0 ? Math.max(1, Math.min(10, Math.ceil(lg / PAS))) : 10;
       for (let k = 1; k <= N; k++) { const t = k / N, u = 1 - t;
         P(u*u*u*cx + 3*u*u*t*x1 + 3*u*t*t*x2 + t*t*t*x, u*u*u*cy + 3*u*u*t*y1 + 3*u*t*t*y2 + t*t*t*y, "L"); }
       cx = x; cy = y; continue;
