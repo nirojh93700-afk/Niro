@@ -48,6 +48,30 @@ export function policeDeGravure(item) {
   return { label: getFontLabel("playfair"), defaut: true };
 }
 
+/** Fiche papier lisible (03/12/2026) : les TEXTES à graver (en grand) séparés des CHOIX (en petit).
+ *  Les choix « mode » (photo / modèle) et « emplacement » sont déjà dits ailleurs sur la fiche. */
+export function gravurePapier(item) {
+  const produit = getProductBySlug(item?.slug);
+  const champs = item?.fields || {};
+  const grand = [];
+  const petit = [];
+  for (const f of produit?.personalizationFields || []) {
+    if (!champVisible(f, champs, item?.variantTitle)) continue;
+    if (f.type === "font" || f.type === "note" || f.type === "photo") continue;
+    if (["mode", "emplacement", "photo", "photoFond", "tradOk"].includes(f.key)) continue;
+    const brut = champs[f.key];
+    if (typeof brut !== "string" || !brut.trim()) continue;
+    const face = String(f.label || f.key).replace(/^Gravure\s*[—-]\s*/i, "").replace(/,?\s*\+\s*[\d.,]+\s*€/gi, "").replace(/\s*\(\s*\)/g, "").replace(/\s*\(texte inclus\)/gi, "").replace(/\s*\?\s*$/, "").trim();
+    if (estTexte(f)) { grand.push({ face, texte: texteAvecDecor(f.key, brut.trim(), champs) }); continue; }
+    if (f.key === "decor" || /^decor/i.test(f.key)) continue; // le décor est déjà autour du texte (★ texte ★)
+    let texte = brut.trim();
+    if (f.type === "select") texte = (f.options || []).find((o) => o.value === texte)?.label || texte;
+    else if (f.type === "stylepicker") texte = `dessin n° ${texte}`;
+    petit.push(`${face} : ${texte}`);
+  }
+  return { grand, petit };
+}
+
 export function lignesGravure(item) {
   const produit = getProductBySlug(item.slug);
   const champs = item.fields || {};
