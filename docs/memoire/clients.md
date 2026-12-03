@@ -243,3 +243,8 @@
 - Message du 02/12 tombé dans les SPAMS (melaniefernandes26@outlook.fr ; adresse de la commande : mouche25370@hotmail.com) : « où en est ma commande ? ».
 - Expédiée le sam. 28/11 (Colissimo 9V35631930129). Suivi relevé par le gérant le 03/12 : en cours de livraison, prévu jeu. 03/12 entre 11 h et 15 h, avec signature.
 - Réponse envoyée le 03/12 à 11 h 34 par send-client-email à l'adresse Outlook (« envoie » du gérant) : expédiée le 28/11 + suivi La Poste + lien. Boîte d'envoi vérifiée.
+
+## ⛵ LINDA MINIER (linda.minier85@gmail.com, tumbler 37 cl, bateau « Hugo ») — 03/12/2026
+- 03/12 14 h 53 : elle répond « je n'ai aucune image jointe » (capture : image cassée sur son téléphone ; l'URL complète /api/img/A7r8ICYH9LcBRXWZ42Mn répond bien 200, même avec l'agent Google).
+- Gérant : « envoie le devis aussi » → mail envoyé le 03/12 à 14 h 57 par /api/reply (« envoie ») : aperçu redonné + **lien direct de l'image dans le texte** (si l'image ne s'affiche pas) + blanc mat givré + lien du devis **DEV-1590 (27,90 € : verre 19,90 + gravure 8 €)** + « Accepter et payer en ligne ». Le gérant a dit « envoie » après l'avertissement que les 8 € étaient ma proposition. Boîte d'envoi vérifiée.
+- Astuce retenue : si une cliente ne voit pas l'image d'un mail, remettre le lien direct `https://nivcreation.fr/api/img/<id>` dans le texte.
