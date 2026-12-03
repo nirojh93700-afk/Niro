@@ -27,6 +27,11 @@
 - Payé : la petite commande se range sous l'originale (`rattacherCommande`) et la livraison choisie (mode, prix, point relais, adresse, 🚀) est recopiée sur la commande d'origine (`portPayePar`).
 - `src/lib/devisRajout.js` (`estPortSeul`), `api/admin/quotes`, `api/quote-pay`, `document/[id]/page.jsx`, `devisPanier.js`, webhook.
 
+## 🚀 PRIORITAIRE : LE BLOC VERT « À EXPÉDIER AU PLUS TARD » SUIT LA DATE PRIORITAIRE — 03/12/2026
+- 1re commande prioritaire (0M2TGRUX, Aurélie Rito, payée jeu. 3/12 à 20 h 52) : la carte rouge disait « mardi 8 déc. » mais le bloc vert disait « jeu. 10 déc., encore 5 j ouvrés » (délai normal). Gérant : « elle a payé pour que ça soit fait… corrige tous ces problèmes ».
+- Correction : `delaiCommande` (src/lib/delaiCommande.js) prend la date de la prioritaire (`etatPrio`) quand la commande l'a payée → bloc vert, file de production, « Par produit », accueil, résumé du matin : « mar. 8 déc. (🚀 Fabrication prioritaire payée) ».
+- Pourquoi mardi et pas 48 h : règle des CGV 5 bis (validée par le gérant le 02/12) : payée APRÈS 18 h → on compte à partir du jour ouvré suivant (vendredi) → 2 jours ouvrés après = mardi. La date « mardi 8 déc. » lui a été affichée avant de payer.
+
 ## 🚀 MAQUETTE « FABRICATION PRIORITAIRE SUR LA PAGE DU DEVIS » — 02/12/2026 — (appliquée le soir même, voir au-dessus)
 - Demande du gérant (dictée) : « Dans le devis, ils envoient la possibilité de sélectionner graveur à 48 heures » → compris : proposer la 🚀 sur `/document/<id>`.
 - Aujourd'hui : l'option n'existe qu'au panier (un devis mis au panier la propose déjà) ; « Accepter et payer en ligne » (quote-pay) ne la propose pas.

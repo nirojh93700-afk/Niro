@@ -5,6 +5,7 @@
 // vendredi, sans les jours fériés français, à l'heure de Paris. Sans « fabrication immédiate », la cliente a
 // 24 h pour modifier : le délai démarre un jour plus tard. Fonctions pures (`npm run test-delai`).
 // =============================================================================
+import { etatPrio } from "./prioritaire.js";
 export const DELAI_OUVRES = 5;
 
 const JOUR_PARIS = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" });
@@ -60,9 +61,12 @@ export function delaiCommande(order, maintenant = Date.now()) {
   if (!t) return null;
   const commande = numJour(t);
   const depart = order?.immediateStart === false ? commande + 1 : commande;
-  const limite = ajouterOuvres(depart, DELAI_OUVRES);
+  // 🚀 Fabrication prioritaire payée (03/12/2026, gérant : « elle a payé pour que ça soit fait plus vite… corrige ») :
+  // la date limite est CELLE DE LA PRIORITAIRE (jour de dépôt promis), pas le délai normal.
+  const prio = order?.prioritaire ? etatPrio(order, maintenant) : null;
+  const limite = prio ? prio.jour : ajouterOuvres(depart, DELAI_OUVRES);
   // Même délai compté en jours calendaires (week-ends et fériés compris), affiché à côté pour comparer.
-  const limiteCal = depart + DELAI_OUVRES;
+  const limiteCal = prio ? prio.jour : depart + DELAI_OUVRES;
   const fin = STATUTS_FINIS.has(order?.status) && Date.parse(order?.shippedAt || order?.remisAt || order?.deliveredAt || "")
     ? numJour(Date.parse(order.shippedAt || order.remisAt || order.deliveredAt))
     : null;
@@ -70,11 +74,11 @@ export function delaiCommande(order, maintenant = Date.now()) {
   const ouvresEcoules = ouvresEntre(commande, jour);
   const calendairesEcoules = Math.max(0, jour - commande);
   if (fin != null) {
-    return { commande, depart, limite, limiteCal, ouvresEcoules, calendairesEcoules, ouvresRestants: 0, etat: "parti", aTemps: fin <= limite };
+    return { commande, depart, limite, limiteCal, ouvresEcoules, calendairesEcoules, ouvresRestants: 0, etat: "parti", aTemps: fin <= limite, prio: Boolean(prio) };
   }
   const ouvresRestants = jour > limite ? -ouvresEntre(limite, jour) : ouvresEntre(jour, limite);
   const etat = jour > limite ? "depasse" : ouvresRestants <= 1 ? "bientot" : "ok";
-  return { commande, depart, limite, limiteCal, ouvresEcoules, calendairesEcoules, ouvresRestants, etat };
+  return { commande, depart, limite, limiteCal, ouvresEcoules, calendairesEcoules, ouvresRestants, etat, prio: Boolean(prio) };
 }
 
 export function jourFr(n) {
@@ -88,7 +92,7 @@ export function lignesDelai(d) {
   if (!d) return [];
   const pl = (n, mot) => `${n} j ${mot}${n > 1 ? "s" : ""}`;
   const ecoule = `${pl(d.ouvresEcoules, "ouvré")} · ${pl(d.calendairesEcoules, "calendaire")}`;
-  const dates = `${jourFr(d.limite)} (jours ouvrés) · ${jourFr(d.limiteCal)} (jours calendaires)`;
+  const dates = d.prio ? `${jourFr(d.limite)} (🚀 Fabrication prioritaire payée)` : `${jourFr(d.limite)} (jours ouvrés) · ${jourFr(d.limiteCal)} (jours calendaires)`;
   if (d.etat === "parti") {
     return [`Expédiée en ${ecoule}${d.aTemps ? " · dans les temps" : " · après la date limite"}`, `Date limite : ${dates}`];
   }
