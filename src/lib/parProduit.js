@@ -27,8 +27,10 @@ export function familleDe(p) {
   if (!p) return "autres";
   const s = p.slug || "";
   if (/gobelet/.test(s)) return "gobelets";
-  if (/^decoration-noel|cristal/.test(s)) return "cristal";
+  if (/^decoration-noel/.test(s)) return "cristal";
+  // Un verre en cristal (tumbler…) reste un VERRE : les verres passent avant le cristal.
   if (p.category === "verres" || /verre|flute|carafe|tumbler/.test(s)) return "verres";
+  if (/cristal/.test(s)) return "cristal";
   if (p.category === "bijoux") return "bijoux";
   if (p.category === "cristal") return "cristal";
   if (/carnet|marque-page|marque_page|papeterie/.test(s)) return "papeterie";
@@ -38,6 +40,8 @@ export function familleDe(p) {
 function produitDe(it) {
   const n = it.name || "";
   return BY_SLUG[it.slug] || BY_VAR[it.variantId]
+    // Ligne de devis sans fiche : une décoration / boule de Noël n'est pas un bloc de cristal (gérant, 03/12, 0DUSNNUT).
+    || (/d[ée]coration de no[eë]l|d[ée]co de no[eë]l|boule/i.test(n) ? BY_SLUG["decoration-noel-verre-gravee"] : null)
     || (/cristal/i.test(n) ? BY_SLUG["cristal-photo-3d-horizontal"] : null)
     || (/verre à vin/i.test(n) ? BY_SLUG["verre-a-vin-grave"] : null)
     || (/flûte/i.test(n) ? BY_SLUG["flute-a-champagne-gravee"] : null)
