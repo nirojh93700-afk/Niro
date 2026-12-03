@@ -244,7 +244,7 @@
 - Message du 02/12 tombé dans les SPAMS (melaniefernandes26@outlook.fr ; adresse de la commande : mouche25370@hotmail.com) : « où en est ma commande ? ».
 - Expédiée le sam. 28/11 (Colissimo 9V35631930129). Suivi relevé par le gérant le 03/12 : en cours de livraison, prévu jeu. 03/12 entre 11 h et 15 h, avec signature.
 - Réponse envoyée le 03/12 à 11 h 34 par send-client-email à l'adresse Outlook (« envoie » du gérant) : expédiée le 28/11 + suivi La Poste + lien. Boîte d'envoi vérifiée.
-- ⚠️ **REBOND vu le 03/12 à 19 h 20** : le mail de 11 h 34 n'est PAS arrivé (« adresse introuvable », 550, melaniefernandes26@outlook.fr). Adresse de la commande : mouche25370@hotmail.com. Renvoi à cette adresse proposé au gérant, attend sa réponse.
+- ⚠️ **REBOND vu le 03/12 à 19 h 20** : le mail de 11 h 34 n'est PAS arrivé (« adresse introuvable », 550, melaniefernandes26@outlook.fr). Adresse de la commande : mouche25370@hotmail.com. Gérant : « tu dis que c'était dans les spams… j'espère que vous avez bien reçu le colis » → mail ENVOYÉ le 03/12 à 19 h 19 par send-client-email à mouche25370@hotmail.com (adresse relue dans la commande) : message vu dans les indésirables, colis prévu aujourd'hui, « nous espérons que vous l'avez bien reçu ».
 
 ## ⛵ LINDA MINIER (linda.minier85@gmail.com, tumbler 37 cl, bateau « Hugo ») — 03/12/2026
 - 03/12 14 h 53 : elle répond « je n'ai aucune image jointe » (capture : image cassée sur son téléphone ; l'URL complète /api/img/A7r8ICYH9LcBRXWZ42Mn répond bien 200, même avec l'agent Google).
