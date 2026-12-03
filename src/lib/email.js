@@ -242,12 +242,22 @@ ${blocsSuivi}
 export function cancelledEmail(order) {
   const ref = order?.ref || order?.id?.slice(-6) || "";
   const name = order?.customerName ? order.customerName.split(" ")[0] : "";
+  // 03/12/2026 (gérant, commande 1ZVZTIJX annulée à la demande de la cliente) : une commande payée en ligne
+  // est remboursée → le dire clairement, avec le montant ; plus de « si vous avez déjà réglé » ni d'excuses
+  // pour un « contretemps ». Aucun délai promis : il dépend de la banque.
+  const total = Number(order?.total) || 0;
+  const payee = total > 0 && Boolean(order?.paymentIntentId || order?.sessionId);
+  const montant = total.toFixed(2).replace(".", ",") + " €";
   const body = `
     <p style="margin:0 0 12px;">Bonjour${name ? " " + escapeHtml(name) : ""},</p>
-    <p style="margin:0 0 12px;">Nous vous informons que votre commande <strong>#${escapeHtml(ref)}</strong> a été <strong>annulée</strong>.</p>
-    <p style="margin:0 0 12px;">Si vous avez déjà réglé cette commande, un remboursement vous sera adressé. Pour toute question concernant cette annulation, répondez simplement à cet e-mail : nous sommes à votre écoute.</p>
-    <p style="margin:18px 0 0;color:#7a7268;">Avec toutes nos excuses pour ce contretemps,<br><strong>L'atelier Niv Création</strong></p>`;
-  return { subject: `Votre commande #${ref} a été annulée`, html: emailLayout({ heading: "Votre commande a été annulée", bodyHtml: body }) };
+    <p style="margin:0 0 12px;">Nous vous confirmons que votre commande <strong>#${escapeHtml(ref)}</strong> a bien été <strong>annulée</strong>.</p>
+    ${payee
+      ? `<p style="margin:0 0 12px;">Le montant réglé pour cette commande, <strong>${montant}</strong>, vous est intégralement remboursé sur le moyen de paiement utilisé lors de votre achat. Le délai d'apparition sur votre compte dépend de votre banque.</p>`
+      : ""}
+    <p style="margin:0 0 12px;">Pour toute question, répondez simplement à cet e-mail : nous sommes à votre écoute.</p>
+    <p style="margin:18px 0 0;color:#7a7268;">Merci pour votre confiance, et à bientôt,<br><strong>L'atelier Niv Création</strong></p>`;
+  return { subject: payee ? `Votre commande #${ref} est annulée et remboursée` : `Votre commande #${ref} a été annulée`,
+    html: emailLayout({ heading: payee ? "Commande annulée et remboursée" : "Votre commande a été annulée", bodyHtml: body }) };
 }
 
 // E-mail « demande d'avis » envoyé après livraison. Comme Judge.me / Loox :
