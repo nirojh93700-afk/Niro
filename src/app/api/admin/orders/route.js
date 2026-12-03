@@ -99,6 +99,8 @@ export async function POST(req) {
       const v = body.etiquetteReelle === "" || body.etiquetteReelle === null ? null : Math.round(Number(String(body.etiquetteReelle).replace(",", ".")) * 100) / 100;
       if (v === null || (Number.isFinite(v) && v >= 0 && v < 500)) patch.etiquetteReelle = v;
     }
+    // Gestion › Commandes › « Par produit » (03/12/2026) : pièces cochées « faites » (numéros des lignes de la commande).
+    if (Array.isArray(body.piecesFaites)) patch.piecesFaites = [...new Set(body.piecesFaites.map((n) => Number(n)).filter((n) => Number.isInteger(n) && n >= 0 && n < 200))].sort((x, y) => x - y);
     if (!Object.keys(patch).length) return Response.json({ error: "Rien à enregistrer." }, { status: 400 });
     const ok = await updateSiteOrder(id, patch);
     return Response.json({ ok, patch });

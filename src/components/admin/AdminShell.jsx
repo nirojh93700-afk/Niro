@@ -67,6 +67,7 @@ const SECTIONS = [
     { id: "direct", t: "Tableau en direct", href: "/gestion/direct" } ] },
   { id: "commandes", t: "Commandes", ic: "orders", badge: "prep", tabs: [
     { id: "file", t: "File de production", href: "/gestion/commandes", badge: "prep" },
+    { id: "par-produit", t: "Par produit", href: "/gestion/par-produit", nouveau: true },
     { id: "commandes", t: "Fiches complètes", href: "/gestion/fiches", badge: "unread" },
     { id: "atelier", t: "Atelier · fichiers à graver", href: "/gestion/atelier" },
     { id: "verres", t: "Verres à graver", href: "/gestion/verres" },
@@ -445,7 +446,7 @@ export default function AdminShell({ children }) {
           <nav className="ash-subs" aria-label={`Écrans de ${section.t}`}>
             {section.tabs.map((t) => (
               <Link key={t.id} href={t.href} onClick={(e) => allerAncre(e, t.href)} className={`ash-subtab${cur === t.id ? " on" : ""}`}>
-                {t.t}<Badge n={t.badge ? cnt[t.badge] : 0} />
+                {t.t}{t.nouveau ? <span className="ash-new">Nouveau</span> : null}<Badge n={t.badge ? cnt[t.badge] : 0} />
               </Link>
             ))}
           </nav>

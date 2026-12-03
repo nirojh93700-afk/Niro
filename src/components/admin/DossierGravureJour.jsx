@@ -47,7 +47,7 @@ function telecharger(blob, nom) {
 /**
  * @param {{ orders: any[], sideConfig: Function, sidesOf: Function, adminKey?: string }} p
  */
-export default function DossierGravureJour({ orders, sideConfig, sidesOf, adminKey = "" }) {
+export default function DossierGravureJour({ orders, sideConfig, sidesOf, adminKey = "", label = "", className = "btn btn-gold", nomZip = "gravure-du-jour" }) {
   const [etat, setEtat] = useState(null); // { fait, total }
   const nb = commandesDuJour(orders).length;
 
@@ -83,15 +83,15 @@ export default function DossierGravureJour({ orders, sideConfig, sidesOf, adminK
     const date = dateParis();
     fichiers.unshift(["gravure-du-jour.csv", csvDuJour(orders, opts)]);
     fichiers.unshift(["LISEZ-MOI.txt", lisezMoi(plan, { date, manquants })]);
-    telecharger(zipStore(fichiers, "application/zip"), `gravure-du-jour-${date}.zip`);
+    telecharger(zipStore(fichiers, "application/zip"), `${nomZip}-${date}.zip`);
     setEtat(null);
     toast(manquants.length ? `Dossier prêt : ${plan.length} commande${plan.length > 1 ? "s" : ""}, ${manquants.length} fichier${manquants.length > 1 ? "s" : ""} manquant${manquants.length > 1 ? "s" : ""} (listé${manquants.length > 1 ? "s" : ""} dans LISEZ-MOI.txt).` : `Dossier prêt : ${plan.length} commande${plan.length > 1 ? "s" : ""}, ${fichiers.length} fichiers.`, manquants.length ? "info" : "ok");
   }
 
   return (
-    <button type="button" className="btn btn-gold" onClick={construire} disabled={Boolean(etat)} title="Un zip : un dossier par commande à préparer / en gravure + gravure-du-jour.csv"
+    <button type="button" className={className} onClick={construire} disabled={Boolean(etat)} title="Un zip : un dossier par commande à préparer / en gravure + gravure-du-jour.csv"
       style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-      <Ico n="zip" />{etat ? ` Préparation… ${etat.fait}/${etat.total}` : ` Dossier de gravure du jour${nb ? ` (${nb})` : ""} · .zip`}
+      {label ? null : <Ico n="zip" />}{etat ? ` Préparation… ${etat.fait}/${etat.total}` : label || ` Dossier de gravure du jour${nb ? ` (${nb})` : ""} · .zip`}
     </button>
   );
 }
