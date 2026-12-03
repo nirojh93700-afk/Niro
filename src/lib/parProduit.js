@@ -72,15 +72,31 @@ export function piecesAFaire(orders, maintenant = Date.now()) {
       const p = produitDe(it);
       if (!p && /gravure|texte|socle|emballage|option|livraison|inscription|boîte/i.test(nom) && last) { last.extras.push(nom); return; }
       const lim = e.d ? +new Date(e.d.limite) || 0 : 0;
+      // Couleur / modèle / taille / lot (03/12/2026, gérant : « vérifie… sur les bijoux, les couleurs, les modèles »).
+      const v = p && it.variantId ? (p.variants || []).find((x) => x.id === it.variantId) : null;
+      const titre = String(v?.title || it.variantTitle || "").split(" — ")[0].trim();
+      const fam = familleDe(p);
+      const nomProduit = p ? String(p.name || p.title || "").split(" — ")[0] : nom.split(" — ")[0];
+      // Taille du verre (36 / 47 cl, 20 / 30 cl, 37 / 39 cl) : la variante la donne, sinon le nom de la ligne de devis.
+      const taille = String(v?.taille || (`${titre} ${nom}`.match(/(\d+(?:[.,]\d+)?)\s?cl\b/i) || [])[1] || "");
+      const lotN = Number((`${titre} ${nom}`.match(/lot de (\d+)/i) || [])[1] || (nom.match(/^(\d+)\s+verres?\b/i) || [])[1] || 1);
+      const variante = titre && !/^(à l'unité|unité)$/i.test(titre) && titre !== nomProduit ? titre : lotN > 1 ? `Lot de ${lotN}` : "";
+      let gravure = nettoie(it.details || it.personalization || "");
+      // Ligne de devis (pas de fiche) : tout est dans son nom (« … n° 2 — pieds de bébé + « Joyeux Noël Tata » »).
+      if (!it.slug && !it.variantId && (!gravure || /^devis\b/i.test(gravure))) gravure = nom.slice(0, 160);
+      const extras = [];
+      if (/^emballage/i.test(gravure)) { extras.push(gravure); gravure = ""; }
       const pc = {
         id: o.id, ref: o.ref || o.id, ligne,
         client: String(o.customerName || o.shippingName || "").replace(/\s+/g, " ").trim(),
         statut: o.status || "a_preparer",
-        fam: familleDe(p),
-        produit: p ? String(p.name || p.title || "").split(" — ")[0] : nom.split(" — ")[0],
-        qte: it.quantity || 1,
-        gravure: nettoie(it.details || it.personalization || ""),
-        extras: [],
+        fam,
+        // Les verres se rangent aussi par taille (36 cl / 47 cl…) : ce n'est pas le même verre à prendre.
+        produit: nomProduit + (fam === "verres" && taille ? ` · ${taille} cl` : ""),
+        variante,
+        qte: lotN * (it.quantity || 1),
+        gravure,
+        extras,
         photo: it.imageProduit || (p && (p.cardImage || (p.images || [])[0])) || "",
         rang: RANG[e.k] ?? 4,
         delai: e.d ? `${e.k === "late" ? "En retard" : "Avant le"} ${jourFr(e.d.limite)}` : "",
