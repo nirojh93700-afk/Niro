@@ -37,9 +37,17 @@ export function familleDe(p) {
   return "autres";
 }
 
+// Ligne de devis sans fiche : le produit dont le nom ouvre la ligne (« Collier Plaque Acier — Argenté »).
+const PAR_NOM = [...(products || [])].filter((p) => p.name && p.name.length >= 8).sort((a, b) => b.name.length - a.name.length);
+const sansAccent = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function produitParNom(n) {
+  const t = sansAccent(n);
+  return PAR_NOM.find((p) => t.startsWith(sansAccent(p.name))) || null;
+}
+
 function produitDe(it) {
   const n = it.name || "";
-  return BY_SLUG[it.slug] || BY_VAR[it.variantId]
+  return BY_SLUG[it.slug] || BY_VAR[it.variantId] || produitParNom(n)
     // Ligne de devis sans fiche : une décoration / boule de Noël n'est pas un bloc de cristal (gérant, 03/12, 0DUSNNUT).
     || (/d[ée]coration de no[eë]l|d[ée]co de no[eë]l|boule/i.test(n) ? BY_SLUG["decoration-noel-verre-gravee"] : null)
     || (/cristal/i.test(n) ? BY_SLUG["cristal-photo-3d-horizontal"] : null)
@@ -73,12 +81,17 @@ export function piecesAFaire(orders, maintenant = Date.now()) {
       if (!p && /gravure|texte|socle|emballage|option|livraison|inscription|boîte/i.test(nom) && last) { last.extras.push(nom); return; }
       const lim = e.d ? +new Date(e.d.limite) || 0 : 0;
       // Couleur / modèle / taille / lot (03/12/2026, gérant : « vérifie… sur les bijoux, les couleurs, les modèles »).
-      const v = p && it.variantId ? (p.variants || []).find((x) => x.id === it.variantId) : null;
+      let v = p && it.variantId ? (p.variants || []).find((x) => x.id === it.variantId) : null;
+      // Couleur écrite dans le nom d'une ligne de devis (« … — Argenté »).
+      if (p && !v && !it.slug) {
+        const t = sansAccent(nom); const cl = (nom.match(/(\d+)\s?cl\b/i) || [])[1];
+        v = (p.variants || []).find((x) => x.title && t.includes(sansAccent(x.title)) && (!cl || !x.taille || String(x.taille) === cl)) || null;
+      }
       const titre = String(v?.title || it.variantTitle || "").split(" — ")[0].trim();
       const fam = familleDe(p);
       const nomProduit = p ? String(p.name || p.title || "").split(" — ")[0] : nom.split(" — ")[0];
       // Taille du verre (36 / 47 cl, 20 / 30 cl, 37 / 39 cl) : la variante la donne, sinon le nom de la ligne de devis.
-      const taille = String(v?.taille || (`${titre} ${nom}`.match(/(\d+(?:[.,]\d+)?)\s?cl\b/i) || [])[1] || "");
+      const taille = String((it.slug ? "" : (nom.match(/(\d+(?:[.,]\d+)?)\s?cl\b/i) || [])[1]) || v?.taille || (`${titre} ${nom}`.match(/(\d+(?:[.,]\d+)?)\s?cl\b/i) || [])[1] || "");
       const lotN = Number((`${titre} ${nom}`.match(/lot de (\d+)/i) || [])[1] || (nom.match(/^(\d+)\s+verres?\b/i) || [])[1] || 1);
       const variante = titre && !/^(à l'unité|unité)$/i.test(titre) && titre !== nomProduit ? titre : lotN > 1 ? `Lot de ${lotN}` : "";
       let gravure = nettoie(it.details || it.personalization || "");

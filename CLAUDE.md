@@ -38,7 +38,8 @@
 - Nouveau produit : procédure `guide-technique.md` §10 (packaging, `productInfo`, `productDates`, une photo par couleur, guide « Idées & conseils », `npm run vignettes`, **zone « où graver » dans `src/lib/ouGraver.js` + `npm run test-ou-graver`**).
 - **Flyers / pubs / vidéos : seulement des produits GRAVÉS, jamais une photo avec des mesures** (02/12, flyer des colis : `docs/flyers/`).
 - **Vidéos** : recette `mails-agents-marketing.md` « RECETTE VIDÉO PUB ». **Un verre dans une vidéo = TOUJOURS un verre GRAVÉ** (jamais vierge ni simple photo d'ambiance sans gravure — 01/12, « combien de fois il faut que je te répète »). Ouvrir sur une vraie meilleure vente, 5 tags max, pas de photo avec mesures.
-- « Vérifie mon site / fais un audit » = `npm run audit-complet` (détail `regles.md`). Dépôt à garder sous ~440 Mo, ne pas commiter les maquettes lourdes ni les vidéos.
+- « Vérifie mon site / fais un audit » = `npm run audit-complet` (détail `regles.md`).
+- **« Vérifie / mets en ordre les commandes » = automatique** : `NIV_ADMIN_KEY=… npm run verif-commandes` (actives + parties depuis 14 jours : couleur, taille, lots, devis sans taille, tri Par produit), en disant pour chaque problème si c'est DÉJÀ PARTI ou à faire (03/12, `regles.md`). Dépôt à garder sous ~440 Mo, ne pas commiter les maquettes lourdes ni les vidéos.
 - Réseau bloqué = politique de l'environnement, jamais de contournement ; un artifact « maquette » se publie par l'outil Artifact.
 
 ## En cours au 29/11/2026 (retirer quand c'est fini)

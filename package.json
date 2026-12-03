@@ -33,6 +33,7 @@
     "test-commande-liee": "node tools/tests/commande-liee.mjs",
     "audit-photos": "node --import ./tools/alias-register.mjs tools/audit-photos.mjs",
     "audit-complet": "node tools/audit-complet.mjs",
+    "verif-commandes": "node --import ./tools/alias-register.mjs tools/verif-commandes.mjs",
     "vignettes": "node --import ./tools/alias-register.mjs tools/vignettes.mjs",
     "test-prix-verres": "node --import ./tools/alias-register.mjs tools/tests/prix-verres.test.mjs",
     "test-textes-prix": "node --import ./tools/alias-register.mjs tools/tests/textes-prix.test.mjs",

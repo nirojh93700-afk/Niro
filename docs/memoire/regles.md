@@ -1,3 +1,8 @@
+## 🔁 « TOUT VÉRIFIER / METTRE EN ORDRE LES COMMANDES » = AUTOMATIQUE, ACTIVES + PARTIES DEPUIS 14 JOURS — 03/12/2026
+- Gérant (03/12, après les erreurs trouvées dans « Par produit » : lots comptés 1, couleur absente, taille 36/47 perdue) : « quand je t'ai dit de tout vérifier, tout mettre en ordre pour les commandes, c'est à toi de vérifier automatiquement… les erreurs que t'as trouvées, c'est déjà gravé ou pas ? Vérifie aussi sur les trucs gravés envoyés jusqu'à deux semaines ».
+- À CHAQUE vérification des commandes (et chaque soir, rapport du soir étape 2 bis) : `NIV_ADMIN_KEY=… npm run verif-commandes` (tools/verif-commandes.mjs, lecture seule) sur les commandes actives ET expédiées / livrées depuis 14 jours : ① couleur / modèle enregistré, ② taille du verre, ③ lot de N = N verres réglés, ④ ligne de devis de verre sans taille, ⑤ tri « Par produit ». Pour chaque problème : dire si la pièce est DÉJÀ PARTIE ou encore à faire.
+- Quand je construis un écran qui compte ou range des commandes : le tester sur les vraies commandes, famille par famille, AVANT de le dire fini (couleurs, tailles, lots, lignes de devis).
+
 ## 💬 NE REMERCIER QUE POUR CE QUE LE CLIENT A DIT DANS CE MESSAGE — 03/12/2026
 - Gérant (Sylvianie Le Roux, simple question « avez-vous reçu ma validation ? ») : « T'as pas besoin de dire merci… c'est gentil pour votre message, elle dit rien, elle nous félicite pas ». Pas de « merci pour votre gentil message » si le message n'a rien de gentil : répondre à la question.
 
