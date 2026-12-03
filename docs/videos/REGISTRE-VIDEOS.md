@@ -1439,3 +1439,12 @@ bracelet homme et bracelet prénom écartés (plaque vierge sur la photo).
 > 👉 nivcreation.fr
 
 #nivcreation #cadeaunoel #cadeaupersonnalise #gravure #ideecadeau
+
+**Vidéo 92 — Nos nouveautés gravées** (Verre à whisky photo, Verre à shot photo, Verre à shot logo, Grand tumbler en cristal, Tumbler mariage)
+> 🆕 Nouveau à l'atelier : le verre à shot gravé avec ta photo ou le logo de ton bar 🥃 Et le grand tumbler en cristal, avec ta photo ou vos prénoms ✨
+> 🎁 Gravés à ta façon, dans notre atelier 💛
+> 👉 nivcreation.fr
+
+#nivcreation #verregrave #cadeaupersonnalise #nouveaute #ideecadeau
+
+Script : `VID92=<dossier des photos sans badge> python3 tools/video/nouveautes_92.py <polices> <sortie> 92 [--apercu]` (03/12/2026, gérant : « une vidéo avec les produits qu'on a achetés récemment »). 14 s, vertical, sans son. Bijoux Nihao du 16/11 NON mis : leurs photos montrent des plaques vierges (règle : seulement du gravé). Plaque musique non mise (QR d'exemple). Tumblers 39 cl : badge « EXEMPLE » coupé.
