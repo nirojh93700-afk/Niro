@@ -3,6 +3,11 @@
 - À CHAQUE vérification des commandes (et chaque soir, rapport du soir étape 2 bis) : `NIV_ADMIN_KEY=… npm run verif-commandes` (tools/verif-commandes.mjs, lecture seule) sur les commandes actives ET expédiées / livrées depuis 14 jours : ① couleur / modèle enregistré, ② taille du verre, ③ lot de N = N verres réglés, ④ ligne de devis de verre sans taille, ⑤ tri « Par produit ». Pour chaque problème : dire si la pièce est DÉJÀ PARTIE ou encore à faire.
 - Quand je construis un écran qui compte ou range des commandes : le tester sur les vraies commandes, famille par famille, AVANT de le dire fini (couleurs, tailles, lots, lignes de devis).
 
+## 📥 FICHIER À GRAVER PRÉPARÉ = RANGÉ DANS LA COMMANDE DE GESTION, PAS SEULEMENT DANS LE DÉPÔT — 03/12/2026
+- Gérant (0LMVYQYP, Marie-Agnès Berthet) : « Pourquoi tu l'as pas mis dans la commande ? » Les SVG étaient seulement dans `docs/commandes/<RÉF>/`, invisibles pour lui dans Gestion.
+- Règle : tout SVG à graver que je prépare se range AUSSI dans la commande : POST `/api/admin/fichiers-gravure` `{action:"valider", orderId, ref, imageId, src, largeurMm, cadre:{w,h}, paths}` (tracés absolus M/L/Z seulement ; un SVG potrace se convertit avec `tools/potrace-vers-gestion.mjs <svg> <sortie.json>` : courbes aplaties, 10 unités/mm). Il apparaît dans la fiche commande « ✂️ Fichiers SVG à graver — validés » avec « ⬇ Télécharger le SVG ».
+- 0LMVYQYP fait le 03/12 à 23 h : face 61 mm (`/api/img/SJOY2LxJ4fOQuDKIORkG`) + fond 40 mm (`/api/img/mQZsSYwxbSYbuACZCsgf`).
+
 ## 💬 NE REMERCIER QUE POUR CE QUE LE CLIENT A DIT DANS CE MESSAGE — 03/12/2026
 - Gérant (Sylvianie Le Roux, simple question « avez-vous reçu ma validation ? ») : « T'as pas besoin de dire merci… c'est gentil pour votre message, elle dit rien, elle nous félicite pas ». Pas de « merci pour votre gentil message » si le message n'a rien de gentil : répondre à la question.
 

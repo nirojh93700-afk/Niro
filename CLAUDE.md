@@ -74,6 +74,7 @@
 ## Sommaire de la mémoire (`docs/memoire/`)
 
 ### `docs/memoire/regles.md` — Règles détaillées (texte complet, avec leur histoire)
+- 📥 FICHIER À GRAVER PRÉPARÉ = RANGÉ DANS LA COMMANDE DE GESTION — 03/12/2026
 - ⛔⛔⛔ DEVIS SANS FRAIS DE PORT = MA FAUTE, PLUS JAMAIS — 02/12/2026
 - 📍 CHAQUE COMMANDE DOIT MONTRER OÙ GRAVER DANS GESTION — RÈGLE DU 29/11/2026
 - ⚖️ MÉDIATEUR DE LA CONSOMMATION = CM2C, ADHÉSION DU 10/11/2026 (valable jusqu'au 10/11/2029)…
