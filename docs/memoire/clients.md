@@ -259,3 +259,11 @@
 ## 🥃 M. GERARDIN (laurent.gerardin83@gmail.com, verre à whisky portrait, photo de famille) — 03/12/2026
 - 15 h 27 : « Pouvez-vous me faire exactement comme sur la photo avec le verre ? » + modèle (image IA : photo de famille gravée dorée + « Notre Famille — Notre plus belle richesse ♥ ») + sa photo (5 personnes : 2 adultes, 2 garçons, 1 bébé).
 - Gérant : expliquer qu'on ne peut pas avoir ce rendu (image créée par une IA) et pourquoi + proposer le cristal (« ça peut se rapprocher »). Mail envoyé le 03/12 à 15 h 39 par /api/reply (« envoie ») : gravure possible photo + 2 textes, rendu ≠ image IA (tons dorés / nuances impossibles), blanc mat givré, proposition cristal photo 3D (fond supprimé automatiquement, seules les personnes) + lien fiche horizontale. Sans prix (le gérant n'en a pas demandé). Pour info : verre 30 cl + photo offerte + 2 textes = 25,90 € ; cristal 5 personnes = XL 149,90 € sur la fiche.
+
+## 🏊 ISABELLE POPIEUL (famipopi@gmail.com) — VERRE À WHISKY, LOGO DE TRIATHLON + « Stéphane » — 03/12/2026
+- Mail du 03/12 20 h 28 : logo de triathlon + prénom « Stéphane », mêmes proportions que l'exemple « Meilleur Papa », grand, centré face avant, effet givré, demande un aperçu. Pièce jointe = capture de NOTRE fiche, PAS son logo.
+- Gérant : « textes payants, logo offert » → réponse ENVOYÉE le 03/12 à 20 h 52 par /api/reply : logo offert, prénom 3 €, blanc mat d'aspect givré, « envoyez-nous votre logo ». Aperçu : rien dit (le gérant n'a pas tranché). Verre 30 cl = 19,90 € sur la fiche.
+
+## 🥂 AURÉLIE (thiebaud.a@gmail.com) — FLÛTES, CONSTELLATIONS LION + CANCER, DATE 07/07/2027 — 03/12/2026
+- Question du 03/12 20 h 24 (fiche flûte) : constellations du Lion et du Cancer + la date 07/07/2027 « sous le pied ».
+- Gérant : on ne grave PAS sur le pied d'une flûte ; tout sur le verre ; on fera un aperçu → réponse ENVOYÉE le 03/12 à 20 h 52 par /api/reply. Nombre de flûtes et prix : pas encore abordés.
