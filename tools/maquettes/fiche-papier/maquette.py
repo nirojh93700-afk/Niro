@@ -6,19 +6,19 @@ out = sys.argv[2]
 E = lambda t: html.escape(str(t or ""))
 
 FICHES = [
-  dict(ref="0M2TGRUX", client="RITO AURELIE", envoi="Mondial Relay · casier Intermarché Saint-Vit",
+  dict(ref="0M2TGRUX", client="RITO AURELIE", date="jeu. 3 déc. 2026, 20 h 52", envoi="Mondial Relay — point relais", livrer=["RITO AURELIE", "Point relais n° 15642 : LOCKER 24/7 INTERMARCHE SAINT V", "2 rue de Besançon", "25410 SAINT-VIT"],
        prio="🚀 PRIORITAIRE — à déposer avant mar. 8 déc., 19 h", delai=None,
        pieces=[dict(q="2 ×", nom="Flûte à champagne gravée", var="Lot de 2 · face avant",
                     textes=[("C & M", "Great Vibes", "Décor ★ autour")],
                     infos=["Même gravure sur les 2 flûtes", "Date « 07.07.2027 » : dans le dessin"],
                     visuel="https://nivcreation.fr/api/img/LlXYknrQSo9iSxGzyfAz", vlabel="Dessin à graver (envoyé à la cliente le 3/12)")],
        options=[], alerte="Aperçu envoyé le 3/12 à 21 h 05 : attendre son « oui » avant de graver"),
-  dict(ref="0X6NL5GZ", client="Corentin Stcherbinine", envoi="Colissimo · domicile",
+  dict(ref="0X6NL5GZ", client="Corentin Stcherbinine", date="lun. 30 nov. 2026, 21 h 29", envoi="Colissimo — domicile", livrer=["Corentin Stcherbinine", "7q rue de Verdun", "55100 DUGNY-SUR-MEUSE"],
        prio=None, delai="À expédier avant lun. 7 déc.",
        pieces=[dict(q="1 ×", nom="Bracelet Homme Chaîne Acier", var="Argenté · face avant",
                     textes=[("Mattéo", "Allura", "")], infos=[], visuel=None)],
        options=["Sac cadeau (sac carton beige)"], alerte=None),
-  dict(ref="0B7EXJEW", client="Lucas Rual", envoi="Colissimo · domicile",
+  dict(ref="0B7EXJEW", client="Lucas Rual", date="lun. 30 nov. 2026, 17 h 35", envoi="Colissimo — domicile", livrer=["Lucas Rual", "6 allée des Fusains", "56270 PLOEMEUR"],
        prio=None, delai="À expédier avant mar. 8 déc.",
        pieces=[dict(q="1 ×", nom="Cristal photo 3D horizontal", var="Petit 8 × 5 × 5 cm", textes=[], infos=["Photo « ferry » — sans texte"], visuel="https://nivcreation.fr/api/img/uahdvyruSQjFNNRXAjJr"),
                dict(q="1 ×", nom="Cristal photo 3D horizontal", var="Petit 8 × 5 × 5 cm", textes=[], infos=["Photo « momo » — sans texte"], visuel="https://nivcreation.fr/api/img/jAzLcbiC2wDJVTxSbz1m"),
@@ -43,7 +43,8 @@ for f in FICHES:
     op = ("<div class='op'><div class='op-t'>À ne pas oublier dans le colis</div>" + "".join(f"<div class='op-i'><span class='ck'>☐</span>{E(x)}</div>" for x in f["options"]) + "</div>") if f["options"] else ""
     pcs = f'<div class="grid{" g2" if compact else ""}">' + "".join(piece(p, compact) for p in f["pieces"]) + "</div>"
     pages.append(f'''<article class="a4"><header><div class="ref">#{E(f["ref"])}</div>{top}</header>
-      <div class="who"><span class="cl">{E(f["client"])}</span><span class="env">{E(f["envoi"])}</span></div>{al}
+      <div class="who"><div class="liv"><div class="liv-t">Livrer à</div><div class="liv-n">{E(f["livrer"][0])}</div>{"".join(f"<div class='liv-a'>{E(x)}</div>" for x in f["livrer"][1:])}</div>
+      <div class="side"><div class="env">{E(f["envoi"])}</div><div class="dt">Commandée le {E(f["date"])}</div></div></div>{al}
       {pcs}{op}
       <footer><span><span class="ck">☐</span> Gravé</span><span><span class="ck">☐</span> Vérifié (orthographe, police)</span><span><span class="ck">☐</span> Emballé</span><span><span class="ck">☐</span> Étiquette</span></footer></article>''')
 
@@ -63,8 +64,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:6mm;bor
 .ref{font:800 34pt/1 Inter;letter-spacing:.02em}
 .prio{background:var(--redbg);color:var(--red);border:.6mm solid var(--red);border-radius:3mm;padding:2.5mm 4mm;font:800 15pt/1.2 Inter;max-width:95mm;text-align:right}
 .dl{font:700 16pt Inter;color:#1d1813;border:.5mm solid #1d1813;border-radius:3mm;padding:2.5mm 4mm}
-.who{display:flex;justify-content:space-between;gap:6mm;align-items:baseline;flex-wrap:wrap}
-.cl{font:700 22pt 'Playfair Display',serif}.env{font:600 13pt Inter;color:#4a4035}
+.who{display:flex;justify-content:space-between;gap:5mm;align-items:flex-start;flex-wrap:wrap}
+.liv{border:.6mm solid #1d1813;border-radius:3mm;padding:3mm 4mm;min-width:0;flex:1}.liv-t{font:800 11pt Inter;text-transform:uppercase;letter-spacing:.06em;color:#6b5f50}.liv-n{font:800 20pt Inter;margin:.5mm 0 1mm}.liv-a{font:600 14pt/1.35 Inter}.side{display:flex;flex-direction:column;gap:2mm;align-items:flex-end;text-align:right}.env{font:800 14pt Inter}.dt{font:600 12pt Inter;color:#4a4035}
 .al{background:#fff4d6;border:.5mm solid #c9921c;border-radius:3mm;padding:3mm 4mm;font:700 13pt Inter;color:#6a4a00}
 .grid{display:flex;flex-direction:column;gap:4mm;flex:1}.grid.g2{display:grid;grid-template-columns:1fr 1fr;gap:4mm;flex:1}
 .pc{border:.5mm solid #1d1813;border-radius:3mm;padding:4mm;display:flex;flex-direction:column;gap:3mm}
@@ -76,7 +77,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:6mm;bor
 ul{margin:0;padding-left:5mm;font:600 13pt/1.5 Inter}
 .vis{margin:0;width:85mm;flex:none;text-align:center}.vis img{max-width:100%;max-height:125mm;border:.3mm solid #ccc;border-radius:2mm;object-fit:contain}
 .vis figcaption{font:600 10pt Inter;color:#4a4035;margin-top:1mm}
-.cp{padding:3mm;gap:2mm}.cp .pc-b{flex-direction:column;align-items:center;gap:2mm}.cp .vis{width:100%}.cp .vis img{max-height:50mm}.cp .nm{font-size:14pt}.cp .q{font-size:16pt}
+.cp{padding:3mm;gap:2mm}.cp .pc-b{flex-direction:column;align-items:center;gap:2mm}.cp .vis{width:100%}.cp .vis img{max-height:40mm}.cp .nm{font-size:14pt}.cp .q{font-size:16pt}
 .op{border:.6mm solid #1d1813;border-radius:3mm;padding:3mm 4mm;background:#f7f2e8}.op-t{font:800 13pt Inter;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1.5mm}.op-i{font:700 15pt Inter;display:flex;gap:3mm}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:3mm;border-top:.5mm solid #1d1813;padding-top:3mm;font:700 13pt Inter;margin-top:auto}
 @media (max-width:820px){.a4{width:100%;min-height:0;padding:16px}.ref{font-size:26px}.prio,.dl{font-size:14px}.cl{font-size:22px}.grid.g2{grid-template-columns:1fr}.pc-b{flex-direction:column}.vis{width:100%}.tx-v{font-size:34px}.q{font-size:20px}.nm{font-size:17px}}
@@ -85,9 +86,9 @@ doc = f"""<title>Fiche imprimée lisible</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Great+Vibes&family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap">
 <style>{CSS}</style>
 <div class="wrap">
-<div class="intro"><h1>Fiche imprimée — version lisible (maquette v1)</h1>
-Une page A4 par commande, en grand : <b>n° de commande, client, date limite (ou 🚀 prioritaire), chaque pièce avec sa couleur / taille, le texte à graver écrit dans SA police, le visuel à graver, ce qu'il ne faut pas oublier dans le colis</b>, et les cases à cocher.<br>
-<b>Retiré :</b> photo du produit, prix, e-mail, téléphone, adresse complète, détail du prix, résumé technique. Tout reste sur l'écran de la commande. Ci-dessous : 3 vraies commandes du 3/12. <b>Rien n'est en ligne.</b></div>
+<div class="intro"><h1>Fiche imprimée — version lisible (maquette v2)</h1>
+Une page A4 par commande, en grand : <b>n° de commande, date limite (ou 🚀 prioritaire), LIVRER À (nom, prénom, adresse ou point relais), mode d'envoi, date de commande, chaque pièce avec sa couleur / taille, le texte à graver écrit dans SA police, le visuel à graver, ce qu'il ne faut pas oublier dans le colis</b>, et les cases à cocher.<br>
+<b>Retiré :</b> photo du produit, prix, e-mail, téléphone, détail du prix, résumé technique. Tout reste sur l'écran de la commande. Ci-dessous : 3 vraies commandes du 3/12. <b>Rien n'est en ligne.</b></div>
 <div class="lbl">Verres — Aurélie (prioritaire)</div>{pages[0]}
 <div class="lbl">Bijou — Corentin</div>{pages[1]}
 <div class="lbl">Cristal — Lucas (4 blocs)</div>{pages[2]}
