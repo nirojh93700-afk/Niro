@@ -27,6 +27,7 @@
 ## 🥃 SYLVIANIE LE ROUX (019LYMBG, verre à whisky portrait 30 cl, face + fond) — 02/12/2026
 - Face : photo d'un homme au verre de whisky (préparée par le gérant en noir et blanc, style dessin) ; fond : monogramme « M — MARC » (texte dans un visuel : rien payé en plus, signalé au gérant, décision à lui).
 - Aperçu `/api/img/PvgAoAbwGf6OJIRG6HwA` (recadré de la photo d'écran du gérant, carré de sélection retiré). Mail envoyé le 02/12 à 14 h 40 par send-client-email : aperçu + « Sur le verre, la gravure ressort en blanc mat, d'aspect givré » + « cet aperçu vous convient ? ». Gérant : « Dis pas que ça sera encore mieux » (phrase « la gravure réelle rend encore mieux » retirée de ce mail). Attente de son accord avant de graver.
+- 02/12 16 h 16 : elle valide (« MAGNIFIQUE… hâte de le voir en vrai »), resté sans réponse. 03/12 19 h 36 : « avez-vous bien reçu ma validation ? » → réponse ENVOYÉE le 03/12 à 19 h 54 par /api/reply : validation bien reçue, verre en cours de gravure, mail de suivi à l'expédition (gérant : pas de « merci pour votre gentil message »).
 - ⚠️ send-client-email ajoute « Cordialement, Niv Création, nivcreation.fr » en bas (pas /api/reply) : le rendu à montrer au gérant doit utiliser CE pied.
 
 ## 🥃 PATRICIA BUCLON (0TUJIYRI, 4 verres photo gravés au fond) — 02/12/2026
