@@ -1471,3 +1471,12 @@ Script : `VID92=<dossier des photos sans badge> python3 tools/video/nouveautes_9
 #nivcreation #cristalgrave #verregrave #cadeaupersonnalise #ideecadeau
 
 Vidéos 93 à 95 : même script que la 92 (03/12/2026, gérant : « d'autres vidéos comme avant… pas gobelets ni carnet »). Ouverture sur une meilleure vente gravée, tumblers sans badge « EXEMPLE », aucun gobelet, aucun carnet.
+
+**Vidéo 96 — Le verre à shot gravé à ton nom est arrivé !** (Verre à shot logo, Verre à whisky logo, Verre à vin initiale, Verre à cocktail logo, Flûtes prénoms, Tumbler dessin + prénom)
+> 🥃 Le verre à shot gravé est arrivé ! Ton logo, ton prénom ou ton texte, gravé sur chaque verre ✨
+> 🍷 Et tous nos verres se gravent aussi : whisky, vin, cocktail, flûtes, tumbler 💛
+> 👉 nivcreation.fr
+
+#nivcreation #verreashot #verregrave #cadeaupersonnalise #ideecadeau
+
+Vidéo 96 (03/12/2026, gérant : « tous les verres… pas les photos, les logos… mets en avant le verre de shot »). Aucune photo de visage gravée : logos, initiales, prénoms, dessins. S'ouvre et se termine sur le verre à shot. 15,8 s.

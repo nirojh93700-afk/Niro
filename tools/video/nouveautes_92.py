@@ -72,6 +72,15 @@ VIDEOS = {
            (X + "verre_tumbler_37_ex_fee-sans-badge.jpg", "Un dessin", "Et le prénom de ton choix"),
            (P + "carafe_gravee.jpg", "Et la carafe", "Pour aller avec")],
     fin=[("Du cristal", "CREME"), ("à ton nom", "OR_CLAIR")], fin2="Verres gravés à votre façon"),
+  "96": dict(base="96-verre-a-shot-et-verres", saison="Nouveau à l'atelier",
+    accroche=[("Le verre à shot", "CREME"), ("gravé à ton nom", "OR_CLAIR"), ("est arrivé !", "OR_CLAIR")], pastille0="Ton logo, ton prénom, ton texte",
+    plans=[(P + "verre_a_shot_exemple_logo.jpg", None, None),
+           (P + "verre_a_whisky_logo_bourbon.webp", "Le verre à whisky", "Ton logo gravé"),
+           (P + "verre_vin_exemple_dale.jpg", "Le verre à vin", "Ton initiale et ton nom"),
+           (P + "verre_a_cocktail_exemple_logo.jpg", "Le verre à cocktail", "Le logo de ton bar"),
+           (P + "flute-grav-03.webp", "Les flûtes", "Vos prénoms gravés"),
+           (X + "verre_tumbler_37_ex_fee-sans-badge.jpg", "Le tumbler", "Un dessin et un prénom")],
+    fin=[("Et le shot", "CREME"), ("à ton nom", "OR_CLAIR")], fin2="Le nouveau verre à shot gravé"),
 }
 V = VIDEOS[sys.argv[3]]
 PLANS = V["plans"]
