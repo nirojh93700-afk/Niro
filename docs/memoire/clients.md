@@ -97,6 +97,7 @@
 - **Cristal avec molécule (Hussein, alharakehhussein0@gmail.com)** : aucune réponse à notre mail du 26/11 → relance partie par le site le 27/11 à 18 h 47 (molécule, taille, socle LED). Attendre sa réponse avant tout devis.
 
 ## 🥃 DAVID SJOBERG : CARAFE + 4 VERRES « DEPECHE MODE » + BOÎTE EN BOIS — 27/11/2026 (demande par le formulaire, david.sjoberg02@gmail.com)
+- ✅ **03/12 : les 4 verres = verre à whisky 30 cl** (gérant : « c'est bien le 30 cl » ; la ligne du devis DEV-1567 ne disait pas la taille).
 - Deux messages (17 h 19 et 17 h 37) + une image (capture Pinterest, dessin des trois membres + « DEPECHE MODE », `/api/img/MVS1f1p3QSIeemn5FB7l`). Le gérant accepte de graver ce visuel.
 - Mail parti par le site le 27/11 à 17 h 46 : carafe 54,90 € + 4 verres assortis 71,60 € = 126,50 € ; question posée : veut-il une boîte en bois avec le logo gravé sur le couvercle et son texte ? (gérant : « pas d'aller sur le site… pas la taille de la boîte, on verra après »).
 - Il a dit OUI trois fois (17 h 54, 17 h 59, 18 h 22) : coffret en bois avec le même logo + l'inscription « Corinne 1969 ». Gérant (27/11 soir) : boîte en bois **40 €** (boîte Amazon 40 × 30 × 14 cm, 36,95 €), gravure de la boîte **10 €** (logo sur le couvercle 7 € + inscription 3 €, mon conseil, il a dit « prépare le mail »).
