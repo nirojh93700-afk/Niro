@@ -1448,3 +1448,26 @@ bracelet homme et bracelet prénom écartés (plaque vierge sur la photo).
 #nivcreation #verregrave #cadeaupersonnalise #nouveaute #ideecadeau
 
 Script : `VID92=<dossier des photos sans badge> python3 tools/video/nouveautes_92.py <polices> <sortie> 92 [--apercu]` (03/12/2026, gérant : « une vidéo avec les produits qu'on a achetés récemment »). 14 s, vertical, sans son. Bijoux Nihao du 16/11 NON mis : leurs photos montrent des plaques vierges (règle : seulement du gravé). Plaque musique non mise (QR d'exemple). Tumblers 39 cl : badge « EXEMPLE » coupé.
+
+**Vidéo 93 — Ton prénom sur un verre à shot ?** (Verre à vin gravé, Verre à shot photo, Verre à shot logo, Grand tumbler message, Tumbler dessin + prénom)
+> 🥃 Nouveau : le verre à shot gravé ! Ta photo, ton prénom ou le logo de ton bar, sur chaque verre ✨
+> 🎁 Gravé à ta façon, dans notre atelier 💛
+> 👉 nivcreation.fr
+
+#nivcreation #verregrave #verreashot #cadeaupersonnalise #ideecadeau
+
+**Vidéo 94 — Un mariage à fêter ? Grave-le.** (Cristal photo 3D couple, Grand tumbler prénoms, Flûtes à champagne, Verre à shot photo, Tumbler mariés)
+> 💍 Un mariage, un EVJF ? Vos prénoms gravés sur les verres, les flûtes ou dans le cristal ✨
+> 🥂 Un souvenir pour les mariés, gravé dans notre atelier 💛
+> 👉 nivcreation.fr
+
+#nivcreation #cadeaumariage #evjf #verregrave #ideecadeau
+
+**Vidéo 95 — Du vrai cristal, gravé pour toi** (Cristal photo 3D famille, Tumbler photo, Grand tumbler photo, Tumbler dessin + prénom, Carafe gravée)
+> ✨ Le tumbler en cristal gravé : ta photo, un dessin ou un prénom 🥃 Et la carafe gravée pour aller avec
+> 🎁 Gravé à ta façon, dans notre atelier 💛
+> 👉 nivcreation.fr
+
+#nivcreation #cristalgrave #verregrave #cadeaupersonnalise #ideecadeau
+
+Vidéos 93 à 95 : même script que la 92 (03/12/2026, gérant : « d'autres vidéos comme avant… pas gobelets ni carnet »). Ouverture sur une meilleure vente gravée, tumblers sans badge « EXEMPLE », aucun gobelet, aucun carnet.
