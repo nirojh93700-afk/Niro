@@ -144,7 +144,11 @@ export default function FicheCommandePage() {
   }, [orders, refParam]);
   useEffect(() => { if (o) { setNote(o.adminNote || ""); setGeste(o.alerteInterne || ""); document.title = `#${refDe(o)} · ${nomAffiche(o)} — Gestion`; } }, [o?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (o && autoPrint.current) { autoPrint.current = false; setPapier(true); setTimeout(() => imprimerFiche(), 600); } }, [o]);
-  useAdminBack(true, "File de production", useCallback(() => router.push("/gestion/commandes"), [router]));
+  // Retour là d'où l'on vient (03/12/2026, gérant : « j'aimerais bien que je retourne où j'étais ») :
+  // ouverte depuis « Par produit » (?depuis=par-produit) → retour à « Par produit », sinon la file de production.
+  const [retour, setRetour] = useState({ href: "/gestion/commandes", label: "File de production" });
+  useEffect(() => { try { if (new URLSearchParams(window.location.search).get("depuis") === "par-produit") setRetour({ href: "/gestion/par-produit", label: "Par produit" }); } catch { /* ignore */ } }, []);
+  useAdminBack(true, retour.label, useCallback(() => router.push(retour.href), [router, retour.href]));
 
   // Commande précédente / suivante dans l'ordre de traitement (J / K), parmi les actives, sinon toutes.
   const voisines = useMemo(() => {
@@ -230,7 +234,7 @@ export default function FicheCommandePage() {
   if (!o) {
     return (
       <div className="fc">
-        <Link className="fc-back" href="/gestion/commandes"><Ic n="back" /> File de production</Link>
+        <Link className="fc-back" href={retour.href}><Ic n="back" /> {retour.label}</Link>
         <div className="fq-empty" style={{ marginTop: 14 }}>{charge ? <>Aucune commande « {refParam} ». <Link href="/gestion/commandes">Retour à la file</Link>.</> : "Chargement…"}</div>
       </div>
     );
@@ -333,7 +337,7 @@ export default function FicheCommandePage() {
       <EcranAllume />
       <div className="fc-head">
         <div className="row1">
-          <Link className="fc-back" href="/gestion/commandes"><Ic n="back" /> Commandes</Link>
+          <Link className="fc-back" href={retour.href}><Ic n="back" /> {retour.label === "Par produit" ? "Par produit" : "Commandes"}</Link>
           <div className="fc-ref"><h1>#{refDe(o)}</h1><Copier texte={refDe(o)} onToast={montrer} /><span className="who"><b>{nomAffiche(o)}</b> · {dateFr(o.createdAt)} · {formatEuro(total)} · livraison {port > 0 ? formatEuro(port) : "offerte"}{pos[o.id] ? ` · n° ${pos[o.id]} dans la file` : ""}</span></div>
           <div className="fc-nav">
             {voisines.prev ? <Link className="fc-ibtn" href={hrefFiche(voisines.prev)} title="Commande précédente (K)"><Ic n="back" /></Link> : <button type="button" className="fc-ibtn" disabled><Ic n="back" /></button>}

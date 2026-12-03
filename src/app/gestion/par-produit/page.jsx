@@ -49,6 +49,12 @@ export default function ParProduitPage() {
     try { const s = JSON.parse(localStorage.getItem(STORE) || "{}"); if (typeof s.fam === "string") setFam(s.fam); } catch { /* ignore */ }
   }, [charger]);
 
+  // Retour depuis une fiche : on revient au même endroit de la liste (position gardée au clic sur la référence).
+  useEffect(() => {
+    if (!orders) return;
+    let y = 0; try { y = Number(sessionStorage.getItem(STORE + "-y")) || 0; sessionStorage.removeItem(STORE + "-y"); } catch { /* ignore */ }
+    if (y > 0) requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, y)));
+  }, [orders]);
   const montrer = (t) => { setToast(t); setTimeout(() => setToast(""), 3000); };
   const pieces = useMemo(() => piecesAFaire(orders || []), [orders]);
   const nbFam = (f) => nbPieces(pieces.filter((x) => !f || x.fam === f));
@@ -159,7 +165,7 @@ export default function ParProduitPage() {
                     <label className={`pp-row${x.fait ? " fait" : ""}`} key={`${x.id}-${x.ligne}`}>
                       <input type="checkbox" checked={x.fait} onChange={(e) => marquer(x.id, [x.ligne], e.target.checked)} />
                       <span className="pp-q">{x.qte}×</span>
-                      <Link className="pp-ref" href={hrefFiche({ id: x.id, ref: x.ref })} onClick={(e) => e.stopPropagation()}>#{x.ref}</Link>
+                      <Link className="pp-ref" href={`${hrefFiche({ id: x.id, ref: x.ref })}?depuis=par-produit`} onClick={(e) => { e.stopPropagation(); try { sessionStorage.setItem(STORE + "-y", String(window.scrollY || document.scrollingElement?.scrollTop || 0)); } catch { /* ignore */ } }}>#{x.ref}</Link>
                       <span className="pp-cl">{x.client}</span>
                       <span className="pp-gr">{x.gravure || "voir la fiche"}{x.extras.length ? <> <em>+ {extrasCourts(x)}</em></> : null}</span>
                       <span className="pp-pill" style={{ background: c[0], color: c[1] }}>⏱ {x.delai || "—"}</span>
