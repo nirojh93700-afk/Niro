@@ -483,3 +483,9 @@ n'est choisie**. Reproduire ensuite sur vin / flûte / whisky perso (même compo
 - Your Surprise (tumbler) : 2 = 21,99 € · 4 = 37,99 € (−14 % par rapport à 2 lots de 2).
 - Bois et Mots : tarif dégressif « jusqu'à −30 % » en quantité.
 - Chez nous (whisky 30 cl) : −4,8 % (lot de 2), −9,7 % (lot de 4). → Nos remises de lot sont plus petites ; nos prix à l'unité sont plus hauts.
+
+## 🥃 MAQUETTE « VERRE À SHOT GRAVÉ » — 03/12/2026 — EN ATTENTE DE SON AVIS, RIEN en ligne
+- Gérant : « on va mettre en vente » (verre à liqueur **METRO Professional 3,4 cl**, Ø 4,5 × H 7 cm, fond lourd, lave-vaisselle, non trempé ; **36 verres pour 30 €** = 0,83 €/verre). Photos = ses 3 images IA (couple gravé, logo « The Rustic Pub », verre vierge) → `docs/maquettes/assets/verre-shot/` (carrés 900×900).
+- Prix relevés sur Internet (03/12) : 11–14 € à l'unité (Kdoparticulier 11,04 €, Ah tout graver 14 €), 2–6 € en gros. **Prix PROPOSÉS PAR MOI, À VALIDER** : 12,90 € / lot de 2 24,90 € / lot de 4 46,90 € (règle des lots du gérant). Il n'a PAS encore validé.
+- Maquette v1 : https://claude.ai/artifact/G69Hk3uGDSx7GRkWGYgwFs (fiche du site figée + 3 aperçus testés : photo + texte, modèle n° 22 + prénom, texte « Santé ! »). Fiche = copie du verre à cocktail (modèle, lettre fleurie, texte, photo/logo), **face seulement** (pas de fond, pas de « les deux »), rayon cocktail.
+- Pour l'appliquer à l'identique : `tools/maquettes/verre-shot/fiche-locale.py` (patch local de products.js ; recopier les 3 photos dans `public/produits/` sous de vrais noms, ajouter productInfo, zone « où graver » dans `ouGraver.js`, procédure §10). Slug prévu : `verre-a-shot-grave`.
