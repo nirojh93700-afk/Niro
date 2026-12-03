@@ -1,3 +1,6 @@
+## 💬 NE REMERCIER QUE POUR CE QUE LE CLIENT A DIT DANS CE MESSAGE — 03/12/2026
+- Gérant (Sylvianie Le Roux, simple question « avez-vous reçu ma validation ? ») : « T'as pas besoin de dire merci… c'est gentil pour votre message, elle dit rien, elle nous félicite pas ». Pas de « merci pour votre gentil message » si le message n'a rien de gentil : répondre à la question.
+
 # Règles détaillées (texte complet, avec leur histoire)
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
