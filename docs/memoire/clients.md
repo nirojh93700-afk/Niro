@@ -51,6 +51,7 @@
 
 - **03/12, 11 h 31** : elle confirme les 5 et demande comment payer → mail envoyé par /api/reply (« envoie » du gérant) avec l'aperçu des 5 décorations fait par le gérant (montage `/api/img/t5zC4jDkLtoac5WoIKmT` : sapin + décorations 1 à 5) et le lien du devis DEV-1589 (151,50 €, « Accepter et payer en ligne »). Le gérant a fait enlever « et plus lumineux » : phrase gardée « Il s'agit d'un aperçu à l'écran : une fois gravé, le rendu réel est plus fin. » Boîte d'envoi vérifiée, aucun rebond.
 - **03/12, 14 h 13** : relance envoyée (« envoie » du gérant) par send-client-email : « Nous espérons que l'aperçu vous plaît… modifier quoi que ce soit… Accepter et payer en ligne » + lien du devis. DEV-1589 relu « envoye » juste avant. Boîte d'envoi vérifiée.
+- **03/12, 18 h 52** : DEV-1589 PAYÉ → commande **0DUSNNUT** (141,25 €). Son message : « trop mignon ! Je viens de procéder au règlement ». Mail de remerciement envoyé le 03/12 à 19 h 17 par /api/reply (« envoie » du gérant) : merci, règlement reçu, gravure à l'atelier, mail de suivi à l'expédition, « Toutes nos félicitations pour cette belle nouvelle ».
 
 ## 📋 RAPPORT DU SOIR 02/12/2026 (docs/rapports/rapport-2026-12-02.md)
 - 09BNFVFG (Viertel, déco cristal) : « Noêl » au lieu de « Noël » — à trancher. 0HTY8GNK (carnet) : « réussites! » sans espace.
