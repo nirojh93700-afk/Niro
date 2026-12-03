@@ -237,3 +237,8 @@
 - 1SXSZMQL (Laura Noel, bracelet cordon noir) : « Rafael », Cinzel.
 - 04LQWRRC (Nathalie Audoux, déco de Noël cristal) : « Mon Premier Noël » + « Télïo - 2026 » — ⚠️ « ï » à vérifier.
 - 0AFFVZK6 (Sylvain Houssin) = DEV-1579 payé, verre à vin 36 cl « Jessie 40 ans ».
+
+## 🍷 MÉLANIE FERNANDES (1PFLWNIC, verre à vin 36 cl) — 03/12/2026
+- Message du 02/12 tombé dans les SPAMS (melaniefernandes26@outlook.fr ; adresse de la commande : mouche25370@hotmail.com) : « où en est ma commande ? ».
+- Expédiée le sam. 28/11 (Colissimo 9V35631930129). Suivi relevé par le gérant le 03/12 : en cours de livraison, prévu jeu. 03/12 entre 11 h et 15 h, avec signature.
+- Réponse envoyée le 03/12 à 11 h 34 par send-client-email à l'adresse Outlook (« envoie » du gérant) : expédiée le 28/11 + suivi La Poste + lien. Boîte d'envoi vérifiée.
