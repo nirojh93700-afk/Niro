@@ -8,16 +8,26 @@
 //  ② taille du verre connue (36 / 47 cl, 20 / 30 cl, 37 / 39 cl) ;
 //  ③ lot de N verres : nombre de verres réglés (perGlass) = N ;
 //  ④ ligne de devis de verre sans taille ;
-//  ⑤ pièce rangée dans « Bois & cadeaux » alors que son nom parle de verre / cristal / bijou (tri « Par produit »).
+//  ⑤ pièce rangée dans « Bois & cadeaux » alors que son nom parle de verre / cristal / bijou (tri « Par produit ») ;
+//  ⑥ fichier à graver (03/12/2026, 0LMVYQYP : « pourquoi tu l'as pas mis dans la commande ? ») : un SVG préparé dans
+//     docs/commandes/<RÉF>/ doit être rangé dans la commande (Gestion › « Fichiers SVG à graver — validés ») ;
+//     une commande sur devis active avec une image de la cliente et aucun SVG rangé est signalée (à préparer / à ranger) ;
+//  ⑦ choix de la cliente que l'atelier ne montre pas (même filet que le cadre rouge de la fiche, oubliesAtelier).
 // =============================================================================
 import { products } from "@/lib/products";
 import { piecesAFaire } from "@/lib/parProduit";
+import { oubliesAtelier } from "@/lib/controleAtelier";
+import { existsSync, readdirSync } from "node:fs";
 
 const jours = Number(process.argv[2]) || 14;
 const KEY = process.env.NIV_ADMIN_KEY;
 if (!KEY) { console.error("NIV_ADMIN_KEY manquant"); process.exit(1); }
 const r = await fetch("https://nivcreation.fr/api/admin/orders", { headers: { "x-admin-key": KEY } });
 const orders = ((await r.json()).orders || []).filter((o) => !o.test);
+const fg = (await (await fetch("https://nivcreation.fr/api/admin/fichiers-gravure", { headers: { "x-admin-key": KEY } })).json()).fichiers || {};
+const svgRanges = (o) => Object.values(fg[o.id]?.items || {}).filter((x) => x.statut === "valide").length;
+const svgRefuses = (o) => Object.values(fg[o.id]?.items || {}).filter((x) => x.statut === "refuse").length;
+const svgDepot = (ref) => { const d = `docs/commandes/${ref}`; return existsSync(d) ? readdirSync(d, { recursive: true }).filter((f) => String(f).endsWith(".svg")).map(String) : []; };
 const BY = Object.fromEntries(products.map((p) => [p.slug, p]));
 const depuis = Date.now() - jours * 864e5;
 const actives = (o) => !o.status || o.status === "a_preparer" || o.status === "en_gravure";
@@ -47,11 +57,24 @@ for (const o of orders.filter((x) => actives(x) || parties(x))) {
   for (const it of o.items || []) {
     const nm = it.name || "";
     const pp = products.find((p) => p.tailles && /verre/i.test(p.name) && new RegExp(p.name.split(" ").slice(0, 3).join(" ").replace(/^Verre/i, "verres?"), "i").test(nm));
-    if (!it.slug && !it.variantId && pp && !/\d+\s?cl/i.test(nm)) pb.push(`④ ligne de devis sans taille : « ${nm.slice(0, 70)} »`);
+    if (!it.slug && !it.variantId && pp && !/\d+\s?cl/i.test(nm) && !/\d+\s?cl/i.test(o.adminNote || "")) pb.push(`④ ligne de devis sans taille : « ${nm.slice(0, 70)} »`);
   }
   // ⑤ tri « Par produit »
   for (const x of piecesAFaire([{ ...o, status: "a_preparer" }])) {
     if (x.fam === "autres" && /verre|cristal|collier|bracelet|bague|flûte|carafe/i.test(x.produit)) pb.push(`⑤ « ${x.produit} » rangé dans Bois & cadeaux`);
+  }
+  // ⑥ fichier à graver rangé dans la commande
+  if (actives(o)) {
+    const depot = svgDepot(o.ref || "");
+    const n = svgRanges(o);
+    if (depot.length && !n) pb.push(`⑥ fichier à graver prêt (${depot.join(", ")}) mais PAS rangé dans la commande`);
+    else if (!depot.length && !n && !svgRefuses(o) && (o.surMesure || o.quoteNumber) && (o.imagesEchangees || []).some((x) => x.de === "cliente"))
+      pb.push("⑥ commande sur devis avec une image de la cliente : aucun fichier à graver dans la commande (à préparer, ou « pas besoin » si c'est une photo)");
+  }
+  // ⑦ oublis de l'atelier
+  if (actives(o)) for (const s of spec) {
+    let ou = []; try { ou = oubliesAtelier(s); } catch { ou = []; }
+    for (const x of ou) pb.push(`⑦ ${BY[s.slug]?.name || s.slug} : « ${x.libelle} » choisi par la cliente mais pas montré à l'atelier (${x.photo ? "photo" : String(x.valeur).slice(0, 60)})`);
   }
   if (pb.length) lignes.push({ ref: o.ref || o.id, client: o.customerName || o.shippingName || "", etat, pb: [...new Set(pb)] });
 }
