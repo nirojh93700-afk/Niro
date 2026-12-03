@@ -16,7 +16,7 @@ FICHES = [
   dict(ref="0X6NL5GZ", client="Corentin Stcherbinine", date="lun. 30 nov. 2026, 21 h 29", envoi="Colissimo — domicile", livrer=["Corentin Stcherbinine", "7q rue de Verdun", "55100 DUGNY-SUR-MEUSE"],
        prio=None, delai="À expédier avant lun. 7 déc.",
        pieces=[dict(q="1 ×", nom="Bracelet Homme Chaîne Acier", var="Argenté · face avant",
-                    textes=[("Mattéo", "Allura", "")], infos=[], visuel=None)],
+                    textes=[("Mattéo", "Allura", "")], infos=["Gravé sur la plaque, face avant"], visuel="https://nivcreation.fr/produits/bracelet_homme_chaine_a_graver_argente.jpg", vlabel="Le bijou commandé : Argenté")],
        options=["Sac cadeau (sac carton beige)"], alerte=None),
   dict(ref="0B7EXJEW", client="Lucas Rual", date="lun. 30 nov. 2026, 17 h 35", envoi="Colissimo — domicile", livrer=["Lucas Rual", "6 allée des Fusains", "56270 PLOEMEUR"],
        prio=None, delai="À expédier avant mar. 8 déc.",
@@ -86,9 +86,9 @@ doc = f"""<title>Fiche imprimée lisible</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Great+Vibes&family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap">
 <style>{CSS}</style>
 <div class="wrap">
-<div class="intro"><h1>Fiche imprimée — version lisible (maquette v2)</h1>
+<div class="intro"><h1>Fiche imprimée — version lisible (maquette v3)</h1>
 Une page A4 par commande, en grand : <b>n° de commande, date limite (ou 🚀 prioritaire), LIVRER À (nom, prénom, adresse ou point relais), mode d'envoi, date de commande, chaque pièce avec sa couleur / taille, le texte à graver écrit dans SA police, le visuel à graver, ce qu'il ne faut pas oublier dans le colis</b>, et les cases à cocher.<br>
-<b>Retiré :</b> photo du produit, prix, e-mail, téléphone, détail du prix, résumé technique. Tout reste sur l'écran de la commande. Ci-dessous : 3 vraies commandes du 3/12. <b>Rien n'est en ligne.</b></div>
+Pour un <b>bijou</b> : la photo du bijou dans la couleur commandée. <b>Retiré :</b> photo d'ambiance du produit pour les verres et le cristal (on y met l'image à graver), prix, e-mail, téléphone, détail du prix, résumé technique. Tout reste sur l'écran de la commande. Ci-dessous : 3 vraies commandes du 3/12. <b>Rien n'est en ligne.</b></div>
 <div class="lbl">Verres — Aurélie (prioritaire)</div>{pages[0]}
 <div class="lbl">Bijou — Corentin</div>{pages[1]}
 <div class="lbl">Cristal — Lucas (4 blocs)</div>{pages[2]}
