@@ -49,6 +49,8 @@
 - ⚠️ CORRIGÉ (gérant : « y'a qu'une gravure qui est gratuite… sur une boule, tout le reste payant ») : DEV-1588 annulé (jamais envoyé) → **DEV-1589** (id yy0q6wOam2CaEPorcULa) = 5 boules 21,90 + pieds des boules 2 à 5 (4 × 3 €, prix PROPOSÉ PAR MOI, pas encore validé en toutes lettres — il a dit « écris le mail ») + texte du haut 5 × 3 € + texte du bas 5 × 3 € + boîtes offertes = **151,50 €**.
 - Gérant : « ne mets pas le devis, juste le prix total » (+ remise proposée puis RETIRÉE : « enlève la remise ») + « s'ils sont intéressés, aperçu dès que la commande sera validée ». Mail ENVOYÉ le 02/12 à 22 h 46 par send-client-email (`scratchpad/beaumier/mail-2026-12-02-2245d.txt`) : 151,50 € pour les 5, dont une gravure offerte, boîtes offertes, aperçu après validation, SANS lien de devis. DEV-1589 reste dans Gestion, non envoyé. Prompts IA du dessin à graver donnés au gérant (fond blanc, noir plein, pieds au centre, textes courbés).
 
+- **03/12, 11 h 31** : elle confirme les 5 et demande comment payer → mail envoyé par /api/reply (« envoie » du gérant) avec l'aperçu des 5 décorations fait par le gérant (montage `/api/img/t5zC4jDkLtoac5WoIKmT` : sapin + décorations 1 à 5) et le lien du devis DEV-1589 (151,50 €, « Accepter et payer en ligne »). Le gérant a fait enlever « et plus lumineux » : phrase gardée « Il s'agit d'un aperçu à l'écran : une fois gravé, le rendu réel est plus fin. » Boîte d'envoi vérifiée, aucun rebond.
+
 ## 📋 RAPPORT DU SOIR 02/12/2026 (docs/rapports/rapport-2026-12-02.md)
 - 09BNFVFG (Viertel, déco cristal) : « Noêl » au lieu de « Noël » — à trancher. 0HTY8GNK (carnet) : « réussites! » sans espace.
 - 1S3LYM4Y (Vasseur) : date limite d'expédition atteinte le 02/12, toujours en gravure.
