@@ -2,6 +2,10 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## ★ DÉCOR SANS TEXTE = PLUS AFFICHÉ DANS GESTION — 03/12/2026 (commande 019LYMBG, Sylvianie Le Roux)
+- Gérant : « c'est ça qui m'a mis en erreur les étoiles ». Elle avait laissé « Étoiles ★ texte ★ » coché sans écrire de texte → la fiche affichait « Décor autour du texte », il a cru qu'il y avait un texte à graver (les +7 € = option face + fond).
+- `decorSansTexte(champs)` / `estChampDecor` (`src/lib/decorTexte.js`) : décor (et « où mettre le décor ») masqués quand le texte (ou la date, selon decorPlace) est vide — consignesGravure, lignesGravure, controleAtelier, dossierGravure (CSV). Avec un texte, le décor revient (« ★ Marc ★ »).
+
 ## 🖼️ REMPLACER LA PHOTO D'UN VERRE PAR CELLE RENVOYÉE PAR LE CLIENT — ✅ EN LIGNE LE 02/12/2026 (« pousse »)
 - POST /api/admin/orders `{action:"photoVerre", id, ligne, verre (0 = verre 1), src:"/api/img/<id>"}` → remplace `spec[ligne].perGlass[verre].photo` (verre 1 : aussi fields.photo / photoSrc / artwork) ; ancienne photo gardée dans `photosRemplacees` + journal. Pas encore de bouton dans l'écran (API seulement). 1re utilisation : 0TUJIYRI (Patricia Buclon), verres 2 et 4.
 

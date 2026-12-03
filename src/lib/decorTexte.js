@@ -15,3 +15,16 @@ export function texteAvecDecor(cle, valeur, champs) {
   if ((cle === "texte" && surTexte) || (CLES_DATE.includes(cle) && surDate)) return `${d} ${v} ${d}`;
   return v;
 }
+
+// Décor choisi mais AUCUN texte à entourer (03/12/2026, commande 019LYMBG : « Étoiles ★ texte ★ »
+// resté coché sans texte → le gérant a cru qu'il y avait un texte à graver). Dans ce cas le décor
+// ne se grave pas : on ne l'affiche nulle part dans Gestion.
+export function decorSansTexte(champs) {
+  const d = String(champs?.decor ?? "").trim();
+  if (!d) return false;
+  const p = String(champs?.decorPlace || "texte");
+  const cles = p === "date" ? CLES_DATE : p === "deux" ? ["texte", ...CLES_DATE] : ["texte"];
+  return !cles.some((k) => String(champs?.[k] ?? "").trim());
+}
+/** Clé d'un champ de décor (décor lui-même ou « où mettre le décor »). */
+export const estChampDecor = (cle) => /^decor/i.test(String(cle || ""));

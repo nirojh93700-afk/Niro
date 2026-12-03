@@ -21,6 +21,7 @@ import { imagesOrigineArticle } from "@/lib/imagesOrigine";
 import { photosEnvoyees } from "@/lib/apercuCote";
 import { liensFichierGravure } from "@/components/admin/FichierGravure";
 import { langueActive, langueDe } from "@/lib/traductionGravure";
+import { decorSansTexte } from "@/lib/decorTexte";
 
 export const STATUTS_DU_JOUR = ["a_preparer", "en_gravure"];
 const STATUT_LIBELLE = { a_preparer: "À préparer", en_gravure: "En gravure" };
@@ -190,7 +191,7 @@ function lignesCsvArticle(item, fichiersArticle) {
   const langue = langueActive(champs) ? (langueDe(champs.langue)?.nom || champs.langue) : "Français";
   const decor = String(champs.decor || "").trim();
   const place = { texte: "autour du texte", date: "autour de la date", deux: "texte et date" }[champs.decorPlace || "texte"];
-  const decorTxt = decor ? `${decor} (${place})` : "";
+  const decorTxt = decor && !decorSansTexte(champs) ? `${decor} (${place})` : ""; // décor sans texte : rien (019LYMBG)
   const fichierPour = (side) => fichiersArticle
     .filter((f) => f.kind !== "texte" && (!side || !f.side || f.side === side))
     .map((f) => f.nom).join(" | ");

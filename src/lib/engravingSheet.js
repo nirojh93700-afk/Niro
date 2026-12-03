@@ -10,7 +10,7 @@
 // (incident #1LTYHZ6D du 30/09/2026, voir `eclaterParVerre`).
 // =============================================================================
 import { getProductBySlug } from "@/lib/products";
-import { texteAvecDecor } from "@/lib/decorTexte";
+import { texteAvecDecor, decorSansTexte, estChampDecor } from "@/lib/decorTexte";
 import { getFontLabel } from "@/lib/fonts";
 import { eclaterParVerre } from "@/lib/orderSpec";
 import VarBadge from "@/components/admin/VarBadge";
@@ -87,6 +87,7 @@ export function lignesGravure(item) {
       continue;
     }
     if (f.type === "note" || f.type === "photo") continue;
+    if (estChampDecor(f.key) && decorSansTexte(champs)) continue; // décor sans texte : rien à graver (019LYMBG)
     const brut = champs[f.key];
     if (typeof brut !== "string" || !brut.trim()) continue;
     const face = String(f.label || f.key)

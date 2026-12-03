@@ -17,7 +17,7 @@
 //   · `placement` : où et à quelle taille graver (enregistré à la commande).
 // Module pur (pas de JSX) : testé par `npm run test-consignes`.
 // =============================================================================
-import { texteAvecDecor } from "@/lib/decorTexte";
+import { texteAvecDecor, decorSansTexte, estChampDecor } from "@/lib/decorTexte";
 import { langueActive, langueDe, resumeLangue, ecritureLangue, textesEnLangue } from "@/lib/traductionGravure";
 import { getProductBySlug } from "@/lib/products";
 import { getFontLabel } from "@/lib/fonts";
@@ -266,6 +266,7 @@ export function consignesGravure(item) {
   for (const f of vus) {
     if (f.type === "note" || f.type === "photo" || f.type === "font") continue;
     if (f.key === "emplacement" || f.key === "mode") continue;
+    if (estChampDecor(f.key) && decorSansTexte(champs)) continue; // décor sans texte : rien à graver (019LYMBG)
     const groupe = parCote ? { face: nomCote(f), quoi: quoiCote(f) } : faceDuChamp(f);
     if (groupe && !faces.has(groupe.face)) faces.set(groupe.face, []);
     const brut = champs[f.key];

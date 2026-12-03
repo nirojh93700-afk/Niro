@@ -18,7 +18,7 @@ import { consignesGravure } from "@/lib/consignesGravure";
 import { photosEnvoyees } from "@/lib/apercuCote";
 import { optionsArticle } from "@/lib/optionsVendues";
 import { MODELES, imageDesign } from "@/lib/modeles";
-import { texteAvecDecor } from "@/lib/decorTexte";
+import { texteAvecDecor, decorSansTexte, estChampDecor } from "@/lib/decorTexte";
 import { langueDe, aTexteEnLangue } from "@/lib/traductionGravure";
 import { lireLigne, quoiElement } from "@/lib/gobeletParcours";
 
@@ -91,6 +91,7 @@ export function oubliesAtelier(item) {
     }
     const f = defs.get(cle);
     if (f && (f.type === "note" || f.type === "font")) continue;
+    if (estChampDecor(cle) && decorSansTexte(champs)) continue; // décor sans texte : ni gravé ni affiché (019LYMBG)
     const libelle = String(f?.label || cle).replace(/\s*\(\+[^)]*\)/g, "").trim();
     if (typeof valeur === "string") {
       const v = valeur.trim();
