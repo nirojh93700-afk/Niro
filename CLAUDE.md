@@ -67,6 +67,7 @@
 - **Payés aussi** : Florence Le Gentilhomme DEV-1569 → 0AV6PBQA, Marie-Agnès Berthet DEV-1572 → 0LMVYQYP, Sarah Malfondet DEV-1581 → 0GYPMQMG, David Sjoberg DEV-1567 → 12S1VBFS (tous en gravure / à préparer, relevé du 02/12 19 h). Toujours ouverts : DEV-1568 Domitille, DEV-1574 Paquet, DEV-1576 Aurélie Fournier. **Romuald DEV-1587 PAYÉ le 02/12 à 23 h 13 → commande 1OW5K3HB** (aperçu du cœur promis).
 - **Photos de produits masqués** (02/12, capture du gérant) : tuile « Maison & Déco » + en-tête `/boutique/maison` (photophore fée masqué) + image de partage du guide déco lumineuse (arbre de vie masqué). Correction proposée, **rien en ligne** sans « pousse ». Détail `site-accueil-seo.md`.
 - **Verre à shot gravé** (`verre-a-shot-grave`, 12,90 / 24,90 / 46,90 €) : ✅ **en ligne le 03/12 à 15 h 03** (« mets en ligne »). Pas encore de vraie photo gravée (images IA du gérant). Détail `verres-carafe-gobelet.md`.
+- **Maquette « Fiche imprimée lisible »** (v1, https://claude.ai/artifact/6a5LMCcJh1S4HPxJcqBDaW, rien en ligne) : attend son avis. Détail `gestion.md`.
 - **« Par produit »** (Gestion › Commandes) : ✅ en ligne le 03/12 au soir (« je t'ai dit d'appliquer »). Détail `gestion.md`.
 - Autres dossiers clients ouverts (Marie-Agnès Berthet, Florence Le Gentilhomme, David Sjoberg, Renélise Saint-Auret, Lucas Rual, Domitille…) : `clients.md` ; tout ce qui attend : `docs/EN-ATTENTE.md`.
 

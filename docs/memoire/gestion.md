@@ -27,6 +27,12 @@
 - Payé : la petite commande se range sous l'originale (`rattacherCommande`) et la livraison choisie (mode, prix, point relais, adresse, 🚀) est recopiée sur la commande d'origine (`portPayePar`).
 - `src/lib/devisRajout.js` (`estPortSeul`), `api/admin/quotes`, `api/quote-pay`, `document/[id]/page.jsx`, `devisPanier.js`, webhook.
 
+## 🖨️ MAQUETTE « FICHE IMPRIMÉE LISIBLE » — 03/12/2026 — EN ATTENTE DE SON AVIS, RIEN en ligne
+- Gérant : « quand j'imprime les fiches… mettre le strict nécessaire en grand… trop d'informations qui servent à rien, c'est tout petit… généralisé pour tout ».
+- Maquette v1 : https://claude.ai/artifact/6a5LMCcJh1S4HPxJcqBDaW (3 vraies commandes : 0M2TGRUX flûtes prioritaire, 0X6NL5GZ bracelet « Mattéo », 0B7EXJEW 4 blocs de cristal), une page A4 chacune : n° de commande en très grand, date limite (ou 🚀 prioritaire en rouge), nom du client + mode d'envoi, une carte par pièce (case ☐, quantité, produit, couleur / taille / lot, TEXTE À GRAVER écrit en très grand DANS SA POLICE, police, décor, où graver, visuel à graver), « À ne pas oublier dans le colis » (sac cadeau, socles…), cases Gravé / Vérifié / Emballé / Étiquette.
+- RETIRÉ : photo du produit, prix, e-mail, téléphone, adresse complète, détail du prix, résumé technique (tout reste à l'écran). Script : `tools/maquettes/fiche-papier/maquette.py`. Fiche actuelle : `src/components/admin/FichePapier.jsx` + `src/lib/impression.js`.
+- ❓ Sa phrase « pas la photo du produit le nom de la personne le numéro de la commande » : compris = pas la photo du produit ; nom et n° de commande gardés. À confirmer.
+
 ## 🚀 PRIORITAIRE : LE BLOC VERT « À EXPÉDIER AU PLUS TARD » SUIT LA DATE PRIORITAIRE — 03/12/2026
 - 1re commande prioritaire (0M2TGRUX, Aurélie Rito, payée jeu. 3/12 à 20 h 52) : la carte rouge disait « mardi 8 déc. » mais le bloc vert disait « jeu. 10 déc., encore 5 j ouvrés » (délai normal). Gérant : « elle a payé pour que ça soit fait… corrige tous ces problèmes ».
 - Correction : `delaiCommande` (src/lib/delaiCommande.js) prend la date de la prioritaire (`etatPrio`) quand la commande l'a payée → bloc vert, file de production, « Par produit », accueil, résumé du matin : « mar. 8 déc. (🚀 Fabrication prioritaire payée) ».
