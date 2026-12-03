@@ -24,6 +24,7 @@ const PIECES = {
   "verre-a-vin-grave": (t) => (t === "47"
     ? { nom: "Verre à vin 47 cl", ref: "Chef & Sommelier Cabernet Vins Jeunes 47 cl (Metro)", mesures: "Ø 9,8 × H 22,1 cm, coupe ronde" }
     : { nom: "Verre à vin 36 cl", ref: "Verre à vin Montese 36 cl, cristal (Metro)", mesures: "Ø 8,2 × H 22 cm, coupe tulipe" }),
+  "verre-a-shot-grave": () => ({ nom: "Verre à shot 3,4 cl", ref: "Verre à liqueur 3,4 cl (Metro Professional)", mesures: "Ø 4,5 × H 7 cm, fond lourd" }),
   "flute-a-champagne-gravee": () => ({ nom: "Flûte à champagne 21 cl", ref: "Flûte Pinomaro 21 cl (Metro)", mesures: "Ø 6,3 × H 21,4 cm" }),
   "verre-tumbler-cristal-grave": (t) => (t === "39"
     ? { nom: "Grand tumbler 39 cl", ref: "Montese High Tumbler 39 cl, cristal (Metro)", mesures: "Ø 7 × H 14,4 cm" }

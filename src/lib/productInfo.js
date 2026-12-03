@@ -804,6 +804,28 @@ Annulation
 Un souci à la réception ?
 - Colis abîmé ou erreur de notre part : écrivez-nous vite avec une photo, on trouvera toujours une solution ensemble.`,
   },
+  "verre-a-shot-grave": {
+    material: `Verre à shot
+
+- Verre à liqueur professionnel de 3,4 cl, fond lourd : diamètre 4,5 cm, hauteur 7 cm.
+- Surface lisse idéale pour une gravure laser nette, sur la face du verre.
+- Va au lave-vaisselle (la gravure ne s'efface pas).`,
+    usage: `Personnalisation
+- Un modèle, une lettre fleurie, votre texte, votre photo ou votre logo.
+- La première gravure est offerte ; chaque texte en plus +3 €.
+
+Entretien
+- Lavage à la main recommandé pour préserver la brillance, lave-vaisselle possible.
+- Évitez les chocs thermiques (ne pas passer du congélateur à l'eau chaude).`,
+    returns: `Produit personnalisé après gravure — non remboursable
+
+Annulation
+- Dans les 24 h suivant la commande, avant le démarrage de la gravure : annulation possible.
+- Après gravure : non remboursable (personnalisation unique, article L221-28).
+
+Un souci à la réception ?
+- Colis abîmé ou erreur de notre part : écrivez-nous vite avec une photo, on trouvera toujours une solution ensemble.`,
+  },
   "verre-tumbler-cristal-grave": {
     material: `Verre tumbler en cristal
 

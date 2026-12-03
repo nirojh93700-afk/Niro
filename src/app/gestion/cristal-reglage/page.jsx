@@ -26,6 +26,7 @@ const START = {
   "flute-a-champagne-gravee": { left: 40, top: 30, width: 20, height: 22, rotation: 0, ry: 0 },
   // Verre à cocktail : cadre PHOTO (logo / photo du client), face avant et fond.
   "verre-a-cocktail-grave": { left: 36, top: 36, width: 28, height: 38, rotation: 0, ry: 0 },
+  "verre-a-shot-grave": { left: 32, top: 26, width: 36, height: 36, rotation: 0, ry: 0 },
   "verre-a-cocktail-grave#fond": { left: 30, top: 30, width: 40, height: 40, rotation: 0, ry: 0 },
   // Verre à whisky portrait : mêmes cadres photo (face + fond), départ = réglage du code.
   "verre-a-whisky-grave": { left: 20, top: 15, width: 60, height: 62, rotation: 0, ry: 0 },

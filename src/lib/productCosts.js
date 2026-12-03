@@ -135,6 +135,10 @@ export const VARIANT_COSTS = {
   "verre-cocktail-33": 1.80,
   "verre-cocktail-33-2": 3.60,
   "verre-cocktail-33-4": 7.20,
+  // Verre à shot 3,4 cl : 36 verres pour 30 € (Metro, gérant 03/12/2026) → 0,83 €
+  "verre-shot-1": 0.83,
+  "verre-shot-2": 1.67,
+  "verre-shot-4": 3.33,
   // Verre tumbler cristal 37 cl : Metro 14,82 € les 6 × 2 cartons + 10 € de livraison = 3,30 € (28/10/2026).
   // 39 cl : prix Metro pas encore donné.
   "verre-tumbler-1": 3.30,
