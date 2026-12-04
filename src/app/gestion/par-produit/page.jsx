@@ -21,6 +21,7 @@ const STORE = "niv-par-produit";
 const pl = (n, m) => `${n} ${m}${n > 1 ? "s" : ""}`;
 const esc = (t) => String(t || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const PILL = { late: ["#fde8e6", "#a3261b"], today: ["#fff1d6", "#8a5a00"], week: ["#fff7e6", "#7a5a10"] };
+const NOM_FAM = { verres: "des verres", bijoux: "des bijoux", cristal: "du cristal", papeterie: "de la papeterie", gobelets: "un gobelet", autres: "du bois / cadeau" };
 const extrasCourts = (x) => x.extras.map((e) => e.split(" — ")[0].split(" (")[0]).join(", ");
 
 export default function ParProduitPage() {
@@ -110,7 +111,7 @@ export default function ParProduitPage() {
     const w = window.open("", "_blank");
     if (!w) { montrer("Fenêtre bloquée : autorisez les fenêtres pour imprimer"); return; }
     const corps = groupes.map(([prod, l]) => `<h2>${esc(prod)} — ${pl(nbPieces(l), "pièce")}</h2><table>${l.map((x) =>
-      `<tr><td class="c">☐</td><td><b>${x.qte}×</b></td><td><b>#${esc(x.ref)}</b></td><td>${esc(x.client)}</td><td>${x.variante ? `<b>[${esc(x.variante)}]</b> ` : ""}${esc(x.gravure || "voir la fiche")}${x.extras.length ? ` <i>+ ${esc(extrasCourts(x))}</i>` : ""}${x.nbDansCommande > 1 ? `<br><b>📦 ${x.nbDansCommande} produits dans la commande — part avec : ${esc(x.avecAussi.join(" · "))}</b>` : ""}</td><td>${esc(x.delai)}</td></tr>`).join("")}</table>`).join("");
+      `<tr><td class="c">☐</td><td><b>${x.qte}×</b></td><td><b>#${esc(x.ref)}</b></td><td>${esc(x.client)}</td><td>${x.variante ? `<b>[${esc(x.variante)}]</b> ` : ""}${esc(x.gravure || "voir la fiche")}${x.extras.length ? ` <i>+ ${esc(extrasCourts(x))}</i>` : ""}${x.nbDansCommande > 1 ? `<br><b>${(x.autresFamilles || []).length ? "⚠️ COMMANDE MIXTE — aussi : " : `📦 ${x.nbDansCommande} produits dans la commande — part avec : `}${esc(((x.autresFamilles || []).length ? x.autresPieces : x.avecAussi).join(" · "))}</b>` : ""}</td><td>${esc(x.delai)}</td></tr>`).join("")}</table>`).join("");
     w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Par produit — ${esc(infoFam[2])}</title><style>body{font:13px/1.35 system-ui,sans-serif;margin:18px;color:#222}h1{font:700 20px Georgia,serif;margin:0 0 4px}h2{font:700 15px Georgia,serif;margin:16px 0 6px;border-bottom:1px solid #ccc}table{width:100%;border-collapse:collapse}td{padding:4px 6px;border-bottom:1px solid #eee;vertical-align:top}td.c{width:16px;font-size:16px}i{color:#666;font-style:normal}</style></head><body><h1>${esc(infoFam[2])} : ${pl(nbPieces(L), "pièce")} · ${pl(nbCommandes(L), "commande")}</h1>${corps}<script>window.onload=function(){window.print()}<\/script></body></html>`);
     w.document.close();
   }
@@ -168,7 +169,8 @@ export default function ParProduitPage() {
                       <Link className="pp-ref" href={`${hrefFiche({ id: x.id, ref: x.ref })}?depuis=par-produit`} onClick={(e) => { e.stopPropagation(); try { sessionStorage.setItem(STORE + "-y", String(window.scrollY || document.scrollingElement?.scrollTop || 0)); } catch { /* ignore */ } }}>#{x.ref}</Link>
                       <span className="pp-cl">{x.client}</span>
                       <span className="pp-gr">{x.variante ? <b className="pp-var">{x.variante}</b> : null}{x.gravure || (x.extras.length ? "" : "voir la fiche")}{x.extras.length ? <> <em>+ {extrasCourts(x)}</em></> : null}
-                        {x.nbDansCommande > 1 ? <span className="pp-multi" title={x.avecAussi.join(" · ")}>📦 Commande à {x.nbDansCommande} produits ({x.rangDansCommande}/{x.nbDansCommande}) — part avec : {x.avecAussi.join(" · ")}</span> : null}</span>
+                        {x.nbDansCommande > 1 && (x.autresFamilles || []).length ? <span className="pp-multi pp-mixte">⚠️ Commande MIXTE : il y a aussi {x.autresFamilles.map((f) => NOM_FAM[f] || f).join(" + ")} — {x.autresPieces.join(" · ")}. Ne pas expédier sans.</span>
+                          : x.nbDansCommande > 1 ? <span className="pp-multi" title={x.avecAussi.join(" · ")}>📦 Commande à {x.nbDansCommande} produits ({x.rangDansCommande}/{x.nbDansCommande}) — part avec : {x.avecAussi.join(" · ")}</span> : null}</span>
                       <span className="pp-pill" style={{ background: c[0], color: c[1] }}>⏱ {x.delai || "—"}</span>
                       {x.statut === "en_gravure" ? <span className="pp-st pp-fab">En fabrication</span> : <span className="pp-st pp-prep">À préparer</span>}
                     </label>

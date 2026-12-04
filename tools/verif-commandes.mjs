@@ -83,7 +83,9 @@ for (const o of orders.filter((x) => actives(x) || parties(x))) {
 const multi = [];
 for (const o of orders.filter((x) => actives(x))) {
   const pcs = piecesAFaire([o]);
-  if (pcs.length > 1) multi.push(`- #${o.ref} (${o.customerName || o.shippingName || ""}) : ${pcs.map((x) => `${x.qte}× ${x.produit}${x.variante ? ` (${x.variante})` : ""}`).join(" + ")}${(o.complements || []).length ? " — avec un complément payé" : ""}`);
+  const fams = [...new Set(pcs.map((x) => x.fam))];
+  if (fams.length > 1) multi.unshift(`- ⚠️ MIXTE #${o.ref} (${o.customerName || o.shippingName || ""}) : ${fams.map((f) => `${f} = ${pcs.filter((x) => x.fam === f).map((x) => `${x.qte}× ${x.produit}${x.variante ? ` (${x.variante})` : ""}`).join(" + ")}`).join(" | ")} — ne pas expédier une famille sans l'autre`);
+  else if (pcs.length > 1) multi.push(`- #${o.ref} (${o.customerName || o.shippingName || ""}) : ${pcs.map((x) => `${x.qte}× ${x.produit}${x.variante ? ` (${x.variante})` : ""}`).join(" + ")}${(o.complements || []).length ? " — avec un complément payé" : ""}`);
 }
 console.log(`# Vérification des commandes — actives + parties depuis ${jours} jours (${new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" })})\n`);
 if (!lignes.length) console.log("Aucun problème trouvé ✓");

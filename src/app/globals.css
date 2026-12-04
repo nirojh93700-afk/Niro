@@ -6975,3 +6975,4 @@ body.impression-mesure .zone-impression.fp2 { display: flex !important; flex-dir
 .fp2-pied { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3mm; border-top: .5mm solid #000; padding-top: 3mm; font: 700 13pt Inter, Arial, sans-serif; margin-top: auto; }
 .svgv-n{font-size:.9rem;color:var(--ink,#222);text-transform:capitalize}
 .pp-multi{display:block;white-space:normal;overflow:visible;text-overflow:clip;margin-top:3px;padding:2px 8px;border-radius:6px;background:#eef3fb;border:1px solid #a9c1e6;color:#1f3f6b;font-size:.78rem;font-weight:600;width:fit-content;max-width:100%}
+.pp-mixte{background:#fff1e0;border-color:#f0b46a;color:#8a4a00}

@@ -17,6 +17,9 @@ const ACCESSOIRE = /^(\d+\s*[×x]\s*)?(socle|boîte|boite|coffret|emballage|sac|
 const GRAVURE_SEULE = /^(texte|prénom|prenom|inscription|gravure|date|message|initiales|lettre\s*«)/i;
 const rond = (n) => Math.round((Number(n) || 0) * 100) / 100;
 
+/** Ligne d'envoi (livraison, frais de port, « Lettre suivie », devis « déjà réglée ») : jamais une pièce. */
+export const estLigneEnvoi = (it) => LIVRAISON.test(String(it?.name || ""));
+
 /** Ligne de devis qui n'est que la gravure de la pièce précédente (pas une pièce en plus). */
 export function estLigneGravureSeule(it) {
   return Boolean(it) && !it.slug && !it.variantId && GRAVURE_SEULE.test(String(it.name || "").trim());

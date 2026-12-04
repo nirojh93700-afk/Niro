@@ -7,7 +7,7 @@
 // Les lignes d'option (socle, texte en plus, boîte, emballage…) sont rattachées à la pièce d'avant.
 // Pur calcul, lecture seule : la page /gestion/par-produit fait les actions.
 // =============================================================================
-import { lignesProduction } from "@/lib/piecesCommande";
+import { lignesProduction, estLigneEnvoi } from "@/lib/piecesCommande";
 import { products } from "@/lib/products";
 import { etatDelai } from "@/lib/fileCommandes";
 import { jourFr } from "@/lib/delaiCommande";
@@ -81,6 +81,7 @@ export function piecesAFaire(orders, maintenant = Date.now()) {
     const debut = pieces.length;
     lignesProduction(o).forEach((it) => {
       const ligne = it.indexOrigine >= 0 ? it.indexOrigine : n0 + (k++);
+      if (estLigneEnvoi(it)) return; // « Lettre suivie La Poste », frais de port… : pas une pièce
       const nom = it.name || "";
       if (/^(socle|texte gravé|texte |gravure|inscription|boîte|emballage|option)/i.test(nom) && last) { last.extras.push(nom); return; }
       const p = produitDe(it);
@@ -132,6 +133,10 @@ export function piecesAFaire(orders, maintenant = Date.now()) {
         pc.nbDansCommande = deLaCommande.length;
         pc.rangDansCommande = i + 1;
         pc.avecAussi = deLaCommande.filter((x) => x !== pc).map((x) => `${x.qte}× ${x.produit}${x.variante ? ` (${x.variante})` : ""}`);
+        // Commande MIXTE (04/12/2026, gérant : « différents produits, pas que des verres : cristal ou bijoux ») :
+        // les autres familles ne se voient pas quand on travaille une seule famille → bandeau orange.
+        pc.autresFamilles = [...new Set(deLaCommande.filter((x) => x.fam !== pc.fam).map((x) => x.fam))];
+        pc.autresPieces = deLaCommande.filter((x) => x.fam !== pc.fam).map((x) => `${x.qte}× ${x.produit}${x.variante ? ` (${x.variante})` : ""}`);
       });
     }
   }
