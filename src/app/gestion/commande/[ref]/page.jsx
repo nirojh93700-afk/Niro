@@ -16,6 +16,7 @@
 // =============================================================================
 import BarriereErreur from "@/components/admin/BarriereErreur";
 import ResumeAGraver from "@/components/admin/ResumeAGraver";
+import AvisExpeditionProgramme from "@/components/admin/AvisExpeditionProgramme";
 import { imageDesign } from "@/lib/modeles";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -181,7 +182,8 @@ export default function FicheCommandePage() {
     setOrders((os) => os.map((x) => (x.id === ord.id ? { ...x, status, ...(extra.tracking != null ? { tracking: extra.tracking } : {}), ...(status === "expediee" ? { shippedAt: new Date().toISOString() } : {}), ...(status === "livree" ? { deliveredAt: new Date().toISOString() } : {}) } : x)));
     try {
       const d = await api({ id: ord.id, status, ...extra });
-      montrer(`#${refDe(ord)} : ${statutInfo({ status }).lib.toLowerCase()}${extra.notifyCustomer ? (d.emailed ? " · e-mail envoyé" : " · l'e-mail n'a pas pu partir") : ""}`);
+      if (d.avisProgramme) setOrders((os) => os.map((x) => (x.id === ord.id ? { ...x, avisExpedition: { statut: "programme", at: d.avisProgramme, tracking: extra.tracking } } : x)));
+      montrer(`#${refDe(ord)} : ${statutInfo({ status }).lib.toLowerCase()}${extra.notifyCustomer ? (d.avisProgramme ? ` · mail programmé : ${new Date(d.avisProgramme).toLocaleString("fr-FR", { timeZone: "Europe/Paris", weekday: "short", hour: "2-digit", minute: "2-digit" })}` : d.emailed ? " · e-mail envoyé" : " · l'e-mail n'a pas pu partir") : ""}`);
     } catch (e) { setOrders((os) => os.map((x) => (x.id === ord.id ? { ...x, status: avant } : x))); montrer("Échec : " + e.message); }
     finally { setBusy(false); }
   }, [api, montrer]);
@@ -356,6 +358,7 @@ export default function FicheCommandePage() {
           {rang >= 0 ? <span className="fc-pill lock">{verrou(o) ? "🔒 Verrouillée — fabrication lancée ou 24 h passées" : <><Ic n="clock" /> Annulable par la cliente (24 h)</>}</span> : null}
           {o.immediateStart ? <Pill tone="bad"><Ic n="bolt" /> Fabrication immédiate demandée</Pill> : null}
           {o.test ? <Pill tone="grey">🧪 Commande test (non comptée)</Pill> : null}
+          {o.avisExpedition ? <div style={{ flexBasis: "100%" }}><AvisExpeditionProgramme o={o} onChange={(a) => setOrders((os) => os.map((x) => (x.id === o.id ? { ...x, avisExpedition: a } : x)))} /></div> : null}
           <div className="fc-acts">
             {boutonPrimaire}
             <button type="button" className="fc-btn hidem" onClick={imprimer}><Ic n="print" /> Imprimer</button>

@@ -93,8 +93,9 @@ export default function FileProductionPage() {
       const r = await fetch("/api/admin/orders", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-key": key }, body: JSON.stringify({ id: o.id, status, ...extra }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.error || "Échec");
+      if (d.avisProgramme) setOrders((os) => os.map((x) => (x.id === o.id ? { ...x, avisExpedition: { statut: "programme", at: d.avisProgramme, tracking: extra.tracking } } : x)));
       const lib = statutInfo({ status }).lib.toLowerCase();
-      const texte = `#${refDe(o)} ${opts.texte || lib}${extra.notifyCustomer ? (d.emailed ? " · e-mail envoyé" : " · l'e-mail n'a pas pu partir") : ""}`;
+      const texte = `#${refDe(o)} ${opts.texte || lib}${extra.notifyCustomer ? (d.avisProgramme ? ` · mail programmé : ${new Date(d.avisProgramme).toLocaleString("fr-FR", { timeZone: "Europe/Paris", weekday: "short", hour: "2-digit", minute: "2-digit" })}` : d.emailed ? " · e-mail envoyé" : " · l'e-mail n'a pas pu partir") : ""}`;
       const peutAnnuler = opts.undo && !extra.notifyCustomer;
       montrer(texte, peutAnnuler ? async () => {
         setOrders((os) => os.map((x) => (x.id === o.id ? { ...x, status: avant } : x)));

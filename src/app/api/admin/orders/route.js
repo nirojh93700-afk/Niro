@@ -7,6 +7,7 @@ import { PHOTOS_COLIS } from "@/lib/photosColis";
 import { devisDeLaCommande, imagesDuFil } from "@/lib/historiqueDevis";
 import { shippedEmail, cancelledEmail, reviewRequestEmail, BRAND } from "@/lib/email";
 import { sendClientMail } from "@/lib/clientMail";
+import { envoyerAvisExpedition } from "@/lib/avisExpedition";
 import { sansAncienHebergeur } from "@/lib/photosLocales";
 import { joindreSuivis } from "@/lib/suiviColis";
 import { normaliserRetour, RETOUR_ETAT } from "@/lib/retours";
@@ -67,7 +68,8 @@ export async function POST(req) {
   } catch {
     return Response.json({ error: "Requête invalide." }, { status: 400 });
   }
-  const { id, status, tracking, notifyCustomer, restock } = body || {};
+  const { id, status, tracking, restock } = body || {};
+  let { notifyCustomer } = body || {};
 
   // Marquer / démarquer une commande comme "test" (exclue des statistiques).
   if (id && typeof body?.test === "boolean") {
@@ -85,6 +87,20 @@ export async function POST(req) {
   // Annoter une commande depuis la file de production : note interne + étiquettes
   // (⏳ attend, 🎁 cadeau, 🎨 gravure offerte, 🚨 urgent…) + alerte rouge facultative.
   // Ne touche ni au statut ni au client : purement interne à Gestion.
+  // Mail d'expédition programmé (04/12/2026) : { action:"avisExpedition", id, quoi:"maintenant"|"annuler"|"heure", at }.
+  if (id && body?.action === "avisExpedition") {
+    const o = await getSiteOrder(id);
+    const a = o?.avisExpedition;
+    if (!a || a.statut !== "programme") return Response.json({ ok: false, error: "Aucun mail programmé sur cette commande." }, { status: 400 });
+    if (body.quoi === "annuler") { await updateSiteOrder(id, { avisExpedition: { ...a, statut: "annule", raison: "annulé par le gérant" } }); return Response.json({ ok: true }); }
+    if (body.quoi === "heure") {
+      const at = Number(body.at) || 0;
+      if (!(at > Date.now() && at < Date.now() + 7 * 864e5)) return Response.json({ ok: false, error: "Heure invalide." }, { status: 400 });
+      await updateSiteOrder(id, { avisExpedition: { ...a, at } }); return Response.json({ ok: true });
+    }
+    if (body.quoi === "maintenant") { const r = await envoyerAvisExpedition(id); return Response.json({ ok: r.ok, emailed: r.ok, error: r.ok ? undefined : r.raison }); }
+    return Response.json({ ok: false, error: "Action inconnue." }, { status: 400 });
+  }
   if (id && body?.action === "annotate") {
     const FLAGS = ["attend", "cadeau", "gravure_offerte", "urgent", "appel", "attente_client"];
     const patch = {};
@@ -346,6 +362,14 @@ export async function POST(req) {
   // expédition/livraison »). Chaîne ISO, comme createdAt.
   const nowIso = new Date().toISOString();
   if (status === "expediee") patch.shippedAt = nowIso;
+  // Mail d'expédition à l'heure choisie (04/12/2026) : la commande est expédiée maintenant, le mail part plus tard
+  // (src/lib/avisExpedition.js, battement du site). `notifyAt` = horodatage (ms) dans le futur.
+  const notifyAt = Number(body?.notifyAt) || 0;
+  if (status === "expediee" && notifyCustomer && patch.tracking && notifyAt > Date.now() + 60000 && notifyAt < Date.now() + 7 * 864e5) {
+    patch.avisExpedition = { statut: "programme", at: notifyAt, tracking: patch.tracking, programmeLe: Date.now() };
+    patch.shippedAt = new Date(notifyAt).toISOString(); // la date d'expédition vue partout = l'heure du mail
+    notifyCustomer = false;
+  }
   if (status === "livree") patch.deliveredAt = nowIso;
   // Remise en main propre = la commande a été remise en personne (déco/mariage).
   // On horodate remisAt ET deliveredAt (elle est "reçue") pour les règles auto.
@@ -407,7 +431,7 @@ export async function POST(req) {
       }
     }
   }
-  return Response.json({ ok, emailed, stockRemis });
+  return Response.json({ ok, emailed, stockRemis, avisProgramme: patch.avisExpedition ? patch.avisExpedition.at : null });
 }
 
 // Supprime définitivement une commande (ex : commande de test).

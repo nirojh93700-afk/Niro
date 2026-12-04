@@ -12,6 +12,7 @@ import { runUrssafAlerte } from "@/lib/urssafAlerte";
 import { runRangementMails, heureDuRangement } from "@/lib/rangementMails";
 import { runEnvoisApresLivraison } from "@/lib/envoisApresLivraison";
 import { runProgrammations } from "@/lib/programmations";
+import { runAvisExpedition } from "@/lib/avisExpedition";
 import { runResumeMatin } from "@/lib/resumeMatin";
 import { runIndexNow } from "@/lib/indexNow";
 import { runGardien } from "@/lib/gardien";
@@ -33,6 +34,10 @@ export function siteAutoriseAEnvoyer() {
 export async function maybeRunJobs() {
   const out = {};
   if (!siteAutoriseAEnvoyer()) return { skipped: "ancien site : aucune tâche automatique" };
+  // Mails « votre colis est parti » programmés à une heure choisie (04/12/2026) : vérifiés chaque minute.
+  try {
+    if (await claimJob("avisExpedition", 1 * MIN)) { const r = await runAvisExpedition(); if (r.length) out.avisExpedition = r; }
+  } catch (e) { out.avisExpeditionError = e.message; }
   // Messages programmés + règles auto : au plus une fois toutes les 15 min.
   try {
     if (await claimJob("scheduled", 15 * MIN)) out.scheduled = await runScheduledJobs();

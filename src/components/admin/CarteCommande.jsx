@@ -9,6 +9,7 @@
 // action + menu « ··· ». Expédier se fait DANS la carte (n° de suivi, transporteur
 // reconnu, case « prévenir ») : plus jamais de fenêtre système.
 // =============================================================================
+import AvisExpeditionProgramme, { prochaineHeure, libelleHeure } from "@/components/admin/AvisExpeditionProgramme";
 import PhotosColis, { PastillePhotosColis } from "@/components/admin/PhotosColis";
 import { etatPhotosColis } from "@/lib/photosColis";
 import { useEffect, useState } from "react";
@@ -85,6 +86,9 @@ export function FormExpedition({ o, onStatus, onClose, busy, titre = "Expédier"
   const depart = numerosSuivi(o.tracking);
   const [nums, setNums] = useState(depart.length ? depart : [""]);
   const [notify, setNotify] = useState(Boolean(o.customerEmail));
+  // Mail « colis parti » : tout de suite, ou à l'heure choisie (04/12/2026). La dernière heure choisie est retenue.
+  const [quand, setQuand] = useState(() => { try { return localStorage.getItem("niv-avis-quand") || "maintenant"; } catch { return "maintenant"; } });
+  const [heure, setHeure] = useState(() => { try { return localStorage.getItem("niv-avis-heure") || "13:00"; } catch { return "13:00"; } });
   const [erreur, setErreur] = useState("");
   // Scan de l'étiquette (08/11/2026) : { i: n° du colis, etat: "lecture" | "incertain" | "echec" | "ok" }.
   const [scan, setScan] = useState(null);
@@ -147,7 +151,9 @@ export function FormExpedition({ o, onStatus, onClose, busy, titre = "Expédier"
       const t = joindreSuivis(nums);
       if (!t && o.customerEmail && notify) { setErreur("Sans numéro de suivi, la cliente ne recevra pas de lien : décoche « Prévenir » ou saisis le numéro."); return; }
       await decompterMateriel();
-      await onStatus(o, "expediee", { tracking: t, notifyCustomer: Boolean(t && notify && o.customerEmail) });
+      const prevenir = Boolean(t && notify && o.customerEmail);
+      try { localStorage.setItem("niv-avis-quand", quand); localStorage.setItem("niv-avis-heure", heure); } catch { /* ignore */ }
+      await onStatus(o, "expediee", { tracking: t, notifyCustomer: prevenir, ...(prevenir && quand === "heure" ? { notifyAt: prochaineHeure(heure) } : {}) });
       onClose();
     }}>
       <h3><Ic n="truck" /> {titre} #{refDe(o)}</h3>
@@ -177,6 +183,15 @@ export function FormExpedition({ o, onStatus, onClose, busy, titre = "Expédier"
       <button type="button" className="fq-btn ghost" style={{ alignSelf: "flex-start" }} onClick={() => setNums((l) => [...l, ""])}>+ Ajouter un autre colis</button>
       <div className="car">{pleins.length > 1 ? `${pleins.length} colis : la cliente recevra un lien de suivi pour chacun.` : "Le lien de suivi envoyé sera le bon."}</div>
       {o.customerEmail ? <label><input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} /> Prévenir la cliente par e-mail ({o.customerEmail})</label> : <div className="car">Pas d&apos;e-mail sur cette commande : aucun message ne partira.</div>}
+      {o.customerEmail && notify ? (
+        <div className="fq-avis" style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", padding: "6px 10px", border: "1px solid var(--ash-line, #e5dccb)", borderRadius: 8 }}>
+          <b style={{ fontSize: "0.86rem" }}>Le mail part :</b>
+          <label style={{ display: "inline-flex", gap: 4, alignItems: "center" }}><input type="radio" name={`quand-${o.id}`} checked={quand === "maintenant"} onChange={() => setQuand("maintenant")} /> tout de suite</label>
+          <label style={{ display: "inline-flex", gap: 4, alignItems: "center" }}><input type="radio" name={`quand-${o.id}`} checked={quand === "heure"} onChange={() => setQuand("heure")} /> à</label>
+          <input type="time" value={heure} onChange={(e) => { setHeure(e.target.value); setQuand("heure"); }} aria-label="Heure d'envoi du mail" style={{ width: 110 }} />
+          {quand === "heure" ? <span className="car" style={{ margin: 0 }}>→ <b>{libelleHeure(prochaineHeure(heure))}</b> (la commande passe « expédiée » tout de suite)</span> : null}
+        </div>
+      ) : null}
       {matos?.deja ? <div className="car"><Ic n="check" /> Matériel du colis déjà validé.</div> : null}
       {matos?.lignes?.length ? (
         <label style={{ alignItems: "flex-start" }}>
@@ -276,6 +291,7 @@ export default function CarteCommande({ o, pos, inBoard = false, unread = false,
         {mode.k === "relais" && o.relaisPoint ? <><span className="dot">·</span><span>{o.relaisPoint}</span></> : null}
         {pays.etranger ? <><span className="dot">·</span><b style={{ color: "var(--ash-bad)" }}>{pays.drapeau} {pays.nom}</b></> : null}
       </div>
+      {o.avisExpedition?.statut === "programme" || o.avisExpedition?.statut === "erreur" ? <AvisExpeditionProgramme o={o} petit /> : null}
       {chips.length || venue ? <div className="fq-chips">{chips.map((c) => <Pill key={c.k} tone={c.tone} ic={{ prio: "bolt", express: "bolt", immediate: "bolt", pays: "flag", reponse: "mail", cadeau: "gift", dateimage: "alert", alerte: "alert", surmesure: "pen", emailfix: "mail", test: "tag" }[c.k]}>{c.lib}</Pill>)}{venue ? <span className="fq-pill line pv-src" title="D'où vient la cliente"><i style={{ background: venue.couleur }} />Venue de : <b>{venue.nom}</b>{venue.extra ? ` · ${venue.extra}` : ""}</span> : null}</div> : null}
       {!inBoard && o.shippingAddress ? <div className="fq-adr">{mode.k === "relais" ? "Coordonnées : " : "Étiquette : "}{adresseLigne(o)}</div> : null}
 
