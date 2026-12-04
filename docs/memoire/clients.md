@@ -93,6 +93,7 @@
 ## 🥃 MARIE-AGNÈS BERTHET : DEVIS DEV-1572 ENVOYÉ LE 28/11/2026 À 20 H 12
 - marieagnes_mac@yahoo.fr (signe aussi « Collin »). Verre à whisky 30 cl, face = son dessin tel quel À TAILLE RÉELLE 61 × 62,5 mm (confirmé par elle le 28/11), fond = « De la part de ta nièce préférée ». Sans la contrainte du trait « RÉEL » à 1,9 cm (abandonnée par elle).
 - Prix du gérant : verre 19,90 + face 12 € − 3 € (1re gravure offerte) + fond 7 € = **35,90 €**. https://nivcreation.fr/document/RU04jbEJ88FRYgqWaaqd (DEV-1570 et DEV-1571 annulés, jamais envoyés). Aucun aperçu promis.
+- 📨 04/12 : elle demande où en est son colis (« Livraison », 13 h 58) → réponse envoyée le 04/12 à 15 h 18 par send-client-email : verre gravé, **expédié aujourd'hui** (gérant : « tu dis que ça sera expédié aujourd'hui »), suivi par e-mail au départ. ⚠️ À expédier le 04/12.
 - ✅ **COMMANDÉ LE 28/11 (0LMVYQYP, 40,80 €, Mondial Relay Locker Intermarché Les Épenottes, Dole)** : fichiers copiés dans `docs/commandes/0LMVYQYP/`.
 - Fichiers à graver PRÊTS : `docs/clients/marie-agnes-berthet/gravure-face-61x62.5mm.svg` (61 × 62,4 mm) et `gravure-fond-40mm.svg` (EB Garamond italique ; à retourner en miroir si la machine grave le fond par-dessous). À sa commande : les copier dans `docs/commandes/<RÉF>/`.
 
