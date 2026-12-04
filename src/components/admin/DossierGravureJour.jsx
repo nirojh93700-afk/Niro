@@ -53,7 +53,11 @@ export default function DossierGravureJour({ orders, sideConfig, sidesOf, adminK
 
   async function construire() {
     if (!nb) { toast("Aucune commande à préparer ou en gravure : rien à mettre dans le dossier.", "info"); return; }
-    const opts = { sideConfig, sidesOf };
+    const headers0 = adminKey ? { "x-admin-key": adminKey } : {};
+    // Fichiers rangés dans les commandes (SVG validés, textes dessinés) : dans le zip aussi (04/12/2026).
+    let fichiersGravure = {};
+    try { const r = await fetch("/api/admin/fichiers-gravure", { headers: headers0, cache: "no-store" }); fichiersGravure = (await r.json())?.fichiers || {}; } catch { fichiersGravure = {}; }
+    const opts = { sideConfig, sidesOf, fichiersGravure };
     const plan = planDossier(orders, opts);
     const total = plan.reduce((s, d) => s + d.fichiers.length, 0);
     setEtat({ fait: 0, total });
@@ -67,7 +71,7 @@ export default function DossierGravureJour({ orders, sideConfig, sidesOf, adminK
         try {
           if (f.kind === "texte") fichiers.push([chemin, f.contenu || ""]);
           else if (f.kind === "visuel") fichiers.push([chemin, await imagePng(f.src)]);
-          else if (f.kind === "svgLangue") fichiers.push([chemin, await octets(f.url, headers)]);
+          else if (f.kind === "svgLangue" || f.kind === "svgRange") fichiers.push([chemin, await octets(f.url, headers)]);
           else {
             // Image d'origine ou photo : telle quelle (octets), sinon via le canvas (PNG).
             try { fichiers.push([chemin, await octets(f.src)]); }

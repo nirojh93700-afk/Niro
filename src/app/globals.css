@@ -7004,3 +7004,5 @@ body.impression-mesure .zone-impression.fp2 { display: flex !important; flex-dir
 .cag-err{color:#8f1f1f;font-size:.85rem;font-weight:600}
 .cag-dedans{display:inline-flex;align-items:center;gap:6px;padding:2px 4px 2px 2px;border:1px solid #ece0c4;border-radius:8px;background:#fff}
 .cag-dedans img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:6px}
+.fq-aregler{display:inline-block;margin:4px 0;padding:3px 9px;border-radius:999px;background:#fdecec;border:1px solid #e3a1a1;color:#8f1f1f;font-size:.78rem;font-weight:700;text-decoration:none;white-space:normal}
+.cag-c.info{color:#8a5a00}

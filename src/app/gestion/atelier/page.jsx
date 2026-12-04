@@ -194,7 +194,7 @@ export default function AtelierPage() {
       <PageHead eyebrow="Commandes" title="Atelier — fichiers à graver" subtitle="Pour chaque commande : le visuel exact, les réglages, et le fichier prêt à graver (PNG, SVG, PDF à l'échelle)."
         actions={<div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           {/* Dossier de gravure du jour (08/11/2026) : un zip par jour, un dossier par commande + gravure-du-jour.csv. */}
-          <DossierGravureJour orders={orders} sideConfig={sideConfig} sidesOf={sidesOf} adminKey={key} />
+          <DossierGravureJour orders={[...orders, ...devis.filter((d) => !orders.some((o) => o.id === d.id))]} sideConfig={sideConfig} sidesOf={sidesOf} adminKey={key} />
           <Link href="/gestion/commandes" className="btn btn-outline">🗂️ File de production</Link>
         </div>} />
       <p style={{ color: "var(--ink-soft)", fontSize: "0.9rem" }}>

@@ -20,6 +20,14 @@ export function textesDevis(it) {
   return [...new Set([...tout.matchAll(/«\s*([^»]+?)\s*»/g)].map((m) => m[1].trim()).filter(Boolean))];
 }
 
+const PIECES = ["boite", "carafe", "verre", "flute", "cristal", "gobelet", "coeur", "socle"];
+/** Fichiers rangés qui contiennent ce texte, ceux de la même pièce d'abord (« corinne-1969-boite-90mm » pour la boîte). */
+export function fichiersDuTexte(texte, fichiers, piece = "") {
+  const trouves = (fichiers || []).filter((f) => fichierDuTexte(texte, [f]));
+  const motsPiece = PIECES.filter((m) => norme(piece).includes(m));
+  return trouves.sort((a, b) => Number(motsPiece.some((m) => norme(b.id).includes(m))) - Number(motsPiece.some((m) => norme(a.id).includes(m))));
+}
+
 /** Un fichier rangé couvre-t-il ce texte ? (fichier fabriqué par « texte → fichier », ou dessin dont le nom le cite) */
 export function fichierDuTexte(texte, fichiers) {
   const n = norme(texte), mots = n.split(" ").filter((m) => m.length >= 3);
@@ -40,6 +48,7 @@ export function controleAvantGravure(order, fichiersCommande) {
   const valides = fichiers.filter((f) => f.statut === "valide");
   const refuses = fichiers.filter((f) => f.statut === "refuse");
   const pieces = [];
+  let apercuDit = false; // le rappel « aperçu » une seule fois par commande
   for (const it of lignesProduction(order || {})) {
     if (estLigneEnvoi(it)) continue;
     const nom = String(it.name || "").trim();
@@ -49,9 +58,9 @@ export function controleAvantGravure(order, fichiersCommande) {
       const desc = [nom, ...((it.gravuresDevis || []).map((g) => g.nom))].join(" · ");
       if (ACCESSOIRE.test(nom) && !(it.gravuresDevis || []).length) continue; // socle, boîte sans gravure : rien à graver
       for (const t of textesDevis(it)) {
-        const f = fichierDuTexte(t, valides);
+        const f = fichiersDuTexte(t, valides, nom)[0] || null;
         controles.push(f
-          ? { ok: true, quoi: `Texte « ${t} »`, detail: f.police ? `fichier prêt — ${f.police}, ${f.largeurMm} mm` : `déjà dessiné dans le fichier « ${f.id} » (${f.largeurMm} mm)` }
+          ? { ok: true, quoi: `Texte « ${t} »`, detail: (f.police || /^texte /.test(f.src || "")) ? `fichier prêt — ${f.police || String(f.src).split("—").pop().trim()}, ${f.largeurMm} mm` : `déjà dessiné dans le fichier « ${f.id} » (${f.largeurMm} mm)` }
           : { ok: false, quoi: `Texte « ${t} »`, texte: t, piece: nom,
               detail: valides.some((x) => !String(x.id).startsWith("texte-"))
                 ? "pas relié à un fichier. S'il est déjà dessiné dans un fichier rangé, cliquer « ✓ déjà dedans » ; sinon choisir la police et fabriquer le fichier."
@@ -63,6 +72,10 @@ export function controleAvantGravure(order, fichiersCommande) {
           ? { ok: true, quoi: "Image à graver", detail: imgs.length ? `${imgs.length} fichier${imgs.length > 1 ? "s" : ""} rangé${imgs.length > 1 ? "s" : ""} dans la commande` : "« pas besoin » choisi" }
           : { ok: false, quoi: "Image à graver", detail: "aucun fichier image rangé dans la commande (à préparer puis ranger, ou « pas besoin »)." });
       }
+      // Aperçu : les meilleures boutiques ne gravent qu'après un aperçu vu par le client (« proof »). Pas un manque
+      // (le gérant décide s'il en envoie un), juste un rappel en orange.
+      if (!apercuDit && (textesDevis(it).length || IMAGE.test(desc)) && !(order?.imagesEchangees || []).some((x) => x.de === "atelier") && (apercuDit = true))
+        controles.push({ ok: true, info: true, quoi: "Aperçu", detail: "aucun aperçu envoyé au client dans les messages — normal si tu n'en as pas promis ; s'il a été promis, à envoyer avant de graver." });
       if (/\bverres?\b/i.test(desc) && !/flûte|flute|shot|cocktail/i.test(desc) && !/\d+\s?cl/i.test(`${desc} ${order?.adminNote || ""}`))
         controles.push({ ok: false, quoi: "Taille du verre", detail: "taille (cl) écrite nulle part : à demander ou à noter dans la commande." });
     } else {

@@ -133,6 +133,7 @@
 - 13. À FAIRE PAR L'UTILISATRICE — liste consolidée (maj 24/06/2026)
 
 ### `docs/memoire/gestion.md` — Gestion (admin) : écrans, fonctions, API
+- ⛔ CONTRÔLE AVANT GRAVURE + TEXTE → FICHIER + DEVIS DANS LE ZIP DU JOUR — 04/12/2026 (rien en ligne sans « pousse »)
 - 📦 COMMANDES À PLUSIEURS PRODUITS DIFFÉRENTS — 04/12/2026
 - 📧 MAIL « COLIS PARTI » À L'HEURE CHOISIE — 04/12/2026
 - ➕ 2e VERRE AJOUTÉ APRÈS COUP + « TEXTE GRAVÉ » D'UN DEVIS = PLUS D'ERREURS DANS LA FICHE — 04/12/2026 (1XIZ5BKM)

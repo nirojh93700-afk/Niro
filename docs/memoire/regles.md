@@ -23,7 +23,12 @@ Règles :
 3. Outil : fiche commande › « À graver » › cadre « Contrôle avant gravure » (vert = tout est là, rouge = ce qui manque,
    bouton « Fabriquer le fichier » : police + épaisseur + largeur → voir → ranger). En ligne de commande :
    `tools/gravure/texte-vers-gestion.py "texte" <police.ttf> <graisse> <largeur_mm> <sortie.json> [ref]`.
-4. `npm run verif-commandes` le vérifie aussi (⑧).
+4. `npm run verif-commandes` le vérifie aussi (⑧). Liste des commandes : badge rouge « ⛔ N choses à régler avant de graver ».
+5. « Dossier de gravure du jour » (Atelier, Par produit) : les commandes SUR DEVIS y entrent enfin (avant le 04/12, les
+   12 commandes sur devis n'y étaient pas du tout) avec leurs fichiers rangés (SVG à la bonne largeur), l'aperçu envoyé
+   au client, ses images, un consignes.txt (chaque texte → son fichier et sa police) et le LISEZ-MOI liste en tête
+   « ⛔ AVANT DE GRAVER » tout ce qui manque. CSV : une ligne par texte de devis avec sa police.
+6. Rappel orange (pas un manque) quand aucun aperçu n'a été envoyé au client sur une commande sur devis.
 Constat du 04/12 (52 commandes à faire) : textes déjà dessinés dans les fichiers de 0LMVYQYP, 0AV6PBQA, 1IAXCKHL,
 0VSLDGHL, 12YMYJTK, 0GYPMQMG, 0AFFVZK6 (vu fichier par fichier) ; police inconnue pour « Canelle&Caramel » (1OW5K3HB),
 les textes des 5 décorations cristal de Laura Beaumier (0DUSNNUT) et les prénoms des cristaux de Lucas Rual (0B7EXJEW).

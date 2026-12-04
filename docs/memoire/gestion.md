@@ -2,6 +2,23 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## ⛔ CONTRÔLE AVANT GRAVURE + TEXTE → FICHIER + DEVIS DANS LE ZIP DU JOUR — 04/12/2026 (préparé, RIEN en ligne sans « pousse »)
+- `src/lib/controleAvantGravure.js` (pur) : commande + fichiers rangés → pièces, contrôles (✓ / ✗ / ⓘ), manques.
+  Devis : chaque texte « » = un fichier (`fichiersDuTexte` : texte fabriqué, `contient` noté, ou mots dans le nom du fichier,
+  la même pièce d'abord) ; image citée = fichier rangé ou « pas besoin » (sauf cristal) ; verre sans cl ; ⓘ aperçu jamais envoyé.
+  Site : oubliesAtelier + taille du verre.
+- `src/lib/texteEnTrace.js` (serveur) : HarfBuzz + police du site (Google Fonts, `policeSite`, épaisseur) → contours aplatis,
+  fusion « non nulle » par Clipper (`clipper-lib`) → M/L/Z. Lettre absente (♥…) prise dans Noto Sans Symbols 2.
+- `/api/admin/fichiers-gravure` : `action:"texte"` (apercu:true = SVG seul ; sinon rangé, clé `texte-<texte>-<pièce>-<mm>`,
+  champs texte / police / piece) et `action:"contient"` (textes déjà dessinés dans un fichier rangé).
+- `ControleAvantGravure.jsx` en haut de « À graver » (commandes actives) ; `SvgValides` se recharge (évènement
+  `niv-fichiers-gravure`) ; badge `.fq-aregler` dans la liste des commandes (devis seulement).
+- `dossierGravure.js` : `estDevis`, devis inclus dans `commandesDuJour`, fichiers rangés (`svgRange`), aperçu + images client,
+  `texteConsignesDevis`, `manques` → LISEZ-MOI ; page Atelier passe aussi `devis` au zip.
+- Outil en ligne de commande : `tools/gravure/texte-vers-gestion.py` (fontTools + skia-pathops).
+- Après la mise en ligne : noter « contient » sur les fichiers de 0LMVYQYP, 0AV6PBQA, 1IAXCKHL, 0VSLDGHL, 12YMYJTK,
+  0GYPMQMG, 0AFFVZK6 (textes vus dans chaque fichier le 04/12).
+
 ## 📦 COMMANDES À PLUSIEURS PRODUITS DIFFÉRENTS — 04/12/2026 nuit (gérant : « fais attention s'ils commandent plusieurs produits différents… fais comme Par produit mais un truc spécial commande plusieurs produits, vérifie et dis-moi »)
 - Contrôle des 15 commandes à plusieurs produits (actives + parties 14 j) : 3 erreurs corrigées dans `lignesProduction` (src/lib/piecesCommande.js) : ① une gravure de devis va sur la dernière PIÈCE, en sautant les accessoires (socle, boîte, coffret, emballage…) sauf si elle les nomme (1OW5K3HB : « Canelle&Caramel » était sous le socle → dans le cristal ; 12S1VBFS : « Gravure de la boîte » reste sur la boîte) ; ② ligne « Votre commande n° …, déjà réglée » d'un devis « frais de port seuls » = pas une pièce (0VSLDGHL) ; ③ « Lettre « A » gravée… » = gravure de la pièce (0PMYKFOH).
 - « Par produit » passe par `lignesProduction` (mêmes pièces que la fiche) ; chaque pièce d'une commande à plusieurs produits porte le bandeau bleu « 📦 Commande à N produits (i/N) — part avec : … » (écran + liste imprimée).

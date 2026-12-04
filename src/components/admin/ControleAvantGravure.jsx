@@ -91,14 +91,14 @@ export default function ControleAvantGravure({ order, adminKey, onToast }) {
         {r.pret ? <>✅ <b>Contrôle avant gravure : tout est là</b> — textes, images et fichiers rangés.</> : <>⛔ <b>Avant de graver : il manque {r.manques} chose{r.manques > 1 ? "s" : ""}</b></>}
         {r.pret ? <button type="button" className="cag-lien" onClick={() => setVoirTout((v) => !v)}>{voirTout ? "masquer" : "voir le détail"}</button> : null}
       </div>
-      {!r.pret || voirTout ? r.pieces.map((p, i) => (
+      {!r.pret || voirTout || r.pieces.some((p) => p.controles.some((c) => c.info)) ? r.pieces.filter((p) => voirTout || p.controles.some((c) => !c.ok || c.info)).map((p, i) => (
         <div key={i} className="cag-p">
           <div className="cag-pn">{p.quantite > 1 ? `${p.quantite}× ` : ""}{p.nom}{p.complement ? ` (ajouté après coup, #${p.complement.ref})` : ""}</div>
-          {p.controles.filter((c) => voirTout || !c.ok).map((c, j) => {
+          {p.controles.filter((c) => voirTout || !c.ok || c.info).map((c, j) => {
             const k = `${i}-${j}`;
             return (
-              <div key={j} className={`cag-c ${c.ok ? "ok" : "ko"}`}>
-                <span>{c.ok ? "✓" : "✗"} <b>{c.quoi}</b> : {c.detail}</span>
+              <div key={j} className={`cag-c ${c.info ? "info" : c.ok ? "ok" : "ko"}`}>
+                <span>{c.info ? "ⓘ" : c.ok ? "✓" : "✗"} <b>{c.quoi}</b> : {c.detail}</span>
                 {!c.ok && c.texte ? images.map((f) => (
                   <span key={f.id} className="cag-dedans">
                     {/* eslint-disable-next-line @next/next/no-img-element */}

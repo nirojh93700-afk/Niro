@@ -228,7 +228,7 @@ export function LiensSuivi({ o, sep = " · " }) {
   });
 }
 
-export default function CarteCommande({ o, pos, inBoard = false, unread = false, selected = false, onSelect, onStatus, onAnnotate, mat, onCond, adminKey, onMat, busy = false, onToast, focus = false }) {
+export default function CarteCommande({ o, aReglerGravure = 0, pos, inBoard = false, unread = false, selected = false, onSelect, onStatus, onAnnotate, mat, onCond, adminKey, onMat, busy = false, onToast, focus = false }) {
   const [menu, setMenu] = useState(false);
   const [lier, setLier] = useState(null); // « Rattacher à une commande… » (18/11/2026) : réf. saisie
   async function rattacher() {
@@ -293,6 +293,7 @@ export default function CarteCommande({ o, pos, inBoard = false, unread = false,
         {pays.etranger ? <><span className="dot">·</span><b style={{ color: "var(--ash-bad)" }}>{pays.drapeau} {pays.nom}</b></> : null}
       </div>
       {o.avisExpedition?.statut === "programme" || o.avisExpedition?.statut === "erreur" ? <AvisExpeditionProgramme o={o} petit /> : null}
+      {aReglerGravure > 0 ? <Link href={`${fiche}#fc-articles`} className="fq-aregler" title="Contrôle avant gravure : texte sans fichier / police inconnue, image sans fichier, taille…">⛔ {aReglerGravure} chose{aReglerGravure > 1 ? "s" : ""} à régler avant de graver</Link> : null}
       {chips.length || venue ? <div className="fq-chips">{chips.map((c) => <Pill key={c.k} tone={c.tone} ic={{ prio: "bolt", express: "bolt", immediate: "bolt", pays: "flag", reponse: "mail", cadeau: "gift", dateimage: "alert", alerte: "alert", surmesure: "pen", emailfix: "mail", test: "tag" }[c.k]}>{c.lib}</Pill>)}{venue ? <span className="fq-pill line pv-src" title="D'où vient la cliente"><i style={{ background: venue.couleur }} />Venue de : <b>{venue.nom}</b>{venue.extra ? ` · ${venue.extra}` : ""}</span> : null}</div> : null}
       {!inBoard && o.shippingAddress ? <div className="fq-adr">{mode.k === "relais" ? "Coordonnées : " : "Étiquette : "}{adresseLigne(o)}</div> : null}
 

@@ -13,6 +13,7 @@
 // =============================================================================
 import { totalComplements } from "@/lib/commandeLiee";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { controleAvantGravure } from "@/lib/controleAvantGravure";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import Ic from "@/components/admin/IconesGestion";
@@ -34,6 +35,7 @@ export default function FileProductionPage() {
   const [keyInput, setKeyInput] = useState("");
   const [authed, setAuthed] = useState(false);
   const [orders, setOrders] = useState([]);
+  const [fichiersG, setFichiersG] = useState({}); // fichiers rangés dans les commandes → badge « à régler avant gravure » (04/12/2026)
   const [unread, setUnread] = useState([]);
   const [error, setError] = useState("");
   const [mat, setMat] = useState(null);
@@ -63,6 +65,7 @@ export default function FileProductionPage() {
       sessionStorage.setItem("niv-admin-key", adminKey);
       loadMat(adminKey);
       try { const u = await fetch("/api/admin/bat?action=unread", { headers: { "x-admin-key": adminKey } }); if (u.ok) setUnread((await u.json()).unread || []); } catch { /* ignore */ }
+      try { const f = await fetch("/api/admin/fichiers-gravure", { headers: { "x-admin-key": adminKey }, cache: "no-store" }); if (f.ok) setFichiersG((await f.json()).fichiers || {}); } catch { /* ignore */ }
     } catch { setError("Erreur de chargement."); }
   }, [loadMat]);
 
@@ -220,8 +223,12 @@ export default function FileProductionPage() {
     );
   }
 
+  const aRegler = (o) => {
+    if (!estActive(o)) return 0;
+    try { return controleAvantGravure(o, fichiersG[o.id]?.items).pieces.filter((p) => p.devis).reduce((n, p) => n + p.controles.filter((c) => !c.ok).length, 0); } catch { return 0; }
+  };
   const carte = (o, inBoard = false) => (
-    <CarteCommande key={o.id} o={o} pos={pos[o.id]} inBoard={inBoard} unread={unreadSet.has(o.id)} selected={sel.has(o.id)} onSelect={toggleSel}
+    <CarteCommande key={o.id} o={o} aReglerGravure={aRegler(o)} pos={pos[o.id]} inBoard={inBoard} unread={unreadSet.has(o.id)} selected={sel.has(o.id)} onSelect={toggleSel}
       onStatus={setStatus} onAnnotate={annotate} mat={mat} onCond={setCondOrder} adminKey={key} onMat={() => loadMat(key)} busy={busy === o.id} onToast={montrer} focus={focus === o.id} />
   );
   const liste = (l, inBoard = false) => (l.length ? l.map((o) => carte(o, inBoard)) : <div className="fq-empty">Rien ici : tout est traité ✓</div>);

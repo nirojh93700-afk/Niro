@@ -22,6 +22,8 @@ import { photosEnvoyees } from "@/lib/apercuCote";
 import { liensFichierGravure } from "@/components/admin/FichierGravure";
 import { langueActive, langueDe } from "@/lib/traductionGravure";
 import { decorSansTexte } from "@/lib/decorTexte";
+import { lignesProduction, estLigneEnvoi } from "@/lib/piecesCommande";
+import { controleAvantGravure, textesDevis, fichiersDuTexte } from "@/lib/controleAvantGravure";
 
 export const STATUTS_DU_JOUR = ["a_preparer", "en_gravure"];
 const STATUT_LIBELLE = { a_preparer: "À préparer", en_gravure: "En gravure" };
@@ -31,11 +33,54 @@ export const slugFichier = (s) =>
 
 export const refCommande = (o) => String(o?.ref || (o?.id ? String(o.id).slice(-8).toUpperCase() : "") || "commande");
 
-/** Commandes qui entrent dans le dossier du jour : pas test, à préparer / en gravure, avec des réglages. */
+/** Commande sur devis (pas de réglages du site : tout est dans les lignes du devis et les fichiers rangés). */
+export const estDevis = (o) => !(Array.isArray(o?.spec) && o.spec.filter(Boolean).length) && Boolean(o?.quoteNumber || o?.surMesure);
+
+/** Commandes qui entrent dans le dossier du jour : pas test, à préparer / en gravure, avec des réglages
+ *  OU sur devis (04/12/2026 : les 12 commandes sur devis n'entraient pas dans le zip — « il manque des fichiers »). */
 export function commandesDuJour(orders) {
   return (Array.isArray(orders) ? orders : []).filter(
-    (o) => o && !o.test && STATUTS_DU_JOUR.includes(o.status) && Array.isArray(o.spec) && o.spec.filter(Boolean).length,
+    (o) => o && !o.test && STATUTS_DU_JOUR.includes(o.status) && ((Array.isArray(o.spec) && o.spec.filter(Boolean).length) || estDevis(o)),
   );
+}
+
+/** consignes.txt d'une commande sur devis : chaque pièce, ce qu'il faut y graver, le fichier et la police de chaque texte. */
+export function texteConsignesDevis(o, fichiersCommande) {
+  const ref = refCommande(o);
+  const date = o.createdAt ? new Date(o.createdAt).toLocaleDateString("fr-FR") : "";
+  const valides = Object.entries(fichiersCommande || {}).filter(([, v]) => v.statut === "valide").map(([id, v]) => ({ id, ...v }));
+  const ctrl = controleAvantGravure(o, fichiersCommande);
+  const L = [];
+  L.push(`COMMANDE #${ref}${o.customerName ? ` — ${o.customerName}` : ""}${date ? ` — ${date}` : ""} — sur devis${o.quoteNumber ? ` ${o.quoteNumber}` : ""}`);
+  L.push(`Statut : ${STATUT_LIBELLE[o.status] || o.status || ""}`);
+  if (o.adminNote) L.push(`Note interne : ${o.adminNote}`);
+  L.push(ctrl.pret ? "✅ Contrôle avant gravure : tout est là." : `⛔ AVANT DE GRAVER, IL MANQUE ${ctrl.manques} CHOSE${ctrl.manques > 1 ? "S" : ""} (voir plus bas).`);
+  L.push("");
+  let i = 0;
+  for (const it of lignesProduction(o)) {
+    if (estLigneEnvoi(it)) continue;
+    i += 1;
+    L.push("=".repeat(60));
+    L.push(`${i}. ${Number(it.quantity) > 1 ? `${it.quantity}× ` : ""}${it.name}${it.complement ? ` (ajouté après coup, #${it.complement.ref})` : ""}`);
+    L.push("=".repeat(60));
+    for (const g of it.gravuresDevis || []) L.push(`  À graver sur cette pièce : ${g.nom}`);
+    for (const t of textesDevis(it)) {
+      const fs = fichiersDuTexte(t, valides, it.name);
+      L.push(`  Texte « ${t} » → ${fs.length ? fs.map((f) => `${f.id}.svg${f.police ? ` (${f.police})` : ""}, ${f.largeurMm} mm`).join(" · ") : "⛔ PAS DE FICHIER, police inconnue"}`);
+    }
+    L.push("");
+  }
+  if (valides.length) {
+    L.push("Fichiers rangés dans la commande (à graver à la largeur indiquée) :");
+    for (const f of valides) L.push(`  ${f.id}.svg — ${f.largeurMm} mm${f.police ? ` — ${f.police}` : ""}${(f.contient || []).length ? ` — contient : ${f.contient.join(" / ")}` : ""}`);
+    L.push("");
+  }
+  if (!ctrl.pret) {
+    L.push("⛔ À RÉGLER AVANT DE GRAVER :");
+    for (const p of ctrl.pieces) for (const c of p.controles.filter((x) => !x.ok)) L.push(`  ${p.nom} — ${c.quoi} : ${c.detail}`);
+    L.push("");
+  }
+  return L.join("\n");
 }
 
 // Quelques lignes lisibles depuis le résultat de consignesGravure.
@@ -95,13 +140,13 @@ export function texteConsignes(o, articles) {
  *          "svgLangue" (texte dans une autre langue : fetch `url` → SVG en tracés)
  *          "texte"   (consignes.txt : `contenu` déjà prêt)
  */
-export function planDossier(orders, { sideConfig, sidesOf } = {}) {
+export function planDossier(orders, { sideConfig, sidesOf, fichiersGravure = {} } = {}) {
   const plan = [];
   const dossiersVus = new Set();
   for (const o of commandesDuJour(orders)) {
-    const specs = o.spec.filter(Boolean);
+    const specs = (Array.isArray(o.spec) ? o.spec : []).filter(Boolean);
     const ref = refCommande(o);
-    let dossier = `${ref}-${slugFichier(specs[0].slug || specs[0].name)}`;
+    let dossier = `${ref}-${slugFichier(specs[0]?.slug || specs[0]?.name || (o.items || [])[0]?.name || "devis")}`;
     while (dossiersVus.has(dossier)) dossier += "-bis";
     dossiersVus.add(dossier);
 
@@ -166,10 +211,27 @@ export function planDossier(orders, { sideConfig, sidesOf } = {}) {
       }
     });
 
-    // 5. consignes.txt : une fois par commande.
-    fichiers.push({ nom: unique("consignes.txt"), kind: "texte", contenu: texteConsignes(o, articles), titre: "Consignes" });
+    // 5. Fichiers rangés dans la commande par le gérant / l'atelier (SVG validés, textes dessinés dans leur police).
+    const ranges = fichiersGravure?.[o.id]?.items || {};
+    for (const [id, v] of Object.entries(ranges)) {
+      if (v.statut !== "valide" || !v.svgId) continue;
+      fichiers.push({ nom: unique(`${slugFichier(id).slice(0, 60)}${/mm$/i.test(id) ? "" : `-${String(v.largeurMm).replace(".", "-")}mm`}.svg`), kind: "svgRange", url: `/api/img/${v.svgId}`,
+        titre: `${v.largeurMm} mm${v.police ? ` · ${v.police}` : ""}` });
+    }
+    // 6. Commande sur devis : l'aperçu montré à la cliente (dernier envoyé par l'atelier) + ses images.
+    if (estDevis(o)) {
+      const imgs = Array.isArray(o.imagesEchangees) ? o.imagesEchangees : [];
+      const apercu = imgs.find((x) => x.de === "atelier" && x.src);
+      if (apercu) fichiers.push({ nom: unique("apercu-envoye-au-client.jpg"), kind: "photo", src: apercu.src, titre: `Aperçu envoyé${apercu.subject ? ` : ${apercu.subject}` : ""}` });
+      imgs.filter((x) => x.de === "cliente" && x.src).forEach((x, i, t) => fichiers.push({ nom: unique(`image-cliente${t.length > 1 ? `-${i + 1}` : ""}.jpg`), kind: "photo", src: x.src, titre: "Image envoyée par la cliente" }));
+    }
 
-    plan.push({ dossier, ref, cliente: o.customerName || "", statut: STATUT_LIBELLE[o.status] || o.status || "", fichiers, articles });
+    // 7. consignes.txt : une fois par commande.
+    fichiers.push({ nom: unique("consignes.txt"), kind: "texte", contenu: estDevis(o) ? texteConsignesDevis(o, ranges) : texteConsignes(o, articles), titre: "Consignes" });
+
+    const ctrl = controleAvantGravure(o, ranges);
+    const manques = ctrl.pieces.flatMap((p) => p.controles.filter((c) => !c.ok).map((c) => `${p.nom} — ${c.quoi} : ${c.detail}`));
+    plan.push({ dossier, ref, cliente: o.customerName || "", statut: STATUT_LIBELLE[o.status] || o.status || "", fichiers, articles, manques, devis: estDevis(o) ? { order: o, ranges } : null });
   }
   return plan;
 }
@@ -236,6 +298,20 @@ export function csvDuJour(orders, options = {}) {
   const esc = (v) => `"${String(v === null || v === undefined ? "" : v).replace(/"/g, '""')}"`;
   const lignes = [CSV_ENTETES.map(esc).join(";")];
   for (const d of planDossier(orders, options)) {
+    // Commande sur devis : une ligne par texte de chaque pièce, avec son fichier et sa police (04/12/2026).
+    if (d.devis) {
+      const valides = Object.entries(d.devis.ranges || {}).filter(([, v]) => v.statut === "valide").map(([id, v]) => ({ id, ...v }));
+      for (const it of lignesProduction(d.devis.order)) {
+        if (estLigneEnvoi(it)) continue;
+        const ts = textesDevis(it);
+        for (const t of ts.length ? ts : [""]) {
+          const f = t ? fichiersDuTexte(t, valides, it.name)[0] || null : null;
+          const nomF = f ? d.fichiers.find((x) => x.kind === "svgRange" && x.url === `/api/img/${f.svgId}`)?.nom : "";
+          lignes.push([d.ref, d.cliente, `${Number(it.quantity) > 1 ? `${it.quantity}× ` : ""}${it.name}`, "sur devis", "", t, "", f ? (f.police || (String(f.src || "").match(/^texte .*—\s*(.+)$/) || [])[1] || "dessinée dans le fichier") : (t ? "⛔ police inconnue" : ""), "Français", "", nomF ? `${d.dossier}/${nomF}` : ""].map(esc).join(";"));
+        }
+      }
+      continue;
+    }
     for (const { item } of d.articles) {
       const fichiersArticle = d.fichiers.filter((f) => f.item === item);
       const produit = `${item.name || item.slug || ""}${item.verre ? ` (verre ${item.verre}/${item.verres})` : ""}`;
@@ -269,8 +345,17 @@ export function lisezMoi(plan, { date = dateParis(), manquants = [] } = {}) {
   L.push("     *.svg / *.png / *.jpg  images d'origine du site (modèle n°, motif, lettre fleurie, Noël… — SVG vectoriel quand il existe) et photos envoyées par la cliente");
   L.push("     gravure-…-<langue>-60x30mm.svg   texte dans une autre langue, lettres en tracés (aucune police à installer)");
   L.push("");
+  L.push("     <nom>-<largeur>mm.svg  fichiers rangés dans la commande (images préparées, textes dessinés dans leur police) : graver à cette largeur");
+  L.push("     apercu-envoye-au-client.jpg   commande sur devis : l'aperçu que la cliente a vu (graver à l'identique)");
+  L.push("");
   L.push("⚠️ Les visuels capturés (face.png / fond.png) sont ceux montrés à la cliente : graver à la taille indiquée dans consignes.txt / la page Atelier.");
   L.push("");
+  const aRegler = plan.filter((d) => (d.manques || []).length);
+  if (aRegler.length) {
+    L.push(`⛔ AVANT DE GRAVER — ${aRegler.length} commande${aRegler.length > 1 ? "s" : ""} où il manque quelque chose (fichier, police, taille…) :`);
+    for (const d of aRegler) { L.push(`  #${d.ref}${d.cliente ? ` · ${d.cliente}` : ""}`); for (const m of d.manques) L.push(`     ${m}`); }
+    L.push("");
+  }
   for (const d of plan) {
     L.push(`${d.dossier}/  — #${d.ref}${d.cliente ? ` · ${d.cliente}` : ""} · ${d.statut}`);
     for (const f of d.fichiers) L.push(`   ${f.nom}${f.titre && f.kind !== "texte" ? `   (${f.titre})` : ""}`);
