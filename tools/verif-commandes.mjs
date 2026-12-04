@@ -78,6 +78,14 @@ for (const o of orders.filter((x) => actives(x) || parties(x))) {
   }
   if (pb.length) lignes.push({ ref: o.ref || o.id, client: o.customerName || o.shippingName || "", etat, pb: [...new Set(pb)] });
 }
+// ⑧ Commandes à plusieurs produits différents (04/12/2026, gérant : « fais attention s'ils commandent plusieurs produits
+// différents… vérifie et dis-moi ») : liste à préparer ensemble, chaque produit doit être une pièce dans « Par produit ».
+const multi = [];
+for (const o of orders.filter((x) => actives(x))) {
+  const pcs = piecesAFaire([o]);
+  if (pcs.length > 1) multi.push(`- #${o.ref} (${o.customerName || o.shippingName || ""}) : ${pcs.map((x) => `${x.qte}× ${x.produit}${x.variante ? ` (${x.variante})` : ""}`).join(" + ")}${(o.complements || []).length ? " — avec un complément payé" : ""}`);
+}
 console.log(`# Vérification des commandes — actives + parties depuis ${jours} jours (${new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris" })})\n`);
 if (!lignes.length) console.log("Aucun problème trouvé ✓");
 for (const l of lignes) console.log(`- #${l.ref} (${l.client}) — ${l.etat}\n${l.pb.map((x) => `    ${x}`).join("\n")}`);
+if (multi.length) console.log(`\n## Commandes à plusieurs produits — à préparer ensemble, un seul colis (${multi.length})\n${multi.join("\n")}`);

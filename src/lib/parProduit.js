@@ -7,7 +7,7 @@
 // Les lignes d'option (socle, texte en plus, boîte, emballage…) sont rattachées à la pièce d'avant.
 // Pur calcul, lecture seule : la page /gestion/par-produit fait les actions.
 // =============================================================================
-import { itemsDesComplements } from "@/lib/piecesCommande";
+import { lignesProduction } from "@/lib/piecesCommande";
 import { products } from "@/lib/products";
 import { etatDelai } from "@/lib/fileCommandes";
 import { jourFr } from "@/lib/delaiCommande";
@@ -75,8 +75,12 @@ export function piecesAFaire(orders, maintenant = Date.now()) {
     const e = etatDelai(o, maintenant);
     const faites = new Set(o.piecesFaites || []);
     let last = null;
-    // + les pièces d'un complément payé (2e verre ajouté après coup, même colis) : numérotées après les lignes de la commande.
-    [...(o.items || []), ...itemsDesComplements(o)].forEach((it, ligne) => {
+    // Lignes à fabriquer (04/12/2026) : celles de la commande + d'un complément payé (2e verre ajouté après coup,
+    // numérotées après les lignes de la commande), les lignes « gravure seule » rangées sous LEUR pièce (lignesProduction).
+    const n0 = (o.items || []).length; let k = 0;
+    const debut = pieces.length;
+    lignesProduction(o).forEach((it) => {
+      const ligne = it.indexOrigine >= 0 ? it.indexOrigine : n0 + (k++);
       const nom = it.name || "";
       if (/^(socle|texte gravé|texte |gravure|inscription|boîte|emballage|option)/i.test(nom) && last) { last.extras.push(nom); return; }
       const p = produitDe(it);
@@ -99,7 +103,7 @@ export function piecesAFaire(orders, maintenant = Date.now()) {
       let gravure = nettoie(it.details || it.personalization || "");
       // Ligne de devis (pas de fiche) : tout est dans son nom (« … n° 2 — pieds de bébé + « Joyeux Noël Tata » »).
       if (!it.slug && !it.variantId && (!gravure || /^devis\b/i.test(gravure))) gravure = nom.slice(0, 160);
-      const extras = [];
+      const extras = (it.gravuresDevis || []).map((g) => g.nom);
       if (it.complement) extras.push(`➕ Ajouté après coup · #${it.complement.ref}${it.complement.devis ? ` (${it.complement.devis})` : ""} · même colis`);
       if (/^emballage/i.test(gravure)) { extras.push(gravure); gravure = ""; }
       const pc = {
@@ -121,6 +125,15 @@ export function piecesAFaire(orders, maintenant = Date.now()) {
       };
       pieces.push(pc); last = pc;
     });
+    // Commande à plusieurs produits différents (04/12/2026) : chaque pièce dit ce qui part avec elle dans le colis.
+    const deLaCommande = pieces.slice(debut);
+    if (deLaCommande.length > 1) {
+      deLaCommande.forEach((pc, i) => {
+        pc.nbDansCommande = deLaCommande.length;
+        pc.rangDansCommande = i + 1;
+        pc.avecAussi = deLaCommande.filter((x) => x !== pc).map((x) => `${x.qte}× ${x.produit}${x.variante ? ` (${x.variante})` : ""}`);
+      });
+    }
   }
   return pieces;
 }

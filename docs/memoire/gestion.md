@@ -2,6 +2,11 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 📦 COMMANDES À PLUSIEURS PRODUITS DIFFÉRENTS — 04/12/2026 nuit (gérant : « fais attention s'ils commandent plusieurs produits différents… fais comme Par produit mais un truc spécial commande plusieurs produits, vérifie et dis-moi »)
+- Contrôle des 15 commandes à plusieurs produits (actives + parties 14 j) : 3 erreurs corrigées dans `lignesProduction` (src/lib/piecesCommande.js) : ① une gravure de devis va sur la dernière PIÈCE, en sautant les accessoires (socle, boîte, coffret, emballage…) sauf si elle les nomme (1OW5K3HB : « Canelle&Caramel » était sous le socle → dans le cristal ; 12S1VBFS : « Gravure de la boîte » reste sur la boîte) ; ② ligne « Votre commande n° …, déjà réglée » d'un devis « frais de port seuls » = pas une pièce (0VSLDGHL) ; ③ « Lettre « A » gravée… » = gravure de la pièce (0PMYKFOH).
+- « Par produit » passe par `lignesProduction` (mêmes pièces que la fiche) ; chaque pièce d'une commande à plusieurs produits porte le bandeau bleu « 📦 Commande à N produits (i/N) — part avec : … » (écran + liste imprimée).
+- `npm run verif-commandes` liste à la fin « Commandes à plusieurs produits — à préparer ensemble, un seul colis ».
+
 ## 📧 MAIL « COLIS PARTI » À L'HEURE CHOISIE — 04/12/2026 nuit (gérant : « programmer pour que le mail… parte à 1 h précise, pour pas qu'il sache que j'ai fait maintenant » → « tu me donnes le choix à quelle heure »)
 - « Expédier » (FormExpedition, `CarteCommande.jsx`) : sous « Prévenir la cliente », « Le mail part : ○ tout de suite ○ à [HH:MM] » (heure de PARIS, la prochaine occurrence ; dernier choix retenu dans le navigateur). La commande passe « expédiée » tout de suite, `shippedAt` = l'heure du mail, `avisExpedition = { statut:"programme", at, tracking }`.
 - Envoi : `src/lib/avisExpedition.js` (`runAvisExpedition` dans le battement, `claimJob("avisExpedition", 1 min)`) = le mail habituel `shippedEmail` + bcc atelier + journal du fil ; seulement si la commande est encore « expédiée / livrée » ; verrou « envoi » → jamais deux mails. Le battement part à chaque page ouverte (site ou Gestion) : le mail part dans la minute qui suit l'heure dès qu'il y a une visite.

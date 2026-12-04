@@ -11,8 +11,10 @@
 // Fonctions pures. Les écritures (pièces faites, contrôles) restent sur la commande d'origine.
 // =============================================================================
 
-const LIVRAISON = /livraison|point relais|retrait|expédition|frais de port|^\s*(lettre|colis)\s+suivi/i;
-const GRAVURE_SEULE = /^(texte|prénom|prenom|inscription|gravure|date|message|initiales)\b/i;
+const LIVRAISON = /livraison|point relais|retrait|expédition|frais de port|^\s*(lettre|colis)\s+suivi|déjà réglée|déjà payée/i;
+// Accessoire qui accompagne une pièce (socle, boîte, emballage…) : une gravure de devis ne va dessus QUE si elle le nomme.
+const ACCESSOIRE = /^(\d+\s*[×x]\s*)?(socle|boîte|boite|coffret|emballage|sac|pochette|écrin|ecrin|support)\b/i;
+const GRAVURE_SEULE = /^(texte|prénom|prenom|inscription|gravure|date|message|initiales|lettre\s*«)/i;
 const rond = (n) => Math.round((Number(n) || 0) * 100) / 100;
 
 /** Ligne de devis qui n'est que la gravure de la pièce précédente (pas une pièce en plus). */
@@ -41,10 +43,17 @@ export function lignesProduction(order) {
   const base = (order?.items || []).map((it, i) => ({ ...it, indexOrigine: i }));
   const comp = itemsDesComplements(order).map((it) => ({ ...it, indexOrigine: -1 }));
   const out = [];
-  let prec = null;
   for (const it of [...base, ...comp]) {
-    const memeSource = prec && (prec.complement?.ref || "") === (it.complement?.ref || "");
-    if (estLigneGravureSeule(it) && memeSource && !LIVRAISON.test(String(prec.name || ""))) {
+    // Pièce qui reçoit une ligne « gravure seule » : la dernière pièce de la même commande, en sautant les
+    // accessoires (socle, boîte…) sauf si la gravure les nomme (04/12/2026, 1OW5K3HB : « Canelle&Caramel » se
+    // grave dans le CRISTAL, pas sur le socle ; 12S1VBFS : « Gravure de la boîte » va bien sur la boîte).
+    const source = it.complement?.ref || "";
+    const nomG = String(it.name || "").toLowerCase();
+    const candidats = out.filter((x) => (x.complement?.ref || "") === source && !LIVRAISON.test(String(x.name || "")));
+    const accessoireNomme = (x) => { const m = String(x.name || "").match(ACCESSOIRE); return m && nomG.includes(m[2].toLowerCase()); };
+    const prec = [...candidats].reverse().find((x) => !ACCESSOIRE.test(String(x.name || "").trim()) || accessoireNomme(x))
+      || candidats[candidats.length - 1] || null;
+    if (estLigneGravureSeule(it) && prec) {
       const nom = String(it.name || "").trim();
       prec.gravuresDevis = [...(prec.gravuresDevis || []), { nom, prix: it.total ?? it.subtotal ?? null, quantite: Number(it.quantity) || 1 }];
       const ajout = Number(it.total ?? it.subtotal) || 0;
@@ -52,9 +61,7 @@ export function lignesProduction(order) {
       if (ajout && prec.total != null) prec.total = rond(Number(prec.total) + ajout);
       continue;
     }
-    const copie = { ...it };
-    out.push(copie);
-    prec = copie;
+    out.push({ ...it });
   }
   return out;
 }
