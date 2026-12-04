@@ -20,7 +20,7 @@ export function resumeComplement(o) {
     id: o.id, ref: o.ref || "", total: Number(o.total) || 0, createdAt: o.createdAt || "",
     quoteNumber: o.quoteNumber || "", shippingMethod: o.shippingMethod || "", shippingPrice: Number(o.shippingPrice) || 0,
     relaisPoint: o.relaisPoint || "", status: o.status || "", tracking: o.tracking || "",
-    items: (o.items || []).map((it) => ({ name: it.name || "", quantity: it.quantity || 1, amount: it.amount })),
+    items: (o.items || []).map((it) => ({ name: it.name || "", quantity: it.quantity || 1, amount: it.amount, unitPrice: it.unitPrice ?? null, total: it.total ?? it.subtotal ?? null, details: it.details || "" })),
   };
 }
 

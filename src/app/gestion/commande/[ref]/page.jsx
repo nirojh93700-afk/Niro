@@ -40,6 +40,8 @@ import { chargerAvecCache } from "@/components/admin/adminCache";
 import { useAdminBack } from "@/components/admin/adminBack";
 import { imprimerFiche } from "@/lib/impression";
 import { apparierSpec } from "@/lib/orderSpec";
+import { lignesProduction, vueProduction } from "@/lib/piecesCommande";
+import { produitDe } from "@/lib/parProduit";
 import { lienSuivi, numerosSuivi } from "@/lib/suiviColis";
 import { paysDeLaCommande } from "@/lib/paysLivraison";
 import { nomLivraisonDifferent, nomLivraison, nomAffiche } from "@/lib/nomLivraison";
@@ -257,7 +259,10 @@ export default function FicheCommandePage() {
   const autreNom = nomLivraisonDifferent(o);
   const remb = remboursement(o);
   const specParLigne = apparierSpec(o.items, o.spec);
-  const lignes = (o.items || []).map((it, i) => ({ it, s: specParLigne[i] }));
+  const lignesBrutes = (o.items || []).map((it, i) => ({ it, s: specParLigne[i] })); // « Refaire → devis » : les lignes telles que payées
+  // Lignes à fabriquer (04/12/2026, 1XIZ5BKM) : « Texte gravé « Castor » » rangé sous son verre, 2e verre du complément ajouté.
+  const lignes = lignesProduction(o).map((it) => ({ it, s: it.indexOrigine >= 0 ? specParLigne[it.indexOrigine] : null }));
+  const oProd = vueProduction(o);
   const usage = mat?.usages?.[o.id];
   const nbCmdCliente = orders.filter((x) => !x.test && x.customerEmail && x.customerEmail.toLowerCase() === String(o.customerEmail || "").toLowerCase()).length;
   // Doublon possible : même cliente, mêmes articles, à moins de 30 jours (règle de la fiche d'avant).
@@ -290,7 +295,7 @@ export default function FicheCommandePage() {
   ) : confirm === "delete" ? (
     <div className="fc-confirm" style={{ background: "var(--ash-bad-bg)", borderColor: "#f0c4bd" }}>Supprimer définitivement <b>#{refDe(o)}</b> ? À réserver aux commandes de test. Irréversible. <button type="button" className="fc-btn sm danger" onClick={supprimer}>Oui, supprimer</button><button type="button" className="fc-btn sm" onClick={() => setConfirm("")}>Non</button></div>
   ) : confirm === "devis" ? (
-    <RefaireDevis o={o} lignes={lignes} adminKey={key} onToast={montrer} onClose={() => setConfirm("")} />
+    <RefaireDevis o={o} lignes={lignesBrutes} adminKey={key} onToast={montrer} onClose={() => setConfirm("")} />
   ) : confirm === "preuve" ? (
     <DossierPreuve o={o} adminKey={key} onClose={() => setConfirm("")} />
   ) : confirm === "cagnotte" && o.customerEmail ? (
@@ -416,7 +421,7 @@ export default function FicheCommandePage() {
         <div className="fc-main">
           <Carte id="fc-articles" ic="pen" titre="À graver — à l'identique de ce que la cliente a vu">
             {lignes.map(({ it, s }, i) => {
-              const photo = it.image || getProductBySlug(it.slug)?.images?.[0] || "";
+              const photo = it.image || getProductBySlug(it.slug)?.images?.[0] || (!it.slug ? produitDe(it)?.images?.[0] : "") || "";
               const dAncien = s && !s.designCapture && s.modele ? imageDesign(s.modeleTemplate, s.modele.layout) : null; // 0SJAY2KK
               const apercu = (dAncien && dAncien.dark) || s?.previewImage || s?.apercu3dImage || s?.artworkImage || s?.photoSrc || "";
               return (
@@ -433,6 +438,8 @@ export default function FicheCommandePage() {
                   </div>
                   <div>
                     <div className="nm"><span className="q">{it.quantity}×</span>{it.name}{(s?.variantDetail || it.variantDetail) ? <VarBadge texte={s?.variantDetail || it.variantDetail} /> : null}</div>
+                    {it.complement ? <div style={{ margin: "4px 0", padding: "4px 9px", borderRadius: 8, background: "#e8f3ea", border: "1px solid #9cc7a4", color: "#1f5a2b", fontSize: "0.82rem", fontWeight: 700 }}>➕ Ajouté après coup : commande #{it.complement.ref}{it.complement.devis ? ` (devis ${it.complement.devis})` : ""} — à graver aussi, part dans le même colis</div> : null}
+                    {(it.gravuresDevis || []).length ? <div style={{ margin: "4px 0", padding: "5px 9px", borderRadius: 8, background: "#fdfaf3", border: "1px solid #ece0c4", fontSize: "0.9rem" }}>✒️ <b>À graver sur cette pièce :</b> {it.gravuresDevis.map((g) => g.nom).join(" · ")}</div> : null}
                     {it.photoAutreCouleur ? <div style={{ margin: "4px 0", padding: "5px 9px", borderRadius: 8, background: "#fdecec", border: "1px solid #e3a1a1", color: "#8f1f1f", fontSize: "0.82rem", fontWeight: 700 }}>⚠️ La photo ne montre pas la couleur commandée. Couleur à prendre : {typeof it.photoAutreCouleur === "string" ? it.photoAutreCouleur : (s?.variantDetail || it.variantDetail || "voir l'option")}</div> : null}
                     {(() => {
                       // Plusieurs exemplaires (02/12/2026, commande 0VF9G0CY « nulle part t'as mis 4 sacs ») : le nombre de
@@ -451,14 +458,14 @@ export default function FicheCommandePage() {
                         « ils sont où les textes que je dois graver… je vois rien »). */}
                     {s ? <div className="fc-tg" style={{ marginTop: 8, padding: "8px 10px", background: "#fdfaf3", border: "1px solid #ece0c4", borderRadius: 8 }}><BarriereErreur origine="table-gravure" message="Le détail de la gravure ne s’affiche pas pour cet article."><TableGravure item={s} titre={false} /></BarriereErreur></div> : null}
                   </div>
-                  <div className="price">{formatEuro(it.total)}</div>
+                  <div className="price">{it.total == null ? "" : formatEuro(it.total)}</div>
                 </div>
               );
             })}
             <div className="cb" style={{ borderTop: "1px solid var(--ash-line)" }}>
-              {(o.complements || []).length ? <div className="fc-draft"><b>🔗 Complément payé · part avec cette commande</b>{o.complements.map((c) => <span key={c.id} style={{ display: "block" }}>#{c.ref}{c.quoteNumber ? ` · devis ${c.quoteNumber}` : ""} · {Number(c.total || 0).toLocaleString("fr-FR", { style: "currency", currency: "EUR" })}{c.shippingMethod ? ` · ${c.shippingMethod}` : ""}{c.relaisPoint ? ` · ${c.relaisPoint}` : ""}</span>)}</div> : null}
+              {(o.complements || []).length ? <div className="fc-draft"><b>🔗 Complément payé · part avec cette commande</b>{o.complements.map((c) => <span key={c.id} style={{ display: "block" }}>#{c.ref}{c.quoteNumber ? ` · devis ${c.quoteNumber}` : ""} · {Number(c.total || 0).toLocaleString("fr-FR", { style: "currency", currency: "EUR" })}{c.shippingMethod && c.shippingMethod !== "—" ? ` · ${c.shippingMethod}` : " · même colis"}{c.relaisPoint ? ` · ${c.relaisPoint}` : ""} — ses pièces sont dans la liste ci-dessus</span>)}</div> : null}
               {o.demande ? <div className="fc-draft"><b>📋 Sur mesure{o.quoteNumber ? ` — devis ${o.quoteNumber}` : ""} · ce que la cliente a demandé</b><span style={{ whiteSpace: "pre-line" }}>{o.demande}</span></div> : null}
-              <BarriereErreur origine="fiche-atelier" message="La fiche atelier ne s’affiche pas (le reste de la commande est juste)."><FicheAtelier spec={o.spec} order={o} adminKey={key} /></BarriereErreur>
+              <BarriereErreur origine="fiche-atelier" message="La fiche atelier ne s’affiche pas (le reste de la commande est juste)."><FicheAtelier spec={o.spec} order={oProd} adminKey={key} /></BarriereErreur>
               <BarriereErreur origine="rates"><RatesCommande o={o} mat={mat} adminKey={key} onSaved={() => loadMat(key)} /></BarriereErreur>
             </div>
           </Carte>
@@ -580,7 +587,7 @@ export default function FicheCommandePage() {
 
       {primary ? <div className="fc-bottom"><button type="button" className="fc-btn pri" disabled={busy} onClick={() => { setMenu(false); setConfirm(primary.k); window.scrollTo({ top: 0, behavior: "smooth" }); }}><Ic n={primary.ic} /> {primary.lib}</button><button type="button" className="fc-btn" onClick={() => { setMenu((v) => !v); window.scrollTo({ top: 0, behavior: "smooth" }); }}><Ic n="more" /></button></div> : null}
       {condOpen ? <FenetreConditionnement o={o} adminKey={key} mat={mat} onClose={() => setCondOpen(false)} onSaved={() => loadMat(key)} /> : null}
-      {papier ? <FichePapier order={o} fmtDate={(iso) => dateFr(iso)} adminKey={key} /> : null}
+      {papier ? <FichePapier order={oProd} fmtDate={(iso) => dateFr(iso)} adminKey={key} /> : null}
       <div className={`fc-toast${toast ? " on" : ""}`} role="status">{toast}</div>
     </div>
   );

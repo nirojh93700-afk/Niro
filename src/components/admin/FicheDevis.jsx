@@ -18,13 +18,13 @@ export default function FicheDevis({ order }) {
       <div style={{ margin: "0 0 8px", padding: "8px 12px", background: "#fdecec", border: "2px solid #d64545", borderRadius: 8, color: "#b32b2b", fontWeight: 700, fontSize: "0.92rem" }}>
         ⚠️ {total} pièce{total > 1 ? "s" : ""} à fabriquer — une par ligne ci-dessous, avec sa propre quantité.
         <div style={{ fontWeight: 600, marginTop: 4, color: "#7a1d1d" }}>
-          {lignes.map((l) => `${l.quantite} × ${l.texte ? `« ${l.texte} »` : l.court}`).join("  ·  ")}
+          {lignes.map((l) => `${l.quantite} × ${l.court}${l.texte ? ` — « ${l.texte} »` : ""}${l.complement ? ` (ajouté : #${l.complement.ref})` : ""}`).join("  ·  ")}
         </div>
       </div>
       {lignes.map((l) => (
         <div key={l.rang} className="fd-carte" style={{ border: "1px solid #c9a24b", borderRadius: 8, margin: "0 0 8px", background: "#fff", overflow: "hidden", breakInside: "avoid" }}>
           <div style={{ background: "#fbf3e6", borderBottom: "1px solid #e7d3a1", padding: "4px 10px", fontWeight: 800, color: "#8a6d1f", fontSize: "0.95rem", display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
-            <span>Pièce {l.rang} / {lignes.length}</span>
+            <span>Pièce {l.rang} / {lignes.length}{l.complement ? <span style={{ marginLeft: 8, padding: "1px 8px", borderRadius: 99, background: "#2f6b3a", color: "#fff", fontSize: "0.78rem" }}>ajoutée après coup · #{l.complement.ref}{l.complement.devis ? ` · ${l.complement.devis}` : ""} · même colis</span> : null}</span>
             <span>Quantité : {l.quantite}</span>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10, padding: 8, alignItems: "flex-start" }}>
@@ -40,6 +40,7 @@ export default function FicheDevis({ order }) {
                 <tbody>
                   <tr><td style={cellCle}>Pièce</td><td style={cellVal}>{l.nom}</td></tr>
                   <tr><td style={cellCle}>Quantité</td><td style={{ ...cellVal, fontWeight: 800 }}>{l.quantite}</td></tr>
+                  {(l.gravures || []).filter((g) => !/«/.test(g)).length ? <tr><td style={cellCle}>Gravé sur cette pièce</td><td style={cellVal}>{l.gravures.filter((g) => !/«/.test(g)).join(" · ")}</td></tr> : null}
                   {l.texte ? <tr><td style={cellCle}>Texte à graver</td><td style={{ ...cellVal, fontSize: "1.2rem" }}>{l.texte}</td></tr> : null}
                   {l.date ? <tr><td style={cellCle}>Date à graver</td><td style={{ ...cellVal, fontSize: "1.2rem" }}>{l.date}</td></tr> : null}
                   {l.dateManquante ? <tr style={{ background: "#fdecec" }}><td style={{ ...cellCle, color: "#b32b2b" }}>Date</td><td style={{ ...cellVal, color: "#b32b2b", fontWeight: 700 }}>⚠️ Le devis dit « + date » sans la préciser — à demander au client avant de graver</td></tr> : null}

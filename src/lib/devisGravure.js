@@ -14,6 +14,8 @@
 // =============================================================================
 
 // Un fichier par LIGNE DU DEVIS (hors livraison), dans l'ordre des lignes.
+import { lignesProduction } from "@/lib/piecesCommande";
+
 export const FICHIERS_DEVIS = {
   "16HGINEA": [
     { fichier: "/gravures/16HGINEA/verre-1.svg", texte: "Claude · Millésime 1976", style: "2" },
@@ -92,19 +94,26 @@ const LIVRAISON = /livraison|point relais|retrait|expédition|frais de port|^\s*
 /** Les pièces à fabriquer d'une commande sur devis, une par ligne du devis. */
 export function lignesDevis(order) {
   const fichiers = FICHIERS_DEVIS[order?.ref] || FICHIERS_DEVIS[order?.quoteNumber] || [];
-  return (order?.items || [])
+  // 04/12/2026 (1XIZ5BKM) : les lignes « gravure seule » (« Texte gravé « Castor » ») sont rangées sous leur
+  // pièce, et les pièces d'un complément payé (2e verre) sont ajoutées : voir src/lib/piecesCommande.js.
+  return lignesProduction(order)
     .filter((it) => !LIVRAISON.test(it.name || ""))
     // Devis payé AVEC d'autres articles du site (02/11/2026) : seules les lignes du devis (sans fiche
     // produit) ; les articles de la boutique ont leur propre fiche, l'emballage est écrit à part.
     .filter((it) => !it.slug && !/^Emballage cadeau$/i.test(String(it.name || "").trim()))
     .map((it, i) => {
       const nom = String(it.name || "").trim();
-      const texteNom = (/«\s*([^»]+?)\s*»/.exec(nom) || [])[1] || "";
+      const gravures = (it.gravuresDevis || []).map((g) => g.nom);
+      const entreGuillemets = (t) => (/«\s*([^»]+?)\s*»/.exec(t) || [])[1] || "";
+      const texteNom = [entreGuillemets(nom), ...gravures.map(entreGuillemets)].filter(Boolean).join(" / ");
       const styleNom = (/style\s*n°\s*(\d+)/i.exec(nom) || [])[1] || "";
-      const f = fichiers[i] || {};
+      const f = (it.indexOrigine >= 0 ? fichiers[it.indexOrigine] : null) || {};
       return {
+        gravures,
+        complement: it.complement || null,
         rang: i + 1,
-        quantite: Number(it.quantity) || 1,
+        // « 4 verres à whisky… » = 4 pièces (04/12/2026, 12S1VBFS).
+        quantite: (Number(it.quantity) || 1) * Number((nom.match(/^(\d+)\s+(verres?|flûtes?|gobelets?|pièces?)\b/i) || [])[1] || (nom.match(/lot de (\d+)/i) || [])[1] || 1),
         nom,
         court: nom.split(/\s+[—–-]\s+/)[0],
         texte: f.texte || texteNom,

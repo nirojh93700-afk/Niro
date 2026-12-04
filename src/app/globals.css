@@ -6973,3 +6973,4 @@ body.impression-mesure .zone-impression.fp2 { display: flex !important; flex-dir
 .fp2-op-t { font: 800 12pt Inter, Arial, sans-serif; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 1.5mm; }
 .fp2-op-i { font: 700 15pt Inter, Arial, sans-serif; display: flex; gap: 2mm; }
 .fp2-pied { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3mm; border-top: .5mm solid #000; padding-top: 3mm; font: 700 13pt Inter, Arial, sans-serif; margin-top: auto; }
+.svgv-n{font-size:.9rem;color:var(--ink,#222);text-transform:capitalize}

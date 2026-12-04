@@ -37,14 +37,24 @@ export function compteGravures(item) {
 /** Nombre de pièces physiques d'une ligne (Lot de 4 × 2 = 8). */
 export function piecesDeLigne(ligne, spec) {
   const q = Number(ligne?.quantity) || 1;
-  const m = String(spec?.variantTitle || ligne?.details || "").match(/lot de (\d+)/i);
+  const m = String(spec?.variantTitle || ligne?.details || "").match(/lot de (\d+)/i)
+    // Ligne de devis « 4 verres à whisky… » = 4 pièces (04/12/2026, 12S1VBFS).
+    || (!spec ? String(ligne?.name || "").match(/^(\d+)\s+(?:verres?|flûtes?|gobelets?|pièces?)\b/i) : null);
   return q * (m ? Number(m[1]) : 1);
 }
 
 /** Ligne d'une commande sur devis (sans réglages) : « Prénom gravé « Elodie » » = 1 gravure. */
 export function compteLigneDevis(ligne) {
   const nom = String(ligne?.name || "");
-  return /grav/i.test(nom) && !/^(verre|cristal|carafe|flûte|collier|bracelet|carnet|gobelet)/i.test(nom)
-    ? { n: 1, faces: [], elements: [{ face: "", quoi: "Gravure du devis", valeur: nom, texte: true }] }
-    : { n: 0, faces: [], elements: [] };
+  const piece = /^(verre|cristal|carafe|flûte|flute|collier|bracelet|carnet|gobelet|tumbler|\d+\s+verres?)/i.test(nom);
+  const elements = [];
+  if (/grav/i.test(nom) && !piece) elements.push({ face: "", quoi: "Gravure du devis", valeur: nom, texte: true });
+  // Pièce de devis qui porte son dessin dans son nom (« Verre… , dessin d'un castor amusant ») : 1 gravure (04/12/2026, 1XIZ5BKM).
+  else if (piece && /dessin|photo|image|logo|motif/i.test(nom)) {
+    const quoi = (nom.match(/(dessin|photo|image|logo|motif)[^,·—]*/i) || [nom])[0].trim();
+    elements.push({ face: "", quoi: "Dessin / image", valeur: quoi, texte: false });
+  }
+  // Lignes « gravure seule » du devis rangées sous la pièce (src/lib/piecesCommande.js).
+  for (const g of ligne?.gravuresDevis || []) elements.push({ face: "", quoi: "Gravure du devis", valeur: g.nom, texte: true });
+  return { n: elements.length, faces: [], elements };
 }

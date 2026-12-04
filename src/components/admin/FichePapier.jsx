@@ -20,6 +20,7 @@
 // Rendue dans un PORTAIL à la racine : à l'impression, seule cette feuille part à l'imprimante.
 // =============================================================================
 
+import { texteGravureDevis } from "@/lib/piecesCommande";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { paysDeLaCommande } from "@/lib/paysLivraison";
@@ -91,7 +92,10 @@ function piecesDe(order) {
       }
       const [titre, ...suite] = nom.split(/\s+—\s+/);
       const n = lotDe(nom) * (Number(it.quantity) || 1);
-      pieces.push({ q: n, nom: titre, chip: "", textes: [], infos: suite.length ? [sansPrix(suite.join(" — "))] : [], visuel: null, vlabel: "" });
+      // Gravures du devis rangées sous la pièce (« Texte gravé « Castor » ») + pièce d'un complément (04/12/2026, 1XIZ5BKM).
+      const textesDevis = (it.gravuresDevis || []).map((g) => ({ face: /«/.test(g.nom) ? sansPrix(g.nom).replace(/\s*«[^»]*»\s*/g, " ").trim() : "", texte: texteGravureDevis(g.nom) }));
+      const infosDevis = [...(suite.length ? [sansPrix(suite.join(" — "))] : []), ...(it.complement ? [`➕ Ajouté après coup : #${it.complement.ref}${it.complement.devis ? ` (${it.complement.devis})` : ""} — même colis`] : [])];
+      pieces.push({ q: n, nom: titre, chip: "", textes: textesDevis, infos: infosDevis, visuel: null, vlabel: "" });
       return;
     }
     const p = getProductBySlug(s.slug);

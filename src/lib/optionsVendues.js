@@ -215,6 +215,8 @@ export function optionsCommande(order) {
   const articles = items.map((it, i) => {
     const s = specs[i];
     const options = s ? optionsArticle(s) : optionsDepuisDetails(it.details);
+    // Gravures du devis rangées sous la pièce (04/12/2026, 1XIZ5BKM) : écrites ici aussi.
+    for (const g of it.gravuresDevis || []) options.push({ libelle: "Gravure", detail: g.nom, montant: Number(g.prix) || 0, physique: false });
     return {
       nom: String(it.name || s?.name || "Article"),
       slug: String(it.slug || s?.slug || ""),
@@ -222,7 +224,7 @@ export function optionsCommande(order) {
       quantite: Number(it.quantity) || 1,
       prix: Number(it.total ?? it.subtotal) || 0,
       options,
-      sansReglages: !s,
+      sansReglages: !s && Boolean(it.slug), // une ligne de devis n'a jamais de réglages : ce n'est pas une « ancienne commande »
     };
   });
   const nbOptions = articles.reduce((n, a) => n + a.options.length, 0);

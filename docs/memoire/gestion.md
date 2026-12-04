@@ -2,6 +2,12 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## ➕ 2e VERRE AJOUTÉ APRÈS COUP + « TEXTE GRAVÉ » D'UN DEVIS = PLUS D'ERREURS DANS LA FICHE — 04/12/2026 (1XIZ5BKM, Frédéric Floret : « il y a des erreurs énormément, tu peux pas faire des erreurs comme ça »)
+- Avant : la fiche comptait « Texte gravé « Castor » » comme une 2e PIÈCE à fabriquer, et le 2e verre (husky « Martin », complément 07PSF3ZD / DEV-1565) n'apparaissait que dans une ligne « Complément payé » (« · — »), ni dans les pièces, ni sur la fiche imprimée, ni dans « Par produit ». « Vendu en plus » disait « ancienne commande, sans réglages » ; SVG sans nom.
+- `src/lib/piecesCommande.js` : `lignesProduction(order)` = lignes de la commande + celles des compléments (sans « Frais de livraison »), chaque ligne « gravure seule » de devis (Texte gravé / Gravure… / Inscription / Prénom / Date) rangée SOUS la pièce juste au-dessus (`gravuresDevis`, prix ajouté) ; `vueProduction(order)` pour FicheAtelier / FichePapier. Branché : fiche commande (Produits, À graver + bandeau vert « ➕ Ajouté après coup », photo du produit), FicheDevis (lignesDevis), « Vendu en plus », fiche imprimée (« Castor » / « Martin » en grand), Par produit (pièces des compléments), « 4 verres… » = 4 pièces. « Refaire → devis » garde les lignes telles que payées.
+- SVG des commandes : nom lisible sous chaque fichier (id du fichier) ; castor renommé `castor-Castor-whisky-55mm` dans Gestion.
+- `resumeComplement` garde aussi prix / total / détails des lignes du complément.
+
 ## ★ DÉCOR SANS TEXTE = PLUS AFFICHÉ DANS GESTION — 03/12/2026 (commande 019LYMBG, Sylvianie Le Roux)
 - Gérant : « c'est ça qui m'a mis en erreur les étoiles ». Elle avait laissé « Étoiles ★ texte ★ » coché sans écrire de texte → la fiche affichait « Décor autour du texte », il a cru qu'il y avait un texte à graver (les +7 € = option face + fond).
 - `decorSansTexte(champs)` / `estChampDecor` (`src/lib/decorTexte.js`) : décor (et « où mettre le décor ») masqués quand le texte (ou la date, selon decorPlace) est vide — consignesGravure, lignesGravure, controleAtelier, dossierGravure (CSV). Avec un texte, le décor revient (« ★ Marc ★ »).

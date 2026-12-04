@@ -7,6 +7,7 @@
 // Les lignes d'option (socle, texte en plus, boîte, emballage…) sont rattachées à la pièce d'avant.
 // Pur calcul, lecture seule : la page /gestion/par-produit fait les actions.
 // =============================================================================
+import { itemsDesComplements } from "@/lib/piecesCommande";
 import { products } from "@/lib/products";
 import { etatDelai } from "@/lib/fileCommandes";
 import { jourFr } from "@/lib/delaiCommande";
@@ -45,7 +46,7 @@ function produitParNom(n) {
   return PAR_NOM.find((p) => t.startsWith(sansAccent(p.name))) || null;
 }
 
-function produitDe(it) {
+export function produitDe(it) {
   const n = it.name || "";
   return BY_SLUG[it.slug] || BY_VAR[it.variantId] || produitParNom(n)
     // Ligne de devis sans fiche : une décoration / boule de Noël n'est pas un bloc de cristal (gérant, 03/12, 0DUSNNUT).
@@ -74,7 +75,8 @@ export function piecesAFaire(orders, maintenant = Date.now()) {
     const e = etatDelai(o, maintenant);
     const faites = new Set(o.piecesFaites || []);
     let last = null;
-    (o.items || []).forEach((it, ligne) => {
+    // + les pièces d'un complément payé (2e verre ajouté après coup, même colis) : numérotées après les lignes de la commande.
+    [...(o.items || []), ...itemsDesComplements(o)].forEach((it, ligne) => {
       const nom = it.name || "";
       if (/^(socle|texte gravé|texte |gravure|inscription|boîte|emballage|option)/i.test(nom) && last) { last.extras.push(nom); return; }
       const p = produitDe(it);
@@ -98,6 +100,7 @@ export function piecesAFaire(orders, maintenant = Date.now()) {
       // Ligne de devis (pas de fiche) : tout est dans son nom (« … n° 2 — pieds de bébé + « Joyeux Noël Tata » »).
       if (!it.slug && !it.variantId && (!gravure || /^devis\b/i.test(gravure))) gravure = nom.slice(0, 160);
       const extras = [];
+      if (it.complement) extras.push(`➕ Ajouté après coup · #${it.complement.ref}${it.complement.devis ? ` (${it.complement.devis})` : ""} · même colis`);
       if (/^emballage/i.test(gravure)) { extras.push(gravure); gravure = ""; }
       const pc = {
         id: o.id, ref: o.ref || o.id, ligne,
