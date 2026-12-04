@@ -5,6 +5,10 @@
 
 
 
+## 🥃 FRÉDÉRIC FLORET (1XIZ5BKM + complément 07PSF3ZD) — POINT RELAIS INTROUVABLE — 04/12/2026
+- 2 verres whisky 30 cl (castor « Castor » + husky « Martin », Playfair Display 400), payés 27,80 + 24,50 = 52,30 €. Point relais choisi « Locker 24/7 Parking Bellafleur, 9 rue Rembrandt, Longuenesse » absent de la liste Boxtal (gérant, 04/12 nuit).
+- Mail « votre point relais » PROGRAMMÉ le 04/12 à 9 h 00 (`sch_j12fow0omx8a2s8t`, « envoie » du gérant à 2 h 05) : point indisponible, choisir un autre ; propositions Locker 24/7 Lidl (54 rue de Lumbres) ou Le Lonchamp (44 av. Clemenceau), Longuenesse. À sa réponse : changer le point dans Gestion (Livraison › corriger) puis expédier.
+
 ## 🥂 JULIA CHANCA (julia55600@hotmail.fr, flûte à champagne « La cheffe a toujours raison… ») — 02/12/2026
 - Secret Santa, veut la recevoir avant le 11/12 (rien promis, pas un mot sur la date : décision du gérant). Gérant : gravure 9 € (« neuf euros pour le verre ») + « dis qu'on a offert aussi une gravure ».
 - Devis **DEV-1583** (17,90 flûte unité `flute-1` + 9,00 gravure = 26,90 €). Aperçu du gérant `/api/img/zs1V4P6syMXobAuHafHM`. Mail + aperçu + lien du devis envoyés le 02/12 à 16 h 17 par /api/reply.
