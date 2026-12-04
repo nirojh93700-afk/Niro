@@ -12,6 +12,7 @@
   d'envoi, pas de rebond : propositions Locker 24/7 Leclerc Rouffiac-Tolosan (RN 88 route d'Albi) ou Locker 24/7 Starwash
   Garidech (24 route Nationale 88). À sa réponse : changer le point dans Gestion (Livraison › corriger) puis expédier.
 - Floret : le mail du 04/12 9 h 00 a échoué (Google), reparti tout seul à 9 h 34 (une seule fois, pas de rebond).
+- Floret a répondu le 04/12 à 9 h 36 (bouton Répondre) : Locker 24/7 Lidl, 54 rue de Lumbres, Longuenesse = Mondial Relay n° 14838 → point changé dans 1XIZ5BKM à 9 h 56 (ancien gardé dans `livraisonAvant`). À expédier.
 
 ## 🥃 FRÉDÉRIC FLORET (1XIZ5BKM + complément 07PSF3ZD) — POINT RELAIS INTROUVABLE — 04/12/2026
 - 2 verres whisky 30 cl (castor « Castor » + husky « Martin », Playfair Display 400), payés 27,80 + 24,50 = 52,30 €. Point relais choisi « Locker 24/7 Parking Bellafleur, 9 rue Rembrandt, Longuenesse » absent de la liste Boxtal (gérant, 04/12 nuit).
