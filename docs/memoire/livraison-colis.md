@@ -2,6 +2,15 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## ⚠️ POINT RELAIS CHOISI PAR LE CLIENT ABSENT DE LA PAGE BOXTAL DU GÉRANT — 3e FOIS LE 04/12/2026
+- 05WMONLB (Cynthia, 16/11, n° 19964), 1XIZ5BKM (Floret, 04/12, Locker Bellafleur n° 27422), 0IN7ASUF (Gaspard Speed,
+  04/12, Carrefour Express Lapeyrouse-Fossat n° 91154).
+- Vérifié le 04/12 : l'API Boxtal du site (`parcel-point-by-shipping-offer`, offre `MONR-CpourToi`, type ARRIVAL) donne
+  bien 27422 et 91154 (91154 en 1er pour 31180). La page « Choisir le point » du site Boxtal du gérant (capture 04/12)
+  montre une AUTRE liste (commence par Locker Leclerc Rouffiac n° 34418, rien à Lapeyrouse) → autre offre Mondial Relay
+  ou colis trop gros pour ces points. Demandé au gérant : capture du haut de la page Boxtal (offre, poids, dimensions).
+  À faire ensuite : ne proposer au paiement que les points sélectionnables dans Boxtal (même offre / même taille).
+
 ## 📮 COLIS LA POSTE SANS ADRESSE DE RETOUR — 18/11/2026 (0FUPET23, Halid Ibouroi, Collier Enveloppe ; gérant : « je mets pas mon adresse pour le retour »)
 - Le gérant n'écrit PAS d'expéditeur sur ses lettres suivies. Une lettre non distribuable sans expéditeur part au centre La Poste de Libourne (gardée 3 mois) :
   il faut une réclamation au 3631 (pro 3634) avec le n° de suivi pour la récupérer. ⛔ Ne plus écrire à une cliente que son colis « revient à l'atelier »
