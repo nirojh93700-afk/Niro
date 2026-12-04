@@ -70,7 +70,7 @@
 - **Verre à shot gravé** (`verre-a-shot-grave`, 12,90 / 24,90 / 46,90 €) : ✅ **en ligne le 03/12 à 15 h 03** (« mets en ligne »). Pas encore de vraie photo gravée (images IA du gérant). Détail `verres-carafe-gobelet.md`.
 - **Fiche imprimée lisible** : ✅ en ligne le 03/12 au soir (« je valide, pousse »). Détail `gestion.md`.
 - **« Par produit »** (Gestion › Commandes) : ✅ en ligne le 03/12 au soir (« je t'ai dit d'appliquer »). Détail `gestion.md`.
-- **Maquette « Gestion rangée »** (v1, https://claude.ai/artifact/8sgxHsP5fFawNHX6VxG3xN, rien en ligne) : toute la Gestion rangée, stock à un seul endroit ; ✅ enregistrée telle quelle le 04/12 (« Enregistre la maquette »), à reproduire à l'identique au « applique ». Détail `gestion.md`.
+- **Maquette « Gestion rangée »** (v1, https://claude.ai/artifact/8sgxHsP5fFawNHX6VxG3xN, rien en ligne) : toute la Gestion rangée, stock à un seul endroit ; ✅ enregistrée telle quelle le 04/12 (« Enregistre la maquette »), à reproduire à l'identique au « applique ». **v2 le 04/12 : + écran « Expédition rapide »** (tous les n° de suivi sur une page, « Valider » = mail « colis parti ») : attend son avis. Détail `gestion.md`.
 - Autres dossiers clients ouverts (Marie-Agnès Berthet, Florence Le Gentilhomme, David Sjoberg, Renélise Saint-Auret, Lucas Rual, Domitille…) : `clients.md` ; tout ce qui attend : `docs/EN-ATTENTE.md`.
 
 ## Sommaire de la mémoire (`docs/memoire/`)

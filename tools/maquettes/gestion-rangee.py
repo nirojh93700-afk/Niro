@@ -57,7 +57,7 @@ MENU = [
  {"id": "cmd", "t": "Commandes", "ic": "orders", "badge": A["actives"], "subs": [
    {"id": "fab", "t": "À fabriquer", "tag": "groupe", "de": ["Commandes › File de production", "Commandes › Par produit", "Commandes › Verres à graver"], "vue": "fab"},
    {"id": "atelier", "t": "Atelier", "tag": "groupe", "de": ["Commandes › Atelier · fichiers à graver", "Commandes › SVG à valider"], "d": "Tout ce qui se grave au même endroit : les fichiers de chaque commande, les SVG que je prépare et que tu valides, le dossier de gravure du jour (zip) et le contrôle « avant de graver ».", "plus": ["Un seul écran au lieu de deux pour préparer la gravure."]},
-   {"id": "exp", "t": "Expédition", "tag": "groupe", "de": ["Commandes › Envois à faire", "Commandes › Étiquettes d'adresse"], "d": "Les colis à faire partir, les étiquettes d'adresse La Poste, le numéro de suivi et le mail « colis parti » (tout de suite ou à l'heure choisie).", "plus": ["Le numéro du point relais affiché en gros avec un bouton « copier », pour le retrouver dans Boxtal."]},
+   {"id": "exp", "t": "Expédition", "tag": "groupe", "vue": "exp", "de": ["Commandes › Envois à faire", "Commandes › Étiquettes d'adresse", "Fiche de chaque commande › « Expédier… » (numéro de suivi)"], "d": "Les colis à faire partir, les étiquettes d'adresse La Poste, le numéro de suivi et le mail « colis parti » (tout de suite ou à l'heure choisie).", "plus": ["Le numéro du point relais affiché en gros avec un bouton « copier », pour le retrouver dans Boxtal."]},
    {"id": "retours", "t": "Retours", "tag": "meme", "de": ["Commandes › Retours"], "d": "Les demandes de retour et leur suivi."},
    {"id": "devis", "t": "Devis & factures", "tag": "meme", "de": ["Commandes › Devis & factures"], "d": "Créer, envoyer et suivre les devis ; les factures."},
    {"id": "toutes", "t": "Toutes les commandes", "tag": "meme", "de": ["Commandes › Fiches complètes"], "d": "L'ancienne page « Fiches complètes », avec un nom plus clair : toutes les commandes, même terminées, avec la recherche."}]},
@@ -122,10 +122,42 @@ INSPI = [
  ("Règle commune (Vendure, Adobe Commerce)", "Peu de rubriques en haut, des noms courts, et les écrans du même sujet regroupés dessous.", "https://docs.vendure.io/guides/extending-the-dashboard/navigation"),
 ]
 
-DATA = {"menu": MENU, "pieces": pieces, "mouv": mouv[:40], "cmds": D["cmds"], "auj": A, "recompt": D["recompt"], "img": IMG, "avant": AVANT, "nAvant": n_avant, "nApres": n_apres, "defauts": DEF, "inspi": INSPI,
+EXP = [dict(x, img=photo(x.get("img") or "")) for x in D.get("exp", [])]
+DATA = {"exp": EXP, "menu": MENU, "pieces": pieces, "mouv": mouv[:40], "cmds": D["cmds"], "auj": A, "recompt": D["recompt"], "img": IMG, "avant": AVANT, "nAvant": n_avant, "nApres": n_apres, "defauts": DEF, "inspi": INSPI,
         "ic": {k: I(k) for k in ["sun", "orders", "mail", "user", "tag", "box", "tree", "mega", "coin", "set", "spark", "bolt", "search", "menu", "alert", "check", "pen", "truck", "clock", "x", "flag", "chart", "copy", "undo", "more"]}}
 
 CSS = r"""
+.gx-x{display:grid;grid-template-columns:52px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.25fr) auto;gap:10px 14px;align-items:center;padding:11px 0;border-top:1px solid #f0e9db}
+.gx-x:first-of-type{border-top:0}
+.gx-x .ph,.gx-x img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#f3eee4;display:block}
+.gx-x .who{min-width:0}.gx-x .who b{display:block;font-size:.92rem}.gx-x .who small{display:block;color:var(--ash-muted);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gx-x .liv{min-width:0;font-size:.82rem;color:#4d4438}.gx-x .liv b{display:block;font-size:.84rem;color:var(--ash-ink)}
+.gx-x .num{display:inline-flex;align-items:center;gap:6px;margin-top:3px;font-size:.95rem;font-weight:700;font-variant-numeric:tabular-nums;color:#1d4f91}
+.gx-x .num button{border:1px solid var(--ash-line);background:#fff;border-radius:7px;padding:1px 7px;font:inherit;font-size:.74rem;font-weight:600;cursor:pointer;color:var(--ash-ink)}
+.gx-x .suivi{min-width:0;display:flex;flex-direction:column;gap:3px}
+.gx-x .suivi .l{display:flex;gap:6px}
+.gx-x .suivi input{flex:1;min-width:0;border:1.5px solid var(--ash-line);border-radius:9px;padding:8px 10px;font:inherit;font-size:.92rem;font-variant-numeric:tabular-nums;letter-spacing:.02em;background:#fff}
+.gx-x .suivi input:focus{outline:none;border-color:var(--ash-gold)}
+.gx-x .suivi input.ok{border-color:#3d8b4f}.gx-x .suivi input.warn{border-color:#c98a1b}.gx-x .suivi input.bad{border-color:#c0392b}
+.gx-x .suivi .scan{border:1px solid var(--ash-line);background:#fff;border-radius:9px;padding:0 9px;cursor:pointer;font-size:1rem}
+.gx-x .suivi small{font-size:.76rem;min-height:1em}.gx-x .suivi small.ok{color:#1f5a2b}.gx-x .suivi small.warn{color:#8a5a00}.gx-x .suivi small.bad{color:#8f1f1f}
+.gx-x.fait{background:#f2f9f3;border-radius:12px;padding-left:8px;padding-right:8px}
+.gx-x.fait .suivi input{background:#f2f9f3}
+.gx-x .val{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.gx-x .val .gx-btn{padding:8px 14px}
+.gx-xbar{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:#1c160d;color:#fff;border-radius:14px;padding:12px 16px;margin:12px 0}
+.gx-xbar select{font:inherit;font-size:.84rem;border-radius:8px;border:0;padding:6px 8px}
+.gx-xbar .gx-btn{background:#d9b25c;border-color:#d9b25c;color:#1c160d;font-weight:700;padding:9px 16px}
+.gx-xbar .gx-btn[disabled]{opacity:.45;cursor:default}
+.gx-xhead{display:grid;grid-template-columns:52px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.25fr) auto;gap:14px;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ash-muted);padding:0 0 6px;border-bottom:1px solid var(--ash-line)}
+@media (max-width: 760px){
+  .gx-xhead{display:none}
+  .gx-x{grid-template-columns:44px minmax(0,1fr);gap:6px 10px}
+  .gx-x .ph,.gx-x img{width:44px;height:44px}
+  .gx-x .liv,.gx-x .suivi,.gx-x .val{grid-column:1 / -1}
+  .gx-x .val{flex-direction:row}.gx-x .val .gx-btn{flex:1}
+  .gx-xbar{bottom:calc(64px + env(safe-area-inset-bottom, 0px))}
+}
 .ash-side svg,.ash-tabs svg,.ash-top svg{width:18px;height:18px;flex:none}
 .ash-tab svg{width:22px;height:22px}
 .ash-item{cursor:pointer}
@@ -285,7 +317,7 @@ function vueAuj(x) {
   return entete(x, `<p class="gx-sub">Comme la page d'accueil d'Etsy ou de Shopify : d'abord ce qu'il faut faire aujourd'hui, dans l'ordre. Un clic sur une case ouvre la bonne liste.</p>`)
   + `<div class="gx-kpis">
     <button class="gx-kpi ${a.retard ? 'bad' : 'ok'}" data-go="cmd"><b>${a.retard}</b><span>en retard</span><small>date limite dépassée</small></button>
-    <button class="gx-kpi warn" data-go="cmd"><b>${a.aujourdhui}</b><span>à expédier aujourd'hui ou demain</span><small>sur ${a.actives} commandes en cours</small></button>
+    <button class="gx-kpi warn" data-go="cmd:exp"><b>${a.aujourdhui}</b><span>à expédier aujourd'hui ou demain</span><small>sur ${a.actives} commandes en cours</small></button>
     <button class="gx-kpi ${a.aRegler ? 'bad' : 'ok'}" data-go="cmd"><b>${a.aRegler}</b><span>à régler avant de graver</span><small>police ou fichier manquant</small></button>
     <button class="gx-kpi ${nb.ko ? 'bad' : (nb.low ? 'warn' : 'ok')}" data-go="stk:reco"><b>${nb.ko + nb.low}</b><span>pièces à recommander</span><small>${nb.ko} en rupture · ${nb.low} en stock bas</small></button>
   </div>
@@ -314,6 +346,75 @@ function vueFab(x) {
   <p class="gx-sub" style="margin-bottom:10px">${notes[fabVue]}</p>
   <div class="gx-card">${l.slice(0, 14).map(ligneCmd).join('')}${l.length > 14 ? `<p class="gx-sub" style="margin:10px 0 0">… et ${l.length - 14} autres commandes.</p>` : ''}</div>
   <div class="gx-card">${deListe(x)}</div>`;
+}
+// ── Expédition rapide ───────────────────────────────────────────────────────────────────────────────
+// Mêmes règles que src/lib/suiviColis.js (La Poste 13 caractères ou 2 lettres + 9 chiffres + 2 lettres ou 14 chiffres + 1 lettre ; Mondial Relay 8 chiffres).
+const XS = {}; let expVue = 'pretes', expMail = 'now';
+const net = (n) => String(n || '').replace(/[\s.-]+/g, '').toUpperCase();
+function transp(n, c) {
+  const x = net(n); if (!x) return null;
+  if (/^[0-9][A-Z][0-9]{11}$/.test(x) || /^[A-Z]{2}[0-9]{9}[A-Z]{2}$/.test(x) || /^[0-9]{14}[A-Z]$/.test(x)) return { nom: 'La Poste', ok: !c.mr };
+  if (/^[0-9]{8}$/.test(x) || (/^[0-9]{10,12}$/.test(x) && c.mr)) return { nom: 'Mondial Relay', ok: c.mr };
+  return null;
+}
+function etatNum(c) {
+  const v = net((XS[c.ref] || {}).n); if (!v) return { cls: '', txt: '' };
+  const dbl = D.exp.find((y) => y.ref !== c.ref && net((XS[y.ref] || {}).n) === v);
+  if (dbl) return { cls: 'bad', txt: `⚠ Même numéro que la commande #${dbl.ref}` };
+  const t = transp(v, c);
+  if (!t) return { cls: 'warn', txt: 'Numéro pas reconnu : vérifie-le (il partira avec le suivi « tous transporteurs »)' };
+  if (!t.ok) return { cls: 'warn', txt: `${t.nom} reconnu, mais la commande est en ${c.mr ? 'point relais Mondial Relay' : (c.modeLib || 'livraison').toLowerCase()} : vérifie` };
+  return { cls: 'ok', txt: `✓ ${t.nom} · lien de suivi prêt pour le client` };
+}
+const heureMail = () => expMail === 'now' ? 'tout de suite' : 'à ' + expMail;
+function ligneExp(c) {
+  const st = XS[c.ref] || {}, e = etatNum(c), fait = !!st.fait;
+  const liv = c.mode === 'relais' ? `<b>${c.mr ? 'Mondial Relay' : 'Point relais'}</b>${esc(c.relais || '')}${c.relaisNum ? `<div class="num">n° ${esc(c.relaisNum)} <button data-copie="${esc(c.relaisNum)}">copier</button></div>` : ''}`
+    : `<b>${esc(c.modeLib || 'Domicile')}</b>${esc(c.cp)} ${esc(c.ville)}${c.pays && c.pays !== 'FR' ? ' · ' + esc(c.pays) : ''}`;
+  return `<div class="gx-x${fait ? ' fait' : ''}" data-ref="${esc(c.ref)}">
+    ${c.img && D.img[c.img] ? `<img src="${D.img[c.img]}" alt="">` : '<span class="ph"></span>'}
+    <div class="who"><b>#${esc(c.ref)} · ${esc(c.nom)}</b><small>${esc(c.prod.join(' + '))}${c.n > 2 ? ` + ${c.n - 2}` : ''}</small>
+      <div style="margin-top:4px;display:flex;gap:5px;flex-wrap:wrap">${c.prete ? '<span class="gx-pill ok">✓ Gravée, prête</span>' : '<span class="gx-pill low">Pas encore gravée</span>'}<span class="gx-pill ${c.k}">${KL[c.k]}</span></div></div>
+    <div class="liv">${liv}</div>
+    <div class="suivi"><div class="l"><input data-num="${esc(c.ref)}" value="${esc(st.n || '')}" placeholder="N° de suivi" autocomplete="off" inputmode="text" class="${fait ? 'ok' : e.cls}"${fait ? ' readonly' : ''}><button class="scan" data-scan="${esc(c.ref)}" title="Scanner le code-barres de l'étiquette">▥</button></div><small class="${fait ? 'ok' : e.cls}" data-msg="${esc(c.ref)}">${fait ? `✓ Expédiée · mail « colis parti » ${esc(st.quand)}` : e.txt}</small></div>
+    <div class="val">${fait ? `<button class="gx-btn" data-annul="${esc(c.ref)}">Annuler</button>` : `<button class="gx-btn pri" data-valx="${esc(c.ref)}">Valider</button>`}</div>
+  </div>`;
+}
+function listeExp() { return expVue === 'pretes' ? D.exp.filter((c) => c.prete) : D.exp; }
+function barreExp() {
+  const prets = listeExp().filter((c) => !(XS[c.ref] || {}).fait && net((XS[c.ref] || {}).n) && etatNum(c).cls !== 'bad').length;
+  const faits = D.exp.filter((c) => (XS[c.ref] || {}).fait).length;
+  return `<div><b>${prets}</b> numéro${prets > 1 ? 's' : ''} prêt${prets > 1 ? 's' : ''} à valider${faits ? ` · <b>${faits}</b> déjà validée${faits > 1 ? 's' : ''}` : ''}</div>
+    <label style="display:flex;gap:6px;align-items:center;font-size:.84rem">Mail au client <select id="gx-xmail">${[['now', 'tout de suite'], ['18:00', 'à 18 h 00'], ['19:00', 'à 19 h 00'], ['20:00', 'à 20 h 00']].map(([v, t]) => `<option value="${v}"${expMail === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+    <button class="gx-btn" id="gx-xtout"${prets ? '' : ' disabled'}>Tout valider (${prets})</button>`;
+}
+function vueExp(x) {
+  const n1 = D.exp.filter((c) => c.prete).length, n2 = D.exp.length, l = listeExp();
+  return entete(x, `<p class="gx-sub">Une seule page pour faire partir les colis : tu tapes (ou scannes) le numéro de suivi à côté de chaque commande, tu valides, et le client reçoit le mail « colis parti » avec son lien de suivi. Plus besoin d'ouvrir les commandes une par une.</p>`)
+  + `<div class="gx-chips"><button class="gx-chip${expVue === 'pretes' ? ' on' : ''}" data-xv="pretes">Gravées, prêtes à partir<i>${n1}</i></button><button class="gx-chip${expVue === 'toutes' ? ' on' : ''}" data-xv="toutes">Toutes pas encore expédiées<i>${n2}</i></button></div>
+  <div class="gx-card"><div class="gx-xhead"><span></span><span>Commande</span><span>Livraison</span><span>N° de suivi</span><span></span></div>${l.map(ligneExp).join('') || '<p class="gx-sub">Aucune commande.</p>'}</div>
+  <div class="gx-xbar" id="gx-xbar">${barreExp()}</div>
+  <div class="gx-card"><h3>Ce qui se passe quand tu valides</h3>
+    <div class="gx-plus">✚ La commande passe en « Expédiée », avec le numéro de suivi rangé dedans (comme le bouton « Expédier… » de la fiche aujourd'hui).</div>
+    <div class="gx-plus">✚ Le client reçoit le mail « colis parti » d'aujourd'hui, avec le bon lien : Mondial Relay, La Poste, ou le suivi tous transporteurs.</div>
+    <div class="gx-plus">✚ « Annuler » pendant 1 minute : le mail attend cette minute avant de partir (comme « Annuler l'envoi » de Gmail).</div>
+    <div class="gx-plus">✚ Le transporteur est reconnu tout seul ; une case orange si le numéro ne colle pas avec le mode de livraison, rouge si le même numéro est tapé deux fois.</div>
+    <div class="gx-plus">✚ ▥ = scanner le code-barres de l'étiquette avec l'appareil photo du téléphone (ou une douchette USB sur l'ordinateur) : la case se remplit et passe à la commande suivante.</div>
+    <div class="gx-plus">✚ Plusieurs colis pour une commande : tape les numéros séparés par une virgule, comme aujourd'hui.</div>
+    ${deListe(x)}<p class="gx-sub" style="margin:10px 0 0">Inspiré de Shopify (« expédier en lot »), Etsy (« marquer comme expédiées » plusieurs commandes) et ShipStation (scanner pour expédier). Dans la maquette, rien ne part : les boutons montrent seulement ce qui se passerait.</p></div>`;
+}
+function majLigneExp(ref) {
+  const c = D.exp.find((y) => y.ref === ref); if (!c) return;
+  const e = etatNum(c), inp = document.querySelector(`[data-num="${ref}"]`), m = document.querySelector(`[data-msg="${ref}"]`);
+  if (inp) inp.className = e.cls; if (m) { m.className = e.cls; m.textContent = e.txt; }
+}
+function valider(ref, silencieux) {
+  const c = D.exp.find((y) => y.ref === ref), st = XS[ref] || {};
+  if (!net(st.n)) { if (!silencieux) toast('Tape d\'abord le numéro de suivi de #' + ref); return false; }
+  if (etatNum(c).cls === 'bad') { if (!silencieux) toast('Ce numéro est déjà tapé sur une autre commande'); return false; }
+  const d = new Date();
+  st.fait = true; st.quand = expMail === 'now' ? 'part dans 1 min (annulable)' : heureMail(); XS[ref] = st;
+  return true;
 }
 function filtrees() {
   const q = F.q.trim().toLowerCase();
@@ -392,7 +493,7 @@ function rendu() {
   const s = D.menu.find((x) => x.id === cur.sec), x = s ? s.subs.find((y) => y.id === cur.sub) : null;
   let h = '';
   if (cur.sec === 'chg') h = vueChg(); else if (cur.sec === 'def') h = vueDef(); else if (cur.sec === 'ins') h = vueIns();
-  else if (x.vue === 'auj') h = vueAuj(x); else if (x.vue === 'fab') h = vueFab(x);
+  else if (x.vue === 'exp') h = vueExp(x); else if (x.vue === 'auj') h = vueAuj(x); else if (x.vue === 'fab') h = vueFab(x);
   else if (x.vue === 'stk-tout') h = vueStockTout(x); else if (x.vue === 'stk-reco') h = vueStockReco(x); else if (x.vue === 'stk-recep') h = vueStockRecep(x);
   else if (x.vue === 'stk-inv') h = vueStockInv(x); else if (x.vue === 'stk-mouv') h = vueStockMouv(x); else h = vueGenerique(s, x);
   $('#gx-c').innerHTML = bandeau() + h;
@@ -416,8 +517,14 @@ function enregistrer() {
   $('#gx-drawer').classList.remove('on'); menu(); rendu(); toast('Stock corrigé : ' + av + ' → ' + ap + ' disponible · écrit dans « Mouvements »');
 }
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-sec],[data-sub],[data-go],[data-fam],[data-et],[data-corr],[data-fab],[data-toast],[data-plus],#gx-plus,#gx-burger,#gx-scrim,#gx-dx,#gx-dok,#gx-dbg');
+  const t = e.target.closest('[data-xv],[data-copie],[data-scan],[data-valx],[data-annul],#gx-xtout,[data-sec],[data-sub],[data-go],[data-fam],[data-et],[data-corr],[data-fab],[data-toast],[data-plus],#gx-plus,#gx-burger,#gx-scrim,#gx-dx,#gx-dok,#gx-dbg');
   if (!t) return;
+  if (t.dataset.xv) { expVue = t.dataset.xv; return rendu(); }
+  if (t.dataset.copie) { try { navigator.clipboard.writeText(t.dataset.copie).catch(() => {}); } catch {} return toast('N° de point relais ' + t.dataset.copie + ' copié : colle-le dans Boxtal'); }
+  if (t.dataset.scan) return toast('Sur le téléphone, l\'appareil photo s\'ouvre : vise le code-barres de l\'étiquette, la case se remplit toute seule.');
+  if (t.dataset.valx) { if (valider(t.dataset.valx)) { rendu(); toast('#' + t.dataset.valx + ' expédiée · mail « colis parti » ' + (expMail === 'now' ? 'dans 1 min (Annuler possible)' : heureMail()) + ' — maquette : rien ne part'); } return; }
+  if (t.dataset.annul) { const st = XS[t.dataset.annul]; if (st) st.fait = false; rendu(); return toast('Annulé : la commande #' + t.dataset.annul + ' reste « à expédier », aucun mail ne part'); }
+  if (t.id === 'gx-xtout') { let k = 0; listeExp().forEach((c) => { if (!(XS[c.ref] || {}).fait && valider(c.ref, true)) k++; }); rendu(); return toast(k + ' commande' + (k > 1 ? 's expédiées' : ' expédiée') + ' · ' + k + ' mail' + (k > 1 ? 's' : '') + ' « colis parti » ' + (expMail === 'now' ? 'dans 1 min (Annuler possible)' : heureMail()) + ' — maquette : rien ne part'); }
   if (t.dataset.sec) return go(t.dataset.sec);
   if (t.dataset.sub) return go(cur.sec, t.dataset.sub);
   if (t.dataset.go) { const [a, b] = t.dataset.go.split(':'); return go(a, b); }
@@ -432,9 +539,12 @@ document.addEventListener('click', (e) => {
   if (t.id === 'gx-dx' || t.id === 'gx-dbg') return $('#gx-drawer').classList.remove('on');
   if (t.id === 'gx-dok') return enregistrer();
 });
+document.addEventListener('change', (e) => { if (e.target.id === 'gx-xmail') { expMail = e.target.value; $('#gx-xbar').innerHTML = barreExp(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset && e.target.dataset.num) { const ins = [...document.querySelectorAll('[data-num]:not([readonly])')]; const i = ins.indexOf(e.target); if (ins[i + 1]) ins[i + 1].focus(); } });
 document.addEventListener('input', (e) => {
   if (e.target.id === 'gx-q') { F.q = e.target.value; F.n = 30; const l = filtrees(); $('#gx-tb').innerHTML = l.slice(0, F.n).map(ligneStock).join('') || '<tr><td colspan="6">Aucune pièce.</td></tr>'; }
   if (e.target.id === 'gx-di') calc();
+  if (e.target.dataset && e.target.dataset.num) { const r = e.target.dataset.num; XS[r] = Object.assign(XS[r] || {}, { n: e.target.value }); D.exp.forEach((c) => majLigneExp(c.ref)); $('#gx-xbar').innerHTML = barreExp(); }
 });
 menu(); rendu();
 """

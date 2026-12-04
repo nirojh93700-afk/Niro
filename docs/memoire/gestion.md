@@ -3,6 +3,9 @@
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
 ## 🗂️ MAQUETTE « GESTION RANGÉE » (toute la Gestion, comme les grands sites) — 04/12/2026 — ✅ ENREGISTRÉE TELLE QUELLE (« Enregistre la maquette », 04/12), RIEN en ligne
+- **v2 (04/12, 15 h 40) — écran « Expédition rapide »** (Commandes › Expédition), demandé par le gérant : « une page où il y a toutes les commandes avec les numéros de commande… où je peux taper les numéros de suivi… et valider comme ça le client il reçoit ». Il n'a pas répondu à mes 2 questions ; choix par défaut faits dans la maquette (à lui faire confirmer) : filtre « Gravées, prêtes à partir » (contrôle `gravee`) / « Toutes pas encore expédiées » ; mail au client « tout de suite » (part après 1 min, « Annuler » possible) ou à 18/19/20 h.
+  Une ligne par commande : photo, #réf, client, produit, pastilles « Gravée, prête » / « Pas encore gravée » + délai, livraison (Mondial Relay + n° du point relais avec « copier »), case du n° de suivi (+ ▥ scanner), « Valider ». Transporteur reconnu comme `suiviColis.js` (La Poste / Mondial Relay), orange si le numéro ne colle pas avec le mode, rouge si le même numéro est sur deux commandes. Barre du bas : « N numéros prêts » + « Tout valider (N) ». Entrée = case suivante. La case « à expédier » de l'accueil ouvre cet écran.
+  Données : `gestion-rangee-data2.mjs` (`d.exp`). Même URL d'artifact (version 2). Rien en ligne.
 - Demande : « l'admin tu regardes tout d'A à Z et tu refais une maquette tout bien rangé… le stock il y a plusieurs endroits… cherche
   les applications des grands sites… tout ça dans une maquette » puis « pas que les stocks, tout l'environnement… adapté à mon site ».
 - Maquette v1 : https://claude.ai/artifact/8sgxHsP5fFawNHX6VxG3xN (cliquable, vraies données du 04/12 : 53 commandes en cours, 220 pièces
