@@ -7,7 +7,8 @@
 
 ## 📓 NADÈGE HARQUET (16LXFECK, carnet A5 marron, Playfair) — FAUTE CORRIGÉE PAR LA CLIENTE — 04/12/2026, 23 h 22 / 23 h 28
 - Elle a tapé « SAULEMENT DES INTERPRÉTATIONS » ; deux mails (harquet.nadege@orange.fr) : graver **« SEULEMENT »** ; elle demande à être rappelée avant la gravure (06 21 24 56 42).
-- Gérant : « il nous a renvoyé un mail pour dire de corriger » → alerte rouge posée dans la commande (alerteInterne) + étiquette « appel ». Aucun mail envoyé.
+- Gérant : « il nous a renvoyé un mail pour dire de corriger » → alerte rouge posée dans la commande (alerteInterne) + étiquette « appel ».
+- ✅ Mail rassurant ENVOYÉ le 04/12 à 23 h 30 (« Envoie ») : correction prise en compte, carnet pas encore gravé, phrase gravée « SEULEMENT ». Rien dit sur l'appel (décision du gérant). Aucun rebond.
 
 ## 📋 RELEVÉ DU 04/12/2026 SOIR (rapport `docs/rapports/rapport-2026-12-04.md`)
 - **Evelyne** (eollie92@aol.com, formulaire du 03/12 22 h 20, fiche bracelet homme cuir & plaque) : cherche un bracelet « similaire » à sa photo `/api/img/LBoLa2s68BaJRET5qiHq` — **sans réponse**.
