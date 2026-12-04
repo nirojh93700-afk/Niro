@@ -19,7 +19,7 @@ async function wasmHarfbuzz() {
   if (!r.ok) throw new Error("hb.wasm introuvable");
   return Buffer.from(await r.arrayBuffer());
 }
-async function harfbuzz() {
+export async function harfbuzz() {
   if (!hbPromesse) {
     hbPromesse = (async () => {
       const [factory, hbjs, wasmBinary] = await Promise.all([
@@ -33,11 +33,11 @@ async function harfbuzz() {
   return hbPromesse;
 }
 
-function ouvrir(hb, buf) {
+export function ouvrir(hb, buf) {
   const blob = hb.createBlob(buf), face = hb.createFace(blob, 0), font = hb.createFont(face);
   return { blob, face, font, upem: face.upem, fermer() { font.destroy(); face.destroy(); blob.destroy(); } };
 }
-function former(hb, f, texte) {
+export function former(hb, f, texte) {
   const b = hb.createBuffer(); b.addText(texte); b.guessSegmentProperties(); hb.shape(f.font, b);
   const gl = b.json(); b.destroy();
   return gl;

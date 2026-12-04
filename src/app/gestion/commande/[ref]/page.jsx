@@ -17,6 +17,7 @@
 import BarriereErreur from "@/components/admin/BarriereErreur";
 import ResumeAGraver from "@/components/admin/ResumeAGraver";
 import AvisExpeditionProgramme from "@/components/admin/AvisExpeditionProgramme";
+import ControleAvantGravure from "@/components/admin/ControleAvantGravure";
 import { imageDesign } from "@/lib/modeles";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -428,6 +429,7 @@ export default function FicheCommandePage() {
       <div className="fc-cols">
         <div className="fc-main">
           <Carte id="fc-articles" ic="pen" titre="À graver — à l'identique de ce que la cliente a vu">
+            {estActive(o) ? <BarriereErreur origine="controle-gravure" message="Le contrôle avant gravure ne s’affiche pas."><ControleAvantGravure order={o} onToast={montrer} /></BarriereErreur> : null}
             {lignes.map(({ it, s }, i) => {
               const photo = it.image || getProductBySlug(it.slug)?.images?.[0] || (!it.slug ? produitDe(it)?.images?.[0] : "") || "";
               const dAncien = s && !s.designCapture && s.modele ? imageDesign(s.modeleTemplate, s.modele.layout) : null; // 0SJAY2KK

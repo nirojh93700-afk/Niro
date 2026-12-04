@@ -32,6 +32,7 @@
 - **Chaque push sur la branche du site lance un déploiement, et ils passent L'UN APRÈS L'AUTRE (~5 min chacun)** : 02/12, 12 petits commits de maquette poussés un par un = mise en ligne retardée de ~45 min. Notes et maquettes : commit local, pousser en une fois avec la vraie mise en ligne.
 - **Devis : toute ligne SANS `variantId` (gravure, option…) doit avoir `weight: 1`**, sinon le devis n'a plus de livraison et le client paie sans frais de port (02/12 : DEV-1583 de Julia payé 26,90 € sans port, ligne « Gravure » sans poids — mon oubli). Vérifier « Mode de livraison » sur la page du devis avant de l'envoyer.
 - Les réglages de Gestion **priment sur le code** (`applyOverride`) : regarder la fiche en ligne, pas seulement `products.js`.
+- **Avant de graver : aucun texte sans fichier dans sa police, aucune image sans fichier** (04/12, 12S1VBFS) : la police = celle de l'aperçu du client, épaisseur comprise ; sinon la demander. Cadre « Contrôle avant gravure » de la fiche commande + ⑧ de verif-commandes (`regles.md`).
 - **Stock = une seule clé par pièce (`stockId`)** : toute écriture passe par `/api/admin/stock` (traduit par `src/lib/cleStock.js`) ; les ventes se relient par `variantId`, jamais par le texte ; après tout changement de stock : `NIV_ADMIN_KEY=… npm run test-stock` (détail `gestion.md` « CLÉ DU STOCK »).
 - Écritures par clé, jamais en bloc (`crystalZones`, réglages par produit) ; lecture **fraîche** pour toute action en boucle (cache 60 s = doublons) ; stock seulement par `modifierStock`.
 - Lignes de commande ↔ réglages : `apparierSpec`, jamais `find` sur le slug. Photo d'un article commandé : `photoCommandee`. Toute photo de l'accueil passe par `LienPhoto`. Suivi de colis : `lienSuivi(n, order)` / `numerosSuivi`.
@@ -74,6 +75,7 @@
 ## Sommaire de la mémoire (`docs/memoire/`)
 
 ### `docs/memoire/regles.md` — Règles détaillées (texte complet, avec leur histoire)
+- ⛔ CONTRÔLE AVANT GRAVURE : CHAQUE TEXTE = UN FICHIER DANS SA POLICE, CHAQUE IMAGE = UN FICHIER — 04/12/2026
 - ⛔⛔ CORRIGER UNE COMMANDE = VÉRIFIER TOUTE LA COMMANDE, JAMAIS « À MOITIÉ » — 04/12/2026
 - 📥 FICHIER À GRAVER PRÉPARÉ = RANGÉ DANS LA COMMANDE DE GESTION — 03/12/2026
 - ⛔⛔⛔ DEVIS SANS FRAIS DE PORT = MA FAUTE, PLUS JAMAIS — 02/12/2026

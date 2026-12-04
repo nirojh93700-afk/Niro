@@ -12,11 +12,15 @@
 //  ⑥ fichier à graver (03/12/2026, 0LMVYQYP : « pourquoi tu l'as pas mis dans la commande ? ») : un SVG préparé dans
 //     docs/commandes/<RÉF>/ doit être rangé dans la commande (Gestion › « Fichiers SVG à graver — validés ») ;
 //     une commande sur devis active avec une image de la cliente et aucun SVG rangé est signalée (à préparer / à ranger) ;
-//  ⑦ choix de la cliente que l'atelier ne montre pas (même filet que le cadre rouge de la fiche, oubliesAtelier).
+//  ⑦ choix de la cliente que l'atelier ne montre pas (même filet que le cadre rouge de la fiche, oubliesAtelier) ;
+//  ⑧ CONTRÔLE AVANT GRAVURE (04/12/2026, 12S1VBFS : « il manque des polices ») : chaque texte d'un devis doit exister
+//     en fichier (texte dessiné dans sa police, ou noté « déjà dans le fichier »), chaque image en fichier rangé
+//     (même contrôle que le cadre « Contrôle avant gravure » de la fiche commande, controleAvantGravure).
 // =============================================================================
 import { products } from "@/lib/products";
 import { piecesAFaire } from "@/lib/parProduit";
 import { oubliesAtelier } from "@/lib/controleAtelier";
+import { controleAvantGravure } from "@/lib/controleAvantGravure";
 import { existsSync, readdirSync } from "node:fs";
 
 const jours = Number(process.argv[2]) || 14;
@@ -75,6 +79,11 @@ for (const o of orders.filter((x) => actives(x) || parties(x))) {
   if (actives(o)) for (const s of spec) {
     let ou = []; try { ou = oubliesAtelier(s); } catch { ou = []; }
     for (const x of ou) pb.push(`⑦ ${BY[s.slug]?.name || s.slug} : « ${x.libelle} » choisi par la cliente mais pas montré à l'atelier (${x.photo ? "photo" : String(x.valeur).slice(0, 60)})`);
+  }
+  // ⑧ contrôle avant gravure
+  if (actives(o)) {
+    const c = controleAvantGravure(o, fg[o.id]?.items);
+    for (const p of c.pieces.filter((q) => q.devis)) for (const x of p.controles.filter((y) => !y.ok)) pb.push(`⑧ ${p.nom.slice(0, 60)} — ${x.quoi} : ${x.detail}`);
   }
   if (pb.length) lignes.push({ ref: o.ref || o.id, client: o.customerName || o.shippingName || "", etat, pb: [...new Set(pb)] });
 }

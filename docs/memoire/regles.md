@@ -9,6 +9,25 @@
 - Règle : quand je corrige ou change quoi que ce soit sur une commande (ou sur un écran de commande), je relis TOUTE la fiche avec ses vraies données AVANT de dire « c'est corrigé » : en-tête (total, livraison), Produits de la commande, À graver, Fiche atelier (Vendu en plus, pièces à fabriquer), fichiers SVG, Paiement (sous-total, livraison, compléments, total), Emballage & envoi, fiche imprimée, carte de la file de production, Par produit. Chaque chiffre doit être juste (total = somme de ce que la cliente a réellement payé, compléments compris ; rien compté deux fois).
 - Je teste sur la commande montrée ET sur 2-3 autres commandes du même genre (devis, complément, lot, site), et je dis ce que j'ai vérifié.
 
+## ⛔ CONTRÔLE AVANT GRAVURE : CHAQUE TEXTE = UN FICHIER DANS SA POLICE, CHAQUE IMAGE = UN FICHIER — 04/12/2026
+Commande 12S1VBFS (David Sjoberg) : le gérant ne savait pas quelle police utiliser pour « Corinne 1969 » sous l'image
+(« tu fais rien correctement… il manque des détails, des fichiers, des images, des polices… regarde les autres »).
+Ce que font les meilleurs (preflight des imprimeurs / Adobe, Zakeke, Customily, boutiques de gravure) : avant de produire,
+tout est vérifié ; le texte est livré DÉJÀ DESSINÉ (lettres en tracés, à la taille en mm), la police n'est plus une question.
+Règles :
+1. Toute commande sur devis : chaque texte entre « » doit exister en FICHIER rangé dans la commande (fabriqué dans la
+   bonne police, ou noté « déjà dessiné dans le fichier X »). Chaque image : un fichier rangé (ou « pas besoin »).
+2. La police d'un texte = celle de l'aperçu que le client a vu (relire le script de l'aperçu, avec l'ÉPAISSEUR :
+   12S1VBFS = Playfair Display SemiBold 600 sur verre et carafe, Regular 400 sur la boîte). Si aucun aperçu ne la dit :
+   la demander au gérant, ne jamais la choisir seul.
+3. Outil : fiche commande › « À graver » › cadre « Contrôle avant gravure » (vert = tout est là, rouge = ce qui manque,
+   bouton « Fabriquer le fichier » : police + épaisseur + largeur → voir → ranger). En ligne de commande :
+   `tools/gravure/texte-vers-gestion.py "texte" <police.ttf> <graisse> <largeur_mm> <sortie.json> [ref]`.
+4. `npm run verif-commandes` le vérifie aussi (⑧).
+Constat du 04/12 (52 commandes à faire) : textes déjà dessinés dans les fichiers de 0LMVYQYP, 0AV6PBQA, 1IAXCKHL,
+0VSLDGHL, 12YMYJTK, 0GYPMQMG, 0AFFVZK6 (vu fichier par fichier) ; police inconnue pour « Canelle&Caramel » (1OW5K3HB),
+les textes des 5 décorations cristal de Laura Beaumier (0DUSNNUT) et les prénoms des cristaux de Lucas Rual (0B7EXJEW).
+
 ## 📥 FICHIER À GRAVER PRÉPARÉ = RANGÉ DANS LA COMMANDE DE GESTION, PAS SEULEMENT DANS LE DÉPÔT — 03/12/2026
 - Gérant (0LMVYQYP, Marie-Agnès Berthet) : « Pourquoi tu l'as pas mis dans la commande ? » Les SVG étaient seulement dans `docs/commandes/<RÉF>/`, invisibles pour lui dans Gestion.
 - Règle : tout SVG à graver que je prépare se range AUSSI dans la commande : POST `/api/admin/fichiers-gravure` `{action:"valider", orderId, ref, imageId, src, largeurMm, cadre:{w,h}, paths}` (tracés absolus M/L/Z seulement ; un SVG potrace se convertit avec `tools/potrace-vers-gestion.mjs <svg> <sortie.json>` : courbes aplaties, 10 unités/mm). Il apparaît dans la fiche commande « ✂️ Fichiers SVG à graver — validés » avec « ⬇ Télécharger le SVG ».

@@ -12,6 +12,9 @@ function nomFichier(id, ref) {
 
 export default function SvgValides({ order, adminKey, print = false }) {
   const [items, setItems] = useState([]);
+  const [version, setVersion] = useState(0);
+  // Fichier rangé depuis le contrôle avant gravure : la liste se recharge (04/12/2026).
+  useEffect(() => { const f = () => setVersion((v) => v + 1); window.addEventListener("niv-fichiers-gravure", f); return () => window.removeEventListener("niv-fichiers-gravure", f); }, []);
   useEffect(() => {
     const k = adminKey || (typeof window !== "undefined" ? sessionStorage.getItem("niv-admin-key") : "");
     if (!order?.id || !k) return;
@@ -22,7 +25,7 @@ export default function SvgValides({ order, adminKey, print = false }) {
         if (vivant && c?.items) setItems(Object.entries(c.items).filter(([, v]) => v.statut === "valide").map(([id, v]) => ({ id, ...v })));
       }).catch(() => {});
     return () => { vivant = false; };
-  }, [order?.id, adminKey]);
+  }, [order?.id, adminKey, version]);
   if (!items.length) return null;
   return (
     <div className="svgv">

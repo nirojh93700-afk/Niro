@@ -69,6 +69,7 @@
     "@netlify/blobs": "^8.1.0",
     "@simplewebauthn/browser": "^13.2.2",
     "@simplewebauthn/server": "^13.2.2",
+    "clipper-lib": "^6.4.2",
     "firebase-admin": "^13.10.0",
     "framer-motion": "^12.40.0",
     "harfbuzzjs": "^0.4.3",
