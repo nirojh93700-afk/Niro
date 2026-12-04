@@ -59,23 +59,30 @@ export function Ico({ n, className = "ash-ico" }) {
   return <svg className={className} viewBox="0 0 24 24" aria-hidden="true"><path d={ICONES[n] || ICONES.more} /></svg>;
 }
 
-// Les 9 sections de la maquette (+ « Fêtes », rubrique ajoutée le 28/10, gardée à part).
-// `id` des sous-onglets = les identifiants d'avant (ongletsGestion.js, adresses /gestion/*).
+// 04/12/2026 — maquette « Gestion rangée » (artifact 8sgxHsP5fFawNHX6VxG3xN, « mets en ligne… toute la maquette ») :
+// 12 rubriques comme les grands sites (Shopify, Etsy…). Rien n'est supprimé : toutes les adresses /gestion/* restent,
+// les écrans du même sujet sont REGROUPÉS sous un seul onglet (`pages` : des puces sous la barre d'onglets),
+// et le stock a enfin sa propre rubrique (« Tout le stock », un seul endroit pour corriger un chiffre).
+// `id` des écrans = les identifiants d'avant (ongletsGestion.js, raccourcis épinglés).
 const SECTIONS = [
   { id: "accueil", t: "Aujourd'hui", ic: "home", tabs: [
-    { id: "accueil", t: "Aujourd'hui", href: "/gestion" },
+    { id: "accueil", t: "À faire aujourd'hui", href: "/gestion" },
     { id: "direct", t: "Tableau en direct", href: "/gestion/direct" } ] },
   { id: "commandes", t: "Commandes", ic: "orders", badge: "prep", tabs: [
-    { id: "file", t: "File de production", href: "/gestion/commandes", badge: "prep" },
-    { id: "par-produit", t: "Par produit", href: "/gestion/par-produit", nouveau: true },
-    { id: "commandes", t: "Fiches complètes", href: "/gestion/fiches", badge: "unread" },
-    { id: "atelier", t: "Atelier · fichiers à graver", href: "/gestion/atelier" },
-    { id: "verres", t: "Verres à graver", href: "/gestion/verres" },
-    { id: "envois", t: "Envois à faire", href: "/gestion/envois", badge: "envois" },
+    { id: "g-fab", t: "À fabriquer", pages: [
+      { id: "file", t: "Par commande", href: "/gestion/commandes", badge: "prep" },
+      { id: "par-produit", t: "Par produit", href: "/gestion/par-produit" },
+      { id: "verres", t: "Verres seulement", href: "/gestion/verres" } ] },
+    { id: "g-atelier", t: "Atelier", pages: [
+      { id: "atelier", t: "Fichiers à graver", href: "/gestion/atelier" },
+      { id: "fichiers-gravure", t: "SVG à valider", href: "/gestion/fichiers-gravure" } ] },
+    { id: "g-exp", t: "Expédition", badge: "envois", pages: [
+      { id: "expedition", t: "Numéros de suivi", href: "/gestion/expedition" },
+      { id: "envois", t: "Envois à faire", href: "/gestion/envois", badge: "envois" },
+      { id: "etiquettes", t: "Étiquettes d'adresse", href: "/gestion/etiquettes" } ] },
     { id: "retours", t: "Retours", href: "/gestion/retours" },
-    { id: "fichiers-gravure", t: "SVG à valider", href: "/gestion/fichiers-gravure" },
-    { id: "etiquettes", t: "Étiquettes d'adresse", href: "/gestion/etiquettes" },
-    { id: "devis", t: "Devis & factures", href: "/gestion/devis" } ] },
+    { id: "devis", t: "Devis & factures", href: "/gestion/devis" },
+    { id: "commandes", t: "Toutes les commandes", href: "/gestion/fiches", badge: "unread" } ] },
   { id: "messagerie", t: "Messages", ic: "mail", badge: "messages", tabs: [
     { id: "boite-mail", t: "Boîte de réception", href: "/gestion/boite-mail" },
     { id: "assistant", t: "Réponses à valider", href: "/gestion/assistant", badge: "replies" },
@@ -88,19 +95,24 @@ const SECTIONS = [
     { id: "connexions", t: "Connexions", href: "/gestion/connexions" },
     { id: "restaurants", t: "Restaurants & bars", href: "/gestion/restaurants", badge: "pros" } ] },
   { id: "catalogue", t: "Catalogue", ic: "tag", tabs: [
-    { id: "produits", t: "Produits & stock", href: "/gestion/produits" },
-    { id: "visibilite", t: "Visibilité", href: "/gestion/visibilite" },
-    { id: "categories", t: "Catégories & ordre", href: "/gestion/categories" },
-    { id: "gravure", t: "Gravure", href: "/gestion/gravure" },
-    { id: "reglages-produits", t: "Réglage des aperçus", href: "/gestion/reglages" },
+    { id: "produits", t: "Produits", href: "/gestion/produits" },
+    { id: "g-visib", t: "Visibilité & ordre", pages: [
+      { id: "visibilite", t: "Visibilité", href: "/gestion/visibilite" },
+      { id: "categories", t: "Catégories & ordre", href: "/gestion/categories" } ] },
+    { id: "g-grav", t: "Gravure & aperçus", pages: [
+      { id: "gravure", t: "Gravure", href: "/gestion/gravure" },
+      { id: "reglages-produits", t: "Réglage des aperçus", href: "/gestion/reglages" } ] },
+    { id: "packaging", t: "Emballages vendus", href: "/gestion/emballages" },
     { id: "tailles", t: "Tailles & coûts", href: "/gestion/tailles-conseillees" },
     { id: "sante", t: "Santé du catalogue", href: "/gestion/sante" } ] },
-  { id: "stock", t: "Stock & achats", ic: "box", badge: "rachat", tabs: [
-    { id: "materiel", t: "Matériel", href: "/gestion/materiel" },
-    { id: "packaging", t: "Emballages vendus", href: "/gestion/emballages" },
-    { id: "achats", t: "Achats & factures", href: "/gestion/achats", badge: "rachat" },
-    { id: "recomptage", t: "Stock à recompter", href: "/gestion/recomptage" },
-    { id: "a-recommander", t: "À recommander", href: "/gestion/a-recommander" } ] },
+  { id: "stock", t: "Stock", ic: "box", badge: "rachat", tabs: [
+    { id: "g-stock", t: "Tout le stock", pages: [
+      { id: "stock-tout", t: "Tout le stock", href: "/gestion/stock" },
+      { id: "materiel", t: "Fiches du matériel", href: "/gestion/materiel" } ] },
+    { id: "a-recommander", t: "À recommander", href: "/gestion/a-recommander" },
+    { id: "achats", t: "Réceptions", href: "/gestion/achats", badge: "rachat" },
+    { id: "recomptage", t: "Inventaire", href: "/gestion/recomptage" },
+    { id: "mouvements", t: "Mouvements", href: "/gestion/mouvements" } ] },
   { id: "fetes", t: "Fêtes", ic: "spark", tabs: [
     { id: "fetes", t: "Fêtes de l'année", href: "/gestion/fetes" } ] },
   { id: "marketing", t: "Marketing", ic: "mega", tabs: [
@@ -111,30 +123,30 @@ const SECTIONS = [
     { id: "etude-marche", t: "Étude de marché", href: "/gestion/etude-marche" } ] },
   { id: "finances", t: "Finances", ic: "chart", tabs: [
     { id: "benefices", t: "Bénéfices", href: "/gestion/benefices" },
-    { id: "stats", t: "Ventes", href: "/gestion/ventes" },
+    { id: "g-ventes", t: "Ventes", pages: [
+      { id: "stats", t: "Ventes", href: "/gestion/ventes" },
+      { id: "inventaire-compta", t: "Inventaire & compta", href: "/gestion/inventaire-compta" } ] },
     { id: "visiteurs", t: "Visiteurs", href: "/gestion/statistiques" },
-    { id: "compta", t: "Comptabilité", href: "/gestion/comptabilite" },
-    { id: "inventaire-compta", t: "Inventaire & compta", href: "/gestion/inventaire-compta" } ] },
+    { id: "compta", t: "Comptabilité", href: "/gestion/comptabilite" } ] },
   { id: "reglages", t: "Réglages", ic: "set", tabs: [
-    { id: "reglages", t: "Boutique", href: "/gestion/parametres" },
-    { id: "apparence", t: "Apparence du site", href: "/gestion/apparence" },
-    { id: "livraison", t: "Livraison", href: "/gestion/livraison" },
-    // 02/12/2026 : les deux options payantes 🚀 (9,90 € / week-end 17,90 €), allumées ou éteintes par le gérant.
-    { id: "fabrication-prioritaire", t: "Fabrication prioritaire", href: "/gestion/fabrication-prioritaire" },
-    { id: "agents", t: "Équipe d'agents", href: "/gestion/agents" },
-    // 08/11/2026 : les 4 sous-onglets neufs de la maquette « idées rangées » — tous dans Réglages.
-    { id: "programmations", t: "Programmations", href: "/gestion/programmations" },
-    { id: "notifications", t: "Notifications & résumés", href: "/gestion/notifications" },
-    { id: "journal", t: "Journal d'activité", href: "/gestion/journal" },
-    { id: "etat", t: "État du système", href: "/gestion/etat" },
-    { id: "gardien", t: "Gardien du site", href: "/gestion/gardien" },
-    // 28/11/2026 : copie complète de Gestion chaque nuit (Storage) + récupération sur le Mac du gérant.
-    { id: "sauvegardes", t: "Sauvegardes", href: "/gestion/sauvegardes" },
-    // 15/11/2026 (maquette « Niv Admin ») : Face ID et facture électronique.
-    { id: "appareils", t: "Appareils connectés", href: "/gestion/appareils" },
-    // 19/11/2026 : mot de passe de l'assistant (droits limités) + feu vert du gérant.
-    { id: "acces-assistant", t: "Accès de l'assistant", href: "/gestion/acces-assistant" },
-    { id: "efacture", t: "Facture électronique", href: "/gestion/facture-electronique" } ] },
+    { id: "g-boutique", t: "Boutique", pages: [
+      { id: "reglages", t: "Infos de la boutique", href: "/gestion/parametres" },
+      { id: "apparence", t: "Apparence du site", href: "/gestion/apparence" },
+      { id: "livraison", t: "Livraison", href: "/gestion/livraison" },
+      { id: "fabrication-prioritaire", t: "Fabrication prioritaire", href: "/gestion/fabrication-prioritaire" },
+      { id: "efacture", t: "Facture électronique", href: "/gestion/facture-electronique" } ] },
+    { id: "g-auto", t: "Automatismes", pages: [
+      { id: "agents", t: "Équipe d'agents", href: "/gestion/agents" },
+      { id: "programmations", t: "Programmations", href: "/gestion/programmations" },
+      { id: "notifications", t: "Notifications & résumés", href: "/gestion/notifications" } ] },
+    { id: "g-secu", t: "Sécurité", pages: [
+      { id: "appareils", t: "Appareils connectés", href: "/gestion/appareils" },
+      { id: "acces-assistant", t: "Accès de l'assistant", href: "/gestion/acces-assistant" },
+      { id: "sauvegardes", t: "Sauvegardes", href: "/gestion/sauvegardes" },
+      { id: "journal", t: "Journal d'activité", href: "/gestion/journal" } ] },
+    { id: "g-surv", t: "Surveillance", pages: [
+      { id: "etat", t: "État du système", href: "/gestion/etat" },
+      { id: "gardien", t: "Gardien du site", href: "/gestion/gardien" } ] } ] },
   // Logiciel de création (13/11/2026 soir, gérant : « pas dans ton test… c'est des réglages, logiciel de création, il faut que ça soit à part, une nouvelle catégorie ») :
   // L'atelier = un seul logiciel pour toutes les créations (public/atelier-outils/logiciel.html). Il n'est plus rangé dans Tests.
   { id: "logiciel", t: "Logiciel de création", ic: "star", tabs: [
@@ -145,16 +157,20 @@ const SECTIONS = [
     // 12/11/2026 soir (« je veux avoir accès pour tout corriger ») : les trois outils en mode atelier + fabrication des fichiers.
     { id: "tests-retouche", t: "Retoucher et fabriquer", href: "/gestion/retouche" } ] },
 ];
-const ECRANS = SECTIONS.flatMap((s) => s.tabs.map((t) => ({ ...t, section: s.id, group: s.t, icon: s.ic })));
+// Un onglet est soit un écran ({ id, t, href }), soit un groupe d'écrans ({ id, t, pages }) qui mène au 1er.
+const pagesDe = (t) => t.pages || [t];
+const ECRANS = SECTIONS.flatMap((s) => s.tabs.flatMap((t) => pagesDe(t).map((e) => ({ ...e, onglet: t.id, section: s.id, group: s.t, icon: s.ic }))));
 const PAR_ID = Object.fromEntries(ECRANS.map((e) => [e.id, e]));
 const SECTION_DE = Object.fromEntries(ECRANS.map((e) => [e.id, e.section]));
+const ONGLET_DE = Object.fromEntries(ECRANS.map((e) => [e.id, e.onglet]));
+const lienDe = (t) => pagesDe(t)[0].href;
 
 // Les 5 onglets du bas (TÉLÉPHONE UNIQUEMENT) : l'essentiel au pouce, le reste derrière « Plus ».
 const TABS = [
   { id: "accueil", ic: "home", text: "Aujourd'hui", href: "/gestion" },
   { id: "commandes", ic: "orders", text: "Commandes", href: "/gestion/commandes", badge: "prep" },
   { id: "messagerie", ic: "mail", text: "Messages", href: "/gestion/boite-mail", badge: "messages" },
-  { id: "catalogue", ic: "tag", text: "Produits", href: "/gestion/produits" },
+  { id: "stock", ic: "box", text: "Stock", href: "/gestion/stock", badge: "rachat" },
 ];
 // Raccourcis par défaut (la maquette) ; il les change d'un clic sur « Épingler ».
 const PINS_DEFAUT = ["file", "etiquettes", "materiel"];
@@ -251,6 +267,7 @@ export default function AdminShell({ children }) {
   const ecran = PAR_ID[cur] || (fiche ? { id: "fiche", t: "Fiche commande", group: "Commandes", section: "commandes", href: path } : undefined);
   const secId = SECTION_DE[cur] || (fiche ? "commandes" : "");
   const section = SECTIONS.find((s) => s.id === secId);
+  const groupe = section ? section.tabs.find((t) => t.id === ONGLET_DE[cur] && t.pages) : null;
   const meta = ecran ? { text: ecran.t, group: ecran.group } : { text: "Gestion", group: "" };
   const cnt = { ...counts, messages: counts.unread + counts.replies };
   const totalTodo = counts.prep + counts.unread + counts.replies + counts.reviews + (counts.pros || 0) + (counts.envois || 0);
@@ -344,7 +361,7 @@ export default function AdminShell({ children }) {
         const on = s.id === secId;
         const multi = s.tabs.length > 1;
         const ouvert = multi && (on || deplie[s.id]);
-        const premier = s.tabs[0];
+        const premier = { href: lienDe(s.tabs[0]) };
         return (
           <div className={`ash-sec${on ? " on" : ""}`} key={s.id}>
             <div className="ash-secrow">
@@ -359,7 +376,7 @@ export default function AdminShell({ children }) {
             {ouvert ? (
               <div className="ash-sub">
                 {s.tabs.map((t) => (
-                  <Link key={t.id} href={t.href} onClick={(e) => allerAncre(e, t.href)} className={cur === t.id ? "on" : ""}>
+                  <Link key={t.id} href={lienDe(t)} onClick={(e) => allerAncre(e, lienDe(t))} className={ONGLET_DE[cur] === t.id ? "on" : ""}>
                     <span>{t.t}</span><Badge n={t.badge ? cnt[t.badge] : 0} />
                   </Link>
                 ))}
@@ -445,8 +462,17 @@ export default function AdminShell({ children }) {
         {section && section.tabs.length > 1 ? (
           <nav className="ash-subs" aria-label={`Écrans de ${section.t}`}>
             {section.tabs.map((t) => (
-              <Link key={t.id} href={t.href} onClick={(e) => allerAncre(e, t.href)} className={`ash-subtab${cur === t.id ? " on" : ""}`}>
+              <Link key={t.id} href={lienDe(t)} onClick={(e) => allerAncre(e, lienDe(t))} className={`ash-subtab${ONGLET_DE[cur] === t.id ? " on" : ""}`}>
                 {t.t}{t.nouveau ? <span className="ash-new">Nouveau</span> : null}<Badge n={t.badge ? cnt[t.badge] : 0} />
+              </Link>
+            ))}
+          </nav>
+        ) : null}
+        {groupe && groupe.pages.length > 1 ? (
+          <nav className="ash-segs" aria-label={`Écrans de ${groupe.t}`}>
+            {groupe.pages.map((p) => (
+              <Link key={p.id} href={p.href} onClick={(e) => allerAncre(e, p.href)} className={`ash-seg${cur === p.id ? " on" : ""}`}>
+                {p.t}<Badge n={p.badge ? cnt[p.badge] : 0} />
               </Link>
             ))}
           </nav>

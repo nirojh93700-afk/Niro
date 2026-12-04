@@ -11,7 +11,7 @@ import path from "path";
 import { getSettings, getGmailCreds, getCronState, getJobNote, setJobNote, getScheduledEmails, getStockMap } from "@/lib/stock";
 import { getCatalog } from "@/lib/catalog";
 import { getSiteOrders } from "@/lib/firebase";
-import { gmailAccessToken, gmailSearchIds } from "@/lib/gmail";
+import { gmailAccessToken, gmailSearchIds, gmailSendHtml } from "@/lib/gmail";
 import { auditCatalog, importantIssueCount } from "@/lib/catalogAudit";
 
 export const CLE_GARDIEN = "gardien";
@@ -143,7 +143,23 @@ async function ctrlEmails() {
   if (!tok) return c("emails", "E-mails", "bad", "Google refuse la connexion à Gmail : les e-mails partent par Resend, la boîte n'est plus lue.", "Gestion → Messages → Boîte mail : reconnecter Gmail.", { href: "/gestion/boite-mail", label: "Reconnecter" });
   const ids = await borne(gmailSearchIds(tok, "from:mailer-daemon newer_than:1d", 10).catch(() => []), 8000, []);
   if (ids.length) return c("emails", "E-mails", "warn", `${ids.length} e-mail${ids.length > 1 ? "s" : ""} refusé${ids.length > 1 ? "s" : ""} (adresse invalide ?) en 24 h.`, "Regarder dans Gmail les messages « Delivery Status Notification » : une cliente n'a pas reçu un e-mail.");
-  return c("emails", "E-mails", "ok", `Gmail connecté${process.env.RESEND_API_KEY ? ", Resend en secours" : ""}, aucun e-mail refusé en 24 h.`);
+  // Vrai test d'ENVOI (04/12/2026, maquette « Gestion rangée » : le 04/12 au matin le Gardien disait « tout va bien »
+  // alors que Google refusait les envois — la lecture marchait, pas l'envoi). Au plus une fois toutes les 12 h,
+  // un petit e-mail à la boutique elle-même (jamais à une cliente) ; le résultat est gardé entre deux passages.
+  const note = (await getJobNote("gardienEnvoi", true).catch(() => null)) || {};
+  let envoi = note;
+  if (!note.at || Date.now() - note.at > (note.ok === false ? 15 * MIN : 12 * 60 * MIN)) { // un échec se reteste au passage suivant
+    try {
+      const { BRAND } = await import("@/lib/email");
+      const quand = new Date().toLocaleString("fr-FR", { timeZone: "Europe/Paris", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+      const r = await borne(gmailSendHtml(tok, { to: BRAND.contact, subject: `🛡️ Test d'envoi du Gardien (${quand}) — rien à faire`, html: `<p>Test automatique du Gardien du site : Gmail accepte bien d'envoyer des e-mails (${quand}). Rien à faire.</p>` }).then(() => "ok"), 15000, "lent");
+      envoi = r === "lent" ? null : { at: Date.now(), ok: true }; // trop lent : on ne conclut rien, on reteste au passage suivant
+    } catch (e) { envoi = { at: Date.now(), ok: false, err: court(e) }; }
+    if (envoi) await setJobNote("gardienEnvoi", envoi).catch(() => {}); else envoi = note;
+  }
+  if (envoi.ok === false) return c("emails", "E-mails", "bad", `Gmail se lit, mais Google REFUSE d'envoyer des e-mails (${envoi.err}) : les mails aux clientes ne partent pas.`, "Gestion → Messages → Boîte mail : reconnecter Gmail, ou me prévenir.", { href: "/gestion/boite-mail", label: "Reconnecter" });
+  const testTxt = envoi.at ? `, envoi testé ${new Date(envoi.at).toLocaleString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}` : "";
+  return c("emails", "E-mails", "ok", `Gmail connecté${testTxt}${process.env.RESEND_API_KEY ? ", Resend en secours" : ""}, aucun e-mail refusé en 24 h.`);
 }
 
 // 6. Livraison : tarifs servis et points relais.

@@ -33,7 +33,7 @@
 - **Devis : toute ligne SANS `variantId` (gravure, option…) doit avoir `weight: 1`**, sinon le devis n'a plus de livraison et le client paie sans frais de port (02/12 : DEV-1583 de Julia payé 26,90 € sans port, ligne « Gravure » sans poids — mon oubli). Vérifier « Mode de livraison » sur la page du devis avant de l'envoyer.
 - Les réglages de Gestion **priment sur le code** (`applyOverride`) : regarder la fiche en ligne, pas seulement `products.js`.
 - **Avant de graver : aucun texte sans fichier dans sa police, aucune image sans fichier** (04/12, 12S1VBFS) : la police = celle de l'aperçu du client, épaisseur comprise ; sinon la demander. Cadre « Contrôle avant gravure » de la fiche commande + ⑧ de verif-commandes (`regles.md`).
-- **Stock = une seule clé par pièce (`stockId`)** : toute écriture passe par `/api/admin/stock` (traduit par `src/lib/cleStock.js`) ; les ventes se relient par `variantId`, jamais par le texte ; après tout changement de stock : `NIV_ADMIN_KEY=… npm run test-stock` (détail `gestion.md` « CLÉ DU STOCK »).
+- **Stock = une seule clé par pièce (`stockId`)** ; un stock se CHANGE dans Stock › Tout le stock (motif au journal) ; toute écriture passe par `/api/admin/stock` (traduit par `src/lib/cleStock.js`) ; les ventes se relient par `variantId`, jamais par le texte ; après tout changement de stock : `NIV_ADMIN_KEY=… npm run test-stock` (détail `gestion.md` « CLÉ DU STOCK »).
 - Écritures par clé, jamais en bloc (`crystalZones`, réglages par produit) ; lecture **fraîche** pour toute action en boucle (cache 60 s = doublons) ; stock seulement par `modifierStock`.
 - Lignes de commande ↔ réglages : `apparierSpec`, jamais `find` sur le slug. Photo d'un article commandé : `photoCommandee`. Toute photo de l'accueil passe par `LienPhoto`. Suivi de colis : `lienSuivi(n, order)` / `numerosSuivi`.
 - Nouveau produit : procédure `guide-technique.md` §10 (packaging, `productInfo`, `productDates`, une photo par couleur, guide « Idées & conseils », `npm run vignettes`, **zone « où graver » dans `src/lib/ouGraver.js` + `npm run test-ou-graver`**).
@@ -70,7 +70,7 @@
 - **Verre à shot gravé** (`verre-a-shot-grave`, 12,90 / 24,90 / 46,90 €) : ✅ **en ligne le 03/12 à 15 h 03** (« mets en ligne »). Pas encore de vraie photo gravée (images IA du gérant). Détail `verres-carafe-gobelet.md`.
 - **Fiche imprimée lisible** : ✅ en ligne le 03/12 au soir (« je valide, pousse »). Détail `gestion.md`.
 - **« Par produit »** (Gestion › Commandes) : ✅ en ligne le 03/12 au soir (« je t'ai dit d'appliquer »). Détail `gestion.md`.
-- **Maquette « Gestion rangée »** (v1, https://claude.ai/artifact/8sgxHsP5fFawNHX6VxG3xN, rien en ligne) : toute la Gestion rangée, stock à un seul endroit ; ✅ enregistrée telle quelle le 04/12 (« Enregistre la maquette »), à reproduire à l'identique au « applique ». **v2 le 04/12 : + écran « Expédition rapide »** (tous les n° de suivi sur une page, « Valider » = mail « colis parti ») : attend son avis. Détail `gestion.md`.
+- **Gestion rangée** : ✅ **en ligne le 04/12** (« Toute la maquette ») : menu en 12 rubriques avec écrans regroupés, rubrique **Stock** (Tout le stock + Corriger avec motif, Mouvements), **Commandes › Expédition › Numéros de suivi** (toutes les commandes, Valider / Tout valider, mail tout de suite 1 min annulable ou à l'heure), 4 cases d'Aujourd'hui, Gardien qui teste un vrai envoi (mail de test à la boutique toutes les 12 h). Produits : stock en lecture seule. Détail `gestion.md`.
 - Autres dossiers clients ouverts (Marie-Agnès Berthet, Florence Le Gentilhomme, David Sjoberg, Renélise Saint-Auret, Lucas Rual, Domitille…) : `clients.md` ; tout ce qui attend : `docs/EN-ATTENTE.md`.
 
 ## Sommaire de la mémoire (`docs/memoire/`)
@@ -135,7 +135,8 @@
 - 13. À FAIRE PAR L'UTILISATRICE — liste consolidée (maj 24/06/2026)
 
 ### `docs/memoire/gestion.md` — Gestion (admin) : écrans, fonctions, API
-- 🗂️ MAQUETTE « GESTION RANGÉE » (toute la Gestion, comme les grands sites) — 04/12/2026 — ✅ ENREGISTRÉE TELLE QUELLE, RIEN en ligne
+- ✅ GESTION RANGÉE — EN LIGNE LE 04/12/2026 (menu 12 rubriques, Stock, Expédition n° de suivi, 4 cases, Gardien)
+- 🗂️ MAQUETTE « GESTION RANGÉE » — 04/12/2026 — ✅ ENREGISTRÉE PUIS EN LIGNE LE 04/12
 - ⛔ CONTRÔLE AVANT GRAVURE + TEXTE → FICHIER + DEVIS DANS LE ZIP DU JOUR — ✅ EN LIGNE LE 04/12/2026
 - 📦 COMMANDES À PLUSIEURS PRODUITS DIFFÉRENTS — 04/12/2026
 - 📧 MAIL « COLIS PARTI » À L'HEURE CHOISIE — 04/12/2026

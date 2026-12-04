@@ -9,6 +9,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { formatEuro } from "@/lib/format";
 import { BandeauDelai, BandeauFetes, MessagesATraiter } from "@/components/admin/DashBlocks";
 import AccueilB from "@/components/admin/AccueilB";
+import CasesAujourdhui from "@/components/admin/CasesAujourdhui";
 import { getCategoryLabel, getProductBySlug } from "@/lib/products";
 import { TableGravure } from "@/lib/engravingSheet";
 import DeclarationReminder from "@/components/admin/DeclarationReminder";
@@ -852,6 +853,8 @@ export default function GestionPage({ onglet = "" } = {}) {
         {/* ---------------- ACCUEIL (tableau de bord) ---------------- */}
         {tab === "accueil" && (
           <>
+            {/* Les 4 cases « à faire aujourd'hui » (maquette Gestion rangée, 04/12/2026). */}
+            <CasesAujourdhui orders={orders} adminKey={key} />
             {/* 🎄 Fêtes : alerte 2 mois avant (Gestion → Fêtes de l'année). */}
             <BandeauFetes fetes={fetesCfg} />
             {/* ② Mode délai allongé : visible tant qu'il est allumé, avec Éteindre. */}

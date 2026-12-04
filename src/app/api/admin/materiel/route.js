@@ -1,3 +1,4 @@
+import { journaliser } from "@/lib/journal";
 import { isAdmin, getMateriel, saveMaterielItem, recevoirMateriel, validerMateriel, annulerMateriel, getRates, ajouterRate, annulerRate, corrigerRate, getStockMap, recalculerGains } from "@/lib/stock";
 import { getSiteOrders } from "@/lib/firebase";
 import { getCatalogAdmin } from "@/lib/catalog";
@@ -89,7 +90,13 @@ export async function POST(req) {
     return Response.json({ ok: true, items: r.items });
   }
   if (action === "item") {
+    // Stock du matériel corrigé avec un motif (04/12/2026, Stock › Tout le stock) : noté au journal → Stock › Mouvements.
+    const avantMat = "stock" in b && b.motif ? ((await getMateriel(true)).items || []).find((x) => x.id === b.id) : null;
     const it = await saveMaterielItem(b);
+    if (it && avantMat) {
+      const txt = (v, n) => String(v || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
+      journaliser({ type: "stock", cible: `materiel:${it.id}`, label: `${it.nom} — ${txt(b.motif, 40)}${b.note ? ` (${txt(b.note, 120)})` : ""}`, avant: avantMat.stock ?? null, apres: it.stock ?? null, source: "materiel" }).catch(() => {});
+    }
     if (!it) return Response.json({ error: "Article introuvable." }, { status: 404 });
     return Response.json({ ok: true, item: it });
   }

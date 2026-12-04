@@ -25,6 +25,11 @@ export async function POST(req) {
   const map = await setStock(cle, body.stock);
   const apres = map[cle] ?? null;
   // Journal d'activité (08/11/2026).
-  journaliser({ type: "stock", cible: cle, label: `Stock ${cle}`, avant, apres, source: "produits", retablir: { kind: "stock", variantId: cle, valeur: avant } }).catch(() => {});
+  // Motif (04/12/2026, Stock › Tout le stock : « Recomptage », « Reçu du fournisseur », « Cassé ou raté »…) : écrit dans
+  // le journal, lu par Stock › Mouvements. Sans motif (anciens écrans), la ligne reste « produits » comme avant.
+  const txt = (v, n) => String(v || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
+  const motif = txt(body.motif, 40), note = txt(body.note, 120), nom = txt(body.nom, 100);
+  const label = `${nom || `Stock ${cle}`}${motif ? ` — ${motif}` : ""}${note ? ` (${note})` : ""}`;
+  journaliser({ type: "stock", cible: cle, label, avant, apres, source: motif ? "correction" : (txt(body.source, 30) || "produits"), retablir: { kind: "stock", variantId: cle, valeur: avant } }).catch(() => {});
   return Response.json({ ok: true, stock: apres, cle });
 }

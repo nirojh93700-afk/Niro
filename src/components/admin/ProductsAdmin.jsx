@@ -47,14 +47,9 @@ function StockPills({ list, stockSaved, onStockChange, onStockSave }) {
           <span key={s.key} className={`admin-stock-pill ${out ? "out" : low ? "low" : s.value == null ? "none" : "ok"}`}>
             <span className="asp-dot" />
             <span className="asp-lab">{s.label || "Stock"}{out ? " · RUPTURE" : ""}</span>
-            <input
-              type="number" min="0" placeholder="—"
-              value={s.value ?? ""}
-              onClick={(e) => e.stopPropagation()}
-              onChange={(e) => onStockChange && onStockChange(s.key, e.target.value === "" ? "" : Number(e.target.value))}
-              onBlur={(e) => onStockSave && onStockSave(s.key, e.target.value)}
-            />
-            <span className="asp-ok">{stockSaved === s.key ? "✓" : ""}</span>
+            {/* 04/12/2026 (Gestion rangée) : le stock se LIT ici, il se CHANGE à un seul endroit, Stock › Tout le stock. */}
+            <b className="asp-val">{s.value ?? "—"}</b>
+            <a className="asp-go" href={`/gestion/stock?q=${encodeURIComponent(s.key)}`} onClick={(e) => e.stopPropagation()} title="Changer ce stock dans Stock › Tout le stock">changer</a>
           </span>
         );
       })}
@@ -143,6 +138,7 @@ export default function ProductsAdmin({ adminKey, products, onReload, stockBySlu
 
   return (
     <div className="pt">
+      <p className="pt-stocknote">Le stock de chaque couleur se lit ici ; il se change à un seul endroit : <a href="/gestion/stock">Stock › Tout le stock</a> (avec un motif, écrit dans « Mouvements »).</p>
       <div className="ph-kpis" style={{ marginTop: 0 }}>
         <div className="ph-kpi"><small>Produits</small><b>{counts.total}</b><span>{counts.visibles} visibles · {counts.masques} masqué{counts.masques > 1 ? "s" : ""}</span></div>
         <div className={`ph-kpi${counts.rupture ? " bad alert" : " good"}`}><small>En rupture</small><b>{counts.rupture}</b><span>{counts.rupture ? "à réassortir" : "aucune rupture"}</span></div>
@@ -271,12 +267,8 @@ export default function ProductsAdmin({ adminKey, products, onReload, stockBySlu
                   <span className={`admin-stock-pill ${r.stock === 0 ? "out" : r.stock == null ? "none" : r.stock <= 2 ? "low" : "ok"}`}>
                     <span className="asp-dot" />
                     <span className="asp-lab">Stock{r.stock === 0 ? " · RUPTURE" : ""}</span>
-                    <input
-                      type="number" min="0" placeholder="—" value={r.stock ?? ""}
-                      onChange={(e) => onStockChange?.(r.stockId, e.target.value === "" ? "" : Number(e.target.value))}
-                      onBlur={(e) => onStockSave?.(r.stockId, e.target.value)}
-                    />
-                    <span className="asp-ok">{stockSaved === r.stockId ? "✓" : ""}</span>
+                    <b className="asp-val">{r.stock ?? "—"}</b>
+                    <a className="asp-go" href={`/gestion/stock?q=${encodeURIComponent(r.stockId)}`} title="Changer ce stock dans Stock › Tout le stock">changer</a>
                   </span>
                 </span>
                 <span />
