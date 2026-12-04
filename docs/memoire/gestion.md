@@ -2,6 +2,26 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 🗂️ MAQUETTE « GESTION RANGÉE » (toute la Gestion, comme les grands sites) — 04/12/2026 — EN ATTENTE DE SON AVIS, RIEN en ligne
+- Demande : « l'admin tu regardes tout d'A à Z et tu refais une maquette tout bien rangé… le stock il y a plusieurs endroits… cherche
+  les applications des grands sites… tout ça dans une maquette » puis « pas que les stocks, tout l'environnement… adapté à mon site ».
+- Maquette v1 : https://claude.ai/artifact/8sgxHsP5fFawNHX6VxG3xN (cliquable, vraies données du 04/12 : 53 commandes en cours, 220 pièces
+  de stock dont 27 de matériel, 40 mouvements). Générateur `tools/maquettes/gestion-rangee.py` (+ `-data1.mjs`, `-data2.mjs`, `-defauts.json`),
+  CSS = les feuilles de `.next/static/css`, testé Chromium 1280 / 390 sans débordement.
+- Rangement proposé (RIEN supprimé ; Fêtes, Logiciel de création et Tests restent à part = décisions du gérant des 28/10, 13/11, 12/11) :
+  12 rubriques gardées, 61 écrans au menu → 51. Commandes 10 → 6 (À fabriquer = File + Par produit + Verres ; Atelier = Atelier + SVG à
+  valider ; Expédition = Envois + Étiquettes ; Retours ; Devis & factures ; Toutes les commandes = Fiches complètes). Catalogue : Produits
+  (le stock s'y lit, se change dans Stock), Visibilité & ordre, Gravure & aperçus, Emballages vendus (venu de Stock), Tailles & coûts, Santé.
+  **Stock = 1 écran, 5 onglets** : Tout le stock (produits + matériel ; Dans l'atelier / Réservé / Disponible ; « Corriger » avec motif),
+  À recommander (+ matériel, suggestion « pour tenir 30 j »), Réceptions (= Achats & factures), Inventaire (= Stock à recompter),
+  Mouvements (lignes de stock du Journal + ratés). Finances : « Inventaire & compta » rangé dans Stock et Ventes. Réglages : 14 écrans en
+  4 groupes (Boutique, Automatismes, Sécurité, Surveillance). Aujourd'hui : 4 cases « à faire » en haut. Téléphone : « Produits » → « Stock ».
+- Sources regardées : Shopify (états du stock, historique des ajustements avec motif), Amazon Seller Central, Etsy, PrestaShop, Craftybase / Katana, Vendure.
+- Défauts relevés (onglet « Défauts trouvés » de la maquette) : Gestion = stock corrigeable à 5 endroits, Gardien « e-mails OK » à tort,
+  agent e-mail en panne, point relais absent de Boxtal (3 cas), bouton d'envoi qui cache l'erreur Google, etc. Site (audit complet du 04/12,
+  `docs/audits/audit-2026-12-04.md` : 2 ❌, 9 ⚠️, 61 ✅) = /idees/cle-usb-personnalisee-gravee en 404, accueil lourd sur téléphone (4,6 Mo,
+  3,9 s), 28 titres trop longs, 35 contrastes faibles, photos de produits masqués (connu), points légaux déjà en attente.
+
 ## ⛔ CONTRÔLE AVANT GRAVURE + TEXTE → FICHIER + DEVIS DANS LE ZIP DU JOUR — ✅ EN LIGNE LE 04/12/2026 À 9 H 40 (« Pousse », 03644292)
 - `src/lib/controleAvantGravure.js` (pur) : commande + fichiers rangés → pièces, contrôles (✓ / ✗ / ⓘ), manques.
   Devis : chaque texte « » = un fichier (`fichiersDuTexte` : texte fabriqué, `contient` noté, ou mots dans le nom du fichier,

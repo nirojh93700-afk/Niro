@@ -1,0 +1,26 @@
+{"admin": [
+ {"g": "r", "t": "Le stock se corrige à 5 endroits", "d": "Produits & stock, À recommander, Stock à recompter, Inventaire & compta et Matériel ont chacun leur case pour changer un stock.", "s": "Un seul écran « Stock », un seul bouton « Corriger »."},
+ {"g": "r", "t": "Le Gardien dit « E-mails : tout va bien » alors que les envois échouaient", "d": "Ce matin Google a refusé les envois à 9 h 00 et 9 h 16. Le Gardien regarde seulement si la clé Gmail existe.", "s": "Il testerait un vrai envoi vers ta propre adresse."},
+ {"g": "r", "t": "L'agent e-mail est en panne depuis le 28/11", "d": "Chaque alerte « À valider » dit « Réponse non structurée » : il ne prépare plus aucune réponse.", "s": "À réparer (cause à chercher)."},
+ {"g": "r", "t": "Point relais du client introuvable dans ta page Boxtal (3 fois)", "d": "Cynthia le 16/11, Floret et Gaspard le 4/12 : le site propose un point que ta page Boxtal ne montre pas.", "s": "Ne proposer au paiement que les points que tu peux choisir (il me faut l'offre et la taille de colis que tu utilises dans Boxtal)."},
+ {"g": "r", "t": "Le bouton d'envoi cache l'erreur de Google", "d": "Il a répondu « Gmail non connecté » alors que Gmail était connecté et que Google refusait l'envoi.", "s": "Afficher la vraie raison."},
+ {"g": "m", "t": "« Inventaire & compta » refait deux écrans qui existent déjà", "d": "Son inventaire = Produits & stock ; ses chiffres = Ventes.", "s": "Rangé dans Stock et dans Ventes."},
+ {"g": "m", "t": "Commandes : 10 écrans, dont 3 pour préparer la gravure et 2 pour expédier", "d": "Atelier, Verres à graver, SVG à valider ; Envois à faire, Étiquettes d'adresse.", "s": "6 écrans : À fabriquer, Atelier, Expédition, Retours, Devis & factures, Toutes les commandes."},
+ {"g": "m", "t": "Réglages : 14 écrans à la suite, sans ordre", "d": "Livraison est à côté de Sauvegardes, Face ID à côté de Facture électronique.", "s": "4 groupes : Boutique, Automatismes, Sécurité, Surveillance."},
+ {"g": "m", "t": "Catalogue : deux écrans pour un même sujet, deux fois", "d": "Visibilité / Catégories & ordre ; Gravure / Réglage des aperçus.", "s": "Regroupés."},
+ {"g": "m", "t": "« Emballages vendus » est rangé dans Stock", "d": "C'est une option vendue au client (prix, photo), pas un stock.", "s": "Déplacé dans Catalogue."},
+ {"g": "m", "t": "Aucun motif quand on corrige un stock", "d": "On ne sait pas après coup si c'était une réception, un raté ou un recomptage.", "s": "Un motif à choisir à chaque correction."},
+ {"g": "m", "t": "L'historique du stock est noyé dans le Journal d'activité", "d": "Les lignes de stock sont mélangées aux changements de prix, de statut…", "s": "Un onglet « Mouvements » dans Stock."},
+ {"g": "m", "t": "Un mail programmé refusé : l'alerte dit seulement « pas parti »", "d": "Ce matin le mail de 9 h est reparti tout seul à 9 h 34, mais l'alerte ne disait pas qu'il allait réessayer.", "s": "L'alerte dirait « nouvel essai dans X minutes »."},
+ {"g": "m", "t": "Sur téléphone, le Stock n'est pas dans la barre du bas", "d": "Il faut passer par le menu pour corriger un stock depuis l'atelier.", "s": "« Produits » devient « Stock » dans la barre."}
+], "site": [
+ {"g": "r", "t": "Une ancienne page répond « introuvable »", "d": "/idees/cle-usb-personnalisee-gravee (erreur 404). Plus aucun lien du site n'y mène, mais Google peut encore la connaître.", "s": "La rediriger vers la page des idées."},
+ {"g": "m", "t": "Des photos de produits masqués se voient encore", "d": "Tuile « Maison & Déco », en-tête de /boutique/maison (photophore fée), image de partage du guide déco lumineuse (arbre de vie). Relevé le 2/12.", "s": "Correction prête, elle attend ton « pousse »."},
+ {"g": "m", "t": "L'accueil est lourd sur téléphone", "d": "4,6 Mo à charger, 3,9 s avant l'image principale. La page cristal : 4,5 Mo.", "s": "Alléger les images du haut de page."},
+ {"g": "m", "t": "Le site répond lentement par moments", "d": "Pendant l'audit, 2 à 5 secondes pour ouvrir certaines pages (fiches, guides).", "s": "À surveiller ; à creuser si ça dure."},
+ {"g": "m", "t": "28 titres trop longs pour Google", "d": "Plus de 70 caractères, donc coupés dans les résultats : /offrir/saint-valentin, /offrir/fete-des-meres, /offrir/paques… + 1 description trop longue (/boutique/papeterie).", "s": "Les raccourcir."},
+ {"g": "m", "t": "Texte trop clair à 35 endroits", "d": "Contraste trop faible (texte gris ou doré sur fond clair) sur l'accueil, la boutique bijoux, des fiches.", "s": "Foncer ces textes."},
+ {"g": "m", "t": "Verre à shot : pas encore de vraie photo gravée", "d": "La fiche utilise des images faites par IA.", "s": "Remplacer dès que tu as une vraie photo."},
+ {"g": "m", "t": "Panier sur téléphone : débordement de 53 px", "d": "Relevé le 2/12 avec l'option 🚀. Pas revu aujourd'hui (l'audit de ce jour ne voit aucun débordement sur les 8 pages testées).", "s": "À revérifier puis corriger."},
+ {"g": "m", "t": "Points déjà connus, en attente de ta décision", "d": "Rétractation en ligne, accord pour Google Analytics, prix barrés permanents sur 52 bijoux, protection avancée du site (CSP). Détail dans le rapport d'audit du jour.", "s": ""}
+]}

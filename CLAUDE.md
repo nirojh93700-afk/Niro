@@ -70,6 +70,7 @@
 - **Verre à shot gravé** (`verre-a-shot-grave`, 12,90 / 24,90 / 46,90 €) : ✅ **en ligne le 03/12 à 15 h 03** (« mets en ligne »). Pas encore de vraie photo gravée (images IA du gérant). Détail `verres-carafe-gobelet.md`.
 - **Fiche imprimée lisible** : ✅ en ligne le 03/12 au soir (« je valide, pousse »). Détail `gestion.md`.
 - **« Par produit »** (Gestion › Commandes) : ✅ en ligne le 03/12 au soir (« je t'ai dit d'appliquer »). Détail `gestion.md`.
+- **Maquette « Gestion rangée »** (v1, https://claude.ai/artifact/8sgxHsP5fFawNHX6VxG3xN, rien en ligne) : toute la Gestion rangée, stock à un seul endroit ; attend son avis. Détail `gestion.md`.
 - Autres dossiers clients ouverts (Marie-Agnès Berthet, Florence Le Gentilhomme, David Sjoberg, Renélise Saint-Auret, Lucas Rual, Domitille…) : `clients.md` ; tout ce qui attend : `docs/EN-ATTENTE.md`.
 
 ## Sommaire de la mémoire (`docs/memoire/`)
@@ -134,6 +135,7 @@
 - 13. À FAIRE PAR L'UTILISATRICE — liste consolidée (maj 24/06/2026)
 
 ### `docs/memoire/gestion.md` — Gestion (admin) : écrans, fonctions, API
+- 🗂️ MAQUETTE « GESTION RANGÉE » (toute la Gestion, comme les grands sites) — 04/12/2026 — EN ATTENTE DE SON AVIS, RIEN en ligne
 - ⛔ CONTRÔLE AVANT GRAVURE + TEXTE → FICHIER + DEVIS DANS LE ZIP DU JOUR — ✅ EN LIGNE LE 04/12/2026
 - 📦 COMMANDES À PLUSIEURS PRODUITS DIFFÉRENTS — 04/12/2026
 - 📧 MAIL « COLIS PARTI » À L'HEURE CHOISIE — 04/12/2026
