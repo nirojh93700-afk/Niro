@@ -5,6 +5,11 @@
 
 
 
+## 📋 RELEVÉ DU 04/12/2026 SOIR (rapport `docs/rapports/rapport-2026-12-04.md`)
+- **Evelyne** (eollie92@aol.com, formulaire du 03/12 22 h 20, fiche bracelet homme cuir & plaque) : cherche un bracelet « similaire » à sa photo `/api/img/LBoLa2s68BaJRET5qiHq` — **sans réponse**.
+- **Véronique Lima** (veronique03000@gmail.com) : pièce ronde laiton « 42,195 km de bonheur » + coureur / verso « Je suis avec toi à chaque km » — attend la décision du gérant (dessin, diamètre, prix).
+- 0MLQ62ZW Eric Demmer : date limite 04/12 dépassée (encore en gravure). N° de point relais absent sur 0GYPMQMG, 0AFFVZK6, 1OW5K3HB, 0VSLDGHL, 12YMYJTK (commandes de devis).
+
 ## 🚗 ENZO TRAVERT (enzotravert24@gmail.com) — VERRE À WHISKY « CAMARO » POUR SON PARRAIN — 04/12/2026, 19 h 23
 - Formulaire (fiche verre-a-whisky-grave), budget limité. Photo `/api/img/OWfIgYZukSY3lHO1hmPR` : Camaro de profil + logo Chevrolet + « CAMARO ».
 - Gérant : « on peut le faire, mais la voiture elle aura pas de côté sombre ; on peut suggérer d'autres produits s'il est intéressé, tu lui demandes ».
