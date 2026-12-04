@@ -2,7 +2,7 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
-## 🗂️ MAQUETTE « GESTION RANGÉE » (toute la Gestion, comme les grands sites) — 04/12/2026 — EN ATTENTE DE SON AVIS, RIEN en ligne
+## 🗂️ MAQUETTE « GESTION RANGÉE » (toute la Gestion, comme les grands sites) — 04/12/2026 — ✅ ENREGISTRÉE TELLE QUELLE (« Enregistre la maquette », 04/12), RIEN en ligne
 - Demande : « l'admin tu regardes tout d'A à Z et tu refais une maquette tout bien rangé… le stock il y a plusieurs endroits… cherche
   les applications des grands sites… tout ça dans une maquette » puis « pas que les stocks, tout l'environnement… adapté à mon site ».
 - Maquette v1 : https://claude.ai/artifact/8sgxHsP5fFawNHX6VxG3xN (cliquable, vraies données du 04/12 : 53 commandes en cours, 220 pièces
