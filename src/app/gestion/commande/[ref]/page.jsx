@@ -42,6 +42,7 @@ import { useAdminBack } from "@/components/admin/adminBack";
 import { imprimerFiche } from "@/lib/impression";
 import { apparierSpec } from "@/lib/orderSpec";
 import { lignesProduction, vueProduction } from "@/lib/piecesCommande";
+import { totalComplements } from "@/lib/commandeLiee";
 import { produitDe } from "@/lib/parProduit";
 import { lienSuivi, numerosSuivi } from "@/lib/suiviColis";
 import { paysDeLaCommande } from "@/lib/paysLivraison";
@@ -272,6 +273,10 @@ export default function FicheCommandePage() {
     && (x.items || []).map((i) => `${(i.name || "").toLowerCase()}|${i.quantity}`).sort().join(";") === (o.items || []).map((i) => `${(i.name || "").toLowerCase()}|${i.quantity}`).sort().join(";")
     && Math.abs(Date.parse(x.createdAt || 0) - Date.parse(o.createdAt || 0)) <= 30 * 86400000);
   const total = Number(o.total) || 0, remise = Number(o.discount) || 0, cagnotte = Number(o.cagnotteUsed) || 0;
+  // Compléments payés par devis (2e verre ajouté après coup…) : comptés dans ce que la cliente a payé (04/12/2026, 1XIZ5BKM).
+  const complementsPayes = o.complements || [];
+  const totalComp = totalComplements(o);
+  const totalTout = Math.round((total + totalComp) * 100) / 100;
   const lignesTotal = (o.items || []).reduce((s, it) => s + (Number(it.subtotal ?? it.total) || 0), 0);
   // 🚀 L'option prioritaire est comprise dans le sous-total Stripe : on la montre à part (02/12/2026).
   const prioPrix = o.prioritaire ? Number(o.prioritaire.prix) || 0 : 0;
@@ -345,7 +350,7 @@ export default function FicheCommandePage() {
       <div className="fc-head">
         <div className="row1">
           <Link className="fc-back" href={retour.href}><Ic n="back" /> {retour.label === "Par produit" ? "Par produit" : "Commandes"}</Link>
-          <div className="fc-ref"><h1>#{refDe(o)}</h1><Copier texte={refDe(o)} onToast={montrer} /><span className="who"><b>{nomAffiche(o)}</b> · {dateFr(o.createdAt)} · {formatEuro(total)} · livraison {port > 0 ? formatEuro(port) : "offerte"}{pos[o.id] ? ` · n° ${pos[o.id]} dans la file` : ""}</span></div>
+          <div className="fc-ref"><h1>#{refDe(o)}</h1><Copier texte={refDe(o)} onToast={montrer} /><span className="who"><b>{nomAffiche(o)}</b> · {dateFr(o.createdAt)} · {formatEuro(totalTout)}{totalComp > 0 ? ` (${complementsPayes.length + 1} paiements)` : ""} · livraison {port > 0 ? formatEuro(port) : "offerte"}{pos[o.id] ? ` · n° ${pos[o.id]} dans la file` : ""}</span></div>
           <div className="fc-nav">
             {voisines.prev ? <Link className="fc-ibtn" href={hrefFiche(voisines.prev)} title="Commande précédente (K)"><Ic n="back" /></Link> : <button type="button" className="fc-ibtn" disabled><Ic n="back" /></button>}
             {voisines.next ? <Link className="fc-ibtn" href={hrefFiche(voisines.next)} title="Commande suivante (J)"><Ic n="next" /></Link> : <button type="button" className="fc-ibtn" disabled><Ic n="next" /></button>}
@@ -501,7 +506,7 @@ export default function FicheCommandePage() {
           <Carte id="fc-histo" ic="clock" titre="Historique" droite={<span className="faint">devis, images, étapes</span>}>
             <div className="cb">
               <ul className="fc-tl">
-                <li className="ok">Payée · {formatEuro(total)}<small>{dateFr(o.createdAt)}</small></li>
+                <li className="ok">Payée · {formatEuro(total)}{totalComp > 0 ? ` (+ ${formatEuro(totalComp)} de complément)` : ""}<small>{dateFr(o.createdAt)}</small></li>
                 {o.shippedAt ? <li className="ok">Expédiée{o.tracking ? ` · suivi ${numerosSuivi(o.tracking).join(" + ")}` : ""}<small>{dateFr(o.shippedAt)}</small></li> : null}
                 {o.remisAt ? <li className="ok">Remise en main propre<small>{dateFr(o.remisAt)}</small></li> : null}
                 {o.deliveredAt ? <li className="ok">Livrée<small>{dateFr(o.deliveredAt)}</small></li> : null}
@@ -545,7 +550,13 @@ export default function FicheCommandePage() {
                 {cagnotte > 0 ? <tr className="neg"><td>Cagnotte fidélité utilisée</td><td>−{formatEuro(cagnotte)}</td></tr> : null}
                 {prioPrix > 0 ? <tr><td>🚀 {o.prioritaire.nom || "Fabrication prioritaire"}</td><td>{formatEuro(prioPrix)}</td></tr> : null}
                 <tr><td>Livraison{o.shippingMethod ? ` — ${o.shippingMethod}` : ""}</td><td>{port > 0 ? formatEuro(port) : "Offerte"}</td></tr>
-                <tr className="tot"><td>Total payé</td><td>{formatEuro(total)}</td></tr>
+                {totalComp > 0 ? <>
+                  <tr className="tot"><td>Payé à la commande #{refDe(o)}</td><td>{formatEuro(total)}</td></tr>
+                  {complementsPayes.map((c) => (
+                    <tr key={c.id}><td>➕ Complément #{c.ref}{c.quoteNumber ? ` (${c.quoteNumber})` : ""}{(c.items || []).length ? ` — ${(c.items || []).map((it) => String(it.name || "").split(/\s+[·—]\s+/)[0] + (it.total != null ? ` ${formatEuro(it.total)}` : "")).join(" · ")}` : ""}</td><td>{formatEuro(c.total)}</td></tr>
+                  ))}
+                  <tr className="tot"><td>Total payé ({complementsPayes.length + 1} paiements)</td><td>{formatEuro(totalTout)}</td></tr>
+                </> : <tr className="tot"><td>Total payé</td><td>{formatEuro(total)}</td></tr>}
               </tbody></table>
               {remise > 0 ? <div className="fc-sub">Cette remise vous a coûté {formatEuro(remise)}.</div> : null}
               {usage ? <div className="fc-gain"><span>Gain de la commande<small>après produits, matériel, étiquette, Stripe, ratés</small></span><b>{euro(usage.gain)}</b></div> : <div className="fc-sub">Gain calculé à « Valider » dans Conditionnement.</div>}

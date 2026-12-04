@@ -11,6 +11,7 @@
 // Mêmes API qu'avant (/api/admin/orders statut + annotate, /api/admin/materiel,
 // /api/admin/bat?action=unread). Rien de la file d'avant n'est retiré.
 // =============================================================================
+import { totalComplements } from "@/lib/commandeLiee";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -229,7 +230,7 @@ export default function FileProductionPage() {
   const tableFin = (l) => (l.length ? (
     <div className="fq-done-body"><table>
       <thead><tr><th>Commande</th><th>Cliente</th><th>Articles</th><th>État</th><th>Total</th></tr></thead>
-      <tbody>{l.map((o) => <tr key={o.id}><td className="mono"><Link className="fq-ref" href={hrefFiche(o)}>#{refDe(o)}</Link></td><td>{nomAffiche(o)}</td><td>{(o.items || []).map((i) => `${i.quantity}× ${i.name}`).join(", ")}</td><td><span className={`fq-pill ${statutInfo(o).tone}`}>{statutInfo(o).lib}</span> <span className="muted">{dateFr(o.deliveredAt || o.createdAt, false)}</span></td><td className="mono">{euro(o.total)}</td></tr>)}</tbody>
+      <tbody>{l.map((o) => <tr key={o.id}><td className="mono"><Link className="fq-ref" href={hrefFiche(o)}>#{refDe(o)}</Link></td><td>{nomAffiche(o)}</td><td>{(o.items || []).map((i) => `${i.quantity}× ${i.name}`).join(", ")}</td><td><span className={`fq-pill ${statutInfo(o).tone}`}>{statutInfo(o).lib}</span> <span className="muted">{dateFr(o.deliveredAt || o.createdAt, false)}</span></td><td className="mono">{euro((Number(o.total) || 0) + totalComplements(o))}</td></tr>)}</tbody>
     </table></div>
   ) : <div className="fq-empty" style={{ margin: 10 }}>Aucune commande terminée pour cette recherche.</div>);
 

@@ -222,7 +222,7 @@ export function optionsCommande(order) {
       slug: String(it.slug || s?.slug || ""),
       variantTitle: s?.variantDetail || s?.variantTitle || "",
       quantite: Number(it.quantity) || 1,
-      prix: Number(it.total ?? it.subtotal) || 0,
+      prix: Number(it.prixPiece ?? it.total ?? it.subtotal) || 0, // pièce seule : ses gravures de devis sont écrites en dessous avec leur prix
       options,
       sansReglages: !s && Boolean(it.slug), // une ligne de devis n'a jamais de réglages : ce n'est pas une « ancienne commande »
     };

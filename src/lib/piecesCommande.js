@@ -48,6 +48,7 @@ export function lignesProduction(order) {
       const nom = String(it.name || "").trim();
       prec.gravuresDevis = [...(prec.gravuresDevis || []), { nom, prix: it.total ?? it.subtotal ?? null, quantite: Number(it.quantity) || 1 }];
       const ajout = Number(it.total ?? it.subtotal) || 0;
+      if (prec.prixPiece === undefined) prec.prixPiece = prec.total ?? null; // prix de la pièce seule (sans ses gravures)
       if (ajout && prec.total != null) prec.total = rond(Number(prec.total) + ajout);
       continue;
     }

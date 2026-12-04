@@ -9,6 +9,7 @@
 // action + menu « ··· ». Expédier se fait DANS la carte (n° de suivi, transporteur
 // reconnu, case « prévenir ») : plus jamais de fenêtre système.
 // =============================================================================
+import { totalComplements } from "@/lib/commandeLiee";
 import AvisExpeditionProgramme, { prochaineHeure, libelleHeure } from "@/components/admin/AvisExpeditionProgramme";
 import PhotosColis, { PastillePhotosColis } from "@/components/admin/PhotosColis";
 import { etatPhotosColis } from "@/lib/photosColis";
@@ -282,7 +283,7 @@ export default function CarteCommande({ o, pos, inBoard = false, unread = false,
         {pos ? <span className="fq-pos" title="Ordre de traitement">{pos}</span> : null}
         <Link className="fq-ref" href={fiche}>#{ref}</Link>
         {!inBoard ? <Pill tone={info.tone}>{info.lib}</Pill> : null}
-        <span className="fq-tot mono">{euro(o.total)}</span>
+        <span className="fq-tot mono" title={(o.complements || []).length ? `dont ${euro(totalComplements(o))} payés en complément` : undefined}>{euro((Number(o.total) || 0) + totalComplements(o))}</span>
       </div>
       <div className="fq-who">
         <b>{nomAffiche(o)}</b>
