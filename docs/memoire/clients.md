@@ -11,6 +11,8 @@
 - Mail « votre point relais » ENVOYÉ le 04/12 à 9 h 54 (send-client-email, « envoie » du gérant), vérifié dans la boîte
   d'envoi, pas de rebond : propositions Locker 24/7 Leclerc Rouffiac-Tolosan (RN 88 route d'Albi) ou Locker 24/7 Starwash
   Garidech (24 route Nationale 88). À sa réponse : changer le point dans Gestion (Livraison › corriger) puis expédier.
+- Gaspard a répondu le 04/12 à 10 h 14 : Locker 24/7 Leclerc Rouffiac-Tolosan = Mondial Relay n° 34418 (RN 88 route d'Albi, 31180) → point changé dans 0IN7ASUF à 10 h 16 (ancien gardé dans `livraisonAvant`). À expédier aujourd'hui (date limite).
+- Jérôme Roussilhes (13SFVVS3) a répondu « Je vous remercie » le 04/12 à 10 h 11 : rien à répondre.
 - Floret : le mail du 04/12 9 h 00 a échoué (Google), reparti tout seul à 9 h 34 (une seule fois, pas de rebond).
 - Floret a répondu le 04/12 à 9 h 36 (bouton Répondre) : Locker 24/7 Lidl, 54 rue de Lumbres, Longuenesse = Mondial Relay n° 14838 → point changé dans 1XIZ5BKM à 9 h 56 (ancien gardé dans `livraisonAvant`). À expédier.
 
