@@ -5,6 +5,11 @@
 
 
 
+## 🥃 JORGE COSTA (costa.cmj@outlook.fr) — 2 VERRES À WHISKY « UN JOUR BEAUX-FRÈRES, TOUJOURS FRÈRES » — 04/12/2026
+- Même image que le 21/11 (poings + Jorge / Tonio + titre + phrase, `/api/img/v5EOLDGdXC7KYLBQHHmM` = `/api/img/mbbJKYiAblqCcZ3w8ktS`). DEV-1559 (21/11, 57,90 €) jamais payé, toujours ouvert.
+- Gérant : « refais un devis » → **DEV-1591** (mêmes lignes : lot de 2 × 30 cl 37,90 + gravure verre 1 12 € + verre 2 8 € = **57,90 €**), https://nivcreation.fr/document/uTxWLXkYAN8VN10kXGnQ. Prix revérifiés (aucune hausse sur le whisky depuis le 21/11).
+- Mail parti le 04/12 à 17 h 38 par send-client-email (« nous vous avions déjà préparé un devis le 21 novembre… le voici à nouveau, au même prix »). Aucun rebond. DEV-1559 : à annuler ou non = décision du gérant (pas encore dit).
+
 ## 🥃 GASPARD SPEED (0IN7ASUF, tumbler 37 cl « Lauryne » Great Vibes) — POINT RELAIS ABSENT DE BOXTAL — 04/12/2026
 - Point choisi : Mondial Relay Carrefour Express, avenue des Écoles, 31180 Lapeyrouse-Fossat n° 91154 (présent dans l'API
   du site, absent de la page Boxtal du gérant). Verre gravé. Date limite d'expédition : ven. 04/12.
