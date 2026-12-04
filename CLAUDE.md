@@ -115,7 +115,7 @@
 - 💡 CHAQUE NOUVEAU PRODUIT = SON PARAGRAPHE DANS « IDÉES & CONSEILS », TOUJOURS 
 
 ### `docs/memoire/clients.md` — Clients : dossiers, devis, réclamations, points de surveillance
-- 🚗 ENZO TRAVERT — VERRE « CAMARO » — brouillon prêt, PAS envoyé (04/12, prix à valider)
+- 🚗 ENZO TRAVERT — VERRE « CAMARO » — mail envoyé le 04/12 à 19 h 55 (25,90 €)
 - 🥃 JORGE COSTA — 2 VERRES À WHISKY « BEAUX-FRÈRES » — DEV-1591 envoyé le 04/12 à 17 h 38
 - 🥃 GASPARD SPEED (0IN7ASUF) — POINT RELAIS ABSENT DE BOXTAL — mail envoyé le 04/12 à 9 h 54
 - 🥃 FRÉDÉRIC FLORET (1XIZ5BKM + 07PSF3ZD) — POINT RELAIS INTROUVABLE — 04/12/2026

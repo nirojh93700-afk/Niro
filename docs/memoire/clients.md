@@ -8,7 +8,7 @@
 ## 🚗 ENZO TRAVERT (enzotravert24@gmail.com) — VERRE À WHISKY « CAMARO » POUR SON PARRAIN — 04/12/2026, 19 h 23
 - Formulaire (fiche verre-a-whisky-grave), budget limité. Photo `/api/img/OWfIgYZukSY3lHO1hmPR` : Camaro de profil + logo Chevrolet + « CAMARO ».
 - Gérant : « on peut le faire, mais la voiture elle aura pas de côté sombre ; on peut suggérer d'autres produits s'il est intéressé, tu lui demandes ».
-- Brouillon prêt, **PAS ENVOYÉ** : `scratchpad/enzo/mail-2026-12-04-1954.json` (30 cl 19,90 € + 6 € de gravure = 25,90 €, prix calculé par moi À VALIDER : logo +3 € ? sinon 22,90 €). Le gérant a dit « Au revoir » sans « envoie ».
+- ✅ Mail ENVOYÉ le 04/12 à 19 h 55 (« Envoie ») par send-client-email : gravure blanc mat sans les parties sombres ; 30 cl 19,90 € + 6 € de gravure (voiture offerte, logo +3, « CAMARO » +3) = **25,90 €** ; « d'autres produits pour ce cadeau ? ». Pas de devis. Aucun rebond.
 
 ## 🥃 JORGE COSTA (costa.cmj@outlook.fr) — 2 VERRES À WHISKY « UN JOUR BEAUX-FRÈRES, TOUJOURS FRÈRES » — 04/12/2026
 - Même image que le 21/11 (poings + Jorge / Tonio + titre + phrase, `/api/img/v5EOLDGdXC7KYLBQHHmM` = `/api/img/mbbJKYiAblqCcZ3w8ktS`). DEV-1559 (21/11, 57,90 €) jamais payé, toujours ouvert.
