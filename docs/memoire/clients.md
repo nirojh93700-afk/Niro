@@ -5,6 +5,10 @@
 
 
 
+## 📓 NADÈGE HARQUET (16LXFECK, carnet A5 marron, Playfair) — FAUTE CORRIGÉE PAR LA CLIENTE — 04/12/2026, 23 h 22 / 23 h 28
+- Elle a tapé « SAULEMENT DES INTERPRÉTATIONS » ; deux mails (harquet.nadege@orange.fr) : graver **« SEULEMENT »** ; elle demande à être rappelée avant la gravure (06 21 24 56 42).
+- Gérant : « il nous a renvoyé un mail pour dire de corriger » → alerte rouge posée dans la commande (alerteInterne) + étiquette « appel ». Aucun mail envoyé.
+
 ## 📋 RELEVÉ DU 04/12/2026 SOIR (rapport `docs/rapports/rapport-2026-12-04.md`)
 - **Evelyne** (eollie92@aol.com, formulaire du 03/12 22 h 20, fiche bracelet homme cuir & plaque) : cherche un bracelet « similaire » à sa photo `/api/img/LBoLa2s68BaJRET5qiHq` — **sans réponse**.
 - **Véronique Lima** (veronique03000@gmail.com) : pièce ronde laiton « 42,195 km de bonheur » + coureur / verso « Je suis avec toi à chaque km » — attend la décision du gérant (dessin, diamètre, prix).
