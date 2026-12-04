@@ -5,6 +5,14 @@
 
 
 
+## 🥃 GASPARD SPEED (0IN7ASUF, tumbler 37 cl « Lauryne » Great Vibes) — POINT RELAIS ABSENT DE BOXTAL — 04/12/2026
+- Point choisi : Mondial Relay Carrefour Express, avenue des Écoles, 31180 Lapeyrouse-Fossat n° 91154 (présent dans l'API
+  du site, absent de la page Boxtal du gérant). Verre gravé. Date limite d'expédition : ven. 04/12.
+- Mail « votre point relais » ENVOYÉ le 04/12 à 9 h 54 (send-client-email, « envoie » du gérant), vérifié dans la boîte
+  d'envoi, pas de rebond : propositions Locker 24/7 Leclerc Rouffiac-Tolosan (RN 88 route d'Albi) ou Locker 24/7 Starwash
+  Garidech (24 route Nationale 88). À sa réponse : changer le point dans Gestion (Livraison › corriger) puis expédier.
+- Floret : le mail du 04/12 9 h 00 a échoué (Google), reparti tout seul à 9 h 34 (une seule fois, pas de rebond).
+
 ## 🥃 FRÉDÉRIC FLORET (1XIZ5BKM + complément 07PSF3ZD) — POINT RELAIS INTROUVABLE — 04/12/2026
 - 2 verres whisky 30 cl (castor « Castor » + husky « Martin », Playfair Display 400), payés 27,80 + 24,50 = 52,30 €. Point relais choisi « Locker 24/7 Parking Bellafleur, 9 rue Rembrandt, Longuenesse » absent de la liste Boxtal (gérant, 04/12 nuit).
 - Mail « votre point relais » PROGRAMMÉ le 04/12 à 9 h 00 (`sch_j12fow0omx8a2s8t`, « envoie » du gérant à 2 h 05) : point indisponible, choisir un autre ; propositions Locker 24/7 Lidl (54 rue de Lumbres) ou Le Lonchamp (44 av. Clemenceau), Longuenesse. À sa réponse : changer le point dans Gestion (Livraison › corriger) puis expédier.
