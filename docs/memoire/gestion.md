@@ -1520,4 +1520,4 @@
 - Gérant : « les commandes qu'on a envoyées il y a plus de 14 jours… il faut les mettre à valider comme s'ils avaient reçu ».
 - Fait le 05/12 au soir, sans mail au client (`notifyCustomer:false`) : 09NRJIZA (expédiée 14/11), 1VPKR4DG, 0UWZGZDJ, 010EKXWW, 1IQXA36I (expédiées 20/11) → statut « livree », deliveredAt = 05/12. Rétablir possible depuis le Journal.
 - Vérifié avant : règles « après livraison » éteintes (avis J+2 inactive), aucun envoi « après livraison » en attente → rien n'est parti.
-- Pas encore automatique : proposé au gérant (le site le ferait tout seul chaque jour), attend sa réponse.
+- Pas encore automatique. Proposé le 05/12 : passage auto en « Livrée » à J+14 après expédition (sans mail) + mail « avis + cagnotte » le jour même, anciennes commandes exclues. Gérant : « envoie rien, on va attendre » → RIEN fait, règles toujours éteintes, rien sur le site.
