@@ -163,8 +163,10 @@ export default function ParProduitPage() {
                 {l.map((x) => {
                   const c = PILL[x.k] || ["#eef5ec", "#2f6b2c"];
                   return (
-                    <label className={`pp-row${x.fait ? " fait" : ""}`} key={`${x.id}-${x.ligne}`}>
-                      <input type="checkbox" checked={x.fait} onChange={(e) => marquer(x.id, [x.ligne], e.target.checked)} />
+                    // 05/12/2026 (gérant : « je rentre dans un produit, ça se coche automatiquement… j'ai même pas commencé ») :
+                    // la ligne n'est PLUS une étiquette de la case. Seule la case (zone de 40 px autour) coche la pièce.
+                    <div className={`pp-row${x.fait ? " fait" : ""}`} key={`${x.id}-${x.ligne}`}>
+                      <label className="pp-chk" title="Cocher quand la pièce est gravée"><input type="checkbox" checked={x.fait} aria-label={`Pièce #${x.ref} gravée`} onChange={(e) => marquer(x.id, [x.ligne], e.target.checked)} /></label>
                       <span className="pp-q">{x.qte}×</span>
                       <Link className="pp-ref" href={`${hrefFiche({ id: x.id, ref: x.ref })}?depuis=par-produit`} onClick={(e) => { e.stopPropagation(); try { sessionStorage.setItem(STORE + "-y", String(window.scrollY || document.scrollingElement?.scrollTop || 0)); } catch { /* ignore */ } }}>#{x.ref}</Link>
                       <span className="pp-cl">{x.client}</span>
@@ -173,7 +175,7 @@ export default function ParProduitPage() {
                           : x.nbDansCommande > 1 ? <span className="pp-multi" title={x.avecAussi.join(" · ")}>📦 Commande à {x.nbDansCommande} produits ({x.rangDansCommande}/{x.nbDansCommande}) — part avec : {x.avecAussi.join(" · ")}</span> : null}</span>
                       <span className="pp-pill" style={{ background: c[0], color: c[1] }}>⏱ {x.delai || "—"}</span>
                       {x.statut === "en_gravure" ? <span className="pp-st pp-fab">En fabrication</span> : <span className="pp-st pp-prep">À préparer</span>}
-                    </label>
+                    </div>
                   );
                 })}
               </div>
