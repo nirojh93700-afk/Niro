@@ -1489,3 +1489,11 @@ Vidéo 96 (03/12/2026, gérant : « tous les verres… pas les photos, les logos
 #nivcreation #gravurelaser #verregrave #cadeaupersonnalise #ideecadeau
 
 Vidéo 97 (05/12/2026, gérant : « fais-moi une vidéo originale »). Style NEUF « devinette » : chaque plan s'ouvre très zoomé sur la gravure avec une question (« Devine ce qu'on a gravé… », « Et ça ? », « Un indice : c'est transparent », « Et là ? », « Le dernier… ») et un « ? » doré, puis la caméra recule et le produit apparaît dans son cadre doré avec son nom. Fin : « Et toi, qu'est-ce qu'on grave ? » + « Dis-le-nous en commentaire ». Ouvre sur la meilleure vente (verre à vin gravé), tout est gravé, sans son, 16,3 s. Script : `VID92=<photos de tumbler sans badge> python3 tools/video/devine_97.py <polices> <sortie> [--apercu]`.
+
+**Vidéo 98 — Devine ce qu'on a gravé ? (tout le catalogue)** — 05/12/2026, `tools/video/devine_98.py`, 25,8 s, sans son.
+Gérant : « avec des bijoux aussi, marque-pages, plein de produits sauf le carnet, gobelets… pourquoi tu fais que avec les mêmes produits ».
+→ 10 produits différents, tous gravés et en vente : verre à vin, collier cœur, marque-page en bois, support de téléphone, bracelet femme, puzzle photo, porte-clés en cristal, plaque musique, couverts d'enfant, cristal photo 3D. Ni carnet ni gobelet.
+> 👀 Devine ce qu'on a gravé… 10 cadeaux, 10 devinettes ✨
+> 🎁 Bijoux, bois, verre, cristal : et toi, qu'est-ce qu'on grave ? Dis-le-nous en commentaire 💛
+> 👉 nivcreation.fr
+#nivcreation #gravurelaser #cadeaupersonnalise #ideecadeau #faitenfrance
