@@ -2,6 +2,12 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## ☑️ « PAR PRODUIT » : SEULE LA CASE COCHE UNE PIÈCE — ✅ EN LIGNE LE 05/12/2026 (69f56924, « pousse »)
+- Gérant : « je rentre dans un produit, ça se coche automatiquement… ça dit je l'ai fini, j'ai même pas commencé ». Cause : chaque ligne
+  était un `<label>` entier → toucher le nom, le texte ou le statut cochait la pièce (et « Gravée » si toutes les pièces l'étaient).
+  Correction : ligne = `<div>`, case dans `.pp-chk` (zone de 40 px). Vérifié en ligne (390) : toucher le texte ne coche plus, 0 erreur JS.
+- 0VSLDGHL (Julia Chanca) cochée par erreur (pièce faite + « Gravée ») → décochée le 05/12 à la demande du gérant (« décoche Julia »).
+
 ## ✅ GESTION RANGÉE — EN LIGNE LE 04/12/2026 (« OK, mais en ligne » → « Toute la maquette », Expédition : « Toutes », mail : « Les deux »)
 - **Menu** (`AdminShell.jsx`, SECTIONS) : 12 rubriques ; un onglet peut REGROUPER des écrans (`pages`) → puces `.ash-segs` sous la barre d'onglets. Aucune adresse supprimée.
   Commandes : À fabriquer (Par commande /commandes · Par produit · Verres seulement) · Atelier (Fichiers à graver · SVG à valider) · Expédition (Numéros de suivi /expedition · Envois à faire · Étiquettes) · Retours · Devis & factures · Toutes les commandes (/fiches).
