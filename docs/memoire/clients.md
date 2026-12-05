@@ -13,6 +13,7 @@
 - Logo « GALAAD / LEVEL 27 » + manette + couronne (`/api/img/29Z8RGzYyAZzWlGzXX1j`). L'aperçu du site montrait un RECTANGLE BLANC ;
   gérant : « on grave pas le blanc, juste le logo ». Aperçu refait : logo seul en blanc mat sur `verre_a_shot_vierge.jpg` (`/api/img/iHPA1Z7rXOK9bKuxAswv`).
 - Mail par send-client-email (« Envoie ») : « Seul le logo est gravé : le fond blanc de l'image ne l'est pas… blanc mat, d'aspect givré… dites-nous si cet aperçu vous convient ». Aucun rebond.
+- 05/12 20 h 01 : elle valide (« Merci c'est parfait. Vous pouvez le livrer pour quand ? »). Gérant : « elle a payé 9 € pour que ça soit rapide » → réponse envoyée à 21 h 15 par /api/reply (« Envoie ») : déposé chez Mondial Relay au plus tard le mercredi 9 décembre, livraison selon le transporteur, mail de suivi au départ. Aucun rebond.
 - En attente du gérant : les 2 € de gravure (2 textes dans le logo, 1 payé) ; pause du compte à rebours prioritaire (« mettre en pause » sur la fiche) non cliquée.
 
 ## 🥃 VINCENT GOSSET (0IOLB4AT, verre à whisky 30 cl face + fond) — APERÇU DU FOND ENVOYÉ LE 05/12 À 19 H 49
