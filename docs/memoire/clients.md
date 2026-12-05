@@ -25,6 +25,8 @@
 - Gérant : « refais un devis » → **DEV-1591** (mêmes lignes : lot de 2 × 30 cl 37,90 + gravure verre 1 12 € + verre 2 8 € = **57,90 €**), https://nivcreation.fr/document/uTxWLXkYAN8VN10kXGnQ. Prix revérifiés (aucune hausse sur le whisky depuis le 21/11).
 - Mail parti le 04/12 à 17 h 38 par send-client-email (« nous vous avions déjà préparé un devis le 21 novembre… le voici à nouveau, au même prix »). Aucun rebond. DEV-1559 : à annuler ou non = décision du gérant (pas encore dit).
 
+- **05/12 12 h 24 : DEV-1591 PAYÉ → commande 1Q5DEJ1S** (64,40 €, Mondial Relay Smart Informatique Mantes-la-Jolie n° 42775). Fichier à graver rangé (65 mm) : poings repris de son image (`/api/img/v5EOLDGdXC7KYLBQHHmM`), textes en Libre Baskerville / gras italique pour Jorge et Tonio. DEV-1559 (21/11) toujours ouvert : l'annuler = décision du gérant.
+
 ## 🥃 GASPARD SPEED (0IN7ASUF, tumbler 37 cl « Lauryne » Great Vibes) — POINT RELAIS ABSENT DE BOXTAL — 04/12/2026
 - Point choisi : Mondial Relay Carrefour Express, avenue des Écoles, 31180 Lapeyrouse-Fossat n° 91154 (présent dans l'API
   du site, absent de la page Boxtal du gérant). Verre gravé. Date limite d'expédition : ven. 04/12.
