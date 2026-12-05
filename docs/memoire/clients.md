@@ -5,6 +5,12 @@
 
 
 
+## 🐕 SABINE (sabinecng@outlook.fr) — 2 VERRES À WHISKY « LOULOUTE » — DEV-1593 ENVOYÉ LE 05/12 À 21 H 25
+- Demande depuis la fiche verre à whisky : portrait de sa chienne Louloute + nom dessous (modèle ChatGPT `/api/img/9IlK6LOdZyYVph1GKIeh`, photos `0Ymo3J2DD0Yr0JVzEuaz`, `ZY5PhhdviemCc5vLNMn7`).
+- Aperçu du gérant (portrait blanc sur noir + « Louloute » + patte) `/api/img/ITGbRjqLnQJI621JvDnW`. Gérant : « le noir ne sera pas gravé, ce sera givré » puis « enlève la phrase le noir restera transparent ».
+- DEV-1593 (« fais le devis ») : lot de 2 × 30 cl 37,90 + gravure verre 1 (portrait offert + texte 3 €) + verre 2 identique 5 € = 45,90 € ; patte comptée comme décor (non facturée). https://nivcreation.fr/document/PqwFj2fRgXhJBkNk8bTP
+- Mail /api/reply (« Envoie avec le devis et aperçu ») : aperçu + prix + lien du devis dans le même mail. Aucun rebond.
+
 ## 🥃 MARIE BRULFERT (0ERSH5DQ, verre à whisky 30 cl, photo de famille face avant) — APERÇU ENVOYÉ LE 05/12 À 19 H 58
 - Aperçu du gérant (portrait gravure, fond retiré) comparé à la photo `/api/img/3Vj7GnO0rbgJuJmqs2Rb` : mêmes 3 personnes, même pose, pas inversé.
   Nettoyé (cadre, poignée, icône déplacer) → `/api/img/6Mk1IncDZUAhSlqSPUyy`. Mail send-client-email (« Envoie »), aucun rebond.
