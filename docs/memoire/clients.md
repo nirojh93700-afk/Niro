@@ -5,6 +5,10 @@
 
 
 
+## 🥃 MARIE BRULFERT (0ERSH5DQ, verre à whisky 30 cl, photo de famille face avant) — APERÇU ENVOYÉ LE 05/12 À 19 H 58
+- Aperçu du gérant (portrait gravure, fond retiré) comparé à la photo `/api/img/3Vj7GnO0rbgJuJmqs2Rb` : mêmes 3 personnes, même pose, pas inversé.
+  Nettoyé (cadre, poignée, icône déplacer) → `/api/img/6Mk1IncDZUAhSlqSPUyy`. Mail send-client-email (« Envoie »), aucun rebond.
+
 ## 🥃 CATHERINE BERIGEL (1KKHA1DQ, verre à shot, 🚀 PRIORITAIRE avant mer. 9/12 19 h) — APERÇU ENVOYÉ LE 05/12 À 19 H 53
 - Logo « GALAAD / LEVEL 27 » + manette + couronne (`/api/img/29Z8RGzYyAZzWlGzXX1j`). L'aperçu du site montrait un RECTANGLE BLANC ;
   gérant : « on grave pas le blanc, juste le logo ». Aperçu refait : logo seul en blanc mat sur `verre_a_shot_vierge.jpg` (`/api/img/iHPA1Z7rXOK9bKuxAswv`).
