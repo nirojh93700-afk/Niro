@@ -5,6 +5,12 @@
 
 
 
+## 📝 RAPPORT DU 05/12/2026 SOIR — POINTS CLIENTS
+- **Hayden** (haydenbiyenga@gmail.com, 04/12 23 h 09, fiche verre à whisky portrait) : « En cas de doute, resservir. » — pas de réponse (agent en panne). Le code de bienvenue est parti à « haydenbienga » (rebond).
+- **Jorge Costa** (1Q5DEJ1S) : demande « je l'aurai avant Noël ? » (05/12 11 h 16), pas de réponse écrite ; commande payée.
+- **Nadège Harquet** (16LXFECK) : a répondu « me voilà rassurée » ; fiche toujours « SAULEMENT », l'alerte dit « SEULEMENT » + la rappeler avant gravure.
+- **Kim Kurtiss** (0P0CZAVB) : chaton commandé en vertical (modèle horizontal seulement) — décision du gérant attendue.
+
 ## 🐕 SABINE (sabinecng@outlook.fr) — 2 VERRES À WHISKY « LOULOUTE » — DEV-1593 ENVOYÉ LE 05/12 À 21 H 25
 - Demande depuis la fiche verre à whisky : portrait de sa chienne Louloute + nom dessous (modèle ChatGPT `/api/img/9IlK6LOdZyYVph1GKIeh`, photos `0Ymo3J2DD0Yr0JVzEuaz`, `ZY5PhhdviemCc5vLNMn7`).
 - Aperçu du gérant (portrait blanc sur noir + « Louloute » + patte) `/api/img/ITGbRjqLnQJI621JvDnW`. Gérant : « le noir ne sera pas gravé, ce sera givré » puis « enlève la phrase le noir restera transparent ».
