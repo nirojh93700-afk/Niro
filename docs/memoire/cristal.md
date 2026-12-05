@@ -279,5 +279,5 @@
   seul le bon format proposé (présélectionné), phrase « chaque modèle se grave dans les deux formats » retirée ; contrôle serveur au paiement
   (variante cristal-grave-<v|h> refusée si le modèle n'a pas ce sens) ; photo de la ligne de commande = photo du MODÈLE choisi (aujourd'hui
   la 1re photo du produit, bouddha.jpg, sur 0P0CZAVB).
-- ✅ Gérant 05/12 : cœur = HORIZONTAL, ours mandala = HORIZONTAL, panda = HORIZONTAL, dragon et lys = VERTICAL. Sapin étoilé : pas encore dit (demandé).
+- ✅ Gérant 05/12 : cœur = HORIZONTAL, ours mandala = HORIZONTAL, panda = HORIZONTAL, dragon et lys = VERTICAL. Sapin étoilé = VERTICAL (gérant, 05/12). Total : 9 verticaux, 7 horizontaux.
 - 0P0CZAVB : payé Vertical Petit + PETIT socle 14,90 € ; en horizontal Petit il faut le GRAND socle (19,90 €) → 5 € d'écart, décision du gérant.
