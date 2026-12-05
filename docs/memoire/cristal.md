@@ -268,3 +268,15 @@
 ## 💖 CRISTAL EN CŒUR — 01/12/2026 (gérant : « je fais des cristal en cœur, j'ai des stocks », « c'est juste que j'ai pas mis sur le site »)
 - Taille donnée par le gérant : **100 × 100 × 50 mm** (10 × 10 × 5 cm). Pas en vente sur le site. Prix : pas encore donné.
 - ⛔ Ne jamais dire à un client « on ne fait pas de cœur » (erreur du 01/12 avec Romuald).
+
+## 🧭 CRISTAUX DÉJÀ GRAVÉS : CHAQUE MODÈLE A SON SENS (VERTICAL OU HORIZONTAL) — 05/12/2026, ANALYSE DEMANDÉE, RIEN EN LIGNE
+- Gérant (05/12, commande 0P0CZAVB Kim Kurtiss : « Chaton au pied du sapin » commandé en VERTICAL Petit alors qu'il ne se grave qu'en HORIZONTAL) :
+  « il faut que tu analyses et tu me dises ce que tu dois corriger dans le site ». ⛔ La règle du 07/10 (« tout modèle se grave dans les deux
+  formats ») est FAUSSE pour les modèles 3D : le sens dépend du modèle.
+- Analyse des 16 photos : VERTICAL = ourson, rose, fillette-ballon, cheval, bouddha, génie, tour Eiffel · HORIZONTAL = colibri, perroquets,
+  chat-sapin, ange · À CONFIRMER par le gérant (sujet presque carré ou photo ambiguë) = cœur, ours mandala, panda, sapin, dragon et lys.
+- Corrections proposées (rien fait) : `format` par modèle dans `src/lib/cristauxGraves.js` + générateur ; panneau de `CristauxGraves.jsx` :
+  seul le bon format proposé (présélectionné), phrase « chaque modèle se grave dans les deux formats » retirée ; contrôle serveur au paiement
+  (variante cristal-grave-<v|h> refusée si le modèle n'a pas ce sens) ; photo de la ligne de commande = photo du MODÈLE choisi (aujourd'hui
+  la 1re photo du produit, bouddha.jpg, sur 0P0CZAVB).
+- 0P0CZAVB : payé Vertical Petit + PETIT socle 14,90 € ; en horizontal Petit il faut le GRAND socle (19,90 €) → 5 € d'écart, décision du gérant.
