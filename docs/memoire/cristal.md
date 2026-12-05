@@ -269,7 +269,7 @@
 - Taille donnée par le gérant : **100 × 100 × 50 mm** (10 × 10 × 5 cm). Pas en vente sur le site. Prix : pas encore donné.
 - ⛔ Ne jamais dire à un client « on ne fait pas de cœur » (erreur du 01/12 avec Romuald).
 
-## 🧭 CRISTAUX DÉJÀ GRAVÉS : CHAQUE MODÈLE A SON SENS (VERTICAL OU HORIZONTAL) — 05/12/2026, ANALYSE DEMANDÉE, RIEN EN LIGNE
+## 🧭 CRISTAUX DÉJÀ GRAVÉS : CHAQUE MODÈLE A SON SENS (VERTICAL OU HORIZONTAL) — ✅ EN LIGNE LE 05/12/2026 (« applique »)
 - Gérant (05/12, commande 0P0CZAVB Kim Kurtiss : « Chaton au pied du sapin » commandé en VERTICAL Petit alors qu'il ne se grave qu'en HORIZONTAL) :
   « il faut que tu analyses et tu me dises ce que tu dois corriger dans le site ». ⛔ La règle du 07/10 (« tout modèle se grave dans les deux
   formats ») est FAUSSE pour les modèles 3D : le sens dépend du modèle.
@@ -280,4 +280,5 @@
   (variante cristal-grave-<v|h> refusée si le modèle n'a pas ce sens) ; photo de la ligne de commande = photo du MODÈLE choisi (aujourd'hui
   la 1re photo du produit, bouddha.jpg, sur 0P0CZAVB).
 - ✅ Gérant 05/12 : cœur = HORIZONTAL, ours mandala = HORIZONTAL, panda = HORIZONTAL, dragon et lys = VERTICAL. Sapin étoilé = VERTICAL (gérant, 05/12). Total : 9 verticaux, 7 horizontaux.
+- ✅ APPLIQUÉ (05/12, « applique ») : `format` "v"/"h" sur chaque modèle de `src/lib/cristauxGraves.js` + `formatModele(nom)` ; `CristauxGraves.jsx` : choisir un modèle coche son format, l'autre n'est plus proposé, phrase « chaque modèle se grave dans les deux formats » remplacée (« Ce modèle se grave en … , son seul format » ; dessins et zodiaque : « Vertical ou horizontal : c'est vous qui choisissez ») ; `/api/checkout` refuse un modèle dans le mauvais sens et met la photo DU MODÈLE sur la ligne de commande. Testé local 390/1280 (chaton → Horizontal seul, sapin/tour Eiffel → Vertical seul, dessin → les deux). ⚠️ Générateur de maquette `tools/maquettes/cristaux-graves.py` PAS mis à jour (sert seulement aux maquettes).
 - 0P0CZAVB : payé Vertical Petit + PETIT socle 14,90 € ; en horizontal Petit il faut le GRAND socle (19,90 €) → 5 € d'écart, décision du gérant.

@@ -6,23 +6,28 @@
 export const CG_DOSSIER = "/produits/cristaux-graves";
 
 export const CG_MODELES = [
-  {"k": "ourson", "nom": "Ourson à la rose", "fam": "amour", "phrase": "Un ourson qui offre sa rose, avec « I Love You » gravé dessous."},
-  {"k": "rose", "nom": "Rose éternelle", "fam": "amour", "phrase": "Une rose qui ne fanera jamais."},
-  {"k": "coeur", "nom": "Cœur dans le cœur", "fam": "amour", "phrase": "Deux cœurs l'un dans l'autre, en relief."},
-  {"k": "fillette-ballon", "nom": "Fillette au ballon cœur", "fam": "amour", "phrase": "Une petite fille qui tend la main vers son ballon."},
-  {"k": "colibri", "nom": "Colibri et sa fleur", "fam": "animaux", "phrase": "Le colibri en plein vol, butinant sa fleur."},
-  {"k": "perroquets", "nom": "Envol de perroquets", "fam": "animaux", "phrase": "Trois perroquets en vol, plume par plume."},
-  {"k": "cheval", "nom": "Cheval de feu", "fam": "animaux", "phrase": "Un cheval cabré, la crinière en flammes."},
-  {"k": "ours-mandala", "nom": "Ours mandala", "fam": "animaux", "phrase": "Une tête d'ours ciselée de motifs mandala."},
-  {"k": "panda", "nom": "Panda et bambou", "fam": "animaux", "phrase": "Un panda assis, son bambou dans les pattes."},
-  {"k": "chat-sapin", "nom": "Chaton au pied du sapin", "fam": "noel", "phrase": "Un chaton qui joue avec une boule de Noël."},
-  {"k": "sapin", "nom": "Sapin étoilé", "fam": "noel", "phrase": "Un sapin de Noël coiffé de son étoile."},
-  {"k": "bouddha", "nom": "Bouddha au lotus", "fam": "zen", "phrase": "Un visage apaisé posé sur une fleur de lotus."},
-  {"k": "ange", "nom": "Ange aux ailes déployées", "fam": "zen", "phrase": "Un ange gardien, ailes grandes ouvertes."},
-  {"k": "genie", "nom": "Génie de la lampe", "fam": "legendes", "phrase": "Le génie qui sort de sa lampe."},
-  {"k": "lys-dragon", "nom": "Dragon et lys", "fam": "legendes", "phrase": "Un petit dragon lové au pied d'un lys."},
-  {"k": "tour-eiffel", "nom": "Tour Eiffel", "fam": "voyage", "phrase": "La Dame de fer, dans tous ses détails."},
+  {"k": "ourson", "format": "v", "nom": "Ourson à la rose", "fam": "amour", "phrase": "Un ourson qui offre sa rose, avec « I Love You » gravé dessous."},
+  {"k": "rose", "format": "v", "nom": "Rose éternelle", "fam": "amour", "phrase": "Une rose qui ne fanera jamais."},
+  {"k": "coeur", "format": "h", "nom": "Cœur dans le cœur", "fam": "amour", "phrase": "Deux cœurs l'un dans l'autre, en relief."},
+  {"k": "fillette-ballon", "format": "v", "nom": "Fillette au ballon cœur", "fam": "amour", "phrase": "Une petite fille qui tend la main vers son ballon."},
+  {"k": "colibri", "format": "h", "nom": "Colibri et sa fleur", "fam": "animaux", "phrase": "Le colibri en plein vol, butinant sa fleur."},
+  {"k": "perroquets", "format": "h", "nom": "Envol de perroquets", "fam": "animaux", "phrase": "Trois perroquets en vol, plume par plume."},
+  {"k": "cheval", "format": "v", "nom": "Cheval de feu", "fam": "animaux", "phrase": "Un cheval cabré, la crinière en flammes."},
+  {"k": "ours-mandala", "format": "h", "nom": "Ours mandala", "fam": "animaux", "phrase": "Une tête d'ours ciselée de motifs mandala."},
+  {"k": "panda", "format": "h", "nom": "Panda et bambou", "fam": "animaux", "phrase": "Un panda assis, son bambou dans les pattes."},
+  {"k": "chat-sapin", "format": "h", "nom": "Chaton au pied du sapin", "fam": "noel", "phrase": "Un chaton qui joue avec une boule de Noël."},
+  {"k": "sapin", "format": "v", "nom": "Sapin étoilé", "fam": "noel", "phrase": "Un sapin de Noël coiffé de son étoile."},
+  {"k": "bouddha", "format": "v", "nom": "Bouddha au lotus", "fam": "zen", "phrase": "Un visage apaisé posé sur une fleur de lotus."},
+  {"k": "ange", "format": "h", "nom": "Ange aux ailes déployées", "fam": "zen", "phrase": "Un ange gardien, ailes grandes ouvertes."},
+  {"k": "genie", "format": "v", "nom": "Génie de la lampe", "fam": "legendes", "phrase": "Le génie qui sort de sa lampe."},
+  {"k": "lys-dragon", "format": "v", "nom": "Dragon et lys", "fam": "legendes", "phrase": "Un petit dragon lové au pied d'un lys."},
+  {"k": "tour-eiffel", "format": "v", "nom": "Tour Eiffel", "fam": "voyage", "phrase": "La Dame de fer, dans tous ses détails."},
 ];
+
+// Sens de chaque MODÈLE 3D (gérant, 05/12/2026, commande 0P0CZAVB : « Chaton au pied du sapin » commandé en vertical alors
+// qu'il ne se grave qu'en horizontal). Le modèle 3D a son sens : un seul format proposé, contrôlé aussi au paiement.
+// Les dessins et les signes restent au choix du client (vertical ou horizontal).
+export const formatModele = (nom) => { const x = CG_MODELES.find((m) => m.nom === String(nom || "").replace(/^Modèle gravé : /, "").trim()); return x ? x.format : null; };
 
 export const CG_DESSINS = [
   {"k": "maries-couronne", "nom": "Mariés en couronne fleurie", "fam": "amour"},

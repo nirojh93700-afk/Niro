@@ -26,6 +26,7 @@ import { nouvelEtatPort, ajouterLignePort, optionsPort, PORT_MP_BOITE } from "@/
 import { getQuote } from "@/lib/firebase";
 import { devisEffectif } from "@/lib/devisEffectif";
 import { lignesDevisPanier, produitPrincipal, devisPanierPossible } from "@/lib/devisPanier";
+import { formatModele, CG_SLUG } from "@/lib/cristauxGraves";
 
 // Nettoie une fiche de réglages avant de la stocker (taille maîtrisée en base) :
 // on tronque les textes trop longs et on retire les images "data:" (jamais stockées).
@@ -260,6 +261,15 @@ export async function POST(req) {
     const quantity = Math.min(Math.max(parseInt(item.quantity, 10) || 1, 1), 99);
     const { product, variant } = match;
 
+    // Cristal déjà gravé (05/12/2026, 0P0CZAVB) : un modèle 3D n'existe que dans SON sens (vertical ou horizontal).
+    if (product.slug === CG_SLUG) {
+      const sens = formatModele(item.fields?.modele);
+      const choisi = /cristal-grave-h-/.test(String(variant.id)) ? "h" : "v";
+      if (sens && sens !== choisi) {
+        return Response.json({ error: `Le modèle « ${String(item.fields?.modele || "").replace(/^Modèle gravé : /, "")} » se grave seulement en ${sens === "h" ? "horizontal" : "vertical"} : retirez-le du panier et choisissez-le à nouveau.` }, { status: 400 });
+      }
+    }
+
     // Gravure traduite (07/11/2026) : JAMAIS sans la case « J'ai relu le texte traduit » cochée.
     const reglagesLigne = [item.fields || {}, ...(Array.isArray(item.perGlass) ? item.perGlass.slice(0, 60) : [])];
     if (reglagesLigne.some((fv) => fv && typeof fv === "object" && manqueLangue(fv))) {
@@ -493,7 +503,8 @@ export async function POST(req) {
           name: ligneUnique ? `${product.name} × ${quantity}` : product.name,
           description: descriptionParts.join(" — "),
           // photo de l'option (couleur) payée : c'est elle que Gestion et l'e-mail de commande affichent (27/11/2026)
-          images: [absoluteImage(variant.image || product.images[0])].filter(Boolean),
+          // Cristal déjà gravé : la photo du MODÈLE choisi (05/12/2026 : la commande montrait le Bouddha pour le chaton).
+          images: [absoluteImage((product.slug === CG_SLUG && /^\/produits\/cristaux-graves\/[\w.-]+$/.test(String(item.spec?.previewImage || "")) ? item.spec.previewImage : null) || variant.image || product.images[0])].filter(Boolean),
           // slug : e-mail « laisser un avis » + appariement des réglages ; qte : vraie quantité d'une ligne unique
           metadata: ligneUnique ? { slug: product.slug, qte: String(quantity) } : { slug: product.slug },
         },

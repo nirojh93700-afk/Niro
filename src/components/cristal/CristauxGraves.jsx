@@ -127,7 +127,7 @@ export default function CristauxGraves({ prix = {}, noel = null, socles = null }
   const socleVu = (taille === "petit" && fmt !== "h" ? socles?.carre : socles?.rect)
     || { image: "/produits/socle-led-rectangle.jpg", court: "LED multicolores" };
   const unit = t.prix + (socle ? prixSocle : 0) + (avecTxt ? (zod ? prixZod : CG_TEXTE_PRIX) : 0);
-  const ok = i >= 0 && Boolean(fmt) && (!ouvert || avecTxt) && !langueManque;
+  const ok = i >= 0 && Boolean(fmt) && (!m?.format || fmt === m.format) && (!ouvert || avecTxt) && !langueManque;
   const manque = i < 0 ? "Choisissez d'abord un modèle, un dessin ou votre signe."
     : !fmt ? "Il manque le format : vertical ou horizontal."
     : langueManque ? langueManque
@@ -163,6 +163,8 @@ export default function CristauxGraves({ prix = {}, noel = null, socles = null }
 
   function choisir(idx) {
     setI(idx); setAnim((n) => n + 1);
+    // Modèle 3D : son sens est imposé (05/12/2026) ; dessins et signes : au choix du client.
+    const f = ITEMS[idx]?.format; if (f) setFmt(f);
     if (typeof window !== "undefined" && window.innerWidth <= 860 && panneau.current) {
       panneau.current.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -185,6 +187,7 @@ export default function CristauxGraves({ prix = {}, noel = null, socles = null }
 
   function ajouter() {
     if (!ok || !m) return;
+    if (m.format && fmt !== m.format) return;
     const variantId = cgVariantId(fmt, taille);
     const format = fmt === "h" ? "Horizontal" : "Vertical";
     const genre = m.noel ? `Modèle de Noël n° ${m.n}` : m.z ? "Signe du zodiaque" : m.d ? "Dessin" : "Modèle gravé";
@@ -343,14 +346,14 @@ export default function CristauxGraves({ prix = {}, noel = null, socles = null }
             <div className="field">
               <label>Format du cristal</label>
               <div className="variant-swatches cg-fmts">
-                {[["v", "Vertical", "/produits/cristal-bloc-v-creme.jpg"], ["h", "Horizontal", "/produits/cristal-bloc-h-creme.jpg"]].map(([f, lab, src]) => (
+                {[["v", "Vertical", "/produits/cristal-bloc-v-creme.jpg"], ["h", "Horizontal", "/produits/cristal-bloc-h-creme.jpg"]].filter(([f]) => !m?.format || m.format === f).map(([f, lab, src]) => (
                   <button key={f} type="button" className={`variant-swatch has-img${fmt === f ? " active" : ""}`} aria-pressed={fmt === f} onClick={() => setFmt(f)}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={src} alt="" /><span className="vs-title">{lab}</span>
                   </button>
                 ))}
               </div>
-              <p className="cg-hint">Vertical ou horizontal : c&apos;est vous qui choisissez, chaque modèle se grave dans les deux formats.</p>
+              <p className="cg-hint">{m?.format ? `Ce modèle se grave en ${m.format === "h" ? "horizontal" : "vertical"}, son seul format.` : "Vertical ou horizontal : c'est vous qui choisissez."}</p>
             </div>
 
             <div className="field">
