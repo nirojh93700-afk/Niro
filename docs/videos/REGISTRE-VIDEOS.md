@@ -1497,3 +1497,11 @@ Gérant : « avec des bijoux aussi, marque-pages, plein de produits sauf le carn
 > 🎁 Bijoux, bois, verre, cristal : et toi, qu'est-ce qu'on grave ? Dis-le-nous en commentaire 💛
 > 👉 nivcreation.fr
 #nivcreation #gravurelaser #cadeaupersonnalise #ideecadeau #faitenfrance
+
+**Vidéo 99 — Ses couverts à son prénom (couverts enfants)** — 05/12/2026, `tools/video/couverts_99.py`, 20 s, sans son.
+Gérant : « fais-moi une vidéo pour les couverts d'enfants ». Photos GRAVÉES seulement (prénom « Ishaan » + animaux), aucune photo avec mesures, pas de prix.
+Plans : enfant qui mange (« Ses couverts à son prénom ») · gros plan des prénoms gravés · les 12 animaux de la fiche (Savane / Mer) qui apparaissent un par un · jeux gravés lion, girafe, baleine… · table mise · carte de fin nivcreation.fr.
+> 🍽️ Ses couverts à son prénom ✨ Un animal au choix sur chaque couvert : lion, girafe, baleine, dauphin…
+> 🎁 Le cadeau de naissance ou d'anniversaire qu'il gardera longtemps 💛
+> 👉 nivcreation.fr
+#nivcreation #couvertspersonnalises #cadeaunaissance #cadeauenfant #gravurelaser
