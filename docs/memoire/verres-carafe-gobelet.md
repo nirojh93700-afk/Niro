@@ -3,6 +3,16 @@
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
 
+## 🧾 ACHATS DE VERRES CHEZ METRO (marketplace) — RELEVÉ DES FACTURES PDF DU GMAIL, 05/12/2026
+- 5 commandes payées (PayPal), 1 annulée (O26-902576566868, 25/09, remboursée). Total payé 649,28 € TTC (541,07 € HT, dont port 37,34 € HT).
+  · 18/07 O26-844123672888 (INV-26-FR-106532) 93,90 € · 25/09 O26-903512624053 (INV-26-FR-137934) 149,89 € · 19/10 O26-903517940053
+    (INV-26-FR-148371) 129,11 € · 01/11 O26-933098604911 (INV-26-FR-154292) 163,46 € · 02/11 O26-936425528379 (INV-26-FR-154538) 112,92 €.
+- Par verre (lots × pièces, prix TTC par pièce) : flûte Pinomaro 21 cl 7×6 = 42 (2,34 €) · whisky Lario 30 cl 2×12 = 24 (1,69 €) ·
+  whisky Lario 20 cl 3×12 = 36 (1,35 €), dont 1 lot de 12 RETOURNÉ le 14/11 (DPD 10808000305610, remboursement non trouvé dans le Gmail) ·
+  vin Montese 36 cl 8×6 = 48 (3,05 € puis 2,59 € depuis le 01/11) · vin Chef & Sommelier Cabernet 47 cl 6×6 = 36 (4,87 €) ·
+  cocktail Lario 17 cl 1×12 = 12 (1,32 €) · cocktail Lario 33 cl 2×12 = 24 (1,68 €) · tumbler Montese 37 cl 2×6 = 12 (2,10 €) ·
+  Montese High Tumbler 39 cl : 2 lots à 10,45 € HT (nombre de pièces par lot non écrit sur la facture).
+
 ## 📏 MESURES DES VERRES — DONNÉES PAR LE GÉRANT (fiches Metro), à partir du 01/12/2026 (« je te donne les tailles des verres, tu enregistres pour que tu saches »)
 > ⚠️ 01/12/2026 (gérant fâché : « faut pas que tu fasses des erreurs comme ça ») : le 37 cl et le 39 cl sont les **tumblers en cristal** (`verre-tumbler-cristal-grave`), JAMAIS des « verres à whisky ». Toujours reprendre le nom exact de la fiche du site.
 > ⛔ 01/12/2026 (gérant : « pourquoi tu me poses des questions sans vérifier, je t’ai déjà dit, on enregistre quelque part, tu vérifies avant de dire des conneries ») : AVANT de lui demander une mesure ou une info, chercher dans `docs/memoire/` (Grep) ET dans le code (products.js, pieceAtelier.js). J’avais redemandé le tumbler 37 cl (noté le 28/10) et la flûte (donnée le jour même). Seule mesure vraiment absente : la **carafe** (aucune mesure nulle part).
