@@ -5,6 +5,12 @@
 
 
 
+## 🥃 CATHERINE BERIGEL (1KKHA1DQ, verre à shot, 🚀 PRIORITAIRE avant mer. 9/12 19 h) — APERÇU ENVOYÉ LE 05/12 À 19 H 53
+- Logo « GALAAD / LEVEL 27 » + manette + couronne (`/api/img/29Z8RGzYyAZzWlGzXX1j`). L'aperçu du site montrait un RECTANGLE BLANC ;
+  gérant : « on grave pas le blanc, juste le logo ». Aperçu refait : logo seul en blanc mat sur `verre_a_shot_vierge.jpg` (`/api/img/iHPA1Z7rXOK9bKuxAswv`).
+- Mail par send-client-email (« Envoie ») : « Seul le logo est gravé : le fond blanc de l'image ne l'est pas… blanc mat, d'aspect givré… dites-nous si cet aperçu vous convient ». Aucun rebond.
+- En attente du gérant : les 2 € de gravure (2 textes dans le logo, 1 payé) ; pause du compte à rebours prioritaire (« mettre en pause » sur la fiche) non cliquée.
+
 ## 🥃 VINCENT GOSSET (0IOLB4AT, verre à whisky 30 cl face + fond) — APERÇU DU FOND ENVOYÉ LE 05/12 À 19 H 49
 - Face : « ♥ À ma petite sœur,À ma marraine ♥ » Pacifico · Fond : photo `/api/img/s1uZf8JVkmAul1vqi8LP` + texte « Maman ».
 - Aperçu du gérant (portrait gravure, fond retiré, sac noir retiré, jupe redessinée) nettoyé et hébergé `/api/img/865o481AX38O2PuRTkl1`.
