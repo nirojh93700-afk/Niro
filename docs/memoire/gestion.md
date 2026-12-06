@@ -1521,3 +1521,7 @@
 - Fait le 05/12 au soir, sans mail au client (`notifyCustomer:false`) : 09NRJIZA (expédiée 14/11), 1VPKR4DG, 0UWZGZDJ, 010EKXWW, 1IQXA36I (expédiées 20/11) → statut « livree », deliveredAt = 05/12. Rétablir possible depuis le Journal.
 - Vérifié avant : règles « après livraison » éteintes (avis J+2 inactive), aucun envoi « après livraison » en attente → rien n'est parti.
 - Pas encore automatique. Proposé le 05/12 : passage auto en « Livrée » à J+14 après expédition (sans mail) + mail « avis + cagnotte » le jour même, anciennes commandes exclues. Gérant : « envoie rien, on va attendre » → RIEN fait, règles toujours éteintes, rien sur le site.
+
+## 🛡️ ALERTE GARDIEN « GOOGLE REFUSE D'ENVOYER » — 06/12/2026, 13 h 05 → 13 h 20 (passagère)
+- Deux passages du Gardien (13 h 05, 13 h 20) : « Request had invalid authentication credentials » sur le test d'envoi. Gmail se lisait (jeton neuf OK), mes envois de 10 h 44 → 12 h 21 étaient partis par Gmail.
+- Vérification relancée à 13 h 32 (POST /api/admin/gardien {action:"lancer"}, mail de test à la boutique seulement) : envoi OK, mail « Test d'envoi du Gardien (13:32) » vu dans la boîte. Rien à reconnecter. Pendant la panne, les mails clients passent par Resend en secours.
