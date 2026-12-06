@@ -37,6 +37,7 @@
 - Face : « ♥ À ma petite sœur,À ma marraine ♥ » Pacifico · Fond : photo `/api/img/s1uZf8JVkmAul1vqi8LP` + texte « Maman ».
 - Aperçu du gérant (portrait gravure, fond retiré, sac noir retiré, jupe redessinée) nettoyé et hébergé `/api/img/865o481AX38O2PuRTkl1`.
   Mail envoyé par send-client-email (« Envoie ») : « Voici l'aperçu de la photo qui sera gravée au fond… blanc mat, d'aspect givré… dites-nous si cet aperçu vous convient ». « Maman » PAS sur l'aperçu (signalé au gérant, envoyé tel quel). Aucun rebond. Attente de sa réponse.
+- 06/12 3 h 25 : portrait lui plaît, demande d'estomper les points sombres (visage, dos des mains, avant-bras). Retouche faite (script `scratchpad/gosset_retouche.py`, taches éclaircies, rides/yeux/lunettes/montre protégés) → `/api/img/THR0zO8qh5utSWMBMBMk`. Gérant : « redis bien qu'il n'y aura pas de noir ». Mail /api/reply envoyé le 06/12 à 10 h 57 (« Sur le verre, il n'y aura pas de noir : la gravure ressort en blanc mat, d'aspect givré »). Boîte d'envoi OK, aucun rebond. Attente de sa validation.
 
 ## 📿 COLYNE (dewintercolyne7@gmail.com) — TAILLE DU BRACELET HOMME CHAÎNE ACIER — réponse envoyée le 05/12 à 15 h 34
 - Question depuis la fiche : « quelle est la taille ». Réponse par /api/reply (« envoie » du gérant) : chaîne 18 cm + rallonge 5 cm (18 à 23 cm), plaque ≈ 2,5 × 0,7 cm (mesures lues sur la photo fournisseur, absentes de la fiche). Ni rebond ni réponse pour l'instant.
