@@ -5,6 +5,11 @@
 
 
 
+## 💖 ROMUALD BOTTE (1OW5K3HB, cœur en cristal lapins) — APERÇU ENVOYÉ LE 06/12/2026 À 10 H 44
+- 06/12 10 h 05 : « 4 jours… ni aperçu ni mail de suivi ». Aperçu du gérant (photo d'écran recadrée, nom de la machine coupé) `/api/img/5swQsmkThOIkddHcfRMJ`.
+- Mail /api/reply (« Envoie ») : ordre d'arrivée, aperçu 3D + phrase cristal (« aperçu à l'écran… plus fin et plus lumineux »), texte « Canelle&Caramel » gravé aussi, n° de suivi à l'expédition. Boîte d'envoi OK, aucun rebond. On attend sa validation.
+- Toujours à faire : police de « Canelle&Caramel » (jamais choisie). Date limite jeu. 10/12.
+
 ## 📝 RAPPORT DU 05/12/2026 SOIR — POINTS CLIENTS
 - **Hayden** (haydenbiyenga@gmail.com, 04/12 23 h 09, fiche verre à whisky portrait) : « En cas de doute, resservir. » — pas de réponse (agent en panne). Le code de bienvenue est parti à « haydenbienga » (rebond).
 - **Jorge Costa** (1Q5DEJ1S) : demande « je l'aurai avant Noël ? » (05/12 11 h 16), pas de réponse écrite ; commande payée.
