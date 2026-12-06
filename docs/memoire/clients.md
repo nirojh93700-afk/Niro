@@ -8,6 +8,7 @@
 ## 💖 ROMUALD BOTTE (1OW5K3HB, cœur en cristal lapins) — APERÇU ENVOYÉ LE 06/12/2026 À 10 H 44
 - 06/12 10 h 05 : « 4 jours… ni aperçu ni mail de suivi ». Aperçu du gérant (photo d'écran recadrée, nom de la machine coupé) `/api/img/5swQsmkThOIkddHcfRMJ`.
 - Mail /api/reply (« Envoie ») : ordre d'arrivée, aperçu 3D + phrase cristal (« aperçu à l'écran… plus fin et plus lumineux »), texte « Canelle&Caramel » gravé aussi, n° de suivi à l'expédition. Boîte d'envoi OK, aucun rebond. On attend sa validation.
+- 06/12 10 h 58 : « le lapin de gauche peut-il être complet et non coupé (arrière-plan supprimé) ? » (partie cachée par la couverture sur la photo). Gérant : on ne peut rien faire, l'arrière-plan serait moche ; proposer la 3D 360° **en option**, partie cachée recréée par l'IA donc pas exactement son lapin, sur mesure, pas de prix (« nous vous ferons une proposition »). Mail /api/reply envoyé le 06/12 à 11 h 10. Boîte d'envoi OK, aucun rebond. Attente de sa réponse (360° ou gravure comme l'aperçu).
 - Toujours à faire : police de « Canelle&Caramel » (jamais choisie). Date limite jeu. 10/12.
 
 ## 📝 RAPPORT DU 05/12/2026 SOIR — POINTS CLIENTS
