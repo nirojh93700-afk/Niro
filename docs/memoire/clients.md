@@ -5,6 +5,10 @@
 
 
 
+## 💎 BRIGITTE WUNDERLICH (1GP25FEA, cristal 3D vertical moyen 2-3 pers. + socle LED, sans texte) — APERÇU ENVOYÉ LE 06/12/2026 À 20 H 06
+- Aperçu du gérant (photo d'écran) nettoyé : flèches jaune/verte, ligne blanche horizontale (sur le visage de la fillette), curseur et cadre bleu retirés → `/api/img/Tsoacq4x084inkxmVLI9`.
+- Mail send-client-email (« Envoie ») à brig.wunderlich@gmail.com : aperçu + phrase cristal. Boîte d'envoi OK, aucun rebond. Attente de sa réponse.
+
 ## 💎 CORNET (19LTCIJF, cristal 3D vertical petit + socle LED, 🚀 prioritaire, « ❤ I LOVE YOU ❤ » Cinzel Decorative en haut) — APERÇU ENVOYÉ LE 06/12/2026 À 20 H 02
 - Aperçu du gérant (photo d'écran) nettoyé : flèches rouge/verte et cadre bleu du logiciel retirés, gris → `/api/img/8QaARpAs9UIU47B5anz5`.
 - Mail send-client-email (« Envoie ») à lalie.dachicourt141213@gmail.com : aperçu 3D + phrase cristal (aperçu à l'écran, plus fin et plus lumineux) + texte gravé en haut. « Bonsoir, » sans prénom (commande = « Cornet »). Boîte d'envoi OK, aucun rebond.
