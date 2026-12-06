@@ -140,6 +140,20 @@ export function configNoel(settings) {
   };
 }
 
+/**
+ * 📦 Message des fêtes dans le mail « colis parti » (06/12/2026, gérant : « quand le colis part… on a fait le plus
+ * rapidement possible, en espérant que ça vous plaise, bonnes fêtes » → « dès que les fêtes sont finies il faut
+ * l'arrêter » → « 25 décembre c'est bien, applique »). Deux sécurités : Noël allumé dans Gestion › Fêtes ET jour de
+ * Paris en novembre ou en décembre avant le 25. Le 25/12 à 0 h (Paris), ou Noël éteint → le mail redevient comme avant.
+ */
+export function messageFetesColis(settings, maintenant = Date.now()) {
+  if (!configNoel(settings).on) return false;
+  const [m, j] = new Intl.DateTimeFormat("fr-FR", { timeZone: "Europe/Paris", month: "numeric", day: "numeric" })
+    .formatToParts(new Date(maintenant)).filter((x) => x.type === "month" || x.type === "day")
+    .sort((a, b) => (a.type === "month" ? -1 : 1)).map((x) => Number(x.value));
+  return m === 11 || (m === 12 && j < 25);
+}
+
 /** Les deux champs de texte d'un modèle de Noël, avec les clés que CETTE fiche fait payer (prix réels). */
 export function champsNoel(product) {
   const payee = (k) => (engravingExtra(product, { mode: "modele", [k]: "x" }).amount || 0) > 0;

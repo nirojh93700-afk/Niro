@@ -3,6 +3,11 @@
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
 
+## 🎄 MESSAGE DES FÊTES DANS LE MAIL « COLIS PARTI » — ✅ EN LIGNE LE 06/12/2026 (« 25 décembre c'est bien, applique »)
+- Demande du gérant : quand le colis part avant Noël, dire « on a fait le plus rapidement possible, en espérant que ça vous plaise, bonnes fêtes », puis « dès que les fêtes sont finies il faut l'arrêter, que ça revienne comme maintenant ».
+- Dans `shippedEmail` (src/lib/email.js), avant « Merci pour votre confiance » : « Nous avons fait de notre mieux pour préparer votre création le plus rapidement possible à l'approche des fêtes, en espérant de tout cœur qu'elle vous plaira. » + « Toute l'équipe de Niv Création vous souhaite de très belles fêtes de fin d'année ✨ ». Aucune promesse de livraison avant Noël.
+- Arrêt automatique : `messageFetesColis` (src/lib/fetes.js) = Noël allumé dans Gestion › Fêtes ET jour de Paris en novembre ou décembre avant le 25. Le 25/12 à 0 h (Paris) ou Noël éteint → mail habituel. Vaut pour l'envoi « tout de suite » (orders) et à l'heure choisie (avisExpedition).
+
 ## 📄 FLYER À GLISSER DANS LES COLIS — A5 RECTO-VERSO — 02/12/2026 soir (v2, en attente de son avis)
 - Source : `docs/flyers/flyer-a5.html` + `qr.svg` (QR → https://nivcreation.fr/?utm_source=flyer) ; rendu `node docs/flyers/rendu.cjs` → PDF 154 × 216 mm (A5 + 3 mm de fond perdu) + recto / verso PNG.
 - Recto : cristal photo 3D « Toujours ensemble » en grand, « ♥ Merci pour votre commande », « Vos plus beaux souvenirs, *gravés* pour toujours », 4 vignettes. Verso : « Nos meilleures ventes » (relevé des commandes : v3 SANS PRIX (gérant : « retire les prix ») : cristal photo 3D, verre à whisky photo, verre à vin, flûte, tumbler cristal (photo « Inès » entière, badge EXEMPLE effacé), verre à whisky à modèle (Meilleur papa du monde). Bracelet retiré (« tu vas me dire que le bracelet c'est la meilleure vente ») : la vraie meilleure vente bijou = bracelet homme chaîne acier, mais sa seule photo a des mesures et pas de gravure), 3 étapes, QR, contact.

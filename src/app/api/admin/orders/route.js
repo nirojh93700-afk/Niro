@@ -7,6 +7,7 @@ import { PHOTOS_COLIS } from "@/lib/photosColis";
 import { devisDeLaCommande, imagesDuFil } from "@/lib/historiqueDevis";
 import { shippedEmail, cancelledEmail, reviewRequestEmail, BRAND } from "@/lib/email";
 import { sendClientMail } from "@/lib/clientMail";
+import { messageFetesColis } from "@/lib/fetes";
 import { envoyerAvisExpedition } from "@/lib/avisExpedition";
 import { sansAncienHebergeur } from "@/lib/photosLocales";
 import { joindreSuivis } from "@/lib/suiviColis";
@@ -405,7 +406,11 @@ export async function POST(req) {
     const order = await getSiteOrder(id);
     if (order?.customerEmail) {
       let mail = null;
-      if (status === "expediee" && patch.tracking) mail = shippedEmail(order, patch.tracking);
+      if (status === "expediee" && patch.tracking) {
+        let fetes = false;
+        try { fetes = messageFetesColis(await getSettings()); } catch { /* sans réglages : mail habituel */ }
+        mail = shippedEmail(order, patch.tracking, { fetes });
+      }
       else if (status === "annulee") mail = cancelledEmail(order);
       else if (status === "livree") {
         // Si une règle automatique « après la livraison » est active (ex. avis à

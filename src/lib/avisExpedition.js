@@ -11,6 +11,8 @@ import { getSiteOrders, updateSiteOrder, getSiteOrder } from "@/lib/firebase";
 import { logOrderEmail } from "@/lib/stock";
 import { shippedEmail, BRAND } from "@/lib/email";
 import { sendClientMail } from "@/lib/clientMail";
+import { getSettings } from "@/lib/stock";
+import { messageFetesColis } from "@/lib/fetes";
 
 /** Envoie le mail d'expédition d'UNE commande (programmé ou « envoyer maintenant »). */
 export async function envoyerAvisExpedition(id) {
@@ -25,7 +27,9 @@ export async function envoyerAvisExpedition(id) {
   const tracking = String(order.tracking || a.tracking || "").trim();
   if (!tracking) { await updateSiteOrder(id, { avisExpedition: { ...a, statut: "erreur", raison: "pas de numéro de suivi" } }); return { ok: false, raison: "pas de suivi" }; }
   await updateSiteOrder(id, { avisExpedition: { ...a, statut: "envoi" } }); // verrou : jamais deux mails
-  const mail = shippedEmail(order, tracking);
+  let fetes = false;
+  try { fetes = messageFetesColis(await getSettings()); } catch { /* sans réglages : mail habituel */ }
+  const mail = shippedEmail(order, tracking, { fetes });
   const r = await sendClientMail({ to: order.customerEmail, subject: mail.subject, html: mail.html, bcc: BRAND.contact });
   if (r.ok) {
     await updateSiteOrder(id, { avisExpedition: { ...a, statut: "envoye", envoyeA: Date.now() } });

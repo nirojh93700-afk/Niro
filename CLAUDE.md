@@ -345,6 +345,7 @@
 - 🖼️ PLUS AUCUNE PHOTO NI LOGO CHEZ SHOPIFY — 17/10/2026 (« fais tout pour qu'on ne parle plus…
 
 ### `docs/memoire/mails-agents-marketing.md` — E-mails, agents IA, newsletter, offres, avis, prospection, vidéos, Etsy
+- 🎄 MESSAGE DES FÊTES DANS LE MAIL « COLIS PARTI » — ✅ EN LIGNE LE 06/12/2026 (s'arrête seul le 25/12)
 - 📄 FLYER À GLISSER DANS LES COLIS — A5 RECTO-VERSO — 02/12/2026 (règle : seulement du gravé, jamais de photo avec mesures)
 - 🍸 MAQUETTE « RELANCES DES RESTAURANTS & BARS » — ✅ ENREGISTRÉE TELLE QUELLE LE 25/11/2026 («…
 - 🪔 MAQUETTE « GRAVURE EN TAMOUL » — 06/11/2026  — EN ATTENTE DE SON AVIS, RIEN en ligne

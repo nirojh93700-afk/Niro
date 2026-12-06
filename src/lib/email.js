@@ -205,7 +205,8 @@ export function batProofEmail({ customerName, ref, message, imageUrl, link }) {
 }
 
 // E-mail « commande expédiée » avec numéro de suivi, envoyé à la cliente.
-export function shippedEmail(order, tracking) {
+// opts.fetes = true → les deux phrases des fêtes avant « Merci pour votre confiance » (messageFetesColis, fetes.js).
+export function shippedEmail(order, tracking, opts = {}) {
   const ref = order?.ref || order?.id?.slice(-6) || "";
   const name = order?.customerName ? order.customerName.split(" ")[0] : "";
   // 26/10/2026 (commande 15HSMV8X) : un numéro Mondial Relay ou La Poste ouvre le suivi du transporteur
@@ -234,6 +235,8 @@ export function shippedEmail(order, tracking) {
 ${blocsSuivi}
     ${relais ? `<p style="margin:0 0 16px;color:#7a7268;">Point de retrait : ${escapeHtml(relais)}</p>` : ""}
     ${items ? `<table style="width:100%;border-collapse:collapse;font-size:14px;"><tbody>${items}</tbody></table>` : ""}
+    ${opts.fetes ? `<p style="margin:18px 0 12px;">Nous avons fait de notre mieux pour préparer votre création le plus rapidement possible à l'approche des fêtes, en espérant de tout cœur qu'elle vous plaira.</p>
+    <p style="margin:0;">Toute l'équipe de Niv Création vous souhaite de très belles fêtes de fin d'année ✨</p>` : ""}
     <p style="margin:18px 0 0;">Merci pour votre confiance,<br>Niv Création</p>`;
   return { subject: `Votre commande #${ref} est en route ✦`, html: emailLayout({ heading: "Votre commande est expédiée", bodyHtml: body }) };
 }
