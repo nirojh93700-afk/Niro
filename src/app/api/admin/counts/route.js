@@ -2,6 +2,7 @@ import { isAdmin, getAdminCountsData, getSettings } from "@/lib/stock";
 import { reglageTelephone } from "@/lib/notifTelephone";
 import { getSiteOrders } from "@/lib/firebase";
 import { calculReachat } from "@/lib/reachatServeur";
+import { etatPrio } from "@/lib/prioritaire";
 
 export const dynamic = "force-dynamic";
 
@@ -28,9 +29,11 @@ export async function GET(req) {
     getSiteOrders(300).catch(() => []),
   ]);
   const prep = (orders || []).filter((x) => !x.test && !x.rattacheA?.id && (!x.status || x.status === "a_preparer")).length;
+  // 🚀 Prioritaires à faire (06/12/2026) : option payée, pas encore partie ni annulée.
+  const prio = (orders || []).filter((x) => !x.test && !x.rattacheA?.id && x.prioritaire && !["parti", "annulee"].includes(etatPrio(x)?.etat || "annulee")).length;
   let badge = "prep";
   try { badge = reglageTelephone((await getSettings())?.notifications).badge; } catch { /* défaut */ }
-  const data = { prep, ...c, rachat: await nbRachat(), badge };
+  const data = { prep, prio, ...c, rachat: await nbRachat(), badge };
   memo = { at: Date.now(), data };
   return Response.json(data);
 }

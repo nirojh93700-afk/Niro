@@ -1525,3 +1525,9 @@
 ## 🛡️ ALERTE GARDIEN « GOOGLE REFUSE D'ENVOYER » — 06/12/2026, 13 h 05 → 13 h 20 (passagère)
 - Deux passages du Gardien (13 h 05, 13 h 20) : « Request had invalid authentication credentials » sur le test d'envoi. Gmail se lisait (jeton neuf OK), mes envois de 10 h 44 → 12 h 21 étaient partis par Gmail.
 - Vérification relancée à 13 h 32 (POST /api/admin/gardien {action:"lancer"}, mail de test à la boutique seulement) : envoi OK, mail « Test d'envoi du Gardien (13:32) » vu dans la boîte. Rien à reconnecter. Pendant la panne, les mails clients passent par Resend en secours.
+
+## 🚀 ONGLET « PRIORITAIRES » DANS COMMANDES — ✅ EN LIGNE LE 06/12/2026 (« Applique »)
+- Gérant : « dans les commandes, fais-moi une catégorie où il y a les commandes prioritaires (le paiement 9,90) ». Appliqué directement (pas de maquette, sur son « Applique »).
+- `/gestion/prioritaires` (`src/app/gestion/prioritaires/page.jsx`) : 1er onglet de Commandes « 🚀 Prioritaires » avec pastille = prioritaires à faire (`prio` dans `/api/admin/counts`, calcul `etatPrio`). Page : 3 chiffres (à faire, en retard, parties à temps), « À faire » (retard → dernier dépôt → ok → aperçu en pause, puis date), « Déjà parties » (à temps ou non), « Annulées ». Chaque carte ouvre la fiche. Lecture seule. CSS `.pr-*`.
+- Au passage : pastille des sous-menus de la barre latérale qui s'étirait (`.ash-sub .ash-badge` flex 0 0 auto).
+- Testé Chromium 390 / 1280 (vraies commandes) : 0 débordement, 0 erreur. Au 06/12 : 3 à faire (0PIUZKME Océane Durant, 1KKHA1DQ Berigel, 19LTCIJF Cornet, toutes avant mer. 9/12 19 h), 1 partie à temps (0M2TGRUX).

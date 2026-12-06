@@ -3863,7 +3863,7 @@ on les resserre pour le papier (!important, sinon le style en ligne gagne). */
 .ash-sub a.on { color: var(--ash-side-fg); box-shadow: inset 2px 0 0 var(--ash-gold); }
 .ash-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--ash-gold); color: #1c160d; font-size: 0.72rem; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; flex: none; }
 .ash-badge.red { background: #d9553f; color: #fff; }
-.ash-sub .ash-badge { height: 17px; min-width: 17px; font-size: 0.66rem; }
+.ash-sub .ash-badge { height: 17px; min-width: 17px; font-size: 0.66rem; flex: 0 0 auto; }
 .ash-side-foot { margin-top: auto; display: flex; flex-direction: column; gap: 2px; padding-top: 10px; border-top: 1px solid var(--ash-side-line); }
 .ash-side-foot .ash-item { color: var(--ash-side-muted); font-size: 0.82rem; }
 .ash-side-foot .ash-item:hover { color: var(--ash-side-fg); }
@@ -7133,3 +7133,32 @@ body.impression-mesure .zone-impression.fp2 { display: flex !important; flex-dir
 
 /* Par produit : seule la case coche une pièce (05/12/2026) */
 .pp-chk{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:-9px;cursor:pointer}.pp-chk input{width:18px;height:18px;cursor:pointer}
+/* Gestion › Commandes › 🚀 Prioritaires (06/12/2026) */
+.pr{display:flex;flex-direction:column;gap:14px;min-width:0}
+.pr-head h1{font:500 1.7rem/1.15 "Playfair Display",Georgia,serif;margin:0;color:#1a1206}
+.pr-head p{margin:4px 0 0;color:#6b5f4d;font-size:.92rem;max-width:64ch}
+.pr-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pr-kpis div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.pr-kpis small{font-size:.75rem;color:var(--ink-soft)}
+.pr-kpis b{font-size:1.4rem;font-variant-numeric:tabular-nums}
+.pr-kpis .rouge{border-color:#c62828;background:#fff3f2}
+.pr-kpis .rouge b{color:#c62828}
+.pr-h2{font-size:1.05rem;margin:10px 0 0;font-family:var(--font-body),sans-serif;font-weight:700}
+.pr-liste{display:grid;gap:10px}
+.pr-vide{color:var(--ink-soft);margin:0}
+.pr-card{display:grid;gap:5px;background:#fff;border:1px solid var(--line);border-left:6px solid #c62828;border-radius:12px;padding:12px 14px;color:inherit;min-width:0}
+.pr-card:hover{box-shadow:var(--shadow)}
+.pr-card.retard,.pr-card.dernier{background:#fff3f2;border-color:#c62828}
+.pr-card.apercu{border-left-color:#c9a24b}
+.pr-card.parti{border-left-color:#2f7a45}
+.pr-card.annulee{border-left-color:#999;opacity:.7}
+.pr-top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.pr-nom{font-weight:600}
+.pr-type{margin-left:auto;font-size:.82rem;font-weight:700;color:#c62828}
+.pr-etat{font-weight:600;font-size:.92rem}
+.pr-card.retard .pr-etat,.pr-card.dernier .pr-etat{color:#b32b2b}
+.pr-card.parti .pr-etat{color:#2f7a45}
+.pr-art{font-size:.86rem;color:var(--ink-soft);overflow-wrap:anywhere}
+.pr-pied{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--ink-soft)}
+.pr-ouvrir{margin-left:auto;color:var(--gold-dark);font-weight:600}
+@media (max-width:480px){.pr-type{margin-left:0}.pr-kpis b{font-size:1.2rem}}
