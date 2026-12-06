@@ -9,6 +9,9 @@
 - Règle : quand je corrige ou change quoi que ce soit sur une commande (ou sur un écran de commande), je relis TOUTE la fiche avec ses vraies données AVANT de dire « c'est corrigé » : en-tête (total, livraison), Produits de la commande, À graver, Fiche atelier (Vendu en plus, pièces à fabriquer), fichiers SVG, Paiement (sous-total, livraison, compléments, total), Emballage & envoi, fiche imprimée, carte de la file de production, Par produit. Chaque chiffre doit être juste (total = somme de ce que la cliente a réellement payé, compléments compris ; rien compté deux fois).
 - Je teste sur la commande montrée ET sur 2-3 autres commandes du même genre (devis, complément, lot, site), et je dis ce que j'ai vérifié.
 
+## 📥 DEVIS PAYÉ = JE RANGE MOI-MÊME LE FICHIER À GRAVER DANS LA COMMANDE — 06/12/2026
+- Gérant (fiche 1NONF9FI de Sabine, « il manque 2 choses ») : « je connais même pas… y a rien dans la commande, c'est toi qui demandes ». Une commande née d'un devis que J'AI préparé n'a ni texte ni image : dès qu'il est payé, je range le fichier (aperçu validé tracé, textes « contient » ou fichier texte dans sa police) + une note de commande, et je vérifie que le cadre passe à « tout est là ». Ne jamais lui laisser découvrir le cadre rouge.
+
 ## ⛔ CONTRÔLE AVANT GRAVURE : CHAQUE TEXTE = UN FICHIER DANS SA POLICE, CHAQUE IMAGE = UN FICHIER — 04/12/2026
 Commande 12S1VBFS (David Sjoberg) : le gérant ne savait pas quelle police utiliser pour « Corinne 1969 » sous l'image
 (« tu fais rien correctement… il manque des détails, des fichiers, des images, des polices… regarde les autres »).

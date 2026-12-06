@@ -24,6 +24,8 @@
 - DEV-1593 (« fais le devis ») : lot de 2 × 30 cl 37,90 + gravure verre 1 (portrait offert + texte 3 €) + verre 2 identique 5 € = 45,90 € ; patte comptée comme décor (non facturée). https://nivcreation.fr/document/PqwFj2fRgXhJBkNk8bTP
 - Mail /api/reply (« Envoie avec le devis et aperçu ») : aperçu + prix + lien du devis dans le même mail. Aucun rebond.
 
+- **PAYÉ** : DEV-1593 → commande **1NONF9FI** (05/12 22 h 26, 47,81 €, Locker Carrefour Cérans-Foulletourte n° 26647).
+- 06/12 : gérant (capture de la fiche « il manque 2 choses ») : « y a rien dans la commande, c'est toi qui demandes » → fichier à graver fait par moi depuis SON aperçu (potrace, blanc = gravé), **55 mm de large ≈ 72 mm de haut**, rangé (svg `FZcpSVM64JMwtEdoldMs`) + « contient : Louloute » + note de commande. Fiche vérifiée en ligne : « Contrôle avant gravure : tout est là ».
 ## 🥃 MARIE BRULFERT (0ERSH5DQ, verre à whisky 30 cl, photo de famille face avant) — APERÇU ENVOYÉ LE 05/12 À 19 H 58
 - Aperçu du gérant (portrait gravure, fond retiré) comparé à la photo `/api/img/3Vj7GnO0rbgJuJmqs2Rb` : mêmes 3 personnes, même pose, pas inversé.
   Nettoyé (cadre, poignée, icône déplacer) → `/api/img/6Mk1IncDZUAhSlqSPUyy`. Mail send-client-email (« Envoie »), aucun rebond.
