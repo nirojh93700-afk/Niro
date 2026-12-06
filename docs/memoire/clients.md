@@ -2,6 +2,15 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 📝 RAPPORT DU 06/12/2026 SOIR — POINTS CLIENTS
+- **Angélina Caille** (angelinadevienne@gmail.com, 06/12 16 h 55, visuel joint) : demande de devis pendentif homme sur mesure découpé « 55 » (typo Racing, 25-30 mm, noir satiné ou fibre de carbone, contour argenté) + chaîne vénitienne argentée 3 mm 50-55 cm, rien au verso, pour un pilote de moto ; veut prix et délai « avant Noël ». Pas de réponse — décision du gérant.
+- **Vincent Gosset** (0IOLB4AT) : 06/12 16 h 26, « je valide ce dernier aperçu » (version retouchée) → à graver ainsi. Pas de réponse envoyée.
+- **Patricia Buclon** (0TUJIYRI) : point relais BO Marché indisponible → 2e choix Locker U Express Éguilles n° 31338, recopié dans la commande, confirmation envoyée le 06/12 à 19 h 44. Limite lun. 7/12.
+- **Lily Teague** (1X0US9G8, 05/12 23 h 15) : 4 verres à shot, textes anglais « pickled / turnt / sauced / blitzed » (Montserrat), gravés tels quels.
+- **Océane Durant** (0PIUZKME, 🚀) : 3 bracelets, un seul colis, dépôt au plus tard mer. 9/12.
+- Gardien 06/12 13 h 05 : « Google refuse d'envoyer » (jeton Gmail) ; réglé tout seul (test de 13 h 32 et mails suivants partis).
+- Toujours ouverts : Kim Kurtiss (chaton vertical), Jorge Costa (« avant Noël ? »), Hayden, Marie Brulfert (remerciement non envoyé), Enzo Travert (DEV-1592 sans commande).
+
 
 
 
