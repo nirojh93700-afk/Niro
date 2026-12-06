@@ -5,6 +5,11 @@
 
 
 
+## 💎 CORNET (19LTCIJF, cristal 3D vertical petit + socle LED, 🚀 prioritaire, « ❤ I LOVE YOU ❤ » Cinzel Decorative en haut) — APERÇU ENVOYÉ LE 06/12/2026 À 20 H 02
+- Aperçu du gérant (photo d'écran) nettoyé : flèches rouge/verte et cadre bleu du logiciel retirés, gris → `/api/img/8QaARpAs9UIU47B5anz5`.
+- Mail send-client-email (« Envoie ») à lalie.dachicourt141213@gmail.com : aperçu 3D + phrase cristal (aperçu à l'écran, plus fin et plus lumineux) + texte gravé en haut. « Bonsoir, » sans prénom (commande = « Cornet »). Boîte d'envoi OK, aucun rebond.
+- Questions laissées au gérant : le cœur autocollant sur le verre de bière (alerte interne) ; mettre ou non le prioritaire en pause « aperçu à valider » (dépôt promis mer. 9/12 19 h).
+
 ## 💖 ROMUALD BOTTE (1OW5K3HB, cœur en cristal lapins) — APERÇU ENVOYÉ LE 06/12/2026 À 10 H 44
 - 06/12 10 h 05 : « 4 jours… ni aperçu ni mail de suivi ». Aperçu du gérant (photo d'écran recadrée, nom de la machine coupé) `/api/img/5swQsmkThOIkddHcfRMJ`.
 - Mail /api/reply (« Envoie ») : ordre d'arrivée, aperçu 3D + phrase cristal (« aperçu à l'écran… plus fin et plus lumineux »), texte « Canelle&Caramel » gravé aussi, n° de suivi à l'expédition. Boîte d'envoi OK, aucun rebond. On attend sa validation.
