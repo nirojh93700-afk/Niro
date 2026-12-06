@@ -5,6 +5,10 @@
 
 
 
+## 🥃 ZIA CATOEN (1P3AAX2Y, verre whisky portrait 20 cl, photo + « ♥ papou ♥ » Allura) — APERÇU ENVOYÉ LE 06/12/2026 À 21 H 42
+- Aperçu du gérant (photo d'écran) vérifié = commande (photo papa + fillette, « ♥ papou ♥ »). Alerte « Date dans l'image » : aucune date sur sa photo. Nettoyé (ligne verte, bleu, fond éclairci) → `/api/img/HjQeWdER9N9eXAD5xhW8`.
+- Mail send-client-email (« Envoie ») à zcatoen@gmail.com : aperçu + « Sur le verre, la gravure ressort en blanc mat, d'aspect givré. » Boîte d'envoi OK, aucun rebond.
+
 ## 💎 BRIGITTE WUNDERLICH (1GP25FEA, cristal 3D vertical moyen 2-3 pers. + socle LED, sans texte) — APERÇU ENVOYÉ LE 06/12/2026 À 20 H 06
 - Aperçu du gérant (photo d'écran) nettoyé : flèches jaune/verte, ligne blanche horizontale (sur le visage de la fillette), curseur et cadre bleu retirés → `/api/img/Tsoacq4x084inkxmVLI9`.
 - Mail send-client-email (« Envoie ») à brig.wunderlich@gmail.com : aperçu + phrase cristal. Boîte d'envoi OK, aucun rebond. Attente de sa réponse.
