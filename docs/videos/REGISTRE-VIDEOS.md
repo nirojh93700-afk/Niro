@@ -1519,3 +1519,17 @@ Usage : `python3 tools/video/paquets_noel_100.py <polices> <sortie> [--apercu]` 
 > 👉 nivcreation.fr
 
 #nivcreation #cadeaunoel #cadeaupersonnalise #gravurelaser #ideecadeau
+
+**Vidéo 101 — Gravé pour vous** — 07/12/2026, `tools/video/laser_101.py`, 22,5 s, sans son (lisible muet), 1080 × 1920 et 720 × 1280.
+Gérant : « fais-moi une vidéo moderne, accrocheuse, regarde sur Internet comment on fait ». Recherche du jour (formats courts 2026) :
+accroche écrite dès la 1re image, coupes rapides (1,6 s), produit montré tout de suite, rafale finale, fin courte avec l'adresse.
+Style NEUF « trait laser » : fond encre, chaque pièce GRAVÉE (photo entière, fond flou) se révèle sous un trait laser doré avec étincelles,
+mot-clé en grand (« Votre photo », « Leurs prénoms », « Votre famille », « Votre initiale », « Son prénom », « Vos enfants », « Vos initiales »,
+« Votre logo », « Un modèle décoré », « Vous deux »), nom du produit dessous, flash à chaque coupe, barre de progression dorée.
+Accroche : « Et si votre cadeau n'existait qu'une seule fois ? » · fin : « Offrez un cadeau unique. · nivcreation.fr ».
+Écartés : tumbler (badge EXEMPLE), décoration de Noël (« 2025 » gravé). Aucun prix, aucun nombre, aucune date.
+> ✨ Et si votre cadeau n'existait qu'une seule fois ? Votre photo, son prénom, vos initiales… gravés pour vous 💛
+> Bijoux, cristal, verres et carafe, gravés à la commande dans notre atelier en France 🎁
+> 👉 nivcreation.fr
+
+#nivcreation #cadeaupersonnalise #gravurelaser #cadeauunique #ideecadeau
