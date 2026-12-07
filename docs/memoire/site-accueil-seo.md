@@ -602,3 +602,10 @@
 ## 💶 PRIX DONNÉ À GOOGLE = PRIX À L'OUVERTURE DE LA FICHE — ✅ EN LIGNE LE 01/12/2026 (« Corrige le prix de la plaque musique pour Google », 9115464e)
 - `prixOuverture` (catalog.js) prend `varianteOuverture` du produit s'il existe. Plaque musique : `varianteOuverture: "musique-plaque-m"` (le créateur s'ouvre sur Plaque Moyenne) → Google (JSON-LD + flux-google.xml) reçoit 19,90 € au lieu de 14,90 €. Vérifié en ligne.
 - Tout créateur qui s'ouvre sur une autre option que la première : lui donner `varianteOuverture`.
+
+## ✉️ CONTACT PAR E-MAIL SEULEMENT — NUMÉRO DE TÉLÉPHONE RETIRÉ (07/12/2026, « enlève le numéro… le contact par mail »)
+- Retiré : page Contact (bouton 📞 + carte « Par téléphone »), case « Votre téléphone » du formulaire de contact, bas de
+  toutes les pages, « ou écrivez-nous · 07 66… » de « Faire une demande particulière », bas des devis / factures.
+- Gardé : Mentions légales et CGV (texte, sans bouton d'appel), et l'expéditeur des étiquettes dans Gestion (BoxtalCopie).
+- Version d'avant sauvegardée : `docs/sauvegardes/2026-12-07-numero-telephone/` (fichiers + captures + comment revenir).
+- ⛔ Ne plus remettre le numéro ni de case « téléphone / pour être rappelé » côté clientes sans sa demande.
