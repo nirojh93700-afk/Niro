@@ -75,7 +75,7 @@ export default async function DocumentPage({ params }) {
               <div style={{ fontSize: "0.82rem", color: "var(--ink-soft)", marginTop: 8, lineHeight: 1.5 }}>
                 Niv Création — Atelier de personnalisation<br />
                 6 rue d'Armaillé, 75017 Paris<br />
-                contact.nivcreation@gmail.com · 07 66 15 31 02
+                contact.nivcreation@gmail.com
               </div>
             </div>
             <div style={{ textAlign: "right" }}>
@@ -117,7 +117,7 @@ export default async function DocumentPage({ params }) {
               <div style={{ fontSize: "0.82rem", color: "var(--ink-soft)", marginTop: 8, lineHeight: 1.5 }}>
                 Niv Création — Atelier de personnalisation<br />
                 6 rue d'Armaillé, 75017 Paris<br />
-                contact.nivcreation@gmail.com · 07 66 15 31 02
+                contact.nivcreation@gmail.com
               </div>
             </div>
             <div style={{ textAlign: "right" }}>

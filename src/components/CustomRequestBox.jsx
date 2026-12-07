@@ -187,10 +187,6 @@ export default function CustomRequestBox({ product }) {
               ou{" "}
               <a href="mailto:contact.nivcreation@gmail.com" style={{ color: "var(--gold-dark)", fontWeight: 600 }}>
                 écrivez-nous
-              </a>{" "}
-              ·{" "}
-              <a href="tel:+33766153102" style={{ color: "var(--gold-dark)", fontWeight: 600, whiteSpace: "nowrap" }}>
-                07 66 15 31 02
               </a>
             </span>
           </div>

@@ -41,9 +41,6 @@ export default function ContactPage() {
             <a className="btn btn-gold" href="mailto:contact.nivcreation@gmail.com">
               ✉️ Par e-mail
             </a>
-            <a className="btn btn-outline" href="tel:+33766153102">
-              📞 07 66 15 31 02
-            </a>
           </div>
         </div>
 
@@ -53,10 +50,6 @@ export default function ContactPage() {
           <a className="contact-card" href="mailto:contact.nivcreation@gmail.com">
             <span className="ci">✉️</span>
             <span><b>Par e-mail</b><small>contact.nivcreation@gmail.com</small></span>
-          </a>
-          <a className="contact-card" href="tel:+33766153102">
-            <span className="ci">📞</span>
-            <span><b>Par téléphone</b><small>07 66 15 31 02</small></span>
           </a>
         </div>
       </div>

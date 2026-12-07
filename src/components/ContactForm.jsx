@@ -19,7 +19,6 @@ export default function ContactForm() {
     const data = {
       name: form.name.value.trim(),
       email: form.email.value.trim(),
-      phone: form.phone.value.trim(),
       subject: form.subject.value.trim(),
       message: form.message.value.trim(),
       photos,
@@ -59,10 +58,6 @@ export default function ContactForm() {
       <div className="field">
         <label htmlFor="email">Votre e-mail</label>
         <input id="email" name="email" type="email" required placeholder="vous@exemple.com" />
-      </div>
-      <div className="field">
-        <label htmlFor="phone">Votre téléphone <span style={{ color: "var(--ink-soft)" }}>(facultatif)</span></label>
-        <input id="phone" name="phone" type="tel" placeholder="Pour être rappelé(e) plus vite" />
       </div>
       <div className="field">
         <label htmlFor="subject">Sujet</label>
