@@ -380,3 +380,15 @@
 ## ⚽ DAVID MONTEIRO DIAS (manonjousse0@gmail.com) — VERRE À WHISKY, LOGO RC LENS + « Mathieu » — 03/12/2026
 - Demande du 03/12 21 h 03 (fiche verre-a-whisky-fete-des-peres) : visuel = écusson RC Lens (« 1906 Racing Club de Lens ») + « Mathieu » + « — Sang et Or — » (`/api/img/o7mfq4DLJknDo0Ak6sjm`) ; au fond : « Issa Nissa, désolé Mathieu ! ».
 - Gérant : « oui c'est possible mais ce sera très petit vu la taille du verre ; proposer le logo sur le côté et le prénom au fond » → réponse ENVOYÉE le 03/12 à 21 h 39 par /api/reply (sans prix). Mon comptage (non validé) : 19,90 + 3 textes × 3 € + face+fond 7 € = 35,90 €.
+
+## 🏔️ MARJORIE CADORET (ustie_2@msn.com) — BRACELET CORDON + LOGO MONTAGNES — DEVIS DEV-1596 PAYÉ — 07/12/2026
+- Devis DEV-1596 (22,91 € + port) payé le 07/12 à 21 h 10 → commande **1P3W5NLD**, 26,33 €, domicile Césarches (73200), sachet rouge de Noël.
+- Son logo (montagnes) est rangé dans la commande (`/api/img/8WXEPB4Fdh3Zi29ZghW5`) ; fichier à graver à valider dans « SVG à valider ».
+
+## 🥃 CATY LEONARDI (caty@ycpro.fr) — 6 VERRES FÊTE DES PÈRES — 06NBY2UA — 07/12/2026
+- 6 verres « PRÉNOM / SURNOM » (Alberto, Vincent, Christian, Yann, Arthur, Fabien), 129,36 € avec BIENVENUE10, domicile Saint-Étienne.
+- Port payé alors qu'une autre commande avait la livraison offerte → mail d'excuse envoyé le 07/12 ; remboursement des 21,90 € de port : décision du gérant.
+- ⚠️ Numéro du modèle non enregistré dans la commande : à vérifier avant de graver.
+
+## ⚠️ « DAVID DALIDEC — DALIDEC & ASSOCIÉS » (david.dalidec7277@lemail.my.id) — 07/12/2026
+- Formulaire à 04 h 26 : « gravure photo cristal pour un mariage » + lien dropshare.online. Domaine jetable et lien externe → probable arnaque, ne pas répondre ni ouvrir le lien.
