@@ -137,6 +137,7 @@
 - 13. À FAIRE PAR L'UTILISATRICE — liste consolidée (maj 24/06/2026)
 
 ### `docs/memoire/gestion.md` — Gestion (admin) : écrans, fonctions, API
+- 🎁 PHOTO DE L'EMBALLAGE SUR LA FICHE IMPRIMÉE — ✅ EN LIGNE LE 07/12/2026
 - ✅ GESTION RANGÉE — EN LIGNE LE 04/12/2026 (menu 12 rubriques, Stock, Expédition n° de suivi, 4 cases, Gardien)
 - 🗂️ MAQUETTE « GESTION RANGÉE » — 04/12/2026 — ✅ ENREGISTRÉE PUIS EN LIGNE LE 04/12
 - ⛔ CONTRÔLE AVANT GRAVURE + TEXTE → FICHIER + DEVIS DANS LE ZIP DU JOUR — ✅ EN LIGNE LE 04/12/2026

@@ -2,6 +2,11 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 🎁 PHOTO DE L'EMBALLAGE SUR LA FICHE IMPRIMÉE — ✅ EN LIGNE LE 07/12/2026 (« Applique »)
+- Gérant (00LARDKG, fiche imprimée « Boîte cadeau » sans image) : « pourquoi tu mets pas la photo de la boîte cadeau… mets-moi la photo des accessoires que les gens commandent ».
+- `FichePapier.jsx` : sous « À ne pas oublier dans le colis », chaque emballage montre sa photo (`PhotosEmballage`, bibliothèque Gestion › Packaging, liaison `emballagesDuDetail` par nom + prix) et les emballages de Noël (`PhotosNoel`, couleur + étiquette). Emballage d'un devis (`quoteEmballage`) aussi. Styles `.fp2-op .ov-emb` (photo 30 mm). L'écran (fiche commande, atelier) les montrait déjà.
+- Règle : tout accessoire à mettre dans le colis doit avoir sa PHOTO partout où le gérant prépare (écran ET papier).
+
 ## ☑️ « PAR PRODUIT » : SEULE LA CASE COCHE UNE PIÈCE — ✅ EN LIGNE LE 05/12/2026 (69f56924, « pousse »)
 - Gérant : « je rentre dans un produit, ça se coche automatiquement… ça dit je l'ai fini, j'ai même pas commencé ». Cause : chaque ligne
   était un `<label>` entier → toucher le nom, le texte ou le statut cochait la pièce (et « Gravée » si toutes les pièces l'étaient).
