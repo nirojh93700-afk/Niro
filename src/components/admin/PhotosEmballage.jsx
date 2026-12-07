@@ -28,7 +28,10 @@ export default function PhotosEmballage({ detail, petit = false }) {
     chargerBibliotheque().then((l) => { if (vivant) setLib(l); });
     return () => { vivant = false; };
   }, []);
-  if (!lib || !lib.length) return null;
+  // 07/12/2026 : tant que la bibliothèque arrive, un repère « data-photos-chargement » fait attendre l'impression
+  // (imprimerFiche) — sinon la fiche papier partait SANS la photo de l'emballage.
+  if (!lib) return <span data-photos-chargement="" hidden />;
+  if (!lib.length) return null;
   const vus = new Set();
   const fiches = [];
   for (const t of emballagesDuDetail(detail, lib)) {
