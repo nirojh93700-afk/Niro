@@ -1505,3 +1505,17 @@ Plans : enfant qui mange (« Ses couverts à son prénom ») · gros plan des pr
 > 🎁 Le cadeau de naissance ou d'anniversaire qu'il gardera longtemps 💛
 > 👉 nivcreation.fr
 #nivcreation #couvertspersonnalises #cadeaunaissance #cadeauenfant #gravurelaser
+
+**Vidéo 100 — Cette année, on ouvre quoi ?** — 07/12/2026, `tools/video/paquets_noel_100.py`, 33 s, sans son, 1080 × 1920 et 720 × 1280.
+Gérant : « fais-moi une vidéo » → thème choisi « Cadeaux de Noël ». Style NEUF « paquets qui s'ouvrent » : sur fond rouge de Noël avec neige,
+chaque plan s'ouvre sur un paquet rouge au ruban or dont le couvercle s'envole, le paquet descend et dévoile la pièce GRAVÉE dans un cadre doré.
+Ruban « ✦ IDÉE CADEAU DE NOËL ✦ » sur chaque plan, « Pour … » au-dessus, nom du produit + « Gravé à la commande en France » dessous.
+Pièces : Décoration de Noël en cristal (Camille), Collier cœur gravé, Verre à whisky gravé, Cristal photo 3D (couple), Collier 3 Cœurs,
+Verre à vin gravé, Bracelet cordon à plaque, Verre tumbler en cristal (photo), Décoration de Noël « Notre premier Noël ». Aucun prix, aucun nombre,
+aucune date limite, aucun coloris en rupture (stock lu le 07/12). Écartés : carafe et décoration « Merry Christmas » (anglais), médaillon (non gravé).
+Usage : `python3 tools/video/paquets_noel_100.py <polices> <sortie> [--apercu]` (polices : PlayfairDisplay.ttf, Inter.ttf, GreatVibes.ttf).
+> 🎁 Cette année, on ouvre quoi ? ✨ Un cadeau gravé à son prénom, qu'il ne trouvera nulle part ailleurs 🎄
+> Bijoux, cristal, verres et décorations de Noël, gravés dans notre atelier en France 💛
+> 👉 nivcreation.fr
+
+#nivcreation #cadeaunoel #cadeaupersonnalise #gravurelaser #ideecadeau
