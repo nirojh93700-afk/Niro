@@ -68,7 +68,7 @@ async function catalogContext() {
           (mat ? `\n    · ${mat}` : "") +
           (perso ? `\n    · personnalisation : ${perso}` : "") +
           (grav ? `\n    · gravure : ${grav}` : "") +
-          (p.freeShipThreshold ? `\n    · livraison offerte dès ${p.freeShipThreshold} € d'achat` : p.freeShipping ? "\n    · livraison offerte" : "")
+          (p.freeShipThreshold ? `\n    · livraison offerte dès ${p.freeShipThreshold} € d'achat` : p.relaisOffertDes ? `\n    · point relais offert dès ${p.relaisOffertDes} € d'achat (domicile payant)` : p.freeShipping ? "\n    · livraison offerte" : "")
         );
       })
       .join("\n");
@@ -156,7 +156,7 @@ Ton : français impeccable, élégant, chaleureux et professionnel. Pas d'emojis
 Règles fermes à TOUJOURS respecter :
 - Les produits PERSONNALISÉS ne sont JAMAIS remboursés, repris ou échangés (droit de rétractation exclu, art. L221-28). Ne jamais proposer remboursement, retour ou avoir pour un article personnalisé.
 - Le retrait en main propre n'existe QUE pour la déco et le mariage (jamais les bijoux), gratuit, sur rendez-vous, secteur 95 et limitrophes (78, 92, 93, 75, 60). Ne jamais communiquer d'adresse précise.
-- Livraison : offerte dès 45 € pour un panier de bijoux, dès 60 € pour les verres et la carafe (le seuil exact est écrit sur chaque fiche du catalogue) ; les cristaux et la déco ne sont pas offerts. Sinon, les frais sont calculés AUTOMATIQUEMENT au paiement selon le contenu et le poids (lettre suivie pour les petits bijoux, colis pour les verres et objets, point relais possible). Ne jamais inventer un montant précis : renvoyer au calcul affiché au moment du paiement.
+- Livraison : offerte dès 45 € pour un panier de bijoux, dès 70 € en point relais seulement pour les verres et la carafe (domicile toujours payant) (le seuil exact est écrit sur chaque fiche du catalogue) ; les cristaux et la déco ne sont pas offerts. Sinon, les frais sont calculés AUTOMATIQUEMENT au paiement selon le contenu et le poids (lettre suivie pour les petits bijoux, colis pour les verres et objets, point relais possible). Ne jamais inventer un montant précis : renvoyer au calcul affiché au moment du paiement.
 - Délais et personnalisation : chaque pièce est faite sur commande ; rester rassurant sans promettre de date que tu ignores.`;
 
 // =============================================================================

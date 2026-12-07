@@ -50,9 +50,10 @@ function pinIcon(L, active) {
   });
 }
 
-export default function RelaisPicker({ country = "FR", selected, onSelect, weightGrams = 0 }) {
-  // Prix estimé pour un point selon son transporteur, le poids et le pays.
-  const priceFor = (p) => relaisPointPrice(weightGrams, p?.carrier, country);
+export default function RelaisPicker({ country = "FR", selected, onSelect, weightGrams = 0, offert = false }) {
+  // Prix estimé pour un point selon son transporteur, le poids et le pays (0 = offert : verres & carafe dès 70 €).
+  const priceFor = (p) => (offert ? 0 : relaisPointPrice(weightGrams, p?.carrier, country));
+  const prixTexte = (p) => (offert ? "Offert" : euro(priceFor(p)));
   const [zip, setZip] = useState("");
   const [city, setCity] = useState("");
   const [points, setPoints] = useState([]);
@@ -112,7 +113,7 @@ export default function RelaisPicker({ country = "FR", selected, onSelect, weigh
         withCoords.forEach((p) => {
           const active = samePoint(selected, p);
           const m = L.marker([p.lat, p.lng], { icon: pinIcon(L, active) }).addTo(mapRef.current);
-          m.bindPopup(`<strong>${p.name}</strong><br>${p.street}<br>${p.zipCode} ${p.city}<br><em>${p.carrierName || ""} — ${euro(priceFor(p))}</em>`);
+          m.bindPopup(`<strong>${p.name}</strong><br>${p.street}<br>${p.zipCode} ${p.city}<br><em>${p.carrierName || ""} — ${prixTexte(p)}</em>`);
           m.on("click", () => onSelect && onSelect(p));
           markersRef.current.push(m);
           bounds.push([p.lat, p.lng]);
@@ -206,7 +207,7 @@ export default function RelaisPicker({ country = "FR", selected, onSelect, weigh
               >
                 <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "baseline" }}>
                   <strong style={{ fontSize: "0.95rem" }}>{active ? "✓ " : "📍 "}{p.name}</strong>
-                  <span style={{ fontSize: "0.86rem", fontWeight: 700, color: "var(--gold-dark, #a98935)", whiteSpace: "nowrap" }}>{euro(priceFor(p))}</span>
+                  <span style={{ fontSize: "0.86rem", fontWeight: 700, color: "var(--gold-dark, #a98935)", whiteSpace: "nowrap" }}>{prixTexte(p)}</span>
                 </div>
                 <div style={{ fontSize: "0.84rem", color: "var(--ink-soft)" }}>
                   {p.street} — {p.zipCode} {p.city}
@@ -242,7 +243,7 @@ export default function RelaisPicker({ country = "FR", selected, onSelect, weigh
       {selected && (
         <p style={{ marginTop: 12, fontSize: "0.9rem", color: "#256b34", fontWeight: 600 }}>
           ✓ Point relais choisi : {selected.name}{selected.city ? ` — ${selected.zipCode} ${selected.city}` : ""}
-          {selected.carrierName ? ` (${selected.carrierName} — ${euro(priceFor(selected))})` : ""}
+          {selected.carrierName ? ` (${selected.carrierName} — ${prixTexte(selected)})` : ""}
         </p>
       )}
     </div>

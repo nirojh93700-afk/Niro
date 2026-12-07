@@ -112,6 +112,11 @@ export default function CartPage() {
   // Point relais dispo : France, ou pays d'Europe desservis par Mondial Relay.
   const relaisPossible = relaisEnabled && (isFrance || EU_RELAIS_COUNTRIES.includes(country));
   const retraitPossible = isFrance && hasPickup;
+  // Verres & carafe (07/12/2026) : point relais offert dès 70 € (domicile payant). Affichage seulement :
+  // le paiement recalcule (panierPort.js). Annoncé « offert » uniquement si TOUS les articles portent le seuil.
+  const relaisDes = isFrance && items.length > 0 && items.every((i) => Number(i.relaisDes) > 0) ? Math.max(...items.map((i) => Number(i.relaisDes))) : 0;
+  const payePort = total - (useCagnotte ? 0 : remisePourPort(total, appliques));
+  const relaisGratuit = relaisDes > 0 && payePort >= relaisDes;
   const prioActif = deliveryMethod === "retrait" && retraitPossible ? "" : prio;
 
   // Lien d'affiliation : si le client est arrivé via le lien d'un ambassadeur
@@ -350,10 +355,17 @@ export default function CartPage() {
                   </button>
                 ))}
               </div>
+              {relaisPossible && relaisDes > 0 && (
+                <p className="relais-offert-note" style={{ fontSize: "0.84rem", margin: "10px 0 0", color: relaisGratuit ? "#256b34" : "var(--ink-soft)", fontWeight: relaisGratuit ? 600 : 400 }}>
+                  {relaisGratuit
+                    ? "📍 Point relais offert pour votre commande (la livraison à domicile reste payante)."
+                    : `📍 Point relais offert dès ${relaisDes} € d'achat — plus que ${(relaisDes - payePort).toFixed(2).replace(".", ",")} €.`}
+                </p>
+              )}
 
               {deliveryMethod === "relais" && relaisPossible && (
                 <>
-                  <RelaisPicker selected={relais} onSelect={(p) => { setRelais(p); setError(""); }} weightGrams={totalGrams} country={country} />
+                  <RelaisPicker selected={relais} onSelect={(p) => { setRelais(p); setError(""); }} weightGrams={totalGrams} country={country} offert={relaisGratuit} />
                   {relais && (
                     <p style={{ fontSize: "0.8rem", color: "var(--ink-soft)", margin: "10px 0 0" }}>
                       À l'étape suivante, vous indiquerez seulement vos coordonnées (nom, téléphone) :

@@ -420,3 +420,13 @@
 
 ### `docs/memoire/reprise-session.md` — Reprise de session (septembre 2026) : règles de départ et chantiers de septembre
 - ⛳ REPRISE D'UNE SESSION — À LIRE EN PREMIER (mis à jour 09/09/2026)
+
+## 📍 VERRES & CARAFE : POINT RELAIS OFFERT DÈS 70 €, DOMICILE TOUJOURS PAYANT — 07/12/2026 (gérant : « pour les points relais à partir de 70 € c'est offert, pour les domiciles c'est payant »)
+- Remplace l'ancien « livraison offerte dès 60 € » (domicile ET relais). Fiches : `relaisOffertDes: 70` sur whisky portrait, Fête des pères
+  (avant : aucun seuil), cocktail, vin, flûte (et le tumbler qui la copie avec `...flute`), carafe, shot. Bijoux (45 €) et couverts (45 €) inchangés.
+- Calcul : `panierPort.js` (`allColisRelaisFree`, `relaisThresh` = le seuil le plus HAUT du panier, jamais 0) → `relaisOffert` → `buildShippingOptions`
+  (`shipping.js`) ne rend gratuit QUE le point relais. Offert seulement si TOUS les colis du panier ont un seuil (verres + cristal = payant),
+  montant comparé APRÈS code promo, France seulement.
+- Panier : phrase « Point relais offert dès 70 € — plus que X € » / « offert pour votre commande », et « Offert » sur chaque point relais (`RelaisPicker` prop `offert`,
+  article du panier `relaisDes`). Textes des fiches, CGV, accueil (carafe), agent : « livraison offerte en point relais dès 70 € (livraison à domicile payante) ».
+  Titres « Lot de 4 — livraison offerte » → « Lot de 4 » (identifiants gardés). `npm run test-relais-verres` (46 vérifs).

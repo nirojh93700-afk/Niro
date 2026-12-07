@@ -28,7 +28,7 @@ const html = `
 <li>Une fois prête, la commande est expédiée en colis suivi ; le délai de livraison dépend ensuite du transporteur</li>
 <li>Option Fabrication prioritaire : voir l&apos;article 5 bis</li>
 </ul>
-<p>Les frais de livraison dépendent du mode choisi (domicile, point relais, Express) et du poids du colis. Ils sont affichés dans le panier avant le paiement. Livraison offerte dès 45 € pour les bijoux et dès 60 € pour les verres et carafes.</p>
+<p>Les frais de livraison dépendent du mode choisi (domicile, point relais, Express) et du poids du colis. Ils sont affichés dans le panier avant le paiement. Livraison offerte dès 45 € pour les bijoux et dès 70 € en point relais pour les verres et carafes (livraison à domicile payante).</p>
 
 <h3>5 bis. Fabrication prioritaire (options payantes)</h3>
 <p><b>Options proposées.</b> Lorsqu&apos;elles sont proposées sur le site (Niv Création peut les proposer ou les retirer à tout moment, sans effet sur les commandes déjà passées), deux options facultatives peuvent être ajoutées à une commande, uniquement si le client coche lui-même la case correspondante dans le panier (aucune case n&apos;est cochée d&apos;office) : la « Fabrication prioritaire » à 9,90 € et la « Prioritaire week-end » à 17,90 €, proposée du samedi 0 h au dimanche 18 h. Prix en euros, TVA non applicable, art. 293 B du CGI.</p>

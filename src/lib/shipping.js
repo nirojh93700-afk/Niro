@@ -321,7 +321,7 @@ function homeOptions(cfg, { subtotal, letterOnly, totalGrams, parcelQty, glassQt
 
 const PICKUP_LABEL = "Retrait en main propre — Val-d'Oise (95), sur rendez-vous";
 
-export function buildShippingOptions({ subtotal, letterOnly, totalGrams = 0, parcelQty = 0, glassQty = 0, pickupEligible = false, freeShipping = false, config, boxtal, deliveryMethod = "", relaisLabel = "", relaisCarrier = "", country = "", express = false, bijouxOnly = false, portDomicileMini = 0 }) {
+export function buildShippingOptions({ subtotal, letterOnly, totalGrams = 0, parcelQty = 0, glassQty = 0, pickupEligible = false, freeShipping = false, relaisOffert = false, config, boxtal, deliveryMethod = "", relaisLabel = "", relaisCarrier = "", country = "", express = false, bijouxOnly = false, portDomicileMini = 0 }) {
   const cfg = resolveShippingConfig(config);
   const boxtalOn = Boolean(boxtal && boxtal.enabled);
   // Hors France (+ Monaco) : tarif Europe par zone/poids.
@@ -350,7 +350,9 @@ export function buildShippingOptions({ subtotal, letterOnly, totalGrams = 0, par
   // Point relais : Stripe n'affiche QUE cette option (prix par poids + nom du
   // point relais choisi sur la carte).
   if (deliveryMethod === "relais" && boxtalOn) {
-    const price = pointRelaisPrice(totalGrams, boxtal, portOffert, relaisCarrier);
+    // Verres & carafe (07/12/2026, gérant : « pour les points relais à partir de 70 € c'est offert, pour les domiciles c'est payant ») :
+    // `relaisOffert` ne rend gratuit QUE le point relais ; le domicile garde son prix.
+    const price = pointRelaisPrice(totalGrams, boxtal, portOffert || relaisOffert, relaisCarrier);
     const carrierName = relaisCarrier ? relaisCarrierByCode(relaisCarrier).name : "";
     const label = [carrierName, relaisLabel].filter(Boolean).join(" — ").slice(0, 90);
     const base = label ? `Point relais ${label}` : "Livraison en point relais";
@@ -374,7 +376,7 @@ export function buildShippingOptions({ subtotal, letterOnly, totalGrams = 0, par
   const options = home();
   if (express) options.push(expressRate(totalGrams));
   if (boxtalOn && !portOffert) {
-    options.push(rate(pointRelaisPrice(totalGrams, boxtal, false), "Livraison en point relais", [3, 6]));
+    options.push(rate(pointRelaisPrice(totalGrams, boxtal, relaisOffert), relaisOffert ? "Livraison en point relais — Offerte" : "Livraison en point relais", [3, 6]));
   }
   if (pickupEligible) {
     options.push(rate(cfg.pickupFee, PICKUP_LABEL, [1, 7]));

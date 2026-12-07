@@ -20,6 +20,10 @@ export function nouvelEtatPort() {
     // Sûr : ne s'applique que si TOUS les colis du panier portent freeShipThreshold.
     allColisThreshFree: true,
     colisThresh: Infinity,
+    // Point relais offert par SEUIL (07/12/2026, verres & carafe : `relaisOffertDes`, domicile payant).
+    // Offert seulement si TOUS les colis du panier ont un seuil (relais ou complet) ou sont toujours offerts.
+    allColisRelaisFree: true,
+    relaisThresh: 0,        // le seuil le plus HAUT des articles du panier (jamais plus généreux que chaque fiche)
     // Plancher du port à DOMICILE (03/11/2026, gérant : « juste pour les cristal », « minimum 1,5 kg ») :
     // un bloc de cristal part en colis calé, jamais moins de 14,90 € à domicile (05/11/2026). Point relais inchangé.
     portDomicileMini: 0,
@@ -44,8 +48,14 @@ export function ajouterLignePort(e, { product, unitGrams, unitPrice, quantity, p
   if (!product.letter) {
     // Un produit « livraison toujours offerte » ne doit PAS annuler la gratuité au seuil.
     if (product.freeShipping) { /* toujours offert → ne bloque rien */ }
-    else if (product.freeShipThreshold) e.colisThresh = Math.min(e.colisThresh, Number(product.freeShipThreshold));
-    else e.allColisThreshFree = false;
+    else if (product.freeShipThreshold) {
+      e.colisThresh = Math.min(e.colisThresh, Number(product.freeShipThreshold));
+      e.relaisThresh = Math.max(e.relaisThresh, Number(product.freeShipThreshold));
+    } else if (product.relaisOffertDes) {
+      // Verres & carafe : seul le point relais devient offert, jamais le domicile.
+      e.allColisThreshFree = false;
+      e.relaisThresh = Math.max(e.relaisThresh, Number(product.relaisOffertDes));
+    } else { e.allColisThreshFree = false; e.allColisRelaisFree = false; }
   }
   if (product.category === "verres") e.glassQty += quantity;
   if (!product.freeShipping) e.allFreeShip = false;
@@ -68,6 +78,7 @@ export function optionsPort(e, { settings, deliveryMethod = "", relaisLabel = ""
     freeShipping: !e.jamaisOffert && (e.allFreeShip
       || (e.allColisThreshFree && e.parcelQty > 0 && paye >= e.colisThresh)
       || (e.tousBijouxLettre && e.bijouEnBoite && paye >= resolveShippingConfig(settings?.shipping).bijouxFreeThreshold)),
+    relaisOffert: !e.jamaisOffert && e.allColisRelaisFree && e.parcelQty > 0 && e.relaisThresh > 0 && paye >= e.relaisThresh,
     country,
     pickupEligible: e.allPickup && retraitOk,
     express,

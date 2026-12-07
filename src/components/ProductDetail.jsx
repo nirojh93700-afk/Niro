@@ -1312,6 +1312,7 @@ export default function ProductDetail({ product, realisations = [] }) {
       verresFixe: RV ? true : undefined, // verres : quantité fixée sur la fiche (prix de gravure de la ligne)
       spec: itemSpec,
       pickup: Boolean(product.pickup),
+      relaisDes: Number(product.relaisOffertDes) || undefined, // verres & carafe : point relais offert dès ce montant (affichage panier ; le paiement recalcule)
       weight: (Number(variant.weight) || Number(product.weight) || 200) + (engrave.weight || 0) + (pkg.weight || 0) + (pkgN.weight || 0), // poids (g) réel par taille + options (socle, emballage) — port & retrait corrects
       quantity,
     });
