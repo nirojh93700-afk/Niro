@@ -35,6 +35,8 @@ import { optionsCommande } from "@/lib/optionsVendues";
 import { delaiCommande, jourFr } from "@/lib/delaiCommande";
 import { etatPrio } from "@/lib/prioritaire";
 import { familleDe } from "@/lib/parProduit";
+import PhotosEmballage from "@/components/admin/PhotosEmballage";
+import { PhotosNoel } from "@/components/admin/OptionsVendues";
 
 const CADEAU = { surprise: "Surprise", femme: "Plutôt femme", homme: "Plutôt homme" };
 const EMPLACEMENT = { face: "face avant", fond: "fond du verre", deux: "face + fond" };
@@ -141,13 +143,16 @@ function piecesDe(order) {
     for (const o of a.options || []) {
       if (!o.physique) continue;
       const det = sansPrix(o.noel || o.detail || o.libelle);
-      options.push(`${a.quantite > 1 ? `${a.quantite} × ` : ""}${o.noel ? "🎄 " : ""}${det}`);
+      // 07/12/2026 (gérant, 00LARDKG : « pourquoi tu mets pas la photo de la boîte cadeau… mets-moi la photo des
+      // accessoires que les gens commandent ») : la photo de l'emballage part aussi sur le papier.
+      options.push({ t: `${a.quantite > 1 ? `${a.quantite} × ` : ""}${o.noel ? "🎄 " : ""}${det}`, emb: o.libelle === "Emballage" ? o.detail : "", noel: o.noel || "" });
     }
   }
-  if (order.quoteEmballage) options.push(sansPrix(order.quoteEmballage));
+  if (order.quoteEmballage) options.push({ t: sansPrix(order.quoteEmballage), emb: order.quoteEmballage, noel: "" });
   const cadeaux = String(order.cadeauChoix || "").split("+").filter(Boolean);
-  if (cadeaux.length) options.push(`🎁 Cadeau à glisser : ${cadeaux.map((c) => CADEAU[c] || c).join(" + ")}${order.cadeauPromis ? ` (${order.cadeauPromis})` : ""}`);
-  return { pieces, options: [...new Set(options)] };
+  if (cadeaux.length) options.push({ t: `🎁 Cadeau à glisser : ${cadeaux.map((c) => CADEAU[c] || c).join(" + ")}${order.cadeauPromis ? ` (${order.cadeauPromis})` : ""}` });
+  const vus = new Set();
+  return { pieces, options: options.filter((x) => !vus.has(x.t) && vus.add(x.t)) };
 }
 
 export default function FichePapier({ order }) {
@@ -241,7 +246,15 @@ export default function FichePapier({ order }) {
       {options.length ? (
         <div className="fp2-op">
           <div className="fp2-op-t">À ne pas oublier dans le colis</div>
-          {options.map((x, i) => <div key={i} className="fp2-op-i"><span className="fp2-ck">☐</span>{x}</div>)}
+          {options.map((x, i) => (
+            <div key={i} className="fp2-op-i">
+              <span className="fp2-ck">☐</span>
+              <span className="fp2-op-x">{x.t}
+                {x.emb ? <PhotosEmballage detail={x.emb} petit /> : null}
+                {x.noel ? <PhotosNoel texte={x.noel} petit /> : null}
+              </span>
+            </div>
+          ))}
         </div>
       ) : null}
 
