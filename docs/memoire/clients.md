@@ -398,3 +398,14 @@
 
 ## ⚠️ « DAVID DALIDEC — DALIDEC & ASSOCIÉS » (david.dalidec7277@lemail.my.id) — 07/12/2026
 - Formulaire à 04 h 26 : « gravure photo cristal pour un mariage » + lien dropshare.online. Domaine jetable et lien externe → probable arnaque, ne pas répondre ni ouvrir le lien.
+
+## 08/12/2026 (soir)
+- **Valentine Paveglio** (1TXNET82, porte-clés musique) : point relais Carrefour City 41 av. Maréchal de Saxe (n° 42284) introuvable sur Boxtal → mail du 08/12 15 h 05 : Locker Alterrego (42 rue Pierre Corneille, 69006) ou Locker Laverie Sèze (127 rue de Sèze, 69006). Pas de réponse à 22 h.
+- **Laura Beaumier** (0DUSNNUT, 5 décorations de Noël) : Satou Perfect (Annecy, n° 27054) indisponible → mail du 08/12 15 h 19 : Locker Dolcevia, 7 av. d'Aléry, 74000 Annecy ? Pas de réponse à 22 h.
+- **Nicolas Galbes** (0SABZFFS) : pack payé 7,50 € (boîte allongée) ; la boîte de ce bracelet est la carrée (pack 6,50 €). Mail parti le 08/12 15 h 37 (par erreur, le gérant avait dit « on envoie pas ») annonçant le remboursement de 1 € → **le remboursement reste à faire par le gérant**.
+- **Esteban Dubost** (0DXTZACF) : aperçu du cristal non validé, relancé le 08/12 18 h 15.
+- **Michaël Chapellet** (1U2XA78F, gobelet) : expliqué la connexion à l'espace client sur ordinateur (08/12 20 h 4x).
+- **Sarah Malfondet** (0GYPMQMG) : demandait le délai → « partira dans les temps », suivi par e-mail à l'envoi (08/12 soir).
+- **Gérard** (wenarmor@gmail.com) : dessin « Super Papy, Le roi du Turf » (avec logo PMU) sur verre à whisky, « face et intérieur » → devis **DEV-1604** 36,90 € (verre 19,90 + dessin complet textes compris 10 + fond 7), envoyé avec le dessin ; demandé ce qu'il veut au fond. DEV-1603 (32,90 €) à supprimer.
+- **Vial** (pauline73@hotmail.fr) : verre à whisky gravé **uniquement au fond** : « C’était ton dernier verre tonton, car tu as fait une promesse à maman qu’elle n’a pas oublié… » — pas encore de réponse.
+- **Véronique Lima** (DEV-1600, pièce laiton) : devis correct, demande un aperçu avant gravure (08/12 21 h 54) → décision du gérant.
