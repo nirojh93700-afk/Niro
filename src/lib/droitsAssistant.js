@@ -65,6 +65,8 @@ export function decisionAssistant(chemin, methode, corps) {
   if (r === "prospects" && action === "envoyer-tous") return valider("écrire à tous les restaurants");
   if (r === "restock-alerts") return valider("prévenir les clientes d'un retour en stock");
   if (r === "settings" && b.gravureOfferte && b.gravureOfferte.enabled) return valider("ouvrir l'offre gravure (envois automatiques)");
+  // Audit 08/12/2026 : une règle d'envoi automatique active écrit seule à des clientes → feu vert du gérant.
+  if (r === "settings" && Array.isArray(b.autoRules) && b.autoRules.some((x) => x && x.active)) return valider("activer un envoi automatique aux clientes");
 
   return ok;
 }

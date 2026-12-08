@@ -186,6 +186,9 @@ function Apercu({ modele, items, H, couleur }) {
 // --- Planches numérotées du gobelet (classes .prc-* du site) ------------------------------------------------------
 export function Planches({ valeur, onChoix, onFermer }) {
   const [num, setNum] = useState(valeur ? String(valeur) : "");
+  // Audit 08/12/2026 : taper « 80 » choisissait d'abord le n° 8 (valide), puis « 80 » (refusé) laissait le 8 choisi et
+  // facturé. Un numéro refusé remet le choix d'avant la saisie.
+  const [avant] = useState(valeur);
   const [zoom, setZoom] = useState(null);
   const [on, setOn] = useState(-1);
   const n = parseInt(num, 10);
@@ -209,7 +212,7 @@ export function Planches({ valeur, onChoix, onFermer }) {
         <label>Numéro du dessin ou du cadre</label>
         <div className="mq-numrow">
           <input type="number" min="1" max="102" inputMode="numeric" placeholder="Ex : 12" value={num}
-            onChange={(e) => { setNum(e.target.value); const m = parseInt(e.target.value, 10); if (NUMS.has(m)) onChoix(m); }}
+            onChange={(e) => { setNum(e.target.value); const m = parseInt(e.target.value, 10); if (NUMS.has(m)) onChoix(m); else if (valeur !== avant) onChoix(avant); }}
             onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); valider(); } }} />
           <button type="button" className="mq-numok" disabled={!ok} onClick={valider}>Valider ✓</button>
         </div>

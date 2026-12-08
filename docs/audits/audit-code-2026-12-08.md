@@ -20,7 +20,7 @@ plus l'outil `audit-complet` (166 pages en ligne), les 50 jeux de tests, la surv
 | A6 | Verre Fête des pères : modèle + lettre fleurie enregistrés ensemble (dernière fiche en `personaTabs`). | `products.js:3663` | 🔧 |
 | A7 | Photo : « ✓ Photo reçue » affiché alors que l'envoi a échoué ; ajout au panier possible pendant l'envoi. | `PhotoUpload.jsx:124-142` | 🔧 |
 | A8 | Lot en mode photo : le cadre d'envoi montre la photo d'un autre verre ; « Changer de photo » efface la mauvaise. | `PhotoUpload.jsx:63`, `ParcoursGuide.jsx:418` | 🔧 |
-| A9 | Marque-pages / carnet : taper « 80 » laisse le dessin n° 8 choisi et facturé (+4 €). | `MarquePagesFiche.jsx:212` | 🔧 |
+| A9 | Marque-pages / carnet : taper « 80 » laisse le dessin n° 8 choisi et facturé (+4 €). | `MarquePagesFiche.jsx:212` | ✅ |
 | A10 | Marque-pages : repasser de plusieurs à 1 perd les gravures composées. | `MarquePagesFiche.jsx:398` | 🔧 |
 | A11 | Gobelet (masqué) : seul le 1er élément est contrôlé (texte vide facturé +3 €). | `gobeletParcours.js:166` | 🔧 |
 | A12 | Espace client : commande annulée / remboursée affichée « en préparation ». | `espace/page.jsx:63` | ✅ |
@@ -84,7 +84,7 @@ plus l'outil `audit-complet` (166 pages en ligne), les 50 jeux de tests, la surv
 | D8 | Une écriture qui échoue renvoie quand même « ok » (`persistCatalog`, stock, achats, remboursement). | `stock.js:3193` | 🔧 |
 | D9 | Sections proches de 1 Mo : le journal garde des copies entières ; les fils les plus anciens sont supprimés quand ça déborde. | `journal.js:39`, `tailleSection.js:58` | 👁 |
 | D10 | Réglages encore remplacés en bloc : notes et étiquettes CRM, dépenses, emballages par produit, règles, modèles de messages. | `settings/route.js:159-420` | 🔧 |
-| D11 | L'assistant peut enregistrer une règle d'envoi automatique active sans feu vert. | `droitsAssistant.js:58` | 🔧 |
+| D11 | L'assistant peut enregistrer une règle d'envoi automatique active sans feu vert. | `droitsAssistant.js:58` | ✅ |
 | D12 | E-mails automatiques marqués « envoyés » même si l'envoi a échoué ; date du jour en heure UTC. | `jobs.js:93,165` | ✅ |
 | D13 | Gestion › Commandes ne lit que les 300 dernières commandes (203 aujourd'hui) : au-delà, les plus anciennes disparaîtront de l'écran. Vérifié. | `admin/orders/route.js` | ✅ |
 
@@ -100,7 +100,7 @@ plus l'outil `audit-complet` (166 pages en ligne), les 50 jeux de tests, la surv
 | E6 | Couverts enfants : ni le thème ni l'animal de chaque couvert sur le papier. | `gravureTexte.js:46` | ✅ |
 | E7 | Verre Fête des pères : les textes du modèle absents du papier. | `fichePapier.js:111` | ✅ |
 | E8 | Texte / photo du fond abandonnés affichés comme à graver (voir A3, corrigé à la source). | — | ✅ |
-| E9 | Deux lignes du même produit : quantité et contrôle pris sur la première ligne (page Atelier, contrôle avant gravure). | `atelier/page.jsx:294`, `controleAvantGravure.js:83` | 🔧 |
+| E9 | Deux lignes du même produit : quantité et contrôle pris sur la première ligne (page Atelier, contrôle avant gravure). | `atelier/page.jsx:294`, `controleAvantGravure.js:83` | ✅ |
 | E10 | « Emplacement : Face avant » affiché alors que la cliente a choisi face + fond. | `FicheAtelier.jsx:197` | ✅ |
 | E11 | La page Atelier liste aussi les commandes annulées, remboursées, livrées et de test. | `atelier/page.jsx:121` | ❓ |
 | E12 | Porte-clés cuir / pièce laiton : texte au dos imprimé dans la mauvaise écriture (mode photo). | `fichePapier.js:77` | ✅ |

@@ -6,6 +6,7 @@
 // livrée en fichier à graver, chaque choix de la cliente visible, la taille du verre connue. Sinon : en rouge.
 // Fonction pure (navigateur + outils) : commande + fichiers rangés (/api/admin/fichiers-gravure) → liste de manques.
 // =============================================================================
+import { apparierSpec } from "./orderSpec";
 import { lignesProduction, estLigneEnvoi } from "@/lib/piecesCommande";
 import { oubliesAtelier } from "@/lib/controleAtelier";
 import { getProductBySlug } from "@/lib/products";
@@ -80,7 +81,9 @@ export function controleAvantGravure(order, fichiersCommande) {
         controles.push({ ok: false, quoi: "Taille du verre", detail: "taille (cl) écrite nulle part : à demander ou à noter dans la commande." });
     } else {
       // Commande du site : la cliente a tout réglé elle-même ; on vérifie que l'atelier voit tout ce qu'elle a choisi.
-      const s = (Array.isArray(order?.spec) ? order.spec : []).find((x) => x && x.slug === it.slug) || null;
+      // Audit 08/12/2026 : deux lignes du même produit étaient contrôlées avec les réglages de la 1re.
+      const parLigne = it.indexOrigine >= 0 ? apparierSpec(order?.items || [], order?.spec)[it.indexOrigine] : null;
+      const s = parLigne || (Array.isArray(order?.spec) ? order.spec : []).find((x) => x && x.slug === it.slug) || null;
       let ou = []; try { ou = s ? oubliesAtelier(s) : []; } catch { ou = []; }
       for (const x of ou) controles.push({ ok: false, quoi: x.libelle, detail: "choisi par la cliente mais pas montré à l'atelier." });
       const p = getProductBySlug(it.slug);

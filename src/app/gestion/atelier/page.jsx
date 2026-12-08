@@ -16,7 +16,7 @@ import DossierGravureJour from "@/components/admin/DossierGravureJour";
 import Link from "next/link";
 import { getProductBySlug, CATEGORIES, getCategoryLabel } from "@/lib/products";
 import { TableGravure } from "@/lib/engravingSheet";
-import { eclaterParVerre } from "@/lib/orderSpec";
+import { eclaterParVerre, apparierSpec } from "@/lib/orderSpec";
 import PageHead from "@/components/admin/PageHead";
 import PhotosEmail from "@/components/admin/PhotosEmail";
 import MessagesEmail from "@/components/admin/MessagesEmail";
@@ -244,11 +244,15 @@ export default function AtelierPage() {
         // Chaque article garde sa commande d'origine (réf, cliente, date, statut).
         const travaux = [];
         for (const o of orders) {
+          // Audit 08/12/2026 : la quantité était prise sur la 1re ligne du même produit (deux colliers « Léa » × 1 et
+          // « Tom » × 3 → « 1 pièce » partout). Chaque réglage est relié à SA ligne de commande.
+          const specs = apparierSpec(o.items || [], o.spec);
           for (const spec of (o.spec || []).filter(Boolean)) {
             const cat = getProductBySlug(spec.slug)?.category || "autres";
+            const ligne = (o.items || [])[specs.indexOf(spec)] || null;
             // Lot « chacun différent » : UNE carte PAR VERRE (sa photo, ses textes,
             // son fichier à graver) — incident #1LTYHZ6D, 4 gravures pour 1 carte.
-            for (const item of eclaterParVerre(spec)) travaux.push({ o, item, cat });
+            for (const item of eclaterParVerre(spec)) travaux.push({ o, item, cat, ligne });
           }
         }
         const ordre = [...CATEGORIES.map((c) => c.slug), "autres"];
@@ -266,7 +270,7 @@ export default function AtelierPage() {
               {g.label} <span style={{ fontSize: "0.85rem", color: "var(--ink-soft)", fontWeight: 400 }}>· {g.travaux.length} gravure{g.travaux.length > 1 ? "s" : ""}</span>
             </h2>
 
-            {g.travaux.map(({ o, item }, idx) => {
+            {g.travaux.map(({ o, item, ligne }, idx) => {
               const date = o.createdAt ? new Date(o.createdAt).toLocaleDateString("fr-FR") : "";
               const [stLbl, stBg, stFg] = STATUTS[o.status] || [o.status || "", "#eee", "#666"];
               return (
@@ -291,7 +295,7 @@ export default function AtelierPage() {
                   ) : null}
                   {/* Tableau professionnel « quel texte sur quelle face ». */}
                   {/* Le verre à prendre et le fichier à graver à la taille réelle (14/11/2026). */}
-                  <PieceAUtiliser item={item} quantite={Number((o.items || []).find((x) => x.slug === item.slug)?.quantity) || 1} />
+                  <PieceAUtiliser item={item} quantite={Number((ligne || (o.items || []).find((x) => x.slug === item.slug))?.quantity) || 1} />
                   <FichierAGraver item={item} refCommande={o.ref || o.id?.slice(-8)} />
                   <TableGravure item={item} titre={false} />
                   {/* Produit créé avec un outil (support, arbre, décoration) : ouvrir la création de la cliente pour la corriger (12/11/2026). */}
@@ -305,7 +309,7 @@ export default function AtelierPage() {
                   {(() => {
                     const opts = optionsArticle(item);
                     const liv = livraisonCommande(o);
-                    const qte = Number((o.items || []).find((x) => x.slug === item.slug)?.quantity) || 1;
+                    const qte = Number((ligne || (o.items || []).find((x) => x.slug === item.slug))?.quantity) || 1;
                     return (
                       <div className="ov ov-compact">
                         <div className="ov-titre">🧾 Vendu en plus{qte > 1 ? <span className="ov-qte">⚠️ {qte} exemplaires</span> : null}</div>
