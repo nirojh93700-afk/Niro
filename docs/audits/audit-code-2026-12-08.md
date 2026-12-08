@@ -114,6 +114,13 @@ plus l'outil `audit-complet` (166 pages en ligne), les 50 jeux de tests, la surv
 - ❓ Google Analytics sans demande d'accord ; 52 fiches bijoux avec un prix barré en permanence (règle Omnibus).
 - 👁 28 titres de plus de 70 caractères ; contraste de couleur sur 35 éléments ; accueil 4,8 Mo sur téléphone.
 
+## G. Écrans de Gestion ouverts au navigateur (68 écrans × ordinateur et téléphone, lecture seule)
+
+- Aucune erreur JavaScript, aucun écran vide, aucun écran qui plante.
+- Téléphone : `/gestion/messages` dépassait de 86 px (rangée « Programmer ») ✅ ; `/gestion/agents` dépasse de 189 px 🔧.
+- 14 écrans sans titre principal (h1) : apparence, assistant, avis, catégories, devis, direct, fiches, gravure, livraison, newsletter, paramètres, produits, promotions, ventes 👁.
+- Les refus « 401 » sur Accès assistant et Sauvegardes viennent du mot de passe « assistant » utilisé pour la revue : normal.
+
 ## Ce qui n'a PAS été relu ligne par ligne
 
 47 routes de Gestion sur 78 (seul le contrôle du mot de passe y a été vérifié), les bibliothèques des tâches automatiques

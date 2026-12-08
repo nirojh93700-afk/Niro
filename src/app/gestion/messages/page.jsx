@@ -335,9 +335,9 @@ export default function MessagesAdmin() {
           </button>
           <span style={{ color: "var(--ink-soft)", fontSize: "0.85rem" }}>ou programmer pour plus tard :</span>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr auto", gap: 10, marginTop: 10, alignItems: "end" }}>
-          <div><span style={label}>Date d&apos;envoi</span><input type="date" style={input} value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></div>
-          <div><span style={label}>Heure</span><input type="time" style={input} value={f.time} onChange={(e) => setF({ ...f, time: e.target.value })} /></div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: 10, marginTop: 10, alignItems: "end" }}>{/* audit 08/12/2026 : dépassait de 86 px sur téléphone */}
+          <div style={{ minWidth: 0 }}><span style={label}>Date d&apos;envoi</span><input type="date" style={{ ...input, minWidth: 0, boxSizing: "border-box" }} value={f.date} onChange={(e) => setF({ ...f, date: e.target.value })} /></div>
+          <div style={{ minWidth: 0 }}><span style={label}>Heure</span><input type="time" style={{ ...input, minWidth: 0, boxSizing: "border-box" }} value={f.time} onChange={(e) => setF({ ...f, time: e.target.value })} /></div>
           <button className="btn btn-outline" style={{ padding: "10px 16px" }} onClick={schedule}>Programmer</button>
         </div>
       </div>
