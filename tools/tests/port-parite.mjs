@@ -25,7 +25,7 @@ function ancien(lignes, ctx) {
   return buildShippingOptions({
     totalGrams, subtotal, parcelQty, glassQty, letterOnly,
     bijouxOnly: tousBijouxLettre,
-    portDomicileMini: bijouEnBoite ? 8.9 : 0, // 08/12/2026 : bijou en boîte à domicile, 8,90 € minimum (règle voulue, pas une dérive)
+    portDomicileMini: bijouEnBoite ? 10.9 : 0, // 08/12/2026 : bijou en boîte à domicile, 10,90 € minimum (règle voulue, pas une dérive)
     freeShipping: allFreeShip
       || (allColisThreshFree && parcelQty > 0 && subtotal >= colisThresh)
       || (tousBijouxLettre && bijouEnBoite && subtotal >= resolveShippingConfig(settings?.shipping).bijouxFreeThreshold),

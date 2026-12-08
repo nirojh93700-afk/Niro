@@ -34,9 +34,9 @@ export function nouvelEtatPort() {
 // (20/11/2026 : étiquette Colissimo payée 8,24 € TTC — 6,87 € HT — pour un marque-page en boîte). Jamais offert.
 export const PORT_MP_BOITE = 8.9;
 
-// Bijou en boîte cadeau livré à DOMICILE (08/12/2026, gérant : « 8,90 € quand y a les boîtes ») : commande 05AQUABG,
+// Bijou en boîte cadeau livré à DOMICILE (08/12/2026, gérant : « 8,90 € quand y a les boîtes », puis 10,90 € le même soir : Boxtal est HORS TAXES, 7,94 € HT = 9,53 € TTC) : commande 05AQUABG,
 // collier en boîte payé 6,90 € de port alors que Colissimo coûte 7,94 € + frais Stripe. Point relais inchangé.
-export const PORT_BIJOU_BOITE = 8.9;
+export const PORT_BIJOU_BOITE = 10.9;
 
 // Ajoute UNE ligne (produit × quantité). `pkgBoite` = emballage en boîte rigide (→ colis).
 export function ajouterLignePort(e, { product, unitGrams, unitPrice, quantity, pkgBoite = false }) {

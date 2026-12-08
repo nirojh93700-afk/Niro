@@ -5324,7 +5324,8 @@ export const products = [
     slug: "gobelet-isotherme-40oz",
     badge: "Édition limitée",
     name: "Gobelet isotherme 40 oz",
-    weight: 700, // gobelet acier double paroi + accessoires (emballé) → colis
+    weight: 700, // gobelet acier double paroi + accessoires (emballé) → colis (gérant, 08/12/2026 : « c'est plus d'un kilo », poids exact à confirmer)
+    portDomicileMini: 12.9, // gros colis Colissimo 1 à 2 kg (11,19 € La Poste 2026) + frais Stripe : jamais moins de 12,90 € à domicile (gérant, 08/12/2026)
     pickup: false,
     letter: false,
     category: "cadeaux", // le port reste celui d'un colis au poids (pas la grille des verres)
