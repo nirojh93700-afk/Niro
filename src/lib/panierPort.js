@@ -34,12 +34,19 @@ export function nouvelEtatPort() {
 // (20/11/2026 : étiquette Colissimo payée 8,24 € TTC — 6,87 € HT — pour un marque-page en boîte). Jamais offert.
 export const PORT_MP_BOITE = 8.9;
 
+// Bijou en boîte cadeau livré à DOMICILE (08/12/2026, gérant : « 8,90 € quand y a les boîtes ») : commande 05AQUABG,
+// collier en boîte payé 6,90 € de port alors que Colissimo coûte 7,94 € + frais Stripe. Point relais inchangé.
+export const PORT_BIJOU_BOITE = 8.9;
+
 // Ajoute UNE ligne (produit × quantité). `pkgBoite` = emballage en boîte rigide (→ colis).
 export function ajouterLignePort(e, { product, unitGrams, unitPrice, quantity, pkgBoite = false }) {
   e.totalGrams += unitGrams * quantity;
   e.subtotal += unitPrice * quantity;
   // 📦 Un bijou emballé dans une BOÎTE rigide dépasse les 3 cm de la Lettre Suivie → petit colis.
-  if (product.letter && pkgBoite) e.bijouEnBoite = true;
+  if (product.letter && pkgBoite) {
+    e.bijouEnBoite = true;
+    e.portDomicileMini = Math.max(e.portDomicileMini || 0, PORT_BIJOU_BOITE);
+  }
   if (!product.letter) e.tousBijouxLettre = false;
   if (!product.letter || pkgBoite) {
     e.letterOnly = false;

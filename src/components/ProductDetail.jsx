@@ -2310,7 +2310,7 @@ export default function ProductDetail({ product, realisations = [] }) {
             const thumb = (o) => (coulDe(o) && o.id === "ruban" ? coulDe(o).photo : o.photo);
             const choisi = dispo.find((o) => o.id === pkgNoel.id) || null;
             const port = (o) => (o?.colis || /boite|pack/i.test(String(pkgSel[0] || ""))
-              ? <>votre bijou part en petit colis — <b>6,90 €</b> à domicile ou <b>4,90 €</b> en point relais, offerte dès {BIJOUX_FREE_THRESHOLD} € de bijoux.</>
+              ? <>votre bijou part en petit colis — <b>8,90 €</b> à domicile ou <b>4,90 €</b> en point relais, offerte dès {BIJOUX_FREE_THRESHOLD} € de bijoux.</>
               : <>votre bijou reste en lettre suivie — <b>{formatEuro(BIJOUX_HOME)}</b>, offerte dès {BIJOUX_FREE_THRESHOLD} € de bijoux.</>);
             if (!dispo.length) {
               return categorieEmballage(pkgSel) !== "seul" ? <p className="xn-no">🎄 Pas d&apos;emballage de Noël avec cette présentation : elle n&apos;y rentre pas.</p> : null;
