@@ -8,6 +8,14 @@
 > ici, on n'ajoute qu'une règle qui vaut toujours ou un point « en cours » (et on le retire quand il est fini).
 > Inventaire de ce qui attend : `docs/EN-ATTENTE.md` · idées proposées : `docs/AMELIORATIONS.md` · anciens prix : `docs/prix-historique.md`.
 
+## ⛔⛔ FICHIER PRÉPARÉ PAR LE GÉRANT = RANGÉ DANS SA COMMANDE TOUT DE SUITE — 08/12/2026 (gérant, commande 0DUSNNUT : « je t'ai donné des photos de tous les fichiers préparés… pourquoi t'as pas mis dans les commandes… la prochaine fois tu refais plus ça »)
+- Dès que le gérant envoie un fichier, un aperçu ou une photo de fichier qu'il a préparé pour une commande : **le ranger le jour même** dans CETTE commande, sans attendre qu'il le demande :
+  ① `POST /api/admin/bat` mode `import` (aucun e-mail) avec l'image (`/api/upload` d'abord) et un texte « ✂️ FICHIER À GRAVER — … » qui dit ce que c'est ;
+  ② le fichier propre dans `docs/commandes/<RÉF>/` (SVG pour un dessin ou un texte mis en page) ;
+  ③ vérifier par `GET /api/admin/orders` qu'il apparaît dans `imagesEchangees`.
+- Un aperçu envoyé à une cliente par `/api/reply` ou `send-client-email` N'EST PAS rangé dans la commande (seul le fil `/api/admin/bat` l'est) → le ranger aussi en mode `import`. Contrôle fait le 08/12 : il manquait 0DUSNNUT (5 décorations) et 1OW5K3HB (aperçu validé du cœur) → rangés.
+- Un fichier à graver se refait PROPRE pour le laser (rien de flou, pas de cadre ni de rond d'aperçu, lettres en tracés) et se montre au gérant avant d'être rangé.
+
 ## Le gérant et la boutique
 - Le gérant est **un homme** (Nirojh). Boutique Niv Création, nivcreation.fr, gravure et découpe laser, atelier en France. Il dicte souvent : relire ses phrases au sens.
 - **Ne pas s'excuser ni dire « c'est ma faute »** (02/12 : « j'ai plus envie de te répéter des trucs 10 000 fois ») : corriger, ranger la règle, et l'appliquer. **Avant d'écrire tout mail client : relire les règles 3 à 7 ci-dessous ET `regles.md` sur le produit concerné (verre, cristal, bijou).**
