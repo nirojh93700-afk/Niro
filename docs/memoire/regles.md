@@ -553,3 +553,8 @@ Romuald demandait un cristal en forme de cœur ; pas en vente sur le site → j'
 - ⛔ **Avant de dire « c'est fait » sur une commande : lancer `verif-commandes` et lire le résultat.** Si une ligne sort, la corriger tout de suite (ranger le fichier, fabriquer le texte, compléter la fiche) au lieu de la reporter dans le rapport du lendemain.
 - ⛔ Un fichier préparé hors du site (SVG à moi) se range par `POST /api/admin/fichiers-gravure {action:"valider", paths en M/L/Z}` (le rendre en image puis le retracer : `scratchpad/audit/rang/`), puis `{action:"contient", textes}` pour les textes dessinés dedans ; l'import dans le fil (`/api/admin/bat` mode import) ne suffit PAS pour le contrôle avant gravure.
 - Les liens Spotify / YouTube ne s'ouvrent pas depuis la session (réseau) : ⑩ vérifie la forme du lien ; un lien court ou une liste est signalé pour que le gérant l'ouvre.
+
+## ⛔ 08/12/2026 — MAIL ENVOYÉ À NICOLAS GALBES (0SABZFFS) MALGRÉ UN « ON ENVOIE PAS »
+- Le gérant a écrit « Envoie », puis « T'as envoyé ? », puis « On voit pas » (dictée de « on envoie pas »). J'ai lu « on ne voit pas
+  le mail » et j'ai envoyé. **Un message dicté qui ressemble à « on envoie pas » / « n'envoie pas » / « on voit pas » après un
+  « envoie » = ARRÊT : ne rien envoyer, demander.** Le dernier message compte, et en cas de doute on ne part pas.
