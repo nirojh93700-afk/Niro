@@ -13,6 +13,7 @@
 //     docs/commandes/<RÉF>/ doit être rangé dans la commande (Gestion › « Fichiers SVG à graver — validés ») ;
 //     une commande sur devis active avec une image de la cliente et aucun SVG rangé est signalée (à préparer / à ranger) ;
 //  ⑦ choix de la cliente que l'atelier ne montre pas (même filet que le cadre rouge de la fiche, oubliesAtelier) ;
+//  ⑨ fiche papier : chaque pièce a une image et des consignes ; ⑩ musique à scanner : lien lisible, vers un titre ;
 //  ⑧ CONTRÔLE AVANT GRAVURE (04/12/2026, 12S1VBFS : « il manque des polices ») : chaque texte d'un devis doit exister
 //     en fichier (texte dessiné dans sa police, ou noté « déjà dans le fichier »), chaque image en fichier rangé
 //     (même contrôle que le cadre « Contrôle avant gravure » de la fiche commande, controleAvantGravure).
@@ -22,6 +23,7 @@ import { piecesAFaire } from "@/lib/parProduit";
 import { oubliesAtelier } from "@/lib/controleAtelier";
 import { controleAvantGravure } from "@/lib/controleAvantGravure";
 import { piecesDe } from "@/lib/fichePapier";
+import { musLireLien } from "@/lib/musiqueCreateur";
 import { existsSync, readdirSync } from "node:fs";
 
 const jours = Number(process.argv[2]) || 14;
@@ -70,7 +72,9 @@ for (const o of orders.filter((x) => actives(x) || parties(x))) {
   }
   // ⑥ fichier à graver rangé dans la commande
   if (actives(o)) {
-    const depot = svgDepot(o.ref || "");
+    // Les fichiers « musique-… » sont fabriqués par le site à la demande (Gestion › « Fichier pour la machine ») : rien à ranger.
+    const aMusique = spec.some((x) => x?.fields?.mus);
+    const depot = svgDepot(o.ref || "").filter((f) => !(aMusique && /(^|\/)musique-/.test(f)));
     const n = svgRanges(o);
     if (depot.length && !n) pb.push(`⑥ fichier à graver prêt (${depot.join(", ")}) mais PAS rangé dans la commande`);
     else if (!depot.length && !n && !svgRefuses(o) && (o.surMesure || o.quoteNumber) && (o.imagesEchangees || []).some((x) => x.de === "cliente"))
@@ -85,6 +89,23 @@ for (const o of orders.filter((x) => actives(x) || parties(x))) {
   if (actives(o)) {
     const c = controleAvantGravure(o, fg[o.id]?.items);
     for (const p of c.pieces.filter((q) => q.devis)) for (const x of p.controles.filter((y) => !y.ok)) pb.push(`⑧ ${p.nom.slice(0, 60)} — ${x.quoi} : ${x.detail}`);
+  }
+  // ⑩ MUSIQUE À SCANNER (07/12/2026, gérant : « il faut que l'agent travaille tout le temps les commandes comme ça pour
+  // les liens ») : le lien de la cliente doit être un lien de musique lisible, vers UN titre ; un lien court, un album,
+  // une liste ou une page de recherche est signalé pour être ouvert et confirmé avant de graver le QR code.
+  if (actives(o)) for (const x of spec) {
+    const mus = x?.fields?.mus; if (!mus) continue;
+    const l = musLireLien(mus.lien);
+    if (!l || !l.ok) { pb.push(`⑩ musique : lien illisible ou absent (« ${String(mus.lien || "").slice(0, 80)} ») — à redemander à la cliente`); continue; }
+    if (l.url !== String(mus.lien || "").trim()) pb.push(`⑩ musique : le lien enregistré n'est pas le lien nettoyé (${l.url}) — le QR code est à refaire depuis ce lien`);
+    const u = new URL(l.url), h = u.hostname.replace(/^www\./, ""), ch = u.pathname;
+    const titre = (l.plat === "Spotify" && /^\/(intl-[a-z]{2}\/)?track\/[A-Za-z0-9]{22}$/.test(ch))
+      || (l.plat === "YouTube" && ((h === "youtu.be" && /^\/[\w-]{11}$/.test(ch)) || (/^\/watch$/.test(ch) && /^[\w-]{11}$/.test(u.searchParams.get("v") || "")) || /^\/shorts\/[\w-]{11}$/.test(ch)))
+      || (l.plat === "Deezer" && /^\/([a-z]{2}\/)?track\/\d+$/.test(ch))
+      || (l.plat === "Apple Music" && (/\/song\//.test(ch) || u.searchParams.get("i")))
+      || (l.plat === "SoundCloud" && ch.split("/").filter(Boolean).length === 2);
+    if (!titre) pb.push(`⑩ musique : le lien ne mène pas clairement à UN titre (${l.plat} : ${l.url.slice(0, 90)}) — lien court, album, liste ou recherche : l'ouvrir et confirmer avant de graver`);
+    if (mus.modele === "porte" && !mus.mq) pb.push("⑩ musique : porte-clés sans couleur de mousqueton enregistrée");
   }
   // ⑨ FICHE PAPIER (08/12/2026, gérant, 0YKUM4A8 : « elle est où l'image ? ») : chaque pièce d'une commande active doit
   // sortir de l'imprimante avec une image (ou son texte à graver) et ses consignes ; chaque option du colis avec son nom.
