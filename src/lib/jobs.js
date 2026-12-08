@@ -91,7 +91,8 @@ export async function runScheduledJobs() {
         const estRegleAvis = rule.trigger === "livree" && /avis/i.test(`${rule.name || ""} ${rule.subject || ""}`);
         const html = brandedMessage(subject, fill(rule.body, o), estRegleAvis ? boutonsAvis(o.items) : "");
         const r = await sendClientMail({ to: o.customerEmail, subject, html });
-        await markAutoSent(rule.id, o.id);
+        // Audit 08/12/2026 : marqué « envoyé » même en cas d'échec → mail perdu pour de bon. Seul un envoi réussi est noté.
+        if (r.ok) await markAutoSent(rule.id, o.id);
         if (r.ok) sentAuto++; else failed++;
       }
     }
@@ -116,7 +117,7 @@ export async function runScheduledJobs() {
           const subject = fill(rule.subject || "Un message de Niv Création", {});
           const html = brandedMessage(subject, fill(rule.body, {}));
           const r = await sendClientMail({ to: email, subject, html, bcc: "" });
-          await markAutoSent(rule.id, "sub:" + email);
+          if (r.ok) await markAutoSent(rule.id, "sub:" + email); // audit 08/12/2026 : seul un envoi réussi est noté
           if (r.ok) sentAuto++; else failed++;
         }
       }

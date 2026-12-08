@@ -1,4 +1,5 @@
 import { getBoxtalCreds, getSettings, isAdmin } from "@/lib/stock";
+import { permis } from "@/lib/limiteur";
 import { RELAIS_CARRIERS } from "@/lib/shipping";
 
 export const dynamic = "force-dynamic";
@@ -107,8 +108,14 @@ export async function GET(req) {
   }
 
   const auth = "Basic " + Buffer.from(`${appId}:${appSecret}`).toString("base64");
-  const admin = await isAdmin(req);
-  const opOverride = url.searchParams.get("op");
+  // Audit 08/12/2026 : cette route publique testait le mot de passe de Gestion (réponse différente si juste), sans
+  // limite, et chaque essai faux coûtait du calcul. Le mode diagnostic n'est plus lu que si une clé est envoyée,
+  // et le nombre d'appels est limité (chaque appel interroge jusqu'à 20 fois Boxtal).
+  const admin = req.headers.get("x-admin-key") ? await isAdmin(req) : false;
+  if (!admin && !permis("relais:" + (req.headers.get("x-forwarded-for") || "").split(",")[0].trim(), 30, 10 * 60 * 1000)) {
+    return Response.json({ points: [], error: "Trop de recherches d'un coup : merci de réessayer dans quelques minutes." }, { status: 429 });
+  }
+  const opOverride = admin ? url.searchParams.get("op") : null;
   const opCandidates = opOverride ? [opOverride] : ["ARRIVAL", "DELIVERY", "COLLECTION", "PICKUP"];
 
   // Transporteurs à interroger. L'admin peut restreindre à un seul (?carrier=MONR)

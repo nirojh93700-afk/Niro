@@ -402,6 +402,10 @@ export async function POST(req) {
 
   // E-mail au client (expédition avec suivi, ou annulation), si demandé et possible.
   let emailed = false;
+  // Audit 08/12/2026 : un second clic (ou un nouvel essai) sur la même commande déjà dans ce statut, avec le même
+  // numéro de suivi, renvoyait le même mail à la cliente. Même statut + même suivi qu'avant = aucun mail.
+  const dejaFait = avantStatut && avantStatut.status === status && (status !== "expediee" || String(avantStatut.tracking || "") === String(patch.tracking || ""));
+  if (dejaFait) notifyCustomer = false;
   if (ok && notifyCustomer) {
     const order = await getSiteOrder(id);
     if (order?.customerEmail) {

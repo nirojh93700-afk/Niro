@@ -99,7 +99,10 @@ export default async function EspacePage({ searchParams }) {
             <div><strong>Commande #{active.ref || active.id?.slice(-6)}</strong> <span style={{ color: "#8a7d63", fontSize: 13 }}>· {fmtDate(active.createdAt)} · {euro(active.total)}</span></div>
             <span style={{ fontSize: 11, fontWeight: 700, padding: "4px 10px", borderRadius: 999, background: statusChip(active.status).bg, color: statusChip(active.status).c }}>{statusChip(active.status).t}</span>
           </div>
-          <Timeline status={active.status} />
+          {/* Audit 08/12/2026 : une commande annulée / remboursée s'affichait « en préparation ». */}
+          {["annulee", "remboursee"].includes(active.status) ? (
+            <div style={{ fontSize: 14, color: "#7a7060", textAlign: "center" }}>{active.status === "annulee" ? "Cette commande a été annulée." : "Cette commande a été remboursée."}</div>
+          ) : <Timeline status={active.status} />}
           {/* 🚀 Fabrication prioritaire (02/12/2026) : la date promise, au jour près (jamais l'heure de fermeture). */}
           {(() => {
             const e = etatPrio(active);
@@ -124,7 +127,7 @@ export default async function EspacePage({ searchParams }) {
                   </div>
                 ))}
               </>
-            ) : (
+            ) : ["annulee", "remboursee"].includes(active.status) ? null : (
               <div style={{ fontSize: 13, color: "#8a7d63" }}>Votre numéro de suivi apparaîtra ici dès l&apos;expédition.</div>
             )}
           </div>

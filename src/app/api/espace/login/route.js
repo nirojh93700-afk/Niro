@@ -1,6 +1,7 @@
 import { createMagicToken, recordEspaceLogin } from "@/lib/stock";
 import { sendClientMail, brandedMessage } from "@/lib/clientMail";
 import { BRAND } from "@/lib/email";
+import { permis } from "@/lib/limiteur";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -12,6 +13,9 @@ export async function POST(req) {
   const email = String(body?.email || "").trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return Response.json({ error: "Adresse e-mail invalide." }, { status: 400 });
 
+  // Audit 08/12/2026 : sans limite, n'importe qui pouvait faire envoyer des liens en boucle à une adresse.
+  // Réponse identique (on ne dit pas pourquoi) : la cliente qui redemande trop vite garde son lien précédent.
+  if (!permis("login:" + email, 3, 10 * 60 * 1000) || !permis("login:tout", 60, 10 * 60 * 1000)) return Response.json({ ok: true });
   const token = await createMagicToken(email);
   if (!token) return Response.json({ error: "Impossible de créer le lien." }, { status: 500 });
 

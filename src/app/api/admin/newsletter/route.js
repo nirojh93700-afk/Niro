@@ -48,7 +48,10 @@ export async function POST(req) {
   const picked = Array.isArray(body?.recipients)
     ? body.recipients.map((e) => String(e || "").trim().toLowerCase()).filter((e) => rx.test(e))
     : null;
-  const subs = (picked && picked.length) ? [...new Set(picked)] : allSubs;
+  // Audit 08/12/2026 : la relance « celles qui n'ont pas ouvert » reprenait les destinataires figés le jour de la
+  // campagne → une cliente désinscrite depuis la recevait. Une sélection ne garde que les inscrites ACTUELLES.
+  const inscrites = new Set((allSubs || []).map((e) => String(e || "").trim().toLowerCase()));
+  const subs = (picked && picked.length) ? [...new Set(picked)].filter((e) => inscrites.has(e)) : allSubs;
   if (!subs.length) return Response.json({ error: "Aucun destinataire." }, { status: 400 });
 
   let html;

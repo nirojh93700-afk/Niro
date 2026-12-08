@@ -7,7 +7,7 @@ import { decrementMany, recordCodeUsage, recordCommission, getSettings, creditCa
 import { sendClientMail, brandedMessage, boutonRepondre } from "@/lib/clientMail";
 import { genCodeCadeau, texteEmailDestinataire, texteEmailAcheteur, CARTE_VALIDITE_JOURS } from "@/lib/carteCadeau";
 import { rattacherCommande } from "@/lib/commandeLieeServeur";
-import { recordSiteOrder, claimSiteOrder, updateQuoteStatus, getQuote, getOrderSpec, deleteOrderSpec, findSiteOrderByPaymentIntent, updateSiteOrder } from "@/lib/firebase";
+import { recordSiteOrder, claimSiteOrder, updateQuoteStatus, getQuote, getOrderSpec, deleteOrderSpec, findSiteOrderByPaymentIntent, updateSiteOrder, getSiteOrders } from "@/lib/firebase";
 import { vacationActive, vacationMessage, vacationGiftMessage, cadeauColisActif } from "@/lib/vacation";
 import { cadeauPromisPour } from "@/lib/cadeauPromis";
 import { eclaterParVerre } from "@/lib/orderSpec";
@@ -163,7 +163,15 @@ export async function POST(req) {
       const s = event.data.object || {};
       const to = (s.customer_details?.email || s.customer_email || "").trim();
       const url = s.after_expiration?.recovery?.url || "";
-      if (to && url && process.env.RESEND_API_KEY) {
+      // Audit 08/12/2026 : la relance partait même si la cliente avait commandé entre-temps (2e session).
+      let aCommande = false;
+      if (to && url) {
+        try {
+          const depuis = (Number(s.created) || 0) * 1000;
+          aCommande = ((await getSiteOrders(200)) || []).some((o) => String(o.customerEmail || "").toLowerCase() === to.toLowerCase() && +new Date(o.createdAt || 0) >= depuis - 60000);
+        } catch { /* dans le doute, pas de relance */ aCommande = true; }
+      }
+      if (to && url && !aCommande && process.env.RESEND_API_KEY) {
         const html = emailLayout({
           heading: "Votre panier vous attend",
           bodyHtml: `

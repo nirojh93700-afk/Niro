@@ -23,7 +23,7 @@ plus l'outil `audit-complet` (166 pages en ligne), les 50 jeux de tests, la surv
 | A9 | Marque-pages / carnet : taper « 80 » laisse le dessin n° 8 choisi et facturé (+4 €). | `MarquePagesFiche.jsx:212` | 🔧 |
 | A10 | Marque-pages : repasser de plusieurs à 1 perd les gravures composées. | `MarquePagesFiche.jsx:398` | 🔧 |
 | A11 | Gobelet (masqué) : seul le 1er élément est contrôlé (texte vide facturé +3 €). | `gobeletParcours.js:166` | 🔧 |
-| A12 | Espace client : commande annulée / remboursée affichée « en préparation ». | `espace/page.jsx:63` | 🔧 |
+| A12 | Espace client : commande annulée / remboursée affichée « en préparation ». | `espace/page.jsx:63` | ✅ |
 | A13 | Ronds de serviette : 600 caractères pour 50 prénoms, ET la liste est coupée à 400 caractères au paiement. Vérifié. | `products.js:607`, `checkout/route.js:40` | ✅ (coupe) |
 | A14 | Carte des points relais vide après une recherche sans résultat. | `RelaisPicker.jsx:102` | 🔧 |
 | A15 | Cristaux déjà gravés : pas de contrôle de stock sur la page, « dès 39,90 € » écrit en dur. | `CristauxGraves.jsx:188,312` | 🔧 |
@@ -42,7 +42,7 @@ plus l'outil `audit-complet` (166 pages en ligne), les 50 jeux de tests, la surv
 | B7 | Panier repris par le lien de relance : la fiche atelier est perdue. | `checkout/route.js:729`, `webhooks:481` | 🔧 |
 | B8 | Le prix se calcule sur `fields`, l'atelier lit `spec` : une requête modifiée à la main peut payer le prix nu. | `checkout/route.js:404,806` | 🔧 |
 | B9 | Codes promo et utilisations écrits depuis le cache de 60 s. | `stock.js:2306-2457` | 🔧 |
-| B10 | Relance « panier abandonné » envoyée même si la cliente a commandé entre-temps. | `webhooks/stripe/route.js:161` | 🔧 |
+| B10 | Relance « panier abandonné » envoyée même si la cliente a commandé entre-temps. | `webhooks/stripe/route.js:161` | ✅ |
 | B11 | `payment_status` jamais contrôlé (sans effet tant qu'aucun paiement différé n'est activé dans Stripe). | `webhooks/stripe/route.js:221` | 👁 |
 | B12 | Un devis peut être payé deux fois (deux sessions ouvertes) ou après annulation. | `quote-pay/route.js:224` | 🔧 |
 | B13 | Rupture contournable : stock lu dans le cache, rien de réservé pendant la session. | `checkout/route.js:520` | 👁 |
@@ -57,12 +57,12 @@ plus l'outil `audit-complet` (166 pages en ligne), les 50 jeux de tests, la surv
 | C2 | `/api/heartbeat` renvoyait à tout visiteur le compte rendu des tâches (noms, e-mails, références). Vérifié. | `heartbeat/route.js` | ✅ |
 | C3 | La session de l'espace client est signée avec le mot de passe de Gestion (clé de repli écrite en dur) : un mot de passe faible se casse hors ligne. Vérifié. | `customerAuth.js:5` | ❓ (clé à part = toutes les clientes déconnectées une fois) |
 | C4 | Jetons (lien de connexion, `/repondre`, `/suivi`) fabriqués avec `Math.random`. | `stock.js:400,1508,2767` | 🔧 |
-| C5 | `/api/contact` sans limite : appel Claude payant, alertes en boucle, et peut faire tronquer les dossiers clientes. | `contact/route.js` | 🔧 |
+| C5 | `/api/contact` sans limite : appel Claude payant, alertes en boucle, et peut faire tronquer les dossiers clientes. | `contact/route.js` | ✅ |
 | C6 | Limites de `/api/traduire` et `/api/lecture-image` contournables (en-tête fourni par l'appelant). | `traduire`, `lecture-image` | 🔧 |
-| C7 | E-mails vers n'importe quelle adresse sans limite (lien de connexion, inscription newsletter sans confirmation). | `espace/login`, `newsletter` | 🔧 |
+| C7 | E-mails vers n'importe quelle adresse sans limite (lien de connexion, inscription newsletter sans confirmation). | `espace/login`, `newsletter` | ✅ |
 | C8 | Code anniversaire −15 % : nom fixe, sans adresse ni expiration, déclenchable par n'importe qui. | `newsletter:17`, `jobs.js:174` | 🔧 |
-| C9 | `/api/relais` : test du mot de passe de Gestion sans limite, et jusqu'à 20 appels Boxtal par requête. | `relais/route.js:110` | 🔧 |
-| C10 | Les pages à jeton (`/repondre`, `/reponse`, `/suivi`) chargent Google Analytics / Meta avec le jeton dans l'adresse. | `layout.jsx:227` | 🔧 |
+| C9 | `/api/relais` : test du mot de passe de Gestion sans limite, et jusqu'à 20 appels Boxtal par requête. | `relais/route.js:110` | ✅ |
+| C10 | Les pages à jeton (`/repondre`, `/reponse`, `/suivi`) chargent Google Analytics / Meta avec le jeton dans l'adresse. | `layout.jsx:227` | ✅ |
 | C11 | `/api/bat/[token]` : texte et nombre de messages illimités. | `bat/[token]/route.js` | 🔧 |
 | C12 | Suivi des e-mails : jetons non signés (statistiques falsifiables). | `emailTrack.js` | 👁 |
 | C13 | `/api/sur-mesure` : pas de limite, adresse de photo placée telle quelle dans un e-mail. | `sur-mesure/route.js` | 🔧 |
@@ -78,14 +78,14 @@ plus l'outil `audit-complet` (166 pages en ligne), les 50 jeux de tests, la surv
 | D2 | Supprimer une règle d'envoi automatique la RALLUME (elle revient du code, active). Vérifié. | `stock.js:2923` | ✅ |
 | D3 | Une lecture de la base qui échoue peut faire remplacer une section entière (cagnottes, inscrites, réglages) par une section presque vide. | `stock.js:1318` | 🔧 |
 | D4 | Deux passages simultanés d'une tâche : mêmes e-mails en double (offre gravure à l'activation, boîte mail, envois programmés). | `heartbeat.js`, `jobs.js`, `stock.js:3039` | 🔧 |
-| D5 | Relance newsletter envoyée aussi aux désinscrites. | `admin/newsletter/route.js:48` | 🔧 |
-| D6 | Aucun garde contre le double POST sur les envois manuels (expédiée, livrée, aperçu, mail client). | `orders`, `bat`, `send-client-email` | 🔧 |
+| D5 | Relance newsletter envoyée aussi aux désinscrites. | `admin/newsletter/route.js:48` | ✅ |
+| D6 | Aucun garde contre le double POST sur les envois manuels (expédiée, livrée, aperçu, mail client). | `orders`, `bat`, `send-client-email` | ✅ |
 | D7 | Une vingtaine de fonctions lisent le cache de 60 s puis réécrivent une section entière. | `stock.js` | 🔧 |
 | D8 | Une écriture qui échoue renvoie quand même « ok » (`persistCatalog`, stock, achats, remboursement). | `stock.js:3193` | 🔧 |
 | D9 | Sections proches de 1 Mo : le journal garde des copies entières ; les fils les plus anciens sont supprimés quand ça déborde. | `journal.js:39`, `tailleSection.js:58` | 👁 |
 | D10 | Réglages encore remplacés en bloc : notes et étiquettes CRM, dépenses, emballages par produit, règles, modèles de messages. | `settings/route.js:159-420` | 🔧 |
 | D11 | L'assistant peut enregistrer une règle d'envoi automatique active sans feu vert. | `droitsAssistant.js:58` | 🔧 |
-| D12 | E-mails automatiques marqués « envoyés » même si l'envoi a échoué ; date du jour en heure UTC. | `jobs.js:93,165` | 🔧 |
+| D12 | E-mails automatiques marqués « envoyés » même si l'envoi a échoué ; date du jour en heure UTC. | `jobs.js:93,165` | ✅ |
 | D13 | Gestion › Commandes ne lit que les 300 dernières commandes (203 aujourd'hui) : au-delà, les plus anciennes disparaîtront de l'écran. Vérifié. | `admin/orders/route.js` | ✅ |
 
 ## E. Ce que l'atelier voit

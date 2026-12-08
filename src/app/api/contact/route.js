@@ -18,6 +18,7 @@ import { getCatalogAdmin } from "@/lib/catalog";
 import { nettoyerPhotos } from "@/lib/photosMessage";
 import { imagesPourAgent } from "@/lib/photosMessageServeur";
 import { blocPhotos } from "@/lib/replyAlert";
+import { permis } from "@/lib/limiteur";
 
 function escapeHtml(str) {
   return String(str)
@@ -47,6 +48,13 @@ export async function POST(req) {
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return Response.json({ error: "Adresse e-mail invalide." }, { status: 400 });
+  }
+  // Audit 08/12/2026 : aucune limite → appel Claude payant + alerte au gérant à chaque envoi, en boucle possible.
+  if (message.length > 8000 || name.length > 150 || subject.length > 250) {
+    return Response.json({ error: "Message trop long." }, { status: 400 });
+  }
+  if (!permis("contact:" + email.toLowerCase(), 5, 10 * 60 * 1000) || !permis("contact:tout", 40, 10 * 60 * 1000)) {
+    return Response.json({ error: "Trop de messages envoyés d'un coup : merci de réessayer dans quelques minutes." }, { status: 429 });
   }
 
   // --- Fiche produit d'origine (widget « Une question ? » / demande particulière) --

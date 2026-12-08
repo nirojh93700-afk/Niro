@@ -191,6 +191,9 @@ export default async function RootLayout({ children }) {
   // L'admin (/gestion) n'est PAS soumis au code du site : il a déjà son propre
   // mot de passe. Le code du site ne protège que la boutique publique.
   const pathname = headers().get("x-pathname") || "";
+  // Audit 08/12/2026 : les pages à lien secret (/repondre, /reponse, /suivi, /document) envoyaient leur adresse complète,
+  // jeton compris, à Google Analytics et Meta. Pas de mesure d'audience sur ces pages.
+  const pageSecrete = /^\/(repondre|reponse|suivi|document)\//.test(pathname);
   const isAdminPath = pathname.startsWith("/gestion") || pathname.startsWith("/suivi");
   const access = settings.access || { locked: false, code: "" };
   const maintenance = settings.maintenance || { enabled: false, message: "" };
@@ -226,13 +229,13 @@ export default async function RootLayout({ children }) {
         {colorCss ? <style dangerouslySetInnerHTML={{ __html: colorCss }} /> : null}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteLd) }} />
-        {gaId && (
+        {gaId && !pageSecrete && (
           <>
             <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
             <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}');` }} />
           </>
         )}
-        {pixelId && (
+        {pixelId && !pageSecrete && (
           <script dangerouslySetInnerHTML={{ __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixelId}');fbq('track','PageView');` }} />
         )}
         {gateOpen ? (
