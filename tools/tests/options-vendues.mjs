@@ -28,7 +28,7 @@ check("whisky face+fond : +7 € listé, texte +3 €", (() => { const d = whisk
 // Commande complète : appariement des lignes + livraison express
 const order = {
   shippingMethod: "Express Chronopost — 24/48 h après confection", relaisPoint: "",
-  items: [{ name: "Carafe à whisky gravée", slug: "carafe-a-whisky-gravee", quantity: 2, total: 109.8 }, { name: "Vieux produit", details: "Lot de 2 — Emballage : Boîte cadeau — Personnalisation : x", quantity: 1, total: 20 }],
+  items: [{ name: "Carafe à whisky gravée", slug: "carafe-a-whisky-gravee", quantity: 2, total: 109.8 }, { name: "Vieux produit", slug: "vieux-produit", details: "Lot de 2 — Emballage : Boîte cadeau — Personnalisation : x", quantity: 1, total: 20 }],
   spec: [{ slug: "carafe-a-whisky-gravee", name: "Carafe", variantTitle: "Carafe gravée", packaging: "Sac cadeau", fields: { mode: "lettre", lettreFleurie: "S", coffret: "4verres" } }],
 };
 const oc = optionsCommande(order);
