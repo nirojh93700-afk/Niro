@@ -207,7 +207,7 @@ export function musAjuster(svg) {
 
 /**
  * Le fichier de l'atelier, à la taille réelle en mm : rouge = découpe (contour et trou), noir = gravure.
- * `photoSrc` = la photo en niveaux de gris ; `textes` (facultatif) = { avant: "<path…>" } : les textes déjà passés en tracés
+ * `photoSrc` = la photo de la cliente (en couleurs) ; `textes` (facultatif) = { avant: "<path…>" } : les textes déjà passés en tracés
  * (le logiciel du laser ne lit pas les textes d'un SVG) ; sans lui, les textes restent des <text>.
  */
 export function musFichier(mus, m, photoSrc, traces) {
@@ -272,11 +272,11 @@ export function musConsignes(mus) {
     avant.push({ k: "« Scannez pour écouter »", v: mus.scan ? "oui, gravé" : "NON, ne pas le graver" });
     if (mus.modele === "carte") avant.push({ k: "Note de musique", v: "gravée en haut à gauche" });
   }
-  if (mus.photo && !porte) avant.push({ k: `Photo (+${MUS_PRIX.photo} €)`, v: `à gauche du QR code, ${cm(g.photo.t)} × ${cm(g.photo.t)} cm, en niveaux de gris`, img: mus.photo });
+  if (mus.photo && !porte) avant.push({ k: `Photo (+${MUS_PRIX.photo} €)`, v: `à gauche du QR code, ${cm(g.photo.t)} × ${cm(g.photo.t)} cm, photo d'origine`, img: mus.photo });
   const faces = [{ nom: porte ? "Face avant : le QR code seul" : "Face avant : QR code et textes", lignes: avant, vide: false }];
   if (mus.photo && porte) {
     const gd = musGeo(mus, "dos");
-    faces.push({ nom: "Dos : retourner la pièce", lignes: [{ k: `Photo (+${MUS_PRIX.photo} €)`, v: `${cm(gd.photo.t)} × ${cm(gd.photo.t)} cm, en niveaux de gris`, img: mus.photo }], vide: false });
+    faces.push({ nom: "Dos : retourner la pièce", lignes: [{ k: `Photo (+${MUS_PRIX.photo} €)`, v: `${cm(gd.photo.t)} × ${cm(gd.photo.t)} cm, photo d'origine`, img: mus.photo }], vide: false });
   }
   return { general, faces };
 }

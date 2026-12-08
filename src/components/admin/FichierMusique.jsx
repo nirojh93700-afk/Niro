@@ -2,7 +2,7 @@
 
 // « Fichier pour la machine » d'une plaque ou d'un porte-clés musique à scanner (26/11/2026, gérant : « si quelqu'un commande,
 // tout sera prêt dans la commande »). Fabriqué dans Gestion à partir de la création gardée avec la commande :
-// rouge = découpe (contour, trou), noir = gravure (QR code, textes passés en tracés, photo en niveaux de gris), taille réelle en mm.
+// rouge = découpe (contour, trou), noir = gravure (QR code, textes passés en tracés, photo de la cliente en couleurs), taille réelle en mm.
 // Le QR code est RELU ici (jsQR) et comparé au lien de la cliente avant d'être proposé.
 import { useEffect, useState } from "react";
 import { MUS_POLICES_FICHIERS } from "@/lib/musiqueCreateurData";
@@ -32,7 +32,8 @@ async function verifierQr(m, attendu) {
   } catch { return null; }
 }
 
-// La photo de la cliente : carré centré, niveaux de gris, écrite dans le fichier.
+// La photo de la cliente : carré centré, EN COULEURS, telle qu'elle l'a envoyée (08/12/2026, gérant : « je veux les vraies photos,
+// pas en noir et blanc ») — le logiciel de la machine fait lui-même le passage en gravure.
 async function photoGrise(src) {
   const im = await charger(src);
   if (!im) return "";
@@ -40,14 +41,6 @@ async function photoGrise(src) {
   c.width = c.height = N;
   const x = c.getContext("2d"), s = Math.min(im.width, im.height);
   x.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, N, N);
-  const d = x.getImageData(0, 0, N, N), p = d.data;
-  let mn = 255, mx = 0;
-  for (let i = 0; i < p.length; i += 4) { const L = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2]; if (L < mn) mn = L; if (L > mx) mx = L; }
-  for (let i = 0; i < p.length; i += 4) {
-    const L = (0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2] - mn) / Math.max(1, mx - mn), v = Math.round(255 * (1 - Math.pow(1 - L, 0.85)));
-    p[i] = p[i + 1] = p[i + 2] = v; p[i + 3] = 255;
-  }
-  x.putImageData(d, 0, 0);
   return c.toDataURL("image/jpeg", 0.9);
 }
 
@@ -133,7 +126,7 @@ export default function FichierMusique({ item, refCommande }) {
             <span style={puce()}>{musNomModele(mus.modele)} · {res.dim}</span>
             <span style={puce()}>QR : {res.m.length} × {res.m.length} carrés de {(res.g.qr.t / res.m.length).toFixed(2).replace(".", ",")} mm ({musCm(res.g.qr.t)} cm de côté)</span>
             {mus.modele === "porte" ? <span style={{ ...puce(), display: "inline-flex", alignItems: "center", gap: 6 }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={musMousqueton(mus.mq).img} alt="" style={{ width: 34, height: 34, objectFit: "contain", background: "#fff", borderRadius: 4 }} />Mousqueton : {musMousqueton(mus.mq).nom}</span> : null}
-            {mus.photo ? <span style={puce(res.photoOk ? undefined : false)}>{res.photoOk ? `Photo : ${mus.modele === "porte" ? "au dos (pièce de droite, retourner la pièce)" : "à gauche du QR code"}, en niveaux de gris` : "✗ Photo introuvable : dites-le-moi"}</span> : null}
+            {mus.photo ? <span style={puce(res.photoOk ? undefined : false)}>{res.photoOk ? `Photo : ${mus.modele === "porte" ? "au dos (pièce de droite, retourner la pièce)" : "à gauche du QR code"}, photo d'origine en couleurs` : "✗ Photo introuvable : dites-le-moi"}</span> : null}
             {!res.tracesOk ? <span style={puce(false)}>Textes restés en écriture (pas en tracés) : rechargez la page</span> : null}
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
