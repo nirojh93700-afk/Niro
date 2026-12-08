@@ -532,3 +532,8 @@ Gérant : « il faut que ça soit en règle, tu peux pas faire comme tu veux, il
 ## ⛔ JAMAIS « ON NE FAIT PAS » À UN CLIENT SANS LE GÉRANT — 01/12/2026
 Romuald demandait un cristal en forme de cœur ; pas en vente sur le site → j'ai écrit « nous ne proposons pas de cristal en forme de cœur ». Faux : le gérant en fait (« je te donne la taille du cristal cœur ») ; « c'est à moi, tu m'écoutes moi, tu décides rien de ton côté ».
 - Ce qui n'est pas sur le site n'est PAS « on ne fait pas ». Toute question d'un client sur un produit, une forme, une taille ou un service que je ne trouve pas = je la laisse au gérant, je ne réponds rien à sa place.
+
+## ⛔⛔ FICHIER PRÉPARÉ PAR LE GÉRANT = RANGÉ DANS SA COMMANDE TOUT DE SUITE — 08/12/2026
+- Tout fichier / aperçu / photo de fichier préparé par le gérant pour une commande : rangé le jour même dans la commande (`/api/admin/bat` mode `import`, aucun e-mail) + fichier propre dans `docs/commandes/<RÉF>/`, puis vérifié dans `imagesEchangees`.
+- Les aperçus envoyés par `/api/reply` ou `send-client-email` ne sont PAS rangés automatiquement : les ranger aussi.
+- La tâche du soir et la surveillance horaire contrôlent chaque commande active : un aperçu envoyé par mail sans image « atelier » dans la commande = à ranger.
