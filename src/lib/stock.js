@@ -1338,21 +1338,14 @@ export async function getImageOverrides() {
 }
 
 export async function setProductImages(slug, images) {
-  const data = await getCatalogRaw();
+  const data = await getCatalogRaw(true); // lecture fraîche avant d'écrire
   data.images = data.images || {};
   const clean = (images || []).map((u) => String(u).trim()).filter(Boolean);
   if (clean.length) data.images[slug] = clean;
   else delete data.images[slug];
-  const store = await getStoreSafe();
-  if (store) {
-    try {
-      await store.setJSON(CATALOG_KEY, data);
-      return data.images;
-    } catch {
-      // bascule mémoire
-    }
-  }
-  catalogMemory = data;
+  // Audit du 08/12/2026 : en mode Firestore rien n'était écrit (seul l'ancien stockage l'était) → « enregistré »
+  // affiché, rien en base. On passe par l'écriture commune, section par section.
+  await persistCatalog(data, ["images"]);
   return data.images;
 }
 
@@ -1363,29 +1356,22 @@ export async function getPromos() {
 }
 
 export async function setPromo(variantId, salePrice) {
-  const data = await getCatalogRaw();
+  const data = await getCatalogRaw(true); // lecture fraîche avant d'écrire
   data.promos = data.promos || {};
   if (salePrice === null || salePrice === "" || salePrice === undefined) {
     delete data.promos[variantId];
   } else {
     data.promos[variantId] = Math.max(0, Math.round(parseFloat(salePrice) * 100) / 100);
   }
-  const store = await getStoreSafe();
-  if (store) {
-    try {
-      await store.setJSON(CATALOG_KEY, data);
-      return data.promos;
-    } catch {
-      // bascule mémoire
-    }
-  }
-  catalogMemory = data;
+  // Audit du 08/12/2026 : en mode Firestore rien n'était écrit (seul l'ancien stockage l'était) → « enregistré »
+  // affiché, rien en base. On passe par l'écriture commune, section par section.
+  await persistCatalog(data, ["promos"]);
   return data.promos;
 }
 
 // Applique plusieurs promos en une seule lecture/écriture (rapide, pas de délai dépassé).
 export async function setPromosMany(updates) {
-  const data = await getCatalogRaw();
+  const data = await getCatalogRaw(true); // lecture fraîche avant d'écrire
   data.promos = data.promos || {};
   for (const u of updates || []) {
     const sp = u.salePrice;
@@ -1395,16 +1381,9 @@ export async function setPromosMany(updates) {
       data.promos[u.variantId] = Math.max(0, Math.round(parseFloat(sp) * 100) / 100);
     }
   }
-  const store = await getStoreSafe();
-  if (store) {
-    try {
-      await store.setJSON(CATALOG_KEY, data);
-      return data.promos;
-    } catch {
-      // bascule mémoire
-    }
-  }
-  catalogMemory = data;
+  // Audit du 08/12/2026 : en mode Firestore rien n'était écrit (seul l'ancien stockage l'était) → « enregistré »
+  // affiché, rien en base. On passe par l'écriture commune, section par section.
+  await persistCatalog(data, ["promos"]);
   return data.promos;
 }
 
@@ -2921,7 +2900,9 @@ export async function getSettings(fresh = false) {
     // absentes (par id) — ainsi une nouvelle règle seed (ex. relance inscription)
     // s'active même si la gérante a déjà enregistré des règles.
     autoRules: Array.isArray(s.autoRules)
-      ? [...s.autoRules, ...AUTO_RULES_SEED.filter((r) => r && !s.autoRules.some((x) => x && x.id === r.id))]
+      // Audit du 08/12/2026 : une règle supprimée dans Gestion revenait du code, ACTIVE → envois automatiques rallumés
+      // sans que le gérant le demande. Elle revient maintenant ÉTEINTE : c'est lui qui la rallume.
+      ? [...s.autoRules, ...AUTO_RULES_SEED.filter((r) => r && !s.autoRules.some((x) => x && x.id === r.id)).map((r) => ({ ...r, active: false }))]
       : AUTO_RULES_SEED,
     // Notes CRM par cliente : { "email_minuscule": "note libre" }.
     crmNotes: (s.crmNotes && typeof s.crmNotes === "object") ? s.crmNotes : {},

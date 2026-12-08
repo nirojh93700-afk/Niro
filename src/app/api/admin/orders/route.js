@@ -24,7 +24,7 @@ export async function GET(req) {
   if (!(await isAdmin(req))) {
     return Response.json({ error: "Accès refusé." }, { status: 401 });
   }
-  const orders = await getSiteOrders(300);
+  const orders = await getSiteOrders(3000); // 300 avant le 08/12/2026 : la 301e commande aurait fait disparaître la plus ancienne
   if (orders === null) {
     return Response.json({ orders: [], firebase: false });
   }

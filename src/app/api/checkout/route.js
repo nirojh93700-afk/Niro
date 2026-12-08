@@ -37,7 +37,7 @@ function sanitizeSpec(spec) {
     if (typeof val === "string") {
       if (val.startsWith("data:")) return "[image envoyée]";
       // « autour » (gobelet) = un élément par ligne : jusqu'à 13 lignes, on ne coupe pas la liste.
-      const max = cle === "autour" ? 3000 : 400;
+      const max = cle === "autour" ? 3000 : 1500; // 400 avant le 08/12/2026 : la liste de prénoms des ronds de serviette (600) était coupée
       return val.length > max ? val.slice(0, max) : val;
     }
     if (Array.isArray(val)) return val.slice(0, 40).map((x) => clean(x, depth + 1));

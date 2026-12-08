@@ -232,7 +232,7 @@ export default function ParcoursGuide({ product, fieldValues, setFieldValues, un
           <div className="prc-sh"><span className="prc-num done">{nEmpl}</span><h3>{E.titre || "Où sur le verre ?"}</h3></div>
           <div className="prc-cofs prc-empl">
             {E.options.map((o) => (
-              <button type="button" key={o.value} className={`prc-cof${empl === o.value ? " on" : ""}`} onClick={() => set({ emplacement: o.value, ...(o.value !== "deux" ? { dateImageFond: "" } : {}) })}>
+              <button type="button" key={o.value} className={`prc-cof${empl === o.value ? " on" : ""}`} onClick={() => set({ emplacement: o.value, ...(o.value !== "deux" ? { dateImageFond: "", texteFond: "", photoFond: "" } : {}) })}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {o.image && <img src={o.image} alt="" loading="lazy" />}
                 <b>{o.titre}</b>{o.prix ? <span className="prc-cp">+ {formatEuro(o.prix)}</span> : null}<small>{o.sous}</small>

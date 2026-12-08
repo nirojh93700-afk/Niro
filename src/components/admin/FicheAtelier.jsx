@@ -194,8 +194,12 @@ export function ReglagesItem({ item, titre = true, police = true }) {
           {item.name}<VarBadge texte={item.variantDetail || item.variantTitle} grand />
         </div>
       )}
-      <Row k="Emplacement" v={item.emplacement === "fond" ? "Au fond du verre" : "Face avant"} />
-      {item.deuxEmplacement && <Row k="2e gravure" v="OUI (+7 €) — graver aussi au 2e endroit" />}
+      {/* Audit du 08/12/2026 : « face + fond » s'enregistre emplacement « deux » → la ligne disait « Face avant ».
+          Elle ne s'affiche plus que pour un verre (elle ne veut rien dire sur un bijou ou un cristal). */}
+      {/(verre|flute|carafe|tumbler|shot)/.test(item.slug || "") && (
+        <Row k="Emplacement" v={item.emplacement === "deux" || item.deuxEmplacement ? "Face avant ET fond du verre" : item.emplacement === "fond" ? "Au fond du verre" : "Face avant"} />
+      )}
+      {(item.deuxEmplacement || item.emplacement === "deux") && <Row k="2e gravure" v="OUI (+7 €) — graver aussi au 2e endroit" />}
       {mv && tpl && (
         <>
           <Row k="Modèle" v={`${tpl.label} — style ${layoutLabel(tpl, layout)}`} />

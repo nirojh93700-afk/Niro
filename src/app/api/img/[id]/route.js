@@ -23,6 +23,10 @@ export async function GET(req, { params }) {
     status: 200,
     headers: {
       "Content-Type": mime,
+      // SÉCURITÉ (audit du 08/12/2026) : un SVG téléversé peut contenir un script. Ouvert seul dans un onglet, il
+      // s'exécutait sur le domaine du site. « sandbox » l'en empêche ; dans une balise <img> rien ne change.
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox",
+      "X-Content-Type-Options": "nosniff",
       ...(nom ? { "Content-Disposition": `attachment; filename="${nom}.${ext}"` } : {}),
       "Cache-Control": "public, max-age=31536000, immutable",
       // CORS : permet d'utiliser la photo dans un canvas (compo du verre) sans

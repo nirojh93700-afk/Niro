@@ -370,6 +370,10 @@ export async function POST(req) {
     console.error("Enregistrement code promo:", e.message);
   }
 
+  // Audit du 08/12/2026 : la réservation est prise avant, l'enregistrement arrive bien plus bas. Si une erreur tombait
+  // entre les deux (panne d'e-mail, réglage inattendu), Stripe recevait « 200 » et la commande PAYÉE n'existait pas
+  // dans Gestion. On note si l'enregistrement a eu lieu ; sinon le bloc d'erreur écrit une commande de secours.
+  let commandeEnregistree = false;
   try {
     const session = await stripe.checkout.sessions.retrieve(event.data.object.id, {
       expand: ["line_items.data.price.product", "shipping_cost.shipping_rate"],
@@ -911,6 +915,7 @@ ${escapeHtml(formatAddress(shipping) || formatAddress(customer))}</p>
       })),
       stock: texteStock(event.data.object?.metadata),
     }, claimedDocId); // écrit sur le document déjà réservé plus haut (anti-doublon)
+    commandeEnregistree = true;
     // 🔔 Alerte sur le téléphone du gérant (02/10/2026) — jamais bloquant.
     try {
       const express = /express|chronopost/i.test(shippingRateName || "");
@@ -956,6 +961,36 @@ ${escapeHtml(formatAddress(shipping) || formatAddress(customer))}</p>
     return Response.json({ received: true });
   } catch (err) {
     console.error("Erreur traitement commande:", err);
+    if (!commandeEnregistree && claimedDocId) {
+      const o = event.data.object || {};
+      const refSecours = String(o.payment_intent || o.id || "").slice(-8).toUpperCase();
+      const motif = String(err?.message || err).slice(0, 160);
+      try {
+        await recordSiteOrder({
+          ref: refSecours,
+          sessionId: o.id,
+          paymentIntentId: String(o.payment_intent || ""),
+          total: (Number(o.amount_total) || 0) / 100,
+          subtotal: (Number(o.amount_subtotal) || 0) / 100,
+          currency: o.currency || "eur",
+          customerName: o.customer_details?.name || "",
+          customerEmail: o.customer_details?.email || o.customer_email || "",
+          customerPhone: o.customer_details?.phone || "",
+          promoCode: o.metadata?.promoCode || "",
+          relaisPoint: o.metadata?.relaisPoint || "",
+          items: [],
+          secours: true,
+          alerteInterne: `⚠️ COMMANDE DE SECOURS : le paiement est bien arrivé, mais l'enregistrement complet a échoué (${motif}). Le détail (articles, adresse, gravure) est à relire dans Stripe pour ce paiement.`,
+        }, claimedDocId);
+      } catch (e2) { console.error("Commande de secours:", e2?.message); }
+      try {
+        await sendEmail({
+          to: process.env.CONTACT_EMAIL || "contact.nivcreation@gmail.com",
+          subject: `🚨 Commande payée mal enregistrée #${refSecours}`,
+          html: emailLayout({ heading: "🚨 Commande payée mal enregistrée", bodyHtml: `<p>Un paiement de ${((Number(o.amount_total) || 0) / 100).toFixed(2).replace(".", ",")} € est arrivé (référence ${refSecours}), mais la commande n'a pas pu être enregistrée normalement.</p><p>Une commande de secours a été créée dans Gestion : le détail (articles, adresse, gravure) est à relire dans Stripe.</p><p>Erreur : ${motif.replace(/[<>&]/g, " ")}</p>` }),
+        });
+      } catch { /* l'alerte ne doit jamais faire échouer la réponse à Stripe */ }
+    }
     // On renvoie 200 pour éviter que Stripe ne réessaie en boucle un échec d'e-mail.
     return Response.json({ received: true, warning: "email_failed" });
   }

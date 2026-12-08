@@ -466,7 +466,10 @@ export async function POST(req) {
 
   // Journal d'activité (08/11/2026) : une ligne par réglage qui change, avec « Rétablir ».
   const avant = await getSettings(true).catch(() => null);
-  const saved = await setSettings(patch);
+  await setSettings(patch);
   journaliserReglages(avant, patch, { source: "reglages" }).catch(() => {});
-  return Response.json({ ok: true, settings: saved });
+  // Audit du 08/12/2026 : la réponse renvoyait les réglages BRUTS (clés Gmail, Boxtal, Instagram), y compris au mot de
+  // passe « assistant ». On renvoie la même version masquée que la lecture.
+  const saved = await getSettings(true).catch(() => null);
+  return Response.json({ ok: true, settings: saved || {} });
 }

@@ -87,7 +87,7 @@ export function piecesDe(order) {
       // 08/12/2026 (gérant, 0YKUM4A8 : « elle est où l'image ? ») : toujours une image. Dans l'ordre : le dessin validé envoyé
       // à la cliente, l'image à graver, sa photo, puis L'APERÇU QU'ELLE A VU en commandant, puis toute image de ses réglages.
       const aGraver = x.artworkImage || x.fields?.photo || x.photo || x.photoSrc || "";
-      const apercu = x.previewImage || s.previewImage || "";
+      const apercu = x.previewImage || (verres.length > 1 ? "" : s.previewImage) || ""; // lot « chacun différent » : jamais l'aperçu d'un autre verre
       const src = (seul && dernier ? dernier.src : "") || (estImage(aGraver) ? aGraver : "") || (estImage(apercu) ? apercu : "") || imagesDesChamps(x)[0] || "";
       if (!estImage(src)) return { visuel: null, vlabel: "" };
       return { visuel: src, vlabel: seul && dernier && src === dernier.src ? "Dessin à graver (envoyé à la cliente)" : src === apercu ? "Aperçu vu par la cliente" : "Image à graver" };
@@ -118,18 +118,38 @@ export function piecesDe(order) {
     const carte = (x, q, titre, extraInfos = []) => {
       const g = gravurePapier(x);
       const infos = [...extraInfos];
-      if (pol && g.grand.length) infos.unshift(`Police : ${pol.label}${pol.defaut ? " (proposée)" : ""}`);
+      // Audit du 08/12/2026 : dans un lot « chacun différent », police, écriture et emplacement sont ceux de CE verre
+      // (avant : ceux du verre actif sur toutes les cartes) ; en mode photo, l'écriture est « policePhoto ».
+      const lot = verres.length > 1;
+      let polX = pol; if (lot) { try { polX = policeDeGravure(x) || pol; } catch { polX = pol; } }
+      const fx = x.fields || {};
+      const clsX = getFontClass(String(((fx.gravure === "photo" || fx.mode === "photo") && fx.policePhoto) || fx.police || fx.policePhoto || "playfair"));
+      const empX = lot ? (x.deuxEmplacement ? "face + fond" : EMPLACEMENT[x.emplacement] || "") : "";
+      const chipX = lot ? [chip.replace(new RegExp(`( · )?${emp.replace(/[+]/g, "\\+")}$`), ""), empX].filter(Boolean).join(" · ") : chip;
+      if (polX && g.grand.length) infos.unshift(`Police : ${polX.label}${polX.defaut ? " (proposée)" : ""}`);
       g.petit.forEach((t) => infos.push(t));
       if (!estBijou && x.artworkImageFond && x.artworkImageFond !== x.artworkImage) infos.push("Gravure du fond aussi : voir l'écran de la commande");
       const im = imageDe(x, seulSurLaCommande && verres.length < 2);
       let plus = [], grands = g.grand;
       if (!g.grand.length && !g.petit.length) { const sec = secours(x); sec.out.forEach((t) => infos.push(t)); plus = sec.imgs; grands = sec.grands; }
       // Les images de la cliente à graver (photo, logo), en plus de l'image principale.
-      const photos = estBijou ? [] : [...imagesDesChamps(x), ...plus].filter((u, k, a) => u !== im.visuel && a.indexOf(u) === k).slice(0, 4);
+      // Bijou : l'image principale est la photo du bijou ; la photo de la cliente à graver (+8 €) s'ajoute en vignette.
+      const photos = [...(estBijou ? imagesDesChamps({ fields: x.fields }) : imagesDesChamps(x)), ...plus].filter((u, k, a) => u !== im.visuel && a.indexOf(u) === k).slice(0, 4);
+      // Textes d'un modèle décoré (Fête des pères), thème et animaux des couverts : rangés dans « autres » à l'écran.
+      try {
+        const deja = (t) => [...infos, ...grands.map((g2) => g2.texte)].some((u) => String(u).includes(t));
+        for (const l of (consignesGravure(x) || {}).autres || []) {
+          if (!l || !l.v) continue;
+          const brut = String(l.v), t = brut.replace(/\s{2,}\(écriture[^)]*\)\s*$/, "").trim();
+          if (!t || deja(t)) continue;
+          if (l.texte) { grands = [...grands, { face: l.k, texte: t }]; const e = brut.match(/\(écriture ([^)]*)\)\s*$/); if (e) infos.push(`${l.k} : écriture ${e[1]}`); }
+          else infos.push(`${l.k} : ${brut}`);
+        }
+      } catch { /* la fiche sort quand même */ }
       const vis = im.visuel ? im : plus.length ? { visuel: plus[0], vlabel: "Dessin à graver" } : im;
       const reste = photos.filter((u) => u !== vis.visuel);
       if (!grands.length && !infos.length && (vis.visuel || reste.length)) infos.push("Image seule à graver, sans texte");
-      return { q, nom: titre, chip, textes: grands.map((t) => ({ ...t, cls })), infos, ...vis, photos: reste };
+      return { q, nom: titre, chip: chipX, textes: grands.map((t) => ({ ...t, cls: clsX })), infos, ...vis, photos: reste };
     };
     if (verres.length > 1) {
       // Lot « chacun différent » : une carte PAR VERRE, avec sa photo et ses textes.

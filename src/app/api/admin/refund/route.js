@@ -55,7 +55,9 @@ export async function POST(req) {
   if (demande != null && demande < reste - 0.001) {
     try {
       const stripe = new Stripe(secret);
-      const r = await stripe.refunds.create({ payment_intent: pi, amount: Math.round(demande * 100) });
+      // Audit du 08/12/2026 : un double clic rendait deux fois le montant (Stripe accepte plusieurs remboursements
+      // partiels). La clé ci-dessous fait répondre à Stripe le MÊME remboursement pour la même demande dans le même état.
+      const r = await stripe.refunds.create({ payment_intent: pi, amount: Math.round(demande * 100) }, { idempotencyKey: `rp-${id}-${Math.round(deja * 100)}-${Math.round(demande * 100)}` });
       const rembourse = Math.round((deja + demande) * 100) / 100;
       const remboursements = [...(Array.isArray(order.remboursements) ? order.remboursements : []), { montant: demande, at: Date.now(), stripeId: r.id }];
       await updateSiteOrder(id, { rembourse, remboursements });

@@ -362,6 +362,13 @@ export function consignesGravure(item) {
     else general.push({ k: "Police", v: choisie ? (getFontLabel(choisie) || choisie) : `${getFontLabel("playfair")} (police proposée, non changée)` });
   }
 
+  // Audit du 08/12/2026 : la face qui reçoit la PHOTO (médaillon page 2, plaque au verso) s'affichait « rien à graver ».
+  for (const f of vus) {
+    if (!/^photo(Page|Face)$/.test(f.key) || !champs[f.key] || !champs.photo) continue;
+    const lab = String(((f.options || []).find((o) => o.value === champs[f.key]) || {}).label || "").replace(/\s*\(.*$/, "").trim().toLowerCase();
+    if (!lab) continue;
+    for (const [nom, lignes] of faces) if (String(nom).toLowerCase() === lab || String(nom).toLowerCase().startsWith(lab + " ") || lab.startsWith(String(nom).toLowerCase())) lignes.push({ k: "Photo", v: "la photo de la cliente se grave sur cette face", fort: true });
+  }
   const listeFaces = [...faces.entries()].map(([nom, lignes]) => ({ nom, lignes, vide: lignes.length === 0 }));
   // Une seule « face » = pas de découpage utile : ses lignes rejoignent les autres.
   const vraiesFaces = listeFaces.length > 1 ? listeFaces : [];

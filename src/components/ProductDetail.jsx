@@ -462,7 +462,13 @@ export default function ProductDetail({ product, realisations = [] }) {
   const curPersonaTab = personaTab || (personaTabs ? personaTabs[0].key : null);
 
   function setField(key, value) {
-    setFieldValues((prev) => ({ ...prev, [key]: value }));
+    // Audit du 08/12/2026 : un champ caché par un autre choix (« Texte au dos » quand on repasse de « photo » à
+    // « texte ») gardait sa valeur → facturé et gravé sans être affiché. On le vide quand il se cache.
+    setFieldValues((prev) => {
+      const next = { ...prev, [key]: value };
+      for (const f of product.personalizationFields || []) if (f.showIfField === key && f.showIfValue !== value && next[f.key]) next[f.key] = "";
+      return next;
+    });
   }
   // Menu ↔ aperçu cristal : un choix du menu déplace le texte, sauf s'il est déjà de ce côté.
   const textePosMenu = fieldValues["textePos"];

@@ -47,7 +47,12 @@ export function apparierSpec(items, spec) {
     // 3. ligne sans identifiant produit (vieille commande) : on suit l'ordre.
     const sansSlug = libres.find((x) => !x.pris && !x.s.slug);
     if (sansSlug) return prendre(sansSlug);
-    return prendre(libres[i] && !libres[i].pris ? libres[i] : null);
+    // Audit du 08/12/2026 : une ligne de DEVIS (jamais d'identifiant produit) prenait les réglages de l'article du
+    // site posé au même rang → la gravure « Léa » du collier s'affichait sous le devis, et le collier n'avait rien.
+    // Un réglage qui porte un identifiant produit reste réservé à SA ligne.
+    const auRang = libres[i] && !libres[i].pris ? libres[i] : null;
+    if (auRang && auRang.s.slug && (Array.isArray(items) ? items : []).some((x) => x && x.slug === auRang.s.slug)) return null;
+    return prendre(auRang);
   });
 }
 
@@ -80,7 +85,9 @@ export function eclaterParVerre(item) {
   if (verres.length < 2) return [item];
   // Le résumé enregistré est « Verre 1 : …  |  Verre 2 : … » : un segment par verre.
   const segments = String(item.personalization || "").split(/\s*\|\s*/).filter(Boolean);
-  const cle = (o) => JSON.stringify(o || {});
+  // Audit du 08/12/2026 : le modèle (Fête des pères) est rangé à part dans les réglages de tête, mais DANS chaque
+  // verre du lot : on compare sans lui, et chaque verre reprend le sien (avant : le modèle du verre actif partout).
+  const cle = (o) => { const { modele, ...reste } = o || {}; return JSON.stringify(reste); }; // eslint-disable-line no-unused-vars
   const actif = cle(item.fields);
   return verres.map((fv, i) => {
     // Le verre actif à l'ajout au panier est le seul dont on a la capture
@@ -93,6 +100,7 @@ export function eclaterParVerre(item) {
       verre: i + 1,
       verres: verres.length,
       fields: { ...fv },
+      modele: fv.modele && typeof fv.modele === "object" ? fv.modele : tete ? item.modele || null : item.modeleTemplate ? null : item.modele || null,
       emplacement: empl === "deux" ? "face" : empl,
       deuxEmplacement: empl === "deux" || fv.deuxEmplacement === "oui" || (tete && Boolean(item.deuxEmplacement)),
       photoSrc: fv.photo || null,

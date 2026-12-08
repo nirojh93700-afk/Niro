@@ -50,8 +50,14 @@ export function CartProvider({ children }) {
   const lineKey = (variantId, personalization) =>
     `${variantId}::${(personalization || "").trim()}`;
 
+  // Empreinte courte des réglages (audit du 08/12/2026) : deux cristaux de même taille avec deux PHOTOS différentes
+  // avaient le même résumé (« Photo personnalisée ») → une seule ligne × 2, la 2e photo et ses réglages perdus.
+  const empreinte = (o) => { let h = 5381; const t = JSON.stringify(o) || ""; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+
   const addItem = useCallback((item) => {
     setItems((prev) => {
+      const sp = item.spec;
+      const reglKey = !item.cleLigne && sp ? "::r=" + empreinte([sp.fields, sp.photoSrc, sp.modele, sp.layout, sp.emplacement, sp.composition, item.fields]) : "";
       // La ligne est aussi distinguée par l'emballage choisi (sinon un même bijou
       // avec/sans écrin fusionnerait à tort).
       const pkgKey = Array.isArray(item.packaging) && item.packaging.length
@@ -61,7 +67,7 @@ export function CartProvider({ children }) {
       // Verres (16/10/2026) : la gravure est chiffrée pour le NOMBRE de verres choisi sur la fiche
       // → ligne à part, jamais fusionnée, quantité fixe (sinon le prix affiché ne serait plus le prix payé).
       // Marque-pages (27/10/2026) : deux photos différentes ont le même résumé → clé de la composition en plus.
-      const key = lineKey(item.variantId, item.personalization) + pkgKey + noelKey + (item.cleLigne ? "::c=" + item.cleLigne : "") + (item.verresFixe ? "::v=" + Date.now() : "");
+      const key = lineKey(item.variantId, item.personalization) + pkgKey + noelKey + reglKey + (item.cleLigne ? "::c=" + item.cleLigne : "") + (item.verresFixe ? "::v=" + Date.now() : "");
       const existing = item.verresFixe ? null : prev.find((i) => i.key === key);
       if (existing) {
         return prev.map((i) =>
