@@ -2,6 +2,12 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 📋 DEVIS ENVOYÉS LE 08/12/2026 (vers 12 h 20, « Envoie » du gérant, par /api/reply, via Gmail, aucun rebond)
+- **Lou** (louprl01@gmail.com) : **DEV-1602 = 41,90 €** (lot de 2 verres à vin 36 cl 33,90 + drapeau au dos des deux verres 5 € + textes 3 €, prix du gérant « pour les deux »). Mail avec l'image du texte dans les 8 écritures du site, elle choisit un numéro. DEV-1599 (44,90 €, jamais envoyé) à supprimer par le gérant.
+- **Véronique Lima** (veronique03000@gmail.com) : **DEV-1600 = 20,90 €** (pièce laiton + coureur 14,90 + texte recto 3 + texte verso 3). Excuses pour le retard depuis le 4/12 ; « gravée, sans relief profond comme sur votre photo ». ⚠️ Diamètre de la pièce toujours inconnu (le mail dit « textes lisibles »).
+- **Anne Julie Clair** (annejulie.clair21@gmail.com) : **DEV-1601 = 57,90 €** (carafe + sa photo chasseur / sanglier 54,90 + prénom « Claude » 3). Question non tranchée : toute la forêt ou seulement le chasseur et le sanglier.
+- Commande **0ENFL5MO** (Domitille Lafourcade, collier plaque acier, dessin ourson + lapin) : fichier tracé et rangé dans la commande (18,6 × 18 mm).
+
 ## 📝 RAPPORT DU 06/12/2026 SOIR — POINTS CLIENTS
 - **Angélina Caille** (angelinadevienne@gmail.com, 06/12 16 h 55, visuel joint) : demande de devis pendentif homme sur mesure découpé « 55 » (typo Racing, 25-30 mm, noir satiné ou fibre de carbone, contour argenté) + chaîne vénitienne argentée 3 mm 50-55 cm, rien au verso, pour un pilote de moto ; veut prix et délai « avant Noël ». Pas de réponse — décision du gérant.
 - **Vincent Gosset** (0IOLB4AT) : 06/12 16 h 26, « je valide ce dernier aperçu » (version retouchée) → à graver ainsi. Pas de réponse envoyée.
