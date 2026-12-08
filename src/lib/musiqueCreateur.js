@@ -213,17 +213,25 @@ export function musAjuster(svg) {
 export function musFichier(mus, m, photoSrc, traces) {
   const M = 4, g = musGeo(mus, "avant"), dos = mus.modele === "porte" && photoDe(mus), gd = dos ? musGeo(mus, "dos") : null, dx = g.w + 10;
   const W = g.w + 2 * M + (dos ? dx : 0), H = g.h + 2 * M + 8, fs = Math.min(3, g.w * 0.034);
-  const piece = (gg, off, id, cote) => `<g id="piece-${cote}" transform="translate(${off} 0)">`
+  // trait = "#ff0000" (découpe) ; sur le fichier du verso, le contour est un REPÈRE bleu (la pièce est déjà découpée).
+  const piece = (gg, off, id, cote, trait = "#ff0000") => `<g id="piece-${cote}" transform="translate(${off} 0)">`
     + (gg.photo && photoSrc ? `<g id="photo-${cote}">${musPhotoSvg(gg.photo, photoSrc, id)}</g>` : "")
     + (gg.qr ? `<path id="qr-code" d="${musQrPath(m, gg.qr.x, gg.qr.y, gg.qr.t)}" fill="#000000"/>` : "")
     + (traces && cote === "avant" ? traces : gg.textes.map((t) => musTexteSvg(t, "#000000", gg.w * 0.86, gg.w)).join(""))
-    + `<g id="decoupe-${cote}"${gg.miroir ? ` transform="translate(${gg.w} 0) scale(-1 1)"` : ""}><path d="${gg.contour}" fill="none" stroke="#ff0000" stroke-width=".2"/>`
-    + (gg.trou ? `<circle cx="${gg.trou.cx}" cy="${gg.trou.cy}" r="${gg.trou.r}" fill="none" stroke="#ff0000" stroke-width=".2"/>` : "") + `</g></g>`;
+    + `<g id="${trait === "#ff0000" ? "decoupe" : "repere"}-${cote}"${gg.miroir ? ` transform="translate(${gg.w} 0) scale(-1 1)"` : ""}><path d="${gg.contour}" fill="none" stroke="${trait}" stroke-width=".2"/>`
+    + (gg.trou ? `<circle cx="${gg.trou.cx}" cy="${gg.trou.cy}" r="${gg.trou.r}" fill="none" stroke="${trait}" stroke-width=".2"/>` : "") + `</g></g>`;
   const dim = `${g.w} × ${g.h.toFixed(1).replace(".", ",")} mm`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-M} ${-M} ${W} ${H}" width="${W}mm" height="${H}mm"><rect x="${-M}" y="${-M}" width="${W}" height="${H}" fill="#fff"/>`
     + piece(g, 0, "cpF", "avant") + (dos ? piece(gd, dx, "cpD", "dos") + `<text x="${dx}" y="${g.h + 6}" font-size="${fs}" fill="#777" font-family="Inter,sans-serif">dos : retourner la pièce</text>` : "")
     + `<text x="0" y="${g.h + 6}" font-size="${fs}" fill="#777" font-family="Inter,sans-serif">${dim} · rouge = découpe · noir = gravure</text></svg>`;
-  return { svg, g, gd, dim, W, H };
+  // Deux fichiers SÉPARÉS quand il y a un dos (08/12/2026, gérant : « il y a le recto-verso ensemble ») :
+  // recto = gravure + découpe ; verso = gravure du dos seule, à la même place, contour bleu = repère à NE PAS découper.
+  const W1 = g.w + 2 * M;
+  const recto = dos ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-M} ${-M} ${W1} ${H}" width="${W1}mm" height="${H}mm"><rect x="${-M}" y="${-M}" width="${W1}" height="${H}" fill="#fff"/>`
+    + piece(g, 0, "cpF", "avant") + `<text x="0" y="${g.h + 6}" font-size="${fs}" fill="#777" font-family="Inter,sans-serif">RECTO · ${dim} · rouge = découpe · noir = gravure</text></svg>` : "";
+  const verso = dos ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-M} ${-M} ${W1} ${H}" width="${W1}mm" height="${H}mm"><rect x="${-M}" y="${-M}" width="${W1}" height="${H}" fill="#fff"/>`
+    + piece(gd, 0, "cpD", "dos", "#0000ff") + `<text x="0" y="${g.h + 6}" font-size="${fs}" fill="#777" font-family="Inter,sans-serif">VERSO · pièce retournée · noir = gravure · bleu = repère, ne pas découper</text></svg>` : "";
+  return { svg, recto, verso, g, gd, dim, W, H };
 }
 
 // ---------- textes de la commande ----------

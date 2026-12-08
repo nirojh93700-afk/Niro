@@ -119,7 +119,7 @@ export default function FichierMusique({ item, refCommande }) {
   return (
     <div className="no-print" style={{ margin: "8px 0 10px", padding: "10px 12px", border: "2px solid #c9a24b", borderRadius: 10, background: "#fffaf0" }}>
       <div style={{ fontWeight: 800, color: "#7a5c12", fontSize: "0.95rem" }}>📥 Fichier pour la machine — musique à scanner</div>
-      <div style={{ fontSize: "0.8rem", color: "#6b5d48", margin: "2px 0 6px" }}>Taille réelle en millimètres, contreplaqué 3 mm. Rouge = découpe (contour et trou), noir = gravure (QR code, textes en tracés, photo). Scannez le QR code du fichier avant de graver.</div>
+      <div style={{ fontSize: "0.8rem", color: "#6b5d48", margin: "2px 0 6px" }}>Taille réelle en millimètres, contreplaqué 3 mm. Rouge = découpe (contour et trou), noir = gravure (QR code, textes en tracés, photo). Scannez le QR code du fichier avant de graver.{res?.verso ? " Recto et verso sont deux fichiers séparés : graver et découper le recto, retourner la pièce, puis graver le verso (contour bleu = repère, ne pas découper)." : ""}</div>
       {err ? <div style={{ color: "#b02a25", fontSize: "0.84rem" }}>Fichier impossible à fabriquer ({err}). Rechargez la page ; sinon dites-le-moi.</div> : null}
       {!res && !err ? <div style={{ fontSize: "0.84rem", color: "#8a7a5c" }}>Fabrication du fichier…</div> : null}
       {res ? (
@@ -137,7 +137,12 @@ export default function FichierMusique({ item, refCommande }) {
             {!res.tracesOk ? <span style={puce(false)}>Textes restés en écriture (pas en tracés) : rechargez la page</span> : null}
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <button type="button" style={btn} onClick={() => telecharger(new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n${res.svg}`], { type: "image/svg+xml" }), `${nom}.svg`)}>⬇ SVG (pour la machine)</button>
+            {res.verso ? (
+              <>
+                <button type="button" style={btn} onClick={() => telecharger(new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n${res.recto}`], { type: "image/svg+xml" }), `${nom}-recto-gravure-decoupe.svg`)}>⬇ RECTO : gravure + découpe (SVG)</button>
+                <button type="button" style={btn} onClick={() => telecharger(new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n${res.verso}`], { type: "image/svg+xml" }), `${nom}-verso-gravure.svg`)}>⬇ VERSO : gravure du dos (SVG)</button>
+              </>
+            ) : <button type="button" style={btn} onClick={() => telecharger(new Blob([`<?xml version="1.0" encoding="UTF-8"?>\n${res.svg}`], { type: "image/svg+xml" }), `${nom}.svg`)}>⬇ SVG (pour la machine)</button>}
             <button type="button" style={btn} onClick={png}>⬇ PNG (aperçu)</button>
           </div>
         </>
