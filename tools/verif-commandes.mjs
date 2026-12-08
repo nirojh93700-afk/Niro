@@ -21,6 +21,7 @@ import { products } from "@/lib/products";
 import { piecesAFaire } from "@/lib/parProduit";
 import { oubliesAtelier } from "@/lib/controleAtelier";
 import { controleAvantGravure } from "@/lib/controleAvantGravure";
+import { piecesDe } from "@/lib/fichePapier";
 import { existsSync, readdirSync } from "node:fs";
 
 const jours = Number(process.argv[2]) || 14;
@@ -84,6 +85,18 @@ for (const o of orders.filter((x) => actives(x) || parties(x))) {
   if (actives(o)) {
     const c = controleAvantGravure(o, fg[o.id]?.items);
     for (const p of c.pieces.filter((q) => q.devis)) for (const x of p.controles.filter((y) => !y.ok)) pb.push(`⑧ ${p.nom.slice(0, 60)} — ${x.quoi} : ${x.detail}`);
+  }
+  // ⑨ FICHE PAPIER (08/12/2026, gérant, 0YKUM4A8 : « elle est où l'image ? ») : chaque pièce d'une commande active doit
+  // sortir de l'imprimante avec une image (ou son texte à graver) et ses consignes ; chaque option du colis avec son nom.
+  if (actives(o)) {
+    try {
+      const f = piecesDe(o);
+      for (const q of f.pieces) {
+        if (!q.textes.length && !q.visuel && !(q.photos || []).length && !f.fichiers.length && !(o.imagesEchangees || []).length) pb.push(`⑨ fiche papier : aucune image pour « ${q.nom.slice(0, 60)} » — ranger le fichier / la photo dans la commande`);
+        if (!q.textes.length && !q.infos.length) pb.push(`⑨ fiche papier : aucune consigne pour « ${q.nom.slice(0, 60)} »`);
+      }
+      for (const x of f.options) if (!x?.t || /^(\d+ × )?(oui|non)$/i.test(x.t)) pb.push(`⑨ fiche papier : option mal écrite « ${x.t} »`);
+    } catch (e) { pb.push(`⑨ fiche papier : elle plante (${String(e?.message || e).slice(0, 80)})`); }
   }
   if (pb.length) lignes.push({ ref: o.ref || o.id, client: o.customerName || o.shippingName || "", etat, pb: [...new Set(pb)] });
 }

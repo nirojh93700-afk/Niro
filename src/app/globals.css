@@ -6966,6 +6966,12 @@ body.impression-mesure .zone-impression.fp2 { display: flex !important; flex-dir
 .fp2-vis { margin: 0; width: 80mm; flex: none; text-align: center; }
 .fp2-vis img { max-width: 100%; max-height: calc(120mm * var(--fp-vis, 1)); border: .3mm solid #ccc; border-radius: 2mm; object-fit: contain; }
 .fp2-vis figcaption { font: 600 10pt Inter, Arial, sans-serif; color: #333; margin-top: 1mm; }
+/* 08/12/2026 : images de la cliente à graver sous l'image principale, et photo de l'accessoire (mousqueton) dans « À ne pas oublier ». */
+.fp2-vis-ph { display: flex; flex-wrap: wrap; gap: 1.5mm; justify-content: center; margin-top: 2mm; }
+.fp2-vis-ph img { max-height: calc(38mm * var(--fp-vis, 1)); max-width: 48%; }
+.fp2-vis-ph figcaption { width: 100%; }
+.fp2-op-img { height: calc(22mm * var(--fp-vis, 1)); width: auto; align-self: flex-start; border: .3mm solid #ccc; border-radius: 1.5mm; background: #fff; }
+.fp2-op-i:has(.fp2-op-img) { align-items: flex-start; height: auto; }
 .fp2-pc.cp { padding: 3mm; gap: 2mm; }
 .fp2-pc.cp .fp2-pc-b { flex-direction: column; align-items: center; gap: 2mm; }
 .fp2-pc.cp .fp2-vis { width: 100%; }

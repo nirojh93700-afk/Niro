@@ -49,6 +49,7 @@
     "test-options": "node --import ./tools/alias-register.mjs tools/tests/options-vendues.mjs",
     "test-remise-devis": "node tools/tests/remise-devis.test.mjs",
     "test-port-parite": "node --import ./tools/alias-register.mjs tools/tests/port-parite.mjs",
+    "audit-fiche-papier": "node --import ./tools/alias-register.mjs tools/tests/fiche-papier-audit.mjs",
     "test-relais-verres": "node --import ./tools/alias-register.mjs tools/tests/relais-verres.test.mjs",
     "test-port-devis": "node --import ./tools/alias-register.mjs tools/tests/port-devis.mjs",
     "test-cristal-texte": "node tools/tests/cristal-texte.mjs",

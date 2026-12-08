@@ -82,7 +82,7 @@ export function optionsArticle(item) {
   if (produit?.createur === "musique" && champs.mus && typeof champs.mus === "object") {
     const mus = champs.mus;
     if (mus.photo) out.push({ libelle: "Photo gravée", detail: mus.modele === "porte" ? "au dos du porte-clés" : "à côté du QR code", montant: MUS_PRIX.photo, physique: false });
-    if (mus.modele === "porte") out.push({ libelle: "Mousqueton", detail: `couleur ${musMousqueton(mus.mq).nom.toLowerCase()} — à monter sur le porte-clés`, montant: 0, physique: true });
+    if (mus.modele === "porte") out.push({ libelle: "Mousqueton", detail: `couleur ${musMousqueton(mus.mq).nom.toLowerCase()} — à monter sur le porte-clés`, montant: 0, physique: true, img: musMousqueton(mus.mq).img });
     return out;
   }
   // Support de téléphone créé par la cliente (14/11/2026) : chaque élément gravé + 3 €, le motif ajouré + 5 €.

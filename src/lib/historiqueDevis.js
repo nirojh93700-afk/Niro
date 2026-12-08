@@ -42,7 +42,8 @@ export function devisDeLaCommande(order, quotes) {
 export function imagesDuFil(thread, dossier = null) {
   const out = [];
   const pousser = (m, de) => {
-    const base = { at: Number(m.at) || 0, de, subject: String(m.subject || "").slice(0, 120) };
+    // `fichier` (08/12/2026) : un fichier à graver rangé par l'atelier (« ✂️ FICHIER À GRAVER … », en majuscules) → il part sur la fiche papier.
+    const base = { at: Number(m.at) || 0, de, subject: String(m.subject || "").slice(0, 120), ...(/^✂️\s*FICHIER À GRAVER/.test(String(m.text || "")) ? { fichier: true, note: String(m.text).replace(/^✂️\s*/, "").split(/[:.]/)[0].slice(0, 80) } : {}) };
     const img = String(m.image || "").trim();
     if (img) {
       const id = (img.match(/\/api\/img\/([A-Za-z0-9_-]{8,64})/) || [])[1];

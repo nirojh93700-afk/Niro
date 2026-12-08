@@ -20,30 +20,17 @@
 // Rendue dans un PORTAIL à la racine : à l'impression, seule cette feuille part à l'imprimante.
 // =============================================================================
 
-import { texteGravureDevis } from "@/lib/piecesCommande";
+import { piecesDe } from "@/lib/fichePapier";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { paysDeLaCommande } from "@/lib/paysLivraison";
 import { languesDeLaCommande, nomsLangues } from "@/lib/traductionGravure";
-import { apparierSpec, eclaterParVerre } from "@/lib/orderSpec";
-import { getProductBySlug } from "@/lib/products";
 import { nomLivraison } from "@/lib/nomLivraison";
-import { gravurePapier, policeDeGravure } from "@/lib/engravingSheet";
-import { getFontClass } from "@/lib/fonts";
-import { photoCommandee } from "@/lib/detailProduit";
-import { optionsCommande } from "@/lib/optionsVendues";
 import { delaiCommande, jourFr } from "@/lib/delaiCommande";
 import { etatPrio } from "@/lib/prioritaire";
-import { familleDe } from "@/lib/parProduit";
 import PhotosEmballage from "@/components/admin/PhotosEmballage";
 import { PhotosNoel } from "@/components/admin/OptionsVendues";
 
-const CADEAU = { surprise: "Surprise", femme: "Plutôt femme", homme: "Plutôt homme" };
-const EMPLACEMENT = { face: "face avant", fond: "fond du verre", deux: "face + fond" };
-const OPTION_DEVIS = /^(socle|texte gravé|texte |gravure|inscription|boîte|boite|emballage|option|coffret|sac|pochette)/i;
-const PHYSIQUE = /socle|boîte|boite|coffret|emballage|sac|pochette|étui|etui|câble|cable|écrin|ecrin/i;
-const sansPrix = (t) => String(t || "").replace(/\s*\(\s*\+?\s*[\d.,]+\s*€\s*\)/g, "").replace(/\s*[—-]\s*[\d.,]+\s*€.*$/, "").replace(/\s*[—-]\s*offerte?$/i, " (offert)").trim();
-const lotDe = (t) => Number((String(t || "").match(/lot de (\d+)/i) || [])[1] || (String(t || "").match(/^(\d+)\s+verres?\b/i) || [])[1] || 1);
 const heure = (iso) => {
   const d = new Date(iso || 0);
   if (Number.isNaN(d.getTime())) return "";
@@ -75,86 +62,6 @@ function envoi(order) {
   return m.split(/\s+—\s+/)[0] || "";
 }
 
-/** Les pièces de la commande, avec ce qu'il faut graver (une carte chacune). */
-function piecesDe(order) {
-  const items = order.items || [];
-  const specs = apparierSpec(items, order.spec || []);
-  const pieces = [];
-  const options = [];
-  const dernier = Array.isArray(order.imagesEchangees) && order.imagesEchangees[0]?.de === "atelier" ? order.imagesEchangees[0] : null;
-  items.forEach((it, i) => {
-    const nom = String(it.name || "");
-    const s = specs[i];
-    if (!s) {
-      // Ligne de devis : option (socle, boîte, texte en plus…) rattachée, ou vraie pièce décrite par son nom.
-      if (OPTION_DEVIS.test(nom) || (!it.slug && /socle|emballage|coffret|boîte|boite/i.test(nom))) {
-        if (PHYSIQUE.test(nom) && !/^(gravure|inscription|texte)/i.test(nom)) options.push(`${(it.quantity || 1) > 1 ? `${it.quantity} × ` : ""}${sansPrix(nom)}`);
-        else if (pieces.length) pieces[pieces.length - 1].infos.push(sansPrix(nom));
-        return;
-      }
-      const [titre, ...suite] = nom.split(/\s+—\s+/);
-      const n = lotDe(nom) * (Number(it.quantity) || 1);
-      // Gravures du devis rangées sous la pièce (« Texte gravé « Castor » ») + pièce d'un complément (04/12/2026, 1XIZ5BKM).
-      const textesDevis = (it.gravuresDevis || []).map((g) => ({ face: /«/.test(g.nom) ? sansPrix(g.nom).replace(/\s*«[^»]*»\s*/g, " ").trim() : "", texte: texteGravureDevis(g.nom) }));
-      const infosDevis = [...(suite.length ? [sansPrix(suite.join(" — "))] : []), ...(it.complement ? [`➕ Ajouté après coup : #${it.complement.ref}${it.complement.devis ? ` (${it.complement.devis})` : ""} — même colis`] : [])];
-      pieces.push({ q: n, nom: titre, chip: "", textes: textesDevis, infos: infosDevis, visuel: null, vlabel: "" });
-      return;
-    }
-    const p = getProductBySlug(s.slug);
-    const titreVar = String(s.variantDetail || s.variantTitle || "").split(" — ")[0].trim();
-    const n = lotDe(titreVar) * (Number(it.quantity) || 1);
-    const emp = s.deuxEmplacement ? "face + fond" : EMPLACEMENT[s.emplacement] || "";
-    const chip = [titreVar && !/^(à l'unité|unité)$/i.test(titreVar) && titreVar !== p?.name ? titreVar : "", p?.category === "verres" || /verre|flute|carafe|tumbler/.test(s.slug || "") ? emp : ""].filter(Boolean).join(" · ");
-    const pol = policeDeGravure(s);
-    const cls = getFontClass(String(s.fields?.police || "playfair"));
-    const verres = eclaterParVerre(s);
-    const estBijou = familleDe(p) === "bijoux";
-    // Image : photo du BIJOU dans la couleur commandée ; sinon l'image à graver (dessin validé envoyé à la
-    // cliente, puis le visuel enregistré à la commande, puis sa photo).
-    const imageDe = (x, seul) => {
-      if (estBijou) {
-        const v = (p?.variants || []).find((y) => y.id === s.variantId);
-        return { visuel: photoCommandee(order, s.slug, s.variantTitle).image || v?.image || (p?.images || [])[0] || null, vlabel: `Le bijou commandé${titreVar ? ` : ${titreVar}` : ""}` };
-      }
-      const src = (seul && dernier ? dernier.src : "") || x.artworkImage || x.fields?.photo || x.photo || x.photoSrc || "";
-      if (!/^(\/|https?:|data:)/.test(String(src))) return { visuel: null, vlabel: "" };
-      return { visuel: src, vlabel: seul && dernier && src === dernier.src ? "Dessin à graver (envoyé à la cliente)" : "Image à graver" };
-    };
-    const seulSurLaCommande = items.filter((x, k) => specs[k]).length === 1;
-    const carte = (x, q, titre, extraInfos = []) => {
-      const g = gravurePapier(x);
-      const infos = [...extraInfos];
-      if (pol && g.grand.length) infos.unshift(`Police : ${pol.label}${pol.defaut ? " (proposée)" : ""}`);
-      g.petit.forEach((t) => infos.push(t));
-      if (!estBijou && x.artworkImageFond && x.artworkImageFond !== x.artworkImage) infos.push("Gravure du fond aussi : voir l'écran de la commande");
-      const im = imageDe(x, seulSurLaCommande && verres.length < 2);
-      return { q, nom: titre, chip, textes: g.grand.map((t) => ({ ...t, cls })), infos, ...im };
-    };
-    if (verres.length > 1) {
-      // Lot « chacun différent » : une carte PAR VERRE, avec sa photo et ses textes.
-      verres.forEach((v) => pieces.push(carte(v, 1, `${p?.name || nom} — verre ${v.verre} / ${verres.length}`)));
-      return;
-    }
-    pieces.push(carte(s, n, p?.name || nom.split(" — ")[0], n > 1 ? [`Même gravure sur les ${n}`] : []));
-    return;
-  });
-  // Options vendues à mettre dans le colis (emballage, emballage de Noël…).
-  for (const a of optionsCommande(order).articles || []) {
-    for (const o of a.options || []) {
-      if (!o.physique) continue;
-      const det = sansPrix(o.noel || o.detail || o.libelle);
-      // 07/12/2026 (gérant, 00LARDKG : « pourquoi tu mets pas la photo de la boîte cadeau… mets-moi la photo des
-      // accessoires que les gens commandent ») : la photo de l'emballage part aussi sur le papier.
-      options.push({ t: `${a.quantite > 1 ? `${a.quantite} × ` : ""}${o.noel ? "🎄 " : ""}${det}`, emb: o.libelle === "Emballage" ? o.detail : "", noel: o.noel || "" });
-    }
-  }
-  if (order.quoteEmballage) options.push({ t: sansPrix(order.quoteEmballage), emb: order.quoteEmballage, noel: "" });
-  const cadeaux = String(order.cadeauChoix || "").split("+").filter(Boolean);
-  if (cadeaux.length) options.push({ t: `🎁 Cadeau à glisser : ${cadeaux.map((c) => CADEAU[c] || c).join(" + ")}${order.cadeauPromis ? ` (${order.cadeauPromis})` : ""}` });
-  const vus = new Set();
-  return { pieces, options: options.filter((x) => !vus.has(x.t) && vus.add(x.t)) };
-}
-
 export default function FichePapier({ order }) {
   const [pret, setPret] = useState(false);
   useEffect(() => setPret(true), []); // portail seulement côté navigateur
@@ -166,9 +73,11 @@ export default function FichePapier({ order }) {
   const pays = paysDeLaCommande(order);
   const langues = languesDeLaCommande(order);
   const liv = livrerA(order);
-  const { pieces, options } = piecesDe(order);
+  const { pieces, options, fichiers } = piecesDe(order);
   const compact = pieces.length > 2;
-  const imagesCliente = order.surMesure ? (order.imagesEchangees || []).filter((x) => x.de !== "atelier").slice(0, 6) : [];
+  // Images reçues du client : commande sur mesure, ou toute commande dont une pièce n'a aucune image (08/12/2026).
+  const sansImage = pieces.some((p) => !p.visuel && !(p.photos || []).length);
+  const imagesCliente = order.surMesure || sansImage ? (order.imagesEchangees || []).filter((x) => x.de !== "atelier").slice(0, 6) : [];
 
   const alertes = [];
   if (prio?.etat === "apercu") alertes.push("Prioritaire EN PAUSE : aperçu à faire valider par le client avant de graver");
@@ -221,17 +130,34 @@ export default function FichePapier({ order }) {
                 ))}
                 {p.infos.length ? <ul>{p.infos.map((x, k) => <li key={k}>{x}</li>)}</ul> : null}
               </div>
-              {p.visuel ? (
+              {p.visuel || (p.photos || []).length ? (
                 <figure className="fp2-vis">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.visuel} alt="" />
-                  <figcaption>{p.vlabel}</figcaption>
+                  {p.visuel ? <img src={p.visuel} alt="" /> : null}
+                  {p.visuel ? <figcaption>{p.vlabel}</figcaption> : null}
+                  {(p.photos || []).length ? (
+                    <div className="fp2-vis-ph">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {p.photos.map((u) => <img key={u} src={u} alt="" />)}
+                      <figcaption>{p.photos.length > 1 ? "Images de la cliente à graver" : "Image de la cliente à graver"}</figcaption>
+                    </div>
+                  ) : null}
                 </figure>
               ) : null}
             </div>
           </section>
         ))}
       </div>
+
+      {fichiers.length ? (
+        <div className="fp2-imgs">
+          <div className="fp2-op-t">{fichiers.length > 1 ? "Fichiers à graver (préparés par l'atelier)" : "Fichier à graver (préparé par l'atelier)"}</div>
+          <div className="fp2-imgs-l">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {fichiers.map((x) => <img key={x.src} src={x.src} alt="" />)}
+          </div>
+        </div>
+      ) : null}
 
       {imagesCliente.length ? (
         <div className="fp2-imgs">
@@ -250,6 +176,8 @@ export default function FichePapier({ order }) {
             <div key={i} className="fp2-op-i">
               <span className="fp2-ck">☐</span>
               <span className="fp2-op-x">{x.t}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {x.img ? <img className="fp2-op-img" src={x.img} alt="" /> : null}
                 {x.emb ? <PhotosEmballage detail={x.emb} petit /> : null}
                 {x.noel ? <PhotosNoel texte={x.noel} petit /> : null}
               </span>

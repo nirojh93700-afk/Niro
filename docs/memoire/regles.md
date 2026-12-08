@@ -537,3 +537,11 @@ Romuald demandait un cristal en forme de cœur ; pas en vente sur le site → j'
 - Tout fichier / aperçu / photo de fichier préparé par le gérant pour une commande : rangé le jour même dans la commande (`/api/admin/bat` mode `import`, aucun e-mail) + fichier propre dans `docs/commandes/<RÉF>/`, puis vérifié dans `imagesEchangees`.
 - Les aperçus envoyés par `/api/reply` ou `send-client-email` ne sont PAS rangés automatiquement : les ranger aussi.
 - La tâche du soir et la surveillance horaire contrôlent chaque commande active : un aperçu envoyé par mail sans image « atelier » dans la commande = à ranger.
+
+## ⛔⛔ FICHE PAPIER : TOUJOURS L'IMAGE ET LES CONSIGNES, POUR TOUS LES PRODUITS — 08/12/2026 (gérant, 0YKUM4A8 porte-clés musique : « elle est où l'image ? comment tu veux que je sache… corrige tout, je veux plus que ça recommence »)
+- Avant : la fiche imprimée ne lisait que les champs classiques → porte-clés / plaque musique, carnets, cristaux déjà gravés et commandes sur devis sortaient SANS image et SANS consigne ; le mousqueton s'écrivait « couleur bronze » sans son nom ; la boîte d'un devis sortait en ligne VIDE.
+- Maintenant (`src/lib/fichePapier.js`, pur) : image dans l'ordre = dessin validé envoyé à la cliente → image à graver → sa photo → **l'aperçu qu'elle a vu en commandant** (`previewImage`) → toute image de ses réglages ; en plus, ses photos / logos à graver en vignettes ; consignes de secours = les lignes de l'écran « À graver » (`consignesGravure`), textes en GRAND ; « Fichiers à graver (préparés par l'atelier) » = les images rangées avec « ✂️ FICHIER À GRAVER » (en majuscules) ; options du colis avec leur nom (« Mousqueton : couleur bronze ») et la photo de l'accessoire.
+- Contrôle automatique : `verif-commandes` ⑨ (tâche du soir) + `npm run audit-fiche-papier <commandes.json> [--tout]`. Le 08/12 : 59 commandes en cours, 0 manque après correction (avant : 17).
+- ⛔ Tout nouveau produit ou créateur : vérifier SA fiche papier (image + consignes) avant de dire qu'il est en ligne.
+- Musique à scanner : recto et verso en DEUX fichiers ; photo au choix en couleurs ou en noir et blanc (deux boutons).
+- Une cliente qui écrit avec une adresse et paie avec une autre (1NONF9FI, Sabine Genty) : ses images ne suivent pas la commande → les ranger à la main (mode `import`).
