@@ -420,3 +420,4 @@
 - Nouvelles demandes du 09/12 sans réponse : **Smain** (smainroubehie@gmail.com, verre à vin « CHOUCHOU M'ÉPUISE… L'APÉRO ME SAUVE ! ») · **Delphine Yau** (porte-clés acrylique transparent imprimé couleur recto-verso, canard + hirondelle, 2 ex.) · **Vial** (fond de verre whisky « C'était ton dernier verre tonton… ») · **Véronique Lima** (veut un aperçu de la pièce laiton).
 - Verre à vin **47 cl : texte seulement** en ligne le 09/12 (d7774fa2). Stock cristal Petit 5×5×8 mis à **26** (stock commun vertical / horizontal / déjà gravé).
 - **Valentine Paveglio** (1TXNET82) : Locker Alterrego introuvable sur Boxtal (le gérant ne trouve que Lyon 7e) → mail du 09/12 ~17 h 10 : Locker Laverie Saxe Guillotière (6 rue Chalopin), Ogarit Cham Lyon 7 (76 rue Montesquieu) ou Locker Laverie (24 rue Domer), 69007. À sa réponse : mettre la commande à jour aussitôt.
+- **Laura Beaumier** (0DUSNNUT) : 2ᵉ relance le 09/12 ~17 h 30 (Locker Dolcevia, répondre « oui »).
