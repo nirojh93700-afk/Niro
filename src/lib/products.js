@@ -3886,6 +3886,7 @@ export const products = [
             "/produits/verre_vin_set.jpg",
           ] },
         { id: "47", title: "47 cl", sub: "Ø 9,8 × H 22,1 cm, coupe ronde, vins rouges",
+          modes: ["texte"], // gérant 09/12/2026 : sur le 47 cl, on ne grave plus que des textes
           image: "/produits/verre_vin_47_vierge.jpg",
           gallery: [
             "/produits/verre_vin_47_ambiance.jpg",

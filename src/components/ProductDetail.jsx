@@ -289,6 +289,11 @@ export default function ProductDetail({ product, realisations = [] }) {
     const premier = product.variants.findIndex((v) => v.taille === id);
     const idx = memeFormat >= 0 ? memeFormat : premier;
     if (idx >= 0) setVariantIndex(idx);
+    // Taille limitée à certaines gravures (verre à vin 47 cl : textes seulement, gérant 09/12/2026) :
+    // un choix qui n'existe plus pour cette taille est retiré.
+    if (opt.modes && fieldValues.mode && !opt.modes.includes(fieldValues.mode)) {
+      setFieldValues((prev) => ({ ...(prev.coffret ? { coffret: prev.coffret } : {}) }));
+    }
   }
   // Lot de N verres (vin/flûte) : on lit le nombre dans le titre de la variante.
   const glassQty = (() => { const m = /lot de\s*(\d+)/i.exec(variant?.title || ""); return m ? parseInt(m[1], 10) : 1; })();
@@ -1893,9 +1898,9 @@ export default function ProductDetail({ product, realisations = [] }) {
                 )}
               </div>
             )}
-            {RV && !perGlass && <p className="pg-hint">Verre 1 : votre logo, votre image, votre modèle — ou un texte — est <strong>offert</strong>. Chaque texte en plus : <strong>+3 €</strong>. <button type="button" className="pv-lien" onClick={ouvrirPrixVerres}>Voir les prix</button></p>}
+            {RV && !perGlass && <p className="pg-hint">{taille?.modes?.length === 1 && taille.modes[0] === "texte" ? <>Verre 1 : votre texte est <strong>offert</strong>.</> : <>Verre 1 : votre logo, votre image, votre modèle — ou un texte — est <strong>offert</strong>.</>} Chaque texte en plus : <strong>+3 €</strong>. <button type="button" className="pv-lien" onClick={ouvrirPrixVerres}>Voir les prix</button></p>}
             <ParcoursGuide
-              product={product}
+              product={taille?.modes && product.parcoursGuide ? { ...product, parcoursGuide: { ...product.parcoursGuide, modes: taille.modes } } : product}
               fieldValues={fieldValues}
               setFieldValues={setFieldValues}
               unitPrice={unitPrice * quantity}
@@ -1911,7 +1916,7 @@ export default function ProductDetail({ product, realisations = [] }) {
                   Personnalisation — gravure
                 </p>
               )}
-              {RV && !perGlass && <p className="pg-hint">Verre 1 : votre logo, votre image, votre modèle — ou un texte — est <strong>offert</strong>. Chaque texte en plus : <strong>+3 €</strong>. <button type="button" className="pv-lien" onClick={ouvrirPrixVerres}>Voir les prix</button></p>}
+              {RV && !perGlass && <p className="pg-hint">{taille?.modes?.length === 1 && taille.modes[0] === "texte" ? <>Verre 1 : votre texte est <strong>offert</strong>.</> : <>Verre 1 : votre logo, votre image, votre modèle — ou un texte — est <strong>offert</strong>.</>} Chaque texte en plus : <strong>+3 €</strong>. <button type="button" className="pv-lien" onClick={ouvrirPrixVerres}>Voir les prix</button></p>}
               {/* Lot de N verres : chaque verre identique ou personnalisé différemment */}
               {supportsPerGlass && (
                 <div className="perglass">
