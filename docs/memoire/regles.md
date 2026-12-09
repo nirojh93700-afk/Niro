@@ -567,3 +567,4 @@ Romuald demandait un cristal en forme de cœur ; pas en vente sur le site → j'
   qu'elle l'a donné + « à trouver sur Boxtal ». On ne bloque JAMAIS une mise à jour en attendant une capture ou une info du gérant.
 - À chaque vérification des réponses (« ils ont répondu ? »), relire aussi le point relais enregistré sur chaque commande concernée.
 - ⛔ (09/12) Pour vérifier les réponses de points relais, lire TOUTES les commandes concernées, y compris celles déjà marquées « expédiée » le jour même (Malet : réponse manquée, mail d'expédition parti avec le mauvais point).
+- ⛔ (09/12) Carte A5 : « laisse tomber, je te demanderai quand j'aurai besoin, oublie ». Travail rangé dans git stash (« Carte A5 mise de côté »). Ne plus en parler.
