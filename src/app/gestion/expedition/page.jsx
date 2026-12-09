@@ -9,6 +9,8 @@
 // statut « expédiée » + suivi, mail « colis parti » (shippedEmail) avec le bon lien. « Tout de suite » = mail programmé
 // 75 s plus tard (avisExpedition) et envoyé par cette page au bout d'1 min ; « Annuler » pendant ce temps remet tout
 // comme avant (statut, mail, matériel). CSS .xr-* (fin de globals.css).
+// 09/12/2026 (gérant : « c'est juste les trucs que je sélectionne ») : une case par commande + « Fichier pour Boxtal (N) »
+// qui ne prend QUE les commandes cochées (format du fichier Boxtal encore à connaître : la maquette annonce seulement).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { estActive, etatDelai, texteDelaiCourt, modeDe, refDe, hrefFiche } from "@/lib/fileCommandes";
@@ -61,6 +63,7 @@ export default function ExpeditionRapide() {
   const [quand, setQuand] = useState(() => { try { return localStorage.getItem("niv-xr-quand") || "maintenant"; } catch { return "maintenant"; } });
   const [heure, setHeure] = useState(() => { try { return localStorage.getItem("niv-avis-heure") || "18:00"; } catch { return "18:00"; } });
   const [toast, setToast] = useState("");
+  const [coches, setCoches] = useState(() => new Set());   // commandes choisies pour le fichier Boxtal
   const [, tic] = useState(0);
   const minuteurs = useRef({});
 
@@ -105,6 +108,27 @@ export default function ExpeditionRapide() {
   const pret = (c) => aColis(c) && !faits[c.id] && numerosSuivi(saisies[c.id] || "").length && controleNumero(c, saisies, liste).cls !== "bad";
   const nPrets = visibles.filter(pret).length;
   const nFaits = Object.keys(faits).length;
+  const cochables = visibles.filter(aColis);
+  const nCoches = cochables.filter((c) => coches.has(c.id)).length;
+  const toutesCochees = cochables.length > 0 && nCoches === cochables.length;
+  const cocher = (id) => setCoches((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
+  const toutCocher = () => setCoches(toutesCochees ? new Set() : new Set(cochables.map((c) => c.id)));
+  // Fichier d'import Boxtal (modèle docs/boxtal/modele-import-envois.csv), seulement les commandes cochées.
+  async function fichierBoxtal() {
+    const l = cochables.filter((c) => coches.has(c.id));
+    if (!l.length) return;
+    try {
+      const d = await poster("/api/admin/boxtal-fichier", { ids: l.map((c) => c.id) });
+      const blob = new Blob([d.csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = d.nom || "boxtal.csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      montrer(`Fichier pour Boxtal téléchargé (${d.n} commande${d.n > 1 ? "s" : ""})${d.avertissements?.length ? " — ⚠️ " + d.avertissements.join(" · ") : " : à déposer dans Boxtal → Envoi en masse par import de fichier"}`);
+    } catch (e) {
+      montrer(`Fichier pour Boxtal impossible : ${e.message}`);
+    }
+  }
 
   async function valider(c, silencieux) {
     if (!pret(c) || occupe[c.id]) return false;
@@ -196,14 +220,16 @@ export default function ExpeditionRapide() {
       <div className="xr-chips">
         <button type="button" className={vue === "toutes" ? "on" : ""} onClick={() => setVue("toutes")}>Toutes pas encore expédiées <i>{liste.filter((c) => !faits[c.id]).length}</i></button>
         <button type="button" className={vue === "pretes" ? "on" : ""} onClick={() => setVue("pretes")}>Gravées, prêtes à partir <i>{n1}</i></button>
+        <button type="button" className="xr-tout" onClick={toutCocher}>{toutesCochees ? "☐ Tout décocher" : `☑ Tout cocher (${cochables.length})`}</button>
       </div>
       <div className="xr-card">
-        <div className="xr-head"><span /><span>Commande</span><span>Livraison</span><span>N° de suivi</span><span /></div>
+        <div className="xr-head"><label className="xr-chk" title="Tout cocher / tout décocher"><input type="checkbox" checked={toutesCochees} onChange={toutCocher} aria-label="Tout cocher" /></label><span /><span>Commande</span><span>Livraison</span><span>N° de suivi</span><span /></div>
         {visibles.length ? visibles.map((c) => {
           const f = faits[c.id];
           const e = f ? { cls: "ok", txt: etatMail(f) } : controleNumero(c, saisies, liste);
           return (
-            <div key={c.id} className={`xr-l${f ? " fait" : ""}`}>
+            <div key={c.id} className={`xr-l${f ? " fait" : ""}${coches.has(c.id) ? " coche" : ""}`}>
+              {aColis(c) ? <label className="xr-chk" title={`Choisir la commande #${c.ref}`}><input type="checkbox" checked={coches.has(c.id)} onChange={() => cocher(c.id)} aria-label={`Choisir la commande #${c.ref}`} /></label> : <span className="xr-chk" />}
               {c.img ? <img src={c.img} alt="" loading="lazy" /> : <span className="xr-ph" />}
               <div className="xr-who">
                 <Link href={hrefFiche(c.o)}><b>#{c.ref} · {c.nom}</b></Link>
@@ -238,7 +264,14 @@ export default function ExpeditionRapide() {
           );
         }) : <p className="xr-sub" style={{ margin: 0 }}>Aucune commande à expédier.</p>}
       </div>
-      <div className={`xr-bar${nPrets ? " on" : ""}`}>
+      <div className={`xr-bar${nPrets || nCoches ? " on" : ""}${nCoches && !nPrets ? " seul" : ""}`}>
+        {nCoches ? (
+          <div className="xr-boxtal">
+            <span><b>{nCoches}</b> cochée{nCoches > 1 ? "s" : ""}</span>
+            <button type="button" className="xr-btn gold" onClick={fichierBoxtal}>📄 Fichier pour Boxtal ({nCoches})</button>
+            <button type="button" className="xr-btn ghost" onClick={() => setCoches(new Set())}>Tout désélectionner</button>
+          </div>
+        ) : null}
         <div><b>{nPrets}</b> numéro{nPrets > 1 ? "s" : ""} prêt{nPrets > 1 ? "s" : ""} à valider{nFaits ? <> · <b>{nFaits}</b> expédiée{nFaits > 1 ? "s" : ""} ici</> : null}</div>
         <label><span className="xr-bar-l">Mail au client</span>
           <select value={quand} onChange={(e) => setQuand(e.target.value)}>

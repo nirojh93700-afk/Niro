@@ -5,7 +5,9 @@
 // Maquette validée https://claude.ai/artifact/QQyPMneYseFNY2Cn1GLiww (gérant : « trier par
 // produit… quand je commence les verres pour faire tous les verres… » puis « je t'ai dit d'appliquer »).
 // Une famille → toutes ses pièces à faire, regroupées par produit, de la plus urgente à la moins urgente.
-// « Je commence » : les commandes à préparer de la famille passent « En fabrication » (sans e-mail).
+// 09/12/2026 : « Je commence » (qui passait TOUTE la famille en fabrication) est retiré. Case « Choisir » par commande +
+// bandeau du bas : « Mettre en préparation » (en fabrication, sans e-mail), étiquettes d'adresse (?ids=), tout désélectionner,
+// sur les SEULES commandes cochées. « Tout cocher » ne fait que cocher.
 // Case cochée = pièce faite (piecesFaites, annotate) ; toutes les pièces d'une commande faites →
 // la case « Gravée » de sa fiche est cochée. Zip = le même dossier que l'Atelier, pour ces commandes.
 // Calcul : src/lib/parProduit.js. CSS .pp-* (fin de globals.css).
@@ -30,6 +32,9 @@ export default function ParProduitPage() {
   const [err, setErr] = useState("");
   const [fam, setFam] = useState(null);
   const [confirmer, setConfirmer] = useState(false);
+  // Sélection des commandes (09/12/2026, gérant : « je sélectionne… c'est juste les trucs que je sélectionne… c'est à moi
+  // de sélectionner ») : plus rien ne part « pour toute la famille ». Les actions du bandeau du bas ne touchent QUE les cochées.
+  const [sel, setSel] = useState(() => new Set());
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState("");
 
@@ -62,12 +67,18 @@ export default function ParProduitPage() {
   const presentes = FAMILLES.filter((f) => nbFam(f[0]));
   // Famille choisie : la dernière utilisée si elle a des pièces, sinon la première qui en a.
   const famC = fam !== null && (fam === "" || presentes.some((f) => f[0] === fam)) ? fam : (presentes[0] ? presentes[0][0] : "");
-  const choisir = (f) => { setFam(f); setConfirmer(false); try { localStorage.setItem(STORE, JSON.stringify({ fam: f })); } catch { /* ignore */ } };
+  const choisir = (f) => { setFam(f); setConfirmer(false); setSel(new Set()); try { localStorage.setItem(STORE, JSON.stringify({ fam: f })); } catch { /* ignore */ } };
   const { liste: L, groupes } = useMemo(() => groupesFamille(pieces, famC), [pieces, famC]);
   const infoFam = famC ? FAMILLES.find((f) => f[0] === famC) : ["", "📦", "Tout"];
   const urg = L.find((x) => !x.fait) || L[0];
   const ordersFam = useMemo(() => { const ids = new Set(L.map((x) => x.id)); return (orders || []).filter((o) => ids.has(o.id)); }, [L, orders]);
-  const aCommencer = ordersFam.filter((o) => !o.status || o.status === "a_preparer");
+  const selList = (orders || []).filter((o) => sel.has(o.id));
+  const aCommencer = selList.filter((o) => !o.status || o.status === "a_preparer");
+  const toutesCochees = ordersFam.length > 0 && ordersFam.every((o) => sel.has(o.id));
+  const basculer = (id) => { setConfirmer(false); setSel((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; }); };
+  // « Tout cocher » ne fait QUE cocher : rien n'est lancé.
+  const toutCocherCommandes = () => { setConfirmer(false); setSel(toutesCochees ? new Set() : new Set(ordersFam.map((o) => o.id))); };
+  const etiquettesHref = `/gestion/etiquettes?ids=${selList.map((o) => encodeURIComponent(o.id)).join(",")}`;
 
   async function commencer() {
     setBusy(true); let ok = 0;
@@ -77,7 +88,7 @@ export default function ParProduitPage() {
         if (r.ok) { ok += 1; setOrders((os) => os.map((x) => (x.id === o.id ? { ...x, status: "en_gravure" } : x))); }
       } catch { /* on continue avec les autres */ }
     }
-    setBusy(false); setConfirmer(false);
+    setBusy(false); setConfirmer(false); setSel(new Set());
     montrer(ok === aCommencer.length ? `${pl(ok, "commande")} en fabrication` : `${ok} sur ${aCommencer.length} commandes passées en fabrication (réessayez pour les autres)`);
   }
 
@@ -137,19 +148,12 @@ export default function ParProduitPage() {
           <div className="pp-bar">
             <div className="pp-bar-t"><b>{infoFam[1]} {infoFam[2]} : {pl(nbPieces(L), "pièce")}</b> · {pl(nbCommandes(L), "commande")}{urg ? <> · la plus urgente : <b>#{urg.ref}</b>{urg.delai ? ` (${urg.delai})` : ""}</> : null}</div>
             <div className="pp-acts">
-              {confirmer ? (
-                <>
-                  <button type="button" className="fq-btn pp-go" disabled={busy} onClick={commencer}>{busy ? "En cours…" : `✓ Oui, ${pl(aCommencer.length, "commande")} en fabrication`}</button>
-                  <button type="button" className="fq-btn" onClick={() => setConfirmer(false)}>Annuler</button>
-                </>
-              ) : (
-                <button type="button" className="fq-btn pp-go" onClick={() => (aCommencer.length ? setConfirmer(true) : montrer("Tout est déjà en fabrication"))}>▶ Je commence {famC ? `les ${infoFam[2].toLowerCase()}` : "tout"}</button>
-              )}
+              <button type="button" className="fq-btn pp-go" onClick={toutCocherCommandes}>{toutesCochees ? "☐ Tout décocher" : `☑ Tout cocher (${pl(ordersFam.length, "commande")})`}</button>
               <button type="button" className="fq-btn" onClick={imprimer}>🖨 Imprimer la liste</button>
               <DossierGravureJour orders={ordersFam} sideConfig={sideConfig} sidesOf={sidesOf} adminKey={key} label="⬇ Fichiers à graver (zip)" className="fq-btn" nomZip={`gravure-${famC || "tout"}`} />
             </div>
           </div>
-          <div className="pp-note">« Je commence » passe toutes ces pièces en <b>fabrication</b> d&apos;un coup. Ensuite, cochez chaque pièce quand elle est gravée : quand toutes les pièces d&apos;une commande sont faites, la commande est marquée <b>« Gravée »</b> dans sa fiche.</div>
+          <div className="pp-note"><b>Choisir</b> (à droite de chaque ligne) : cochez les commandes sur lesquelles vous voulez agir, puis utilisez le bandeau du bas (mettre en préparation, étiquettes d&apos;adresse). Rien ne part sur une commande que vous n&apos;avez pas choisie. La case de gauche, elle, sert à dire qu&apos;une pièce est <b>gravée</b> : quand toutes les pièces d&apos;une commande sont faites, la commande est marquée <b>« Gravée »</b> dans sa fiche.</div>
 
           {groupes.map(([prod, l]) => {
             const q = nbPieces(l); const nc = nbCommandes(l);
@@ -158,14 +162,14 @@ export default function ParProduitPage() {
                 <div className="pp-gh">
                   {l[0].photo ? <img src={l[0].photo} alt="" /> : <span className="pp-noimg" />}
                   <div><b>{prod}</b><span>{pl(q, "pièce")} · {pl(nc, "commande")}</span></div>
-                  <button type="button" className="pp-mini" onClick={() => toutCocher(l)}>{l.every((x) => x.fait) ? "Tout décocher" : "Tout cocher"}</button>
+                  <button type="button" className="pp-mini" onClick={() => toutCocher(l)}>{l.every((x) => x.fait) ? "Tout démarquer" : "✓ Tout marquer gravé"}</button>
                 </div>
                 {l.map((x) => {
                   const c = PILL[x.k] || ["#eef5ec", "#2f6b2c"];
                   return (
                     // 05/12/2026 (gérant : « je rentre dans un produit, ça se coche automatiquement… j'ai même pas commencé ») :
                     // la ligne n'est PLUS une étiquette de la case. Seule la case (zone de 40 px autour) coche la pièce.
-                    <div className={`pp-row${x.fait ? " fait" : ""}`} key={`${x.id}-${x.ligne}`}>
+                    <div className={`pp-row${x.fait ? " fait" : ""}${sel.has(x.id) ? " sel" : ""}`} key={`${x.id}-${x.ligne}`}>
                       <label className="pp-chk" title="Cocher quand la pièce est gravée"><input type="checkbox" checked={x.fait} aria-label={`Pièce #${x.ref} gravée`} onChange={(e) => marquer(x.id, [x.ligne], e.target.checked)} /></label>
                       <span className="pp-q">{x.qte}×</span>
                       <Link className="pp-ref" href={`${hrefFiche({ id: x.id, ref: x.ref })}?depuis=par-produit`} onClick={(e) => { e.stopPropagation(); try { sessionStorage.setItem(STORE + "-y", String(window.scrollY || document.scrollingElement?.scrollTop || 0)); } catch { /* ignore */ } }}>#{x.ref}</Link>
@@ -175,6 +179,7 @@ export default function ParProduitPage() {
                           : x.nbDansCommande > 1 ? <span className="pp-multi" title={x.avecAussi.join(" · ")}>📦 Commande à {x.nbDansCommande} produits ({x.rangDansCommande}/{x.nbDansCommande}) — part avec : {x.avecAussi.join(" · ")}</span> : null}</span>
                       <span className="pp-pill" style={{ background: c[0], color: c[1] }}>⏱ {x.delai || "—"}</span>
                       {x.statut === "en_gravure" ? <span className="pp-st pp-fab">En fabrication</span> : <span className="pp-st pp-prep">À préparer</span>}
+                      <label className={`pp-sel${sel.has(x.id) ? " on" : ""}`} title={`Choisir la commande #${x.ref} (toutes ses lignes)`}><input type="checkbox" checked={sel.has(x.id)} onChange={() => basculer(x.id)} aria-label={`Choisir la commande #${x.ref}`} />{sel.has(x.id) ? "Choisie" : "Choisir"}</label>
                     </div>
                   );
                 })}
@@ -183,6 +188,23 @@ export default function ParProduitPage() {
           })}
         </>
       ) : <div className="fq-empty" style={{ marginTop: 14 }}>Rien à faire ici : tout est traité ✓</div>}
+      {sel.size ? (
+        <div className="pp-selbar" role="region" aria-label="Actions sur les commandes choisies">
+          <span className="pp-selbar-n"><b>{sel.size}</b> commande{sel.size > 1 ? "s" : ""} sélectionnée{sel.size > 1 ? "s" : ""}<small>{selList.map((o) => `#${o.ref || o.id}`).join(" · ")}{aCommencer.length < sel.size ? ` — dont ${sel.size - aCommencer.length} déjà en fabrication` : ""}</small></span>
+          {confirmer ? (
+            <>
+              <button type="button" className="fq-btn pp-go" disabled={busy} onClick={commencer}>{busy ? "En cours…" : `✓ Oui, ${pl(aCommencer.length, "commande")} en préparation`}</button>
+              <button type="button" className="fq-btn" onClick={() => setConfirmer(false)}>Annuler</button>
+            </>
+          ) : (
+            <>
+              <button type="button" className="fq-btn pp-go" onClick={() => (aCommencer.length ? setConfirmer(true) : montrer("Les commandes choisies sont déjà en fabrication"))}>▶ Mettre en préparation{aCommencer.length && aCommencer.length < sel.size ? ` (${aCommencer.length})` : ""}</button>
+              <Link className="fq-btn" href={etiquettesHref}>🏷 Imprimer les étiquettes d&apos;adresse</Link>
+              <button type="button" className="fq-btn" onClick={() => { setSel(new Set()); setConfirmer(false); }}>✕ Tout désélectionner</button>
+            </>
+          )}
+        </div>
+      ) : null}
       {toast ? <div className="pp-toast" role="status">{toast}</div> : null}
     </div>
   );

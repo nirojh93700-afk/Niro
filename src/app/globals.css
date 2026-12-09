@@ -7177,3 +7177,39 @@ body.impression-mesure .zone-impression.fp2 { display: flex !important; flex-dir
 .pr-pied{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--ink-soft)}
 .pr-ouvrir{margin-left:auto;color:var(--gold-dark);font-weight:600}
 @media (max-width:480px){.pr-type{margin-left:0}.pr-kpis b{font-size:1.2rem}}
+/* Par produit : sélection des commandes (09/12/2026, « c'est à moi de sélectionner ») */
+.pp-row{grid-template-columns:22px 34px 92px minmax(110px,150px) minmax(0,1fr) auto auto auto}
+.pp-row.sel{background:#fffaf0;box-shadow:inset 3px 0 0 #c9a24b}
+.pp-sel{display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 8px;border:1.5px solid #d9ccb4;border-radius:999px;background:#fff;font-size:12.5px;font-weight:600;color:#5c4a2a;cursor:pointer;white-space:nowrap;min-height:32px;box-sizing:border-box}
+.pp-sel input{width:17px;height:17px;margin:0;accent-color:#a98935;cursor:pointer}
+.pp-sel.on{border-color:#c9a24b;background:#c9a24b;color:#221a12}
+.pp-selbar{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px;padding:10px 12px 10px 16px;border-radius:14px;background:#2b2620;color:#f6efe2;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.pp-selbar-n{flex:1 1 180px;min-width:0;font-size:14px}
+.pp-selbar-n small{display:block;font-size:12px;color:#cbbf9f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-selbar .fq-btn,.fq .pp-selbar a.fq-btn{background:#fff;color:#2b2620;border:1px solid #e6dccb;text-decoration:none}
+.pp-selbar .fq-btn.pp-go{background:#c9a24b;color:#221a12;border-color:#c9a24b;font-weight:700}
+.pp-selbar ~ .pp-toast{bottom:auto;top:76px}
+@media (max-width:700px){
+  .pp-row{grid-template-columns:22px 30px 1fr auto;grid-template-areas:"c q r p" "c q n n" "c q g g" "c q s x"}
+  .pp-sel{grid-area:x;justify-self:end}
+  .pp-selbar{bottom:calc(72px + env(safe-area-inset-bottom,0px));padding:10px}
+  .pp-selbar .fq-btn{flex:1 1 calc(50% - 4px);justify-content:center;white-space:normal;text-align:center}
+  .pp-selbar-n{flex-basis:100%}
+}
+/* Expédition : cases à cocher + « Fichier pour Boxtal » (09/12/2026) */
+.xr-head,.xr-l{grid-template-columns:26px 52px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.25fr) 96px}
+.xr-chk{display:flex;align-items:center;justify-content:center;width:26px;height:40px;cursor:pointer}
+.xr-chk input{width:18px;height:18px;margin:0;accent-color:#a98935;cursor:pointer}
+.xr-l.coche{background:#fffaf0;box-shadow:inset 3px 0 0 #c9a24b;border-radius:10px}
+.xr-boxtal{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex-basis:100%;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.15)}
+.xr-btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+@media (max-width:760px){
+  .xr-l{grid-template-columns:26px 44px minmax(0,1fr)}
+  .xr-l > .xr-chk{grid-row:1;align-self:start;height:44px}
+  .xr-l .xr-liv,.xr-l .xr-num,.xr-l .xr-val{grid-column:2 / -1}
+  .xr-bar.seul > :not(.xr-boxtal){display:none}
+  .xr-bar.seul .xr-boxtal{border-bottom:0;padding-bottom:0}
+  .xr-boxtal .xr-btn{flex:1 1 auto}
+}
+.xr-chips .xr-tout{display:none}
+@media (max-width:760px){.xr-chips .xr-tout{display:inline-flex}}
