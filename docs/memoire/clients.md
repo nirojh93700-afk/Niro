@@ -409,3 +409,13 @@
 - **Gérard** (wenarmor@gmail.com) : dessin « Super Papy, Le roi du Turf » (avec logo PMU) sur verre à whisky, « face et intérieur » → devis **DEV-1604** 36,90 € (verre 19,90 + dessin complet textes compris 10 + fond 7), envoyé avec le dessin ; demandé ce qu'il veut au fond. DEV-1603 (32,90 €) à supprimer.
 - **Vial** (pauline73@hotmail.fr) : verre à whisky gravé **uniquement au fond** : « C’était ton dernier verre tonton, car tu as fait une promesse à maman qu’elle n’a pas oublié… » — pas encore de réponse.
 - **Véronique Lima** (DEV-1600, pièce laiton) : devis correct, demande un aperçu avant gravure (08/12 21 h 54) → décision du gérant.
+
+## 09/12/2026
+- **Valentine Paveglio** (1TXNET82) : a choisi le 09/12 à 16 h 39 le **Locker Alterrego, 42 rue Pierre Corneille, 69006 Lyon (Mondial Relay n° 42674)** → commande mise à jour.
+- **Malet** (0EJCHK5F, Marion, fleur.malet@gmail.com) : 4 verres, livraison à domicile offerte (règle « dès 60 € » du 01/12). Demande le tabac du 148 rue Principale à Chocques (introuvable sur Boxtal) → commande notée « tabac, à trouver sur Boxtal » ; mail du 09/12 16 h 39 proposant le **Locker 24/7 Lidl, 628 rue de Béthune, Chocques (n° 14828)**. Veut sa commande avant Noël (avait pris sa journée du 4/12).
+- **Romy Thomé** (1Z5EZMY3) : Locker Aldi Saint-Raphaël introuvable → mail du 09/12 9 h 45 (Locker Lidl 716 bd Jean Moulin ou Autovision 269 voie Denis Papin). Pas de réponse à 16 h 40.
+- **Laura Beaumier** (0DUSNNUT) : relancée le 09/12 16 h 30 pour le Locker Dolcevia (Annecy).
+- **Romuald Botte** (1OW5K3HB) : demandait suivi / avant Noël → répondu le 09/12 (gravé dans l'ordre des commandes, suivi par e-mail à l'envoi).
+- **Sylvianie Le Roux** (019LYMBG) : remerciement + lien d'avis envoyé le 09/12 à 00 h 1x.
+- Nouvelles demandes du 09/12 sans réponse : **Smain** (smainroubehie@gmail.com, verre à vin « CHOUCHOU M'ÉPUISE… L'APÉRO ME SAUVE ! ») · **Delphine Yau** (porte-clés acrylique transparent imprimé couleur recto-verso, canard + hirondelle, 2 ex.) · **Vial** (fond de verre whisky « C'était ton dernier verre tonton… ») · **Véronique Lima** (veut un aperçu de la pièce laiton).
+- Verre à vin **47 cl : texte seulement** en ligne le 09/12 (d7774fa2). Stock cristal Petit 5×5×8 mis à **26** (stock commun vertical / horizontal / déjà gravé).
