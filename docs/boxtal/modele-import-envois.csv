@@ -1,0 +1,68 @@
+"recipient_first_name","recipient_last_name","recipient_company","recipient_address_line_1","recipient_address_line_2","recipient_postal_code","recipient_city","recipient_country_iso_code","recipient_additional_information","recipient_phone","recipient_email","recipient_proximity_point","content_detailed_description","content_category_code","package_1_weight","package_1_length","package_1_width","package_1_height","package_1_value","external_reference"
+"#obligatoire
+Prénom du destinataire","#obligatoire
+Nom du destinataire","#optionnel
+Société du destinataire","#obligatoire
+Type et nom de rue, numéro du destinataire.
+
+Exemple : 13 boulevard des Capucines","#optionnel
+Complément d’adresse (résidence, bâtiment, …) du destinataire","#optionnel
+Code postal du destinataire.
+
+Peut être requis en fonction du pays du destinataire.
+
+Pour les règles de validation des codes postaux, voir: https://help.boxtal.com/fr/fr/article/list-postal-code-formats","#obligatoire
+Ville du destinataire","#obligatoire
+Code iso du pays du destinataire.
+
+Pour le référentiel, voir : https://help.boxtal.com/fr/fr/article/list-postal-code-formats
+
+Exemple : FR","#optionnel
+Consignes de collecte additionnelles concernant le destinataire","#obligatoire
+Téléphone du destinataire","#obligatoire
+Email du destinataire","#optionnel
+Point de proximité du destinataire
+
+Si aucun code n’est fourni et que l’offre sélectionnée est une offre avec retrait en point de proximité, le plus proche de l’adresse du destinataire sera automatiquement sélectionné.
+
+Les codes fournis doivent respecter le format xxxx-yy-zzzzz où xxxx est le code transporteur à 4 chiffres, yy est le code iso pays à 2 lettres et zzzz est le code transporteur pour le point de proximité.
+
+Codes transporteurs :
+ - MONR - Mondial Relay
+ - UPSE - UPS
+ - SOGP - Relais Colis
+ - COPR - Colis Privé
+ - CHRP - Chronopost
+
+Pour le référentiel des codes iso pays, voir : https://help.boxtal.com/fr/fr/article/list-postal-code-formats
+
+Exemple :
+ - CHRP-FR-1165Y
+ - COPR-FR-429
+ - MONR-FR-32669
+ - SOGP-FR-G71F5
+ - UPSE-FR-U29540441","#obligatoire
+Description détaillée du contenu","#obligatoire
+Code de la catégorie du contenu.
+
+Pour le référentiel, voir : https://help.boxtal.com/fr/fr/article/list-content-categories
+
+Exemple : 10150","#obligatoire
+Poids du 1er élément de l’envoi en kg.
+
+Exemple : 1.2","#obligatoire
+Longueur du 1er élément de l’envoi en cm.
+
+Exemple : 15","#obligatoire
+Largeur du 1er élément de l’envoi en cm.
+
+Exemple : 15","#optionnel
+Hauteur du 1er élément de l’envoi en cm. 
+
+Exemple : 15
+
+Obligatoire si le shipment_type vaut PARCEL ou PALLET","#obligatoire
+Valeur de la marchandise présente dans le 1er élément de l’envoi en euros.
+
+Exemple : 15","#optionnel
+Référence externe pour l’envoi"
