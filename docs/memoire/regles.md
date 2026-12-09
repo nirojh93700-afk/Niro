@@ -558,3 +558,11 @@ Romuald demandait un cristal en forme de cœur ; pas en vente sur le site → j'
 - Le gérant a écrit « Envoie », puis « T'as envoyé ? », puis « On voit pas » (dictée de « on envoie pas »). J'ai lu « on ne voit pas
   le mail » et j'ai envoyé. **Un message dicté qui ressemble à « on envoie pas » / « n'envoie pas » / « on voit pas » après un
   « envoie » = ARRÊT : ne rien envoyer, demander.** Le dernier message compte, et en cas de doute on ne part pas.
+
+## ⛔ 09/12/2026 — UNE CLIENTE RÉPOND POUR SON POINT RELAIS = SA COMMANDE EST MISE À JOUR TOUT DE SUITE
+- Gérant (09/12, après Malet 0EJCHK5F : réponse à 10 h 01, commande pas mise à jour à 16 h) : « je t'ai dit de mettre à jour toutes
+  les commandes quand ils ont répondu… je veux plus que tu fasses des erreurs comme ça ».
+- Dès qu'une cliente indique un point relais (ou une adresse), on l'enregistre AUSSITÔT dans sa commande
+  (`POST /api/admin/orders {id, action:"relais", relaisPoint, shippingMethod}`), MÊME sans numéro Boxtal : on écrit le point tel
+  qu'elle l'a donné + « à trouver sur Boxtal ». On ne bloque JAMAIS une mise à jour en attendant une capture ou une info du gérant.
+- À chaque vérification des réponses (« ils ont répondu ? »), relire aussi le point relais enregistré sur chaque commande concernée.
