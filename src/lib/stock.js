@@ -2034,7 +2034,7 @@ export async function getScheduledEmails() {
 }
 
 export async function addScheduledEmail({ to, name, subject, body, sendAt, source, orderId, imageUrl }) {
-  const data = await getCatalogRaw();
+  const data = await getCatalogRaw(true); // lecture FRAÎCHE (09/12/2026 : deux envois programmés coup sur coup → le 1er effacé)
   data.scheduled = data.scheduled || [];
   const item = {
     id: newId("sch_"),
@@ -2053,26 +2053,26 @@ export async function addScheduledEmail({ to, name, subject, body, sendAt, sourc
   data.scheduled.push(item);
   // On garde la file raisonnable (200 derniers).
   if (data.scheduled.length > 200) data.scheduled = data.scheduled.slice(-200);
-  await persistCatalog(data);
+  await persistCatalog(data, ["scheduled"]);
   return item;
 }
 
 export async function cancelScheduledEmail(id) {
-  const data = await getCatalogRaw();
+  const data = await getCatalogRaw(true); // lecture FRAÎCHE (09/12/2026 : deux envois programmés coup sur coup → le 1er effacé)
   const before = (data.scheduled || []).length;
   data.scheduled = (data.scheduled || []).filter((s) => s.id !== id);
-  if (data.scheduled.length !== before) await persistCatalog(data);
+  if (data.scheduled.length !== before) await persistCatalog(data, ["scheduled"]);
   return true;
 }
 
 export async function markScheduledSent(id, { ok, error } = {}) {
-  const data = await getCatalogRaw();
+  const data = await getCatalogRaw(true); // lecture FRAÎCHE (09/12/2026 : deux envois programmés coup sur coup → le 1er effacé)
   const s = (data.scheduled || []).find((x) => x.id === id);
   if (s) {
     s.sent = Boolean(ok);
     s.sentAt = Date.now();
     s.error = ok ? "" : String(error || "").slice(0, 600);
-    await persistCatalog(data);
+    await persistCatalog(data, ["scheduled"]);
   }
   return s || null;
 }
