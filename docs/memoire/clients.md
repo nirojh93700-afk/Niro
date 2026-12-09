@@ -423,3 +423,4 @@
 - **Laura Beaumier** (0DUSNNUT) : 2ᵉ relance le 09/12 ~17 h 30 (Locker Dolcevia, répondre « oui »).
 - **Valentine Paveglio** (1TXNET82) : a choisi le 09/12 à 17 h 24 le **Locker Laverie Saxe Guillotière, 6 rue Chalopin, 69007** → commande mise à jour aussitôt.
 - **Véronique Lima** (veronique03000@gmail.com, pièce ronde en laiton) : aperçu recto (coureur + « 42,195 KM DE BONHEUR ») et verso (« JE SUIS AVEC TOI À CHAQUE KM ») + nouveau devis **DEV-1606** (27,90 € : pièce 14,90 + dessin recto 10 + texte verso 3, prix du gérant) envoyés le 09/12 ~20 h 40 par /api/reply. À supprimer par le gérant : DEV-1600 (20,90 €) et DEV-1605 (essai avec note visible).
+- **Laura Beaumier** (0DUSNNUT) : a accepté le 09/12 à 18 h 50 le **Locker Dolcevia, 7 av. d'Aléry, 74000 Annecy (n° 40248)** → commande mise à jour aussitôt.
