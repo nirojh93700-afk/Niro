@@ -88,7 +88,8 @@ function AgentStock() {
   );
 }
 
-export default function ARecommanderPage() {
+export default function ARecommanderPage({ incruste = false }) {
+  const Titre = incruste ? "h2" : "h1"; // aussi affichée sous « Ventes par produit » (09/12/2026)
   const [ventes, setVentes] = useState(null);
   const [devis, setDevis] = useState([]);
   const [produits, setProduits] = useState(null);
@@ -116,7 +117,7 @@ export default function ARecommanderPage() {
   return (
     <div className="rc">
       <div className="rc-head">
-        <h1>À recommander</h1>
+        <Titre>À recommander</Titre>
         <p>Vos produits les plus vendus, du plus vendu au moins vendu, avec chaque couleur et son stock. Une couleur qui se vend et qui n&apos;a plus que {SEUIL} pièces ou moins passe en rouge.</p>
       </div>
       {err ? <div className="notice">{err}</div> : null}

@@ -15,7 +15,7 @@ export const maxDuration = 120;
 // écrit avant « apply ».
 //   POST { action:"analyze", file:{ name, type, data(base64) }, text }
 //   POST { action:"apply", supplier, invoiceNumber, date, shipping, total,
-//          lines:[{ stockId, qty, unitPrice, label }], addExpense, updateCost }
+//          lines:[{ stockId, qty, unitPrice, label }], addExpense, updateCost, addStock }
 //   GET  → { purchases } (historique)
 // =============================================================================
 
@@ -169,9 +169,12 @@ async function apply(body) {
   // 1) Stock (une seule écriture pour les produits) ; le matériel passe par sa propre réception.
   const estMat = (l) => Boolean(bySid.get(l.stockId)?.materiel);
   const lignesProduits = lines.filter((l) => !estMat(l));
-  const applied = lignesProduits.length ? await adjustStockMany(lignesProduits.map((l) => ({ stockId: l.stockId, qty: l.qty }))) : [];
+  // addStock:false (09/12/2026) = ANCIENNE facture : la marchandise est déjà en stock ou déjà vendue → on garde
+  // l'achat (prix, quantités, « Acheté au total » de la page Ventes) sans rien ajouter au stock.
+  const ajouterStock = body.addStock !== false;
+  const applied = ajouterStock && lignesProduits.length ? await adjustStockMany(lignesProduits.map((l) => ({ stockId: l.stockId, qty: l.qty }))) : [];
   let montantMateriel = 0;
-  for (const l of lines.filter(estMat)) {
+  for (const l of (ajouterStock ? lines.filter(estMat) : [])) {
     const avant = bySid.get(l.stockId).stock;
     const it = await recevoirMateriel(l.stockId.slice(4), l.qty);
     if (!it) continue;
@@ -214,8 +217,8 @@ async function apply(body) {
   const rec = await addPurchase({
     supplier: String(body.supplier || "").slice(0, 80), invoiceNumber: String(body.invoiceNumber || "").slice(0, 60),
     date: String(body.date || "").slice(0, 10), fileName: String(body.fileName || "").slice(0, 120),
-    shipping, total, expenseId: expense?.id || "",
-    lines: lines.map((l) => { const r = bySid.get(l.stockId); const a = applied.find((x) => x.stockId === l.stockId); return { ...l, product: r.product, variant: r.variant, before: a?.before ?? 0, after: a?.after ?? 0 }; }),
+    shipping, total, expenseId: expense?.id || "", stockAjoute: ajouterStock,
+    lines: lines.map((l) => { const r = bySid.get(l.stockId); const a = applied.find((x) => x.stockId === l.stockId); return { ...l, slug: r.slug || "", product: r.product, variant: r.variant, before: a?.before ?? 0, after: a?.after ?? 0 }; }),
   });
   // 5) Classeur des factures (15/11/2026) : le fichier d'origine lu est gardé avec l'achat, 10 ans.
   let facture = null;

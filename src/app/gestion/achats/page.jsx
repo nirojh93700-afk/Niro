@@ -35,6 +35,7 @@ export default function AchatsPage() {
   const [rows, setRows] = useState([]);
   const [addExpense, setAddExpense] = useState(true);
   const [updateCost, setUpdateCost] = useState(true);
+  const [addStock, setAddStock] = useState(true);
   const [result, setResult] = useState(null);
   const [history, setHistory] = useState([]);
   const [openHist, setOpenHist] = useState(null);
@@ -108,7 +109,7 @@ export default function AchatsPage() {
     try {
       const r = await fetch("/api/admin/purchases", {
         method: "POST", headers: { "Content-Type": "application/json", ...H },
-        body: JSON.stringify({ action: "apply", ...proposal, fileName: file?.name || "", addExpense, updateCost,
+        body: JSON.stringify({ action: "apply", ...proposal, fileName: file?.name || "", addExpense, updateCost, addStock,
           // Classeur (15/11/2026) : la photo ou le PDF d'origine est gardé avec l'achat (10 ans).
           file: file && /^(application\/pdf|image\/)/.test(file.type || "") ? { name: file.name, type: file.type, data: await readFileAsBase64(file) } : undefined }),
       });
@@ -236,12 +237,13 @@ export default function AchatsPage() {
             </div>
 
             <div className="ach-opts">
+              <label><input type="checkbox" checked={addStock} onChange={(e) => setAddStock(e.target.checked)} /> Ajouter ces pièces au stock — <b>décochez pour une ancienne facture</b> (marchandise déjà en stock ou déjà vendue) : l&apos;achat est gardé pour « Acheté au total » (Ventes) sans toucher au stock</label>
               <label><input type="checkbox" checked={updateCost} onChange={(e) => setUpdateCost(e.target.checked)} /> Mettre à jour le coût d&apos;achat des produits (port réparti au prorata) — sert au calcul des bénéfices</label>
               <label><input type="checkbox" checked={addExpense} onChange={(e) => setAddExpense(e.target.checked)} /> Ajouter le total payé dans les dépenses (Bénéfices)</label>
               {proposal.lines.some((l) => String(l.stockId || "").startsWith("mat:")) ? <p style={{ margin: "2px 0 0", fontSize: "0.82rem", color: "var(--ink-soft)" }}>Les lignes de matériel d&apos;emballage remplissent le stock de Matériel &amp; emballages (comptez les pièces, pas les lots). Elles ne sont pas ajoutées aux dépenses : ce matériel est déjà déduit à chaque colis validé.</p> : null}
             </div>
             <div style={{ marginTop: 14 }}>
-              <button type="button" className="btn btn-gold" disabled={busy === "apply" || !nbOk} onClick={apply}>{busy === "apply" ? "Enregistrement…" : `Valider : mettre ${nbOk} ligne${nbOk > 1 ? "s" : ""} en stock`}</button>
+              <button type="button" className="btn btn-gold" disabled={busy === "apply" || !nbOk} onClick={apply}>{busy === "apply" ? "Enregistrement…" : addStock ? `Valider : mettre ${nbOk} ligne${nbOk > 1 ? "s" : ""} en stock` : `Valider : enregistrer l'achat (${nbOk} ligne${nbOk > 1 ? "s" : ""}, stock inchangé)`}</button>
             </div>
           </div>
         )}

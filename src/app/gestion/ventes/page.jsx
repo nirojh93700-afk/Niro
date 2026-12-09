@@ -6,11 +6,13 @@
 import GestionPage from "../page";
 import QuestionChiffres from "@/components/admin/QuestionChiffres";
 import VentesProduits from "@/components/admin/VentesProduits";
+import ARecommanderPage from "../a-recommander/page";
 
 export default function Page() {
   return (
     <>
       <VentesProduits />
+      <ARecommanderPage incruste />
       <QuestionChiffres />
       <GestionPage onglet="stats" />
     </>
