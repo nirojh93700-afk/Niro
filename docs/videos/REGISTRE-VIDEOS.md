@@ -1534,21 +1534,25 @@ Accroche : « Et si votre cadeau n'existait qu'une seule fois ? » · fin : « O
 
 #nivcreation #cadeaupersonnalise #gravurelaser #cadeauunique #ideecadeau
 
-**Vidéo 102 — Nos meilleures ventes** — 09/12/2026, `tools/video/meilleures_ventes_102.py`, 15,6 s, sans voix, musique synthétisée (aucun droit).
+**Vidéo 102 — Nos meilleures ventes** — 09/12/2026 (refaite le même jour avec des bijoux, demande du gérant), `tools/video/meilleures_ventes_102.py`, 24,4 s, sans voix, musique synthétisée (aucun droit).
 | Fichier | Format | Durée | Poids |
 |---|---|---|---|
-| `docs/videos/102-meilleures-ventes-1080x1920.mp4` | 1080 × 1920, 30 i/s, H.264 + AAC | 15,6 s | 3,4 Mo |
-| `docs/videos/102-meilleures-ventes-720x1280.mp4` | 720 × 1280, 30 i/s, H.264 + AAC, crf 26, faststart | 15,6 s | 1,1 Mo |
-Thème « Nos meilleures ventes ». Carte d'intro « NiV CRÉATION · Nos meilleures ventes », 5 plans de 2,2 s (photo entière dans un cadre doré sur fond flou,
+| `docs/videos/102-meilleures-ventes-1080x1920.mp4` | 1080 × 1920, 30 i/s, H.264 + AAC | 24,4 s | 6,7 Mo |
+| `docs/videos/102-meilleures-ventes-720x1280.mp4` | 720 × 1280, 30 i/s, H.264 + AAC, crf 26, faststart | 24,4 s | 1,9 Mo |
+Thème « Nos meilleures ventes ». Carte d'intro « NiV CRÉATION · Nos meilleures ventes », 9 plans de 2,2 s (photo entière dans un cadre doré sur fond flou,
 zoom doux, ruban « ✦ NOS MEILLEURES VENTES ✦ », nom du produit + accroche), carte de fin « Le vôtre, gravé à votre façon · nivcreation.fr ».
-Plans (planche contact regardée, que des pièces déjà gravées) : Cristal Photo 3D vertical (couple) · Verre à vin gravé (monogramme D) ·
-Verre tumbler en cristal (« Camille & Paul », badge EXEMPLE effacé) · Verre à whisky (photo « Meilleur papa ») · Cristal Photo 3D horizontal (famille).
-ÉCARTÉS : Collier Plaque Acier (aucune photo gravée ; une gravure simulée = interdit, retirée) · Carnet A5 (exclu des vidéos par le gérant) ·
-Bracelet homme chaîne acier (seule photo vierge, avec mesures). Aucun prix, aucun nombre de produits.
+Plans dans l'ordre (planche contact regardée, que des pièces déjà gravées, bijoux intercalés entre verres et cristaux) :
+Cristal Photo 3D vertical (couple) · Collier Cœur à graver recto-verso (« T+S · 07.13.2010 ») · Verre à vin gravé (monogramme D) ·
+Collier Cœur & 2 plaques à graver (« Carolyne », « Marcelyne ») · Verre tumbler en cristal (« Camille & Paul », badge EXEMPLE effacé) ·
+Collier Double Cœur à graver (mot + date au dos) · Verre à whisky (photo « Meilleur papa ») · Bracelet cordon à plaque gravée (initiales) ·
+Cristal Photo 3D horizontal (famille).
+ÉCARTÉS : bracelet-homme-plaque-*, collier-double-coeur-1/4, collier-coeur-plaques-3/4 (vierges ou gravure invisible) · Collier 3 Cœurs
+(prénoms gravés trop petits à l'écran) · Collier Plaque Acier (aucune photo gravée ; gravure simulée interdite) · Carnet A5 (exclu des vidéos).
+Aucun prix, aucun nombre de produits.
 Usage : `python -I tools/video/meilleures_ventes_102.py public <travail> <polices> docs/videos 102 [--apercu]` (le dossier travail contient
 `tumbler-maries.jpg` = `sans_badge(verre_tumbler_37_ex_maries.jpg)`, voir `videos_commun.py`).
-> 🏆 Nos meilleures ventes, gravées dans notre atelier ✨ Le cristal photo 3D et les verres gravés à vos prénoms, vos initiales ou votre photo 💛
-> 🎁 Ce sont vos préférés : à votre tour d'offrir un cadeau unique !
+> 🏆 Nos meilleures ventes, gravées dans notre atelier ✨ Le cristal photo 3D, nos colliers cœur et nos verres gravés à vos prénoms, vos initiales ou votre photo 💛
+> 🎁 Ce sont vos préférés : à votre tour d'offrir un cadeau qui n'existe qu'une fois !
 > 👉 nivcreation.fr
 
-#nivcreation #meilleuresventes #cadeaupersonnalise #gravurelaser #ideecadeau
+#nivcreation #meilleuresventes #cadeaupersonnalise #bijouxpersonnalises #ideecadeau

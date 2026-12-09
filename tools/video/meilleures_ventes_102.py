@@ -1,14 +1,17 @@
 # -*- coding: utf-8 -*-
-# VIDÉO « Nos meilleures ventes » — verticale 1080x1920, ~20 s, sans voix, musique synthétisée (aucun droit).
+# VIDÉO « Nos meilleures ventes » — verticale 1080x1920, ~24 s, sans voix, musique synthétisée (aucun droit).
 # Recette CLAUDE.md : plans de ~2,2 s, zoom doux, nom du produit à l'écran, pas de prix, pas de nombre de produits,
 # carte d'intro « NiV CRÉATION », carte de fin « nivcreation.fr », couleurs or / crème / encre.
 # Photos posées ENTIÈRES dans un cadre doré sur un fond flou de la même photo (jamais recadrées).
-# Que des pièces GRAVÉES (planche contact regardée) :
+# Que des pièces DÉJÀ GRAVÉES (planche contact regardée le 09/12/2026) :
 #  · tumbler : badge « EXEMPLE » effacé (videos_commun.sans_badge) ;
-#  · collier plaque acier : aucune photo gravée sur le site → aperçu de gravure « Léo · 04 · 06 · 2019 » posé sur la
-#    photo vierge (graver_collier.py) ;
-#  · bracelet homme chaîne acier ÉCARTÉ : sa seule photo est vierge, porte des mesures, plaque de 90 px (illisible).
-# Usage : python -I meilleures_ventes.py <dossier public> <dossier travail (photos préparées)> <polices> <sortie> <num> [--apercu]
+#  · bijoux ajoutés à la demande du gérant (09/12/2026), intercalés entre verres et cristaux : Collier Cœur recto-verso
+#    (« T+S · 07.13.2010 »), Collier Cœur & 2 plaques (« Carolyne », « Marcelyne »), Collier Double Cœur (texte + date au
+#    dos), Bracelet cordon à plaque (initiales gravées). Noms = champ name de products.js ;
+#  · ÉCARTÉS : bracelet-homme-plaque-* et collier-double-coeur-1/4, collier-coeur-plaques-3/4 (vierges ou gravure
+#    invisible), Collier 3 Cœurs (prénoms gravés trop petits à l'écran), Collier Plaque Acier (aucune photo gravée :
+#    une gravure simulée est INTERDITE), le carnet (exclu des vidéos).
+# Usage : python -I meilleures_ventes_102.py <dossier public> <dossier travail (photos préparées)> <polices> <sortie> <num> [--apercu]
 import os, sys, subprocess, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -33,9 +36,13 @@ SYM = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-
 
 PLANS = [
     (f"{PUB}/produits/cristal-v-couple.jpg", "Cristal Photo 3D — Vertical", "Votre photo, gravée au cœur du cristal"),
+    (f"{PUB}/produits/collier-coeur-grave-1.jpg", "Collier Cœur à graver recto-verso", "Vos initiales et votre date, gravées"),
     (f"{PUB}/produits/verre_vin_exemple_dale.jpg", "Verre à vin gravé", "Votre initiale, gravée pour durer"),
+    (f"{PUB}/produits/collier-coeur-plaques-1.jpg", "Collier Cœur & 2 plaques à graver", "Les prénoms de ceux qu'elle aime"),
     (f"{WORK}/tumbler-maries.jpg", "Verre tumbler en cristal gravé", "Vos prénoms et votre dessin"),
+    (f"{PUB}/produits/collier-double-coeur-3.jpg", "Collier Double Cœur à graver", "Un mot doux, gravé au dos du cœur"),
     (f"{PUB}/produits/verre_a_whisky_exemple_face.jpg", "Verre à whisky gravé", "Sa photo, gravée dans le verre"),
+    (f"{PUB}/produits/bracelet-cordon-plaque-4.jpg", "Bracelet cordon à plaque gravée", "Ses initiales, gravées sur la plaque"),
     (f"{PUB}/produits/cristal-h-famille.jpg", "Cristal Photo 3D — Horizontal", "Toute la famille, dans un bloc"),
 ]
 
@@ -199,7 +206,8 @@ def musique(path, dur, sr=44100):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((y * 32767).astype(np.int16).tobytes())
 
 if APERCU:
-    for k, t in enumerate([0.9, INTRO + 1.2, INTRO + SEG * 2 + 1.0, INTRO + SEG * 3 + 0.1, INTRO + SEG * 4 + 1.5, TOTAL - 0.8]):
+    ts = [0.9] + [INTRO + SEG * i + 1.2 for i in range(len(PLANS))] + [TOTAL - 0.8]
+    for k, t in enumerate(ts):
         image(t).resize((540, 960)).save(os.path.join(OUT, f"apercu-{k}.jpg"), quality=85)
     sys.exit()
 
