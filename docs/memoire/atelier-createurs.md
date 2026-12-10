@@ -2,6 +2,21 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 🗺️ GÉNÉRATEUR ATOMM « CLASSIC MAP GENERATOR » (plan de ville en bois) — ANALYSÉ LE 10/12/2026 SOIR, MAQUETTE PAS ENCORE FAITE (source des plans bloquée)
+- Gérant : « Enregistre » (la maquette carte de visite) + lien https://www.atomm.com/creativetools/generator/classic-map-generator/ .
+- Leur outil (ouvert le 10/12, sur www.atomm.com directement ; fond de carte = tuiles `maptiler-proxy.atomm.com/mt/tiles/v3/…pbf`, hôte ajouté à « Default » ; capture
+  `docs/maquettes/assets/plan-ville/atomm-outil.png`) : on cherche une ville ou un lieu (ou « me localiser »), on déplace et on zoome la carte derrière un cadre ; formes Rect,
+  Rounded rect, Circle, Squircle, Polygon (nombre de côtés), Arch, Heart ; largeur × hauteur (150 × 200 mm par défaut), largeur du cadre 6 mm, bande du bas 25 mm (texte) ;
+  textes ajoutables (par défaut le nom de la ville 8,8 mm + les coordonnées 4,2 mm, soulignement), 9 écritures (Bebas Neue, Archivo Black, DM Serif, Anton, Poppins, Righteous,
+  Abril Fatface, Lobster, Pacifico) ; fabrication : détail minimum 1 mm, morceaux flottants < 16 mm² retirés, découpes < 4 mm² laissées pleines ; matières : contreplaqué tilleul /
+  bouleau / noyer, MDF, acrylique blanc / noir / rouge / bleu ; COUCHES : cadre (plein), grandes routes (découpées : autoroute, voie rapide, primaire), petites routes (gravées :
+  secondaire, tertiaire, rues), limites de quartier, bâtiments (gravés, au zoom fort), terre (planche pleine), fond = eau. Vues 2D / 3D / export.
+- ⛔ **Bloqué le 10/12** : pour dessiner NOS plans sans rien copier il faut les données libres d'OpenStreetMap. `overpass-api.de` a été ajouté au réseau (accord du gérant) mais la
+  connexion est coupée à chaque essai (« ws_closed_mid_exchange », 5 essais). Pas d'autre source essayée (règle du réseau : ne pas chercher la même chose sur une autre adresse sans
+  son accord). Script prêt : `scratchpad/carteMap/osm.mjs` (requête Overpass routes + eau, simplification, fichier compact par ville).
+- À décider avec lui : autre source OpenStreetMap à autoriser (ex. les tuiles libres d'OpenFreeMap), ou reprendre plus tard. Mention obligatoire sur le produit et la fiche :
+  « © les contributeurs d'OpenStreetMap » (licence ODbL, vente autorisée avec cette mention).
+
 ## 🪪 MAQUETTE « CRÉEZ VOTRE CARTE DE VISITE EN BOIS » (générateur « Business Card Generator » d'Atomm) — 10/12/2026 soir — ✅ ENREGISTRÉE TELLE QUELLE LE 10/12/2026 SOIR (« Enregistre ») = VERSION 3 de l'artifact, CELLE à reproduire au « applique », ne plus la modifier sans sa demande. RIEN en ligne
 - Gérant : lien https://www.atomm.com/creativetools/community/generator/business-card-generator/ puis « reprends l'analyse et fais la maquette ».
 - Maquette https://claude.ai/artifact/W2pWi8CNFGkNRxuu6e1LrF (version 1) · `python3 tools/maquettes/carte-visite.py <capture d'une fiche du site> <dossier css> node_modules/qrcode-generator/qrcode.js <sortie>`
