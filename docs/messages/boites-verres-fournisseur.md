@@ -112,3 +112,13 @@ Pour vérifier sa réponse : 1 verre 26 × 14 × 14 · 2 verres 26 × 27 × 14 (
 > Merci de m'indiquer le prix, la quantité minimum, le poids de chaque boîte et le délai.
 >
 > Niv Création
+
+## ✅ VERSION COURTE DU 10/12/2026 (gérant : « plus court et direct ») — À REDONNER TELLE QUELLE
+> Bonjour,
+> Je voudrais 3 boîtes cadeaux avec mousse, verres couchés (un peu plus grand, ce n'est pas grave) :
+> 1) 1 verre à vin ou 1 flûte à champagne : boîte 26 × 14 × 14 cm.
+> 2) 2 verres à vin ou 2 flûtes à champagne : boîte 26 × 25 × 14 cm.
+> 3) 1 ou 2 verres à whisky : boîte 18 × 22 × 12 cm.
+> Mes verres : vin 22 cm de haut × 8,2 cm de diamètre · flûte 21,4 × 6,3 cm · whisky 9,3 × 7,9 cm.
+> Merci de m'envoyer le prix, la quantité minimum et le délai.
+> Niv Création
