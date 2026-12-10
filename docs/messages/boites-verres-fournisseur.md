@@ -123,3 +123,24 @@ Pour vérifier sa réponse : 1 verre 26 × 14 × 14 · 2 verres 26 × 27 × 14 (
 > Mes verres : vin 22 cm de haut × 8,2 cm de diamètre · flûte 21,4 × 6,3 cm · whisky 9,3 × 7,9 cm.
 > Merci de m'envoyer le prix, la quantité minimum et le délai.
 > Niv Création
+
+## ✅ VERSION « JUSTE MILIEU » DU 10/12/2026 (gérant : « tu sais pas faire le juste milieu ») — À REDONNER TELLE QUELLE
+> Bonjour,
+>
+> Je voudrais 3 boîtes cadeaux rigides avec mousse, les verres couchés dedans.
+>
+> Pour le vin et le champagne, j'utilise la même boîte : je mets soit un verre à vin, soit une flûte à champagne. La boîte doit donc être faite pour le verre à vin (le plus grand) ; la flûte rentre aussi.
+>
+> 1) Boîte pour 1 verre à vin ou 1 flûte : 26 × 14 × 14 cm
+> 2) Boîte pour 2 verres à vin ou 2 flûtes : 26 × 25 × 14 cm
+> 3) Boîte pour 1 ou 2 verres à whisky : 18 × 22 × 12 cm
+>
+> Taille de mes verres :
+> – verre à vin : 22 cm de haut, 8,2 cm de diamètre
+> – flûte à champagne : 21,4 cm de haut, 6,3 cm de diamètre
+> – verre à whisky : 9,3 cm de haut, 7,9 cm de diamètre
+>
+> La mousse doit bien caler les verres pour qu'ils ne bougent pas. Si les boîtes sont un peu plus grandes, ce n'est pas grave.
+>
+> Merci de m'indiquer le prix, la quantité minimum et le délai.
+> Niv Création

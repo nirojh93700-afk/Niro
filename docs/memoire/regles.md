@@ -573,3 +573,4 @@ Romuald demandait un cristal en forme de cœur ; pas en vente sur le site → j'
 - Il demandait les tailles des boîtes de verres ; j'ai ajouté « sans mousse, c'était votre choix » (lu dans une vieille note) → « depuis quand tu décides pour moi ».
 - Répondre SEULEMENT à la question posée, avec ce qui est enregistré. Ne pas ajouter de choix, d'option ni de justification qu'il n'a pas demandés.
   Une note ancienne n'est pas sa décision : ne jamais écrire « c'était votre choix » sans un message de lui à l'appui.
+- (10/12) Un message à écrire pour lui = **juste milieu** : court, mais avec l'explication utile (ex. « même boîte pour vin OU flûte, faite sur le plus grand »). Ni pavé, ni liste sèche.
