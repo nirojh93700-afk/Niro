@@ -568,3 +568,8 @@ Romuald demandait un cristal en forme de cœur ; pas en vente sur le site → j'
 - À chaque vérification des réponses (« ils ont répondu ? »), relire aussi le point relais enregistré sur chaque commande concernée.
 - ⛔ (09/12) Pour vérifier les réponses de points relais, lire TOUTES les commandes concernées, y compris celles déjà marquées « expédiée » le jour même (Malet : réponse manquée, mail d'expédition parti avec le mauvais point).
 - ⛔ (09/12) Carte A5 : « laisse tomber, je te demanderai quand j'aurai besoin, oublie ». Travail rangé dans git stash (« Carte A5 mise de côté »). Ne plus en parler.
+
+## ⛔ NE JAMAIS DÉCIDER À LA PLACE DU GÉRANT NI LUI PRÊTER UN CHOIX — 10/12/2026
+- Il demandait les tailles des boîtes de verres ; j'ai ajouté « sans mousse, c'était votre choix » (lu dans une vieille note) → « depuis quand tu décides pour moi ».
+- Répondre SEULEMENT à la question posée, avec ce qui est enregistré. Ne pas ajouter de choix, d'option ni de justification qu'il n'a pas demandés.
+  Une note ancienne n'est pas sa décision : ne jamais écrire « c'était votre choix » sans un message de lui à l'appui.

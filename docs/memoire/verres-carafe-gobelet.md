@@ -502,3 +502,10 @@ n'est choisie**. Reproduire ensuite sur vin / flûte / whisky perso (même compo
 - Gravure (gérant, 03/12) : « la première gravure gratuite, même si c'est un texte » = la règle de tous les verres (`regleVerres`, prixVerres.js) : verre 1 = image / logo / modèle OU un texte offert, chaque texte en plus +3 €. Déjà le cas dans la maquette v1 (fiche copiée du verre à cocktail). Rien à changer.
 - **Prix VALIDÉS par le gérant le 03/12** (« tu peux laisser le prix ») : 12,90 € à l'unité · 24,90 € le lot de 2 · 46,90 € le lot de 4. Pas encore de « applique ».
 - ✅ **EN LIGNE LE 03/12/2026 à 15 h 03** (« mets en ligne », commit 404d50a6 + relance 3cd71358 après l'effacement des étiquettes Cloud Run). Vérifié : page 200, prix 12,90 / 24,90 / 46,90, photos, paiement Stripe qui s'ouvre (variante `verre-shot-1`), téléphone 390 et ordinateur 1280 sans débordement. Ajouté aussi : productInfo, productDates (03/12), pieceAtelier (verre Metro 3,4 cl), coûts 0,83 / 1,67 / 3,33, rayon « Vin, champagne, cocktail & carafe », cadre réglable dans Gestion › Réglage cristaux, verres & carafe, paragraphe + carte dans le guide « verres-carafes-graves ». Photos : `public/produits/verre_a_shot_*.jpg` (images IA du gérant).
+
+## 📦 TAILLES DES BOÎTES DE VERRES À REDONNER (gérant, 10/12/2026 : « enregistre ça »)
+Tailles intérieures, verres couchés (fixées le 09/11, vérifiées le 01/12) :
+1. 1 verre à vin ou 1 flûte : **26 × 14 × 14 cm**
+2. 2 verres à vin ou 2 flûtes : **26 × 25 × 14 cm** (**26 × 27 × 14 cm** si les 2 verres à vin 47 cl doivent y aller)
+3. 2 verres à whisky : **18 × 22 × 12 cm** (un seul verre y va aussi)
+Quand il demande « les tailles des boîtes des verres » : donner CES trois lignes, rien d'autre (la note « boîte 2 verres 28 × 20 × 12, sans mousse » du 27/07 est ancienne).
