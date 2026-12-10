@@ -142,6 +142,11 @@
   était COUPÉE en bas). Les mentions décoratives (DESTINATAIRE, « Gravé pour vous… », « Merci… ») gardent leur taille (`T0`).
 - Avant / après : `docs/maquettes/etiquettes-taille-avant-apres.png`. Rappel à lui donner : imprimer à 100 % (« taille réelle »), jamais « ajuster à la page ».
 
+## 🏷️ ÉTIQUETTES : FORMAT « TIMBRE POSTAL » 24 PAR FEUILLE — ✅ EN LIGNE LE 10/12/2026 (« Oui fais-le et mets en ligne »)
+- Gestion → Étiquettes d'adresse → « Le format de la feuille » : **Étiquettes actuelles (20 par feuille, 4,5 × 4,5 cm)** = format d'avant, INCHANGÉ (défaut, sortie identique octet pour octet) · **Format timbre postal (24 par feuille, 6,3 × 3,4 cm)** = 3 × 8, étiquettes 63,5 × 33,9 mm (Avery L7159 / La Poste « Mon timbre en ligne »), marges haut/bas 12,9 · gauche 7,2 · droite 7,3 mm, 2,5 mm entre colonnes, 0 entre lignes (valeurs Word L7159, non confirmées par une source officielle : essai sur papier blanc).
+- Code : `FORMATS` / `choisirFormat` / `formatValide` / `logoDuFormat` dans `src/lib/etiquettes.js` (FEUILLE et NB_CASES suivent le format) ; le format timbre n'a PAS de logo (pas la place) ; les 4 styles, l'aperçu, la feuille imprimée et le PDF iPhone suivent le format. Choix + cases déjà utilisées gardés PAR FORMAT sur l'appareil (`niv-etiquettes` : `format`, `usedPar`, `used` = format actuel).
+- `npm run test-etiquettes` : 82 vérifications (rendu Chromium réel des 2 formats, 1 page A4, aucune adresse qui déborde). Quand il aura ses planches habituelles : il repasse sur « Étiquettes actuelles ».
+
 ## 📮 SUIVI DES COLIS LA POSTE DANS GESTION — 14/10/2026 (« je veux suivre aussi les colis que j'envoie à La Poste… un lien comme pour Boxtal »)
 - `src/lib/suiviColis.js` (`lienSuivi(numero)`, `estNumeroLaPoste`) : un numéro La Poste (13 caractères « chiffre + lettre +
   11 chiffres » = lettre suivie / Colissimo, ou format international « 2 lettres + 9 chiffres + 2 lettres » = Chronopost,

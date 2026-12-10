@@ -5005,7 +5005,7 @@ body:has(.ash) > main { padding: 0; margin: 0; }
 .etq-status.ok .btn{padding:6px 14px;font-size:.84rem;margin-left:6px}
 .etq-paper{--mm:min(2.75px,calc((100vw - 380px)*.56/210));position:relative;width:calc(210*var(--mm));height:calc(297*var(--mm));background:#fff;box-shadow:0 18px 40px -22px rgba(26,18,6,.45);border:1px solid var(--line);margin:0 auto}
 @media (max-width:980px){.etq-paper{--mm:min(2.75px,calc((100vw - 72px)/210))}}
-.etq-cell{position:absolute;width:calc(45*var(--mm));height:calc(45*var(--mm));border:1px dashed #cbbd9c;border-radius:calc(1.5*var(--mm));background:#fff;cursor:pointer;padding:calc(3*var(--mm));overflow:hidden;text-align:left;font:inherit;color:#000}
+.etq-cell{position:absolute;width:calc(var(--etq-w,45)*var(--mm));height:calc(var(--etq-h,45)*var(--mm));border:1px dashed #cbbd9c;border-radius:calc(1.5*var(--mm));background:#fff;cursor:pointer;padding:calc(3*var(--mm));overflow:hidden;text-align:left;font:inherit;color:#000}
 .etq-cell:hover{border-color:var(--gold)}
 .etq-cell:focus-visible{outline:2px solid var(--gold-dark);outline-offset:2px}
 .etq-cell .pos{position:absolute;right:calc(1.4*var(--mm));top:calc(1*var(--mm));font-size:calc(3*var(--mm));color:#b9ab8c;font-weight:600}
@@ -5030,7 +5030,7 @@ body:has(.ash) > main { padding: 0; margin: 0; }
 .etq-modele{--mm:2.2px;display:flex;flex-direction:column;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;cursor:pointer;position:relative;min-width:0}
 .etq-modele.on{border-color:var(--gold);background:#fffaf0}
 .etq-modele input{position:absolute;top:10px;right:10px;accent-color:var(--gold-dark);width:18px;height:18px}
-.etq-modele .vue{position:relative;display:block;width:calc(45*var(--mm));height:calc(45*var(--mm));background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#000}
+.etq-modele .vue{position:relative;display:block;width:calc(var(--etq-w,45)*var(--mm));height:calc(var(--etq-h,45)*var(--mm));max-width:100%;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#000}
 .etq-modele .vue>.to,.etq-modele .vue>.nm,.etq-modele .vue>.l,.etq-modele .vue>.cp,.etq-modele .vue>.pied{margin-left:calc(3*var(--mm));margin-right:calc(3*var(--mm))}
 .etq-modele .vue>.to{margin-top:calc(3*var(--mm));font-size:calc(2.12*var(--mm));letter-spacing:.06em;text-transform:uppercase;color:#555;margin-bottom:calc(.8*var(--mm))}
 .etq-modele .vue>.nm{font-weight:700;font-size:calc(4.94*var(--mm));line-height:1.15}
@@ -7292,3 +7292,11 @@ body.impression-mesure .zone-impression.fp2 { display: flex !important; flex-dir
 .apx-card footer{display:flex;gap:8px;margin-top:auto}
 .apx-b{flex:1;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:9px 10px;border-radius:999px;border:1px solid var(--ash-line);color:var(--ash-ink);font-weight:600;font-size:.85rem;min-height:40px;text-decoration:none}
 .apx-b.or{background:var(--ash-gold);border-color:var(--ash-gold);color:#1a1206}
+
+/* Format de la feuille d'étiquettes (10/12/2026) : « Étiquettes actuelles » ou « Format timbre postal ». */
+.etq-formats{display:grid;gap:8px}
+.etq-format{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;min-width:0}
+.etq-format.on{border-color:var(--gold);background:#fffaf0}
+.etq-format input{accent-color:var(--gold-dark);width:18px;height:18px;margin-top:2px;flex:none}
+.etq-format span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.etq-format small{color:var(--ink-soft);font-size:.82rem}

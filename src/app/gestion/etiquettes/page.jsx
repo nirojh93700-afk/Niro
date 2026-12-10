@@ -15,7 +15,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import PageHead from "@/components/admin/PageHead";
 import { chargerAvecCache } from "@/components/admin/adminCache";
-import { FEUILLE, NB_CASES, positions, modeEnvoi, adresseCollee, travaux, etiquettesRetour, placer, contenuEtiquette, feuilleHtml, feuillePdf, EXPEDITEUR_DEFAUT, MODELES, modeleValide, cssModeles, resserrerEtiquettes } from "@/lib/etiquettes";
+import { FEUILLE, NB_CASES, FORMATS, formatValide, choisirFormat, positions, modeEnvoi, adresseCollee, travaux, etiquettesRetour, placer, contenuEtiquette, feuilleHtml, feuillePdf, EXPEDITEUR_DEFAUT, MODELES, modeleValide, cssModeles, resserrerEtiquettes } from "@/lib/etiquettes";
 import { nomAffiche } from "@/lib/nomLivraison";
 
 const CLE = "niv-etiquettes";
@@ -38,7 +38,16 @@ export default function EtiquettesPage() {
   const [colle, setColle] = useState("");
   const [site, setSite] = useState("Etsy");
   const [toutes, setToutes] = useState(false);
-  const [used, setUsed] = useState(() => new Array(NB_CASES).fill(false));
+  // Format de la feuille (10/12/2026) : « Étiquettes actuelles » 20 × 45 mm ou « Format timbre postal » 24 × 63,5 × 33,9 mm.
+  // Chaque format garde SA feuille (cases déjà utilisées) : on repasse de l'un à l'autre sans rien perdre.
+  const [format, setFormat] = useState("actuel");
+  choisirFormat(format); // la feuille en cours, lue par positions(), placer(), contenuEtiquette(), feuilleHtml()…
+  const [usedPar, setUsedPar] = useState({});
+  const used = useMemo(() => (Array.isArray(usedPar[format]) && usedPar[format].length === NB_CASES ? usedPar[format] : new Array(NB_CASES).fill(false)), [usedPar, format]); // eslint-disable-line react-hooks/exhaustive-deps
+  const setUsed = useCallback((f) => setUsedPar((u) => {
+    const cur = Array.isArray(u[format]) && u[format].length === NB_CASES ? u[format] : new Array(NB_CASES).fill(false);
+    return { ...u, [format]: typeof f === "function" ? f(cur) : f };
+  }), [format]);
   const [mode, setMode] = useState("meme");
   const [expTxt, setExpTxt] = useState(EXPEDITEUR_DEFAUT);
   const [avecRef, setAvecRef] = useState(false); // n° de commande sur l'étiquette : seulement si demandé
@@ -60,7 +69,12 @@ export default function EtiquettesPage() {
   // Feuille, mode et expéditeur retenus sur cet ordinateur ; commande pré-cochée par ?id= ou ?ref=.
   useEffect(() => {
     const s = lire();
-    if (Array.isArray(s.used) && s.used.length === NB_CASES) setUsed(s.used.map(Boolean));
+    // Ancien enregistrement : `used` = la feuille de 20 ; nouveau : `usedPar` = une feuille par format.
+    const up = {};
+    if (s.usedPar && typeof s.usedPar === "object") for (const k of Object.keys(FORMATS)) if (Array.isArray(s.usedPar[k]) && s.usedPar[k].length === FORMATS[k].cols * FORMATS[k].rows) up[k] = s.usedPar[k].map(Boolean);
+    if (!up.actuel && Array.isArray(s.used) && s.used.length === FORMATS.actuel.cols * FORMATS.actuel.rows) up.actuel = s.used.map(Boolean);
+    setUsedPar(up);
+    if (s.format) setFormat(formatValide(s.format));
     if (["meme", "apart", "non"].includes(s.mode)) setMode(s.mode);
     if (typeof s.exp === "string" && s.exp.trim()) setExpTxt(s.exp);
     if (typeof s.ref === "boolean") setAvecRef(s.ref);
@@ -68,7 +82,7 @@ export default function EtiquettesPage() {
     setPret(true);
     setApple(estApple());
   }, []);
-  useEffect(() => { if (pret) ecrire({ used, mode, exp: expTxt, ref: avecRef, modele }); }, [pret, used, mode, expTxt, avecRef, modele]);
+  useEffect(() => { if (pret) ecrire({ used: usedPar.actuel || [], usedPar, format, mode, exp: expTxt, ref: avecRef, modele }); }, [pret, usedPar, format, mode, expTxt, avecRef, modele]);
 
   // Adresses à la main (Etsy ou autre) gardées SUR LE SITE (29/10/2026) : visibles sur tous les appareils.
   const versListe = (adresses) => (adresses || []).map((x) => { const a = adresseCollee(x.texte, x.id); return a ? { ...a, site: x.site } : null; }).filter(Boolean);
@@ -124,7 +138,7 @@ export default function EtiquettesPage() {
   const jobs = useMemo(() => [...travaux(choisies, mode, avecRef), ...etiquettesRetour(nbRetour, retourTxt)], [choisies, mode, avecRef, nbRetour, retourTxt]);
   const { places, manque, libresApres } = useMemo(() => placer(jobs, used), [jobs, used]);
   const parCase = useMemo(() => Object.fromEntries(places.map((p) => [p.case, p])), [places]);
-  const pos = useMemo(() => positions(), []);
+  const pos = useMemo(() => positions(), [format]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function basculer(id) { setCoches((c) => c.includes(id) ? c.filter((x) => x !== id) : [...c, id]); }
   function caseUtilisee(i) { setAttente(null); setUsed((u) => u.map((v, k) => k === i ? !v : v)); }
@@ -154,12 +168,13 @@ export default function EtiquettesPage() {
     (async () => {
       try {
         const { jsPDF } = await import("jspdf");
+        choisirFormat(format); // le format de CETTE feuille, même si l'import a pris du temps
         const blob = feuillePdf(jsPDF, places, expTxt, logo, modele).output("blob");
         if (!fini) setPdf(new File([blob], NOM_PDF, { type: "application/pdf" }));
       } catch { /* l'impression par le navigateur reste possible */ }
     })();
     return () => { fini = true; };
-  }, [places, expTxt, logo, modele]);
+  }, [places, expTxt, logo, modele, format]);
 
   // Aperçu : une adresse trop longue se resserre comme à l'impression.
   useEffect(() => { try { if (papier.current) resserrerEtiquettes(papier.current); } catch { /* ignore */ } });
@@ -227,7 +242,7 @@ export default function EtiquettesPage() {
     <div className="etq-page">
       <PageHead eyebrow="Commandes" title="Étiquettes d'adresse"
         actions={<Link href="/gestion/commandes" className="btn btn-outline etq-retour">‹ Retour aux commandes</Link>}
-        subtitle="Pour les envois par La Poste : l'adresse s'imprime sur vos planches de 20 étiquettes carrées (45 × 45 mm, 4 colonnes × 5 lignes). Touchez les cases déjà décollées sur votre feuille : l'impression ira sur les cases libres."
+        subtitle={`Pour les envois par La Poste : l'adresse s'imprime sur vos planches de ${FEUILLE.court}. Touchez les cases déjà décollées sur votre feuille : l'impression ira sur les cases libres.`}
         kpis={[
           { label: "Cochées", value: String(choisies.length) },
           { label: "Étiquettes à imprimer", value: String(jobs.length) },
@@ -321,10 +336,23 @@ export default function EtiquettesPage() {
             </div>
           </section>
 
+          <section className="etq-card" aria-labelledby="etq-tf">
+            <h2 id="etq-tf"><span className="n">✦</span>Le format de la feuille</h2>
+            <p className="sub">Choisissez les planches que vous avez dans l&apos;imprimante. Le choix est gardé ; chaque format garde ses cases déjà utilisées.</p>
+            <div className="etq-formats">
+              {Object.values(FORMATS).map((f) => (
+                <label key={f.id} className={`etq-format${format === f.id ? " on" : ""}`}>
+                  <input type="radio" name="etq-format" value={f.id} checked={format === f.id} onChange={() => { setAttente(null); setFormat(f.id); }} />
+                  <span><b>{f.nom}</b><small>{f.id === "timbre" ? "Avery L7159 ou étiquettes La Poste « Mon timbre en ligne ». Sans logo (pas la place)." : "Vos planches habituelles, avec le logo."}</small></span>
+                </label>
+              ))}
+            </div>
+          </section>
+
           <section className="etq-card" aria-labelledby="etq-tm">
             <h2 id="etq-tm"><span className="n">✦</span>Le style de l&apos;étiquette</h2>
             <p className="sub">Changez quand vous voulez : le choix est gardé pour la prochaine fois. L&apos;adresse reste toujours en noir.</p>
-            <div className="etq-modeles">
+            <div className="etq-modeles" style={{ "--etq-w": FEUILLE.w, "--etq-h": FEUILLE.h }}>
               {MODELES.map((md) => (
                 <label key={md.id} className={`etq-modele${modele === md.id ? " on" : ""}`}>
                   <input type="radio" name="etq-modele" value={md.id} checked={modele === md.id} onChange={() => setModele(md.id)} />
@@ -363,7 +391,7 @@ export default function EtiquettesPage() {
                 : <><b>{jobs.length} étiquette{jobs.length > 1 ? "s" : ""}</b> à imprimer, à partir de la case <b>{places[0].case + 1}</b>. Il restera {libresApres} case{libresApres > 1 ? "s" : ""} libre{libresApres > 1 ? "s" : ""} après.</>}
             </div>
           )}
-          <div className="etq-paper" ref={papier} aria-label="Feuille A4, 20 étiquettes">
+          <div className="etq-paper" ref={papier} aria-label={`Feuille A4, ${NB_CASES} étiquettes`} style={{ "--etq-w": FEUILLE.w, "--etq-h": FEUILLE.h }}>
             {pos.map((p, i) => {
               const pl = parCase[i];
               return (
@@ -377,7 +405,7 @@ export default function EtiquettesPage() {
               );
             })}
           </div>
-          <p className="sub" style={{ textAlign: "center", margin: 0 }}>A4 210 × 297 mm · marges haut {FEUILLE.mt}, bas {FEUILLE.mb}, gauche {FEUILLE.ml}, droite {FEUILLE.mr} mm · étiquettes {FEUILLE.w} × {FEUILLE.h} mm · {FEUILLE.gx} mm entre les cases</p>
+          <p className="sub" style={{ textAlign: "center", margin: 0 }}>A4 210 × 297 mm · marges haut {FEUILLE.mt}, bas {FEUILLE.mb}, gauche {FEUILLE.ml}, droite {FEUILLE.mr} mm · étiquettes {FEUILLE.w} × {FEUILLE.h} mm · {FEUILLE.gx} mm entre les colonnes{FEUILLE.gy ? ` · ${FEUILLE.gy} mm entre les lignes` : ""}</p>
           <p className="sub" style={{ margin: 0 }}>À l&apos;impression : <b>taille réelle (100 %)</b>, pas « ajuster à la page », sans marges. Faites un premier essai sur une feuille blanche posée contre la planche pour vérifier l&apos;alignement.</p>
         </section>
       </div>

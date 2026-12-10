@@ -1,6 +1,6 @@
 // Étiquettes d'adresse (13/10/2026) : géométrie de la planche, choix des cases, contenu, et
 // — si Chromium est là — la feuille imprimée réellement : 1 page A4, cases au bon millimètre.
-import { FEUILLE, NB_CASES, positions, modeEnvoi, adresseEtiquette, adresseCollee, travaux, placer, feuilleHtml, feuillePdf, textePdf, MODELES, modeleValide } from "@/lib/etiquettes";
+import { FEUILLE, NB_CASES, FORMATS, choisirFormat, positions, modeEnvoi, adresseEtiquette, adresseCollee, travaux, placer, feuilleHtml, feuillePdf, textePdf, MODELES, modeleValide } from "@/lib/etiquettes";
 import { jsPDF } from "jspdf";
 
 let ok = 0, ko = 0;
@@ -98,7 +98,8 @@ v(feuillePdf(jsPDF, placer(travaux([dom], "non"), used).places, "Niv", logo, "so
 let pw = null;
 try { pw = await import("playwright-core"); } catch { console.log("(Playwright absent : rendu réel non testé)"); }
 if (pw) {
-  const b2 = await pw.chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome" }).catch(() => null);
+  const b2 = await pw.chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome" })
+    .catch(() => pw.chromium.launch()).catch(() => pw.chromium.launch({ executablePath: "/opt/pw-browsers/chromium" })).catch(() => null);
   if (b2) {
     const page = await b2.newPage();
     const tout = feuilleHtml(placer(travaux(new Array(20).fill(dom), "meme"), new Array(20).fill(false)).places, "Niv Création\n6 rue d'Armaillé\n75017 PARIS", logoJpg);
@@ -122,5 +123,47 @@ if (pw) {
     await b2.close();
   }
 }
+// 7. FORMAT TIMBRE POSTAL (10/12/2026) : planches de 24 étiquettes 63,5 × 33,9 mm (Avery L7159).
+v(Object.keys(FORMATS).join(",") === "actuel,timbre", "2 formats : actuelles + timbre postal");
+choisirFormat("timbre");
+v(NB_CASES === 24 && FEUILLE.cols === 3 && FEUILLE.rows === 8, "timbre : 24 cases (3 × 8)");
+v(Math.abs(FEUILLE.gx - 2.5) < 0.001 && Math.abs(FEUILLE.gy) < 0.001, `timbre : 2,5 mm entre colonnes, 0 entre lignes (trouvé ${FEUILLE.gx} / ${FEUILLE.gy})`);
+const pt = positions();
+v(pt.length === 24 && pt[0].x === 7.2 && pt[0].y === 12.9, "timbre : case 1 à 7,2 / 12,9 mm");
+v(Math.abs(pt[23].x + 63.5 - 202.7) < 0.01 && Math.abs(pt[23].y + 33.9 - 284.1) < 0.01, "timbre : case 24 finit à 202,7 / 284,1 mm");
+const u24 = new Array(24).fill(false); u24[0] = true;
+const p24 = placer(travaux(new Array(30).fill(dom), "non"), u24);
+v(p24.places.length === 23 && p24.manque === 7 && p24.places[0].case === 1, "timbre : 23 cases libres, 7 qui manquent");
+v(!feuilleHtml(placer(travaux([dom], "meme"), new Array(24).fill(false)).places, "Niv", logoJpg).includes('class="logo"'), "timbre : sans logo (pas la place)");
+v(feuilleHtml(placer(travaux([dom], "meme"), new Array(24).fill(false)).places, "Niv").includes("width:63.5mm;height:33.9mm"), "timbre : étiquette 63,5 × 33,9 mm");
+for (const m of ["actuel", "ecrin", "bandeau", "sobre"]) {
+  const d = feuillePdf(jsPDF, placer(travaux(new Array(24).fill(longue), "meme", true), new Array(24).fill(false)).places, "Niv Création\n6 rue d'Armaillé\n75017 PARIS", logo, m);
+  const o = d.output();
+  v(d.getNumberOfPages() === 1 && o.includes("(78270 BONNI") && !(o.match(/\/I\d+ Do/g) || []).length, `PDF timbre ${m} : 1 page, adresse, sans logo`);
+}
+if (pw) {
+  const b3 = await pw.chromium.launch().catch(() => pw.chromium.launch({ executablePath: "/opt/pw-browsers/chromium" })).catch(() => null);
+  if (b3) {
+    const page = await b3.newPage();
+    await page.emulateMedia({ media: "print" });
+    for (const m of ["actuel", "ecrin", "bandeau", "sobre"]) {
+      const jobs = travaux([...new Array(20).fill(dom), longue, longue, { ...longue, shippingAddress: { ...longue.shippingAddress, line2: "Escalier C, porte gauche, au fond de la cour" } }, dom], "meme", true);
+      await page.setContent(feuilleHtml(placer(jobs, new Array(24).fill(false)).places, "Niv Création\n6 rue d'Armaillé\n75017 PARIS", logoJpg, m));
+      await page.waitForTimeout(60);
+      const r = await page.evaluate(() => { const mm = 96 / 25.4; const e = [...document.querySelectorAll(".etq")]; const der = e[23].getBoundingClientRect();
+        const deb = e.map((x) => { const c = x.querySelector(".mz .main") || x.querySelector(".mz") || x; return c.scrollHeight > c.clientHeight + 1; });
+        return { n: e.length, x: der.left / mm, y: der.top / mm, w: der.width / mm, h: der.height / mm, deb: deb.some(Boolean) }; });
+      v(r.n === 24 && Math.abs(r.x - 139.2) < 0.2 && Math.abs(r.y - 250.2) < 0.2 && Math.abs(r.w - 63.5) < 0.1 && Math.abs(r.h - 33.9) < 0.1, `timbre ${m} : case 24 à 139,2 / 250,2 mm, 63,5 × 33,9 (trouvé ${r.x.toFixed(1)} / ${r.y.toFixed(1)} / ${r.w.toFixed(1)} × ${r.h.toFixed(1)})`);
+      v(!r.deb, `timbre ${m} : aucune adresse ne déborde`);
+      const pdfT = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+      v((pdfT.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length === 1, `timbre ${m} : 24 étiquettes = 1 page A4`);
+      if (process.env.ETQ_GARDER) fs.writeFileSync(`${process.env.ETQ_GARDER}/timbre-${m}.pdf`, pdfT);
+    }
+    await b3.close();
+  }
+}
+choisirFormat("actuel");
+v(NB_CASES === 20 && FEUILLE.w === 45 && FEUILLE.gx === 5 && FEUILLE.gy === 5, "retour au format actuel : 20 cases 45 mm, 5 mm entre les cases");
+
 console.log(`${ok}/${ok + ko} vérifications au vert`);
 if (ko) process.exit(1);

@@ -7,10 +7,33 @@
 // =============================================================================
 import { nomLivraison } from "@/lib/nomLivraison";
 
-export const FEUILLE = { cols: 4, rows: 5, w: 45, h: 45, mt: 26, mb: 26, ml: 7, mr: 8, largeur: 210, hauteur: 297 };
-FEUILLE.gx = (FEUILLE.largeur - FEUILLE.ml - FEUILLE.mr - FEUILLE.cols * FEUILLE.w) / (FEUILLE.cols - 1);
-FEUILLE.gy = (FEUILLE.hauteur - FEUILLE.mt - FEUILLE.mb - FEUILLE.rows * FEUILLE.h) / (FEUILLE.rows - 1);
-export const NB_CASES = FEUILLE.cols * FEUILLE.rows;
+// FORMATS DE FEUILLE (10/12/2026, gérant : plus d'étiquettes 45 × 45 → « pour dépanner », planches au format
+// timbre postal ; « dès que j'aurai l'autre, je repasserai comme actuellement »). Choix retenu sur l'appareil.
+//  · actuel : planches de 20 étiquettes carrées 45 × 45 mm (4 × 5), le réglage d'origine, INCHANGÉ ;
+//  · timbre : planches de 24 étiquettes 63,5 × 33,9 mm (3 × 8) — Avery L7159 / étiquettes La Poste « Mon timbre
+//    en ligne » (6,3 × 3,4 cm). Géométrie du gabarit Avery L7159 (celle de Word, Publipostage → Étiquettes) :
+//    marge haute 12,9 mm, marge gauche 7,2 mm, pas horizontal 66,0 mm (2,5 mm entre colonnes), pas vertical
+//    33,9 mm (aucun espace entre lignes) → marge droite 7,3 mm, marge basse 12,9 mm. À vérifier sur une feuille
+//    blanche posée contre la planche (impression à 100 %).
+export const FORMATS = {
+  actuel: { id: "actuel", nom: "Étiquettes actuelles (20 par feuille, 4,5 × 4,5 cm)", court: "20 étiquettes carrées (45 × 45 mm, 4 colonnes × 5 lignes)", cols: 4, rows: 5, w: 45, h: 45, mt: 26, mb: 26, ml: 7, mr: 8, largeur: 210, hauteur: 297, logo: true },
+  timbre: { id: "timbre", nom: "Format timbre postal (24 par feuille, 6,3 × 3,4 cm)", court: "24 étiquettes format timbre postal (63,5 × 33,9 mm, 3 colonnes × 8 lignes)", cols: 3, rows: 8, w: 63.5, h: 33.9, mt: 12.9, mb: 12.9, ml: 7.2, mr: 7.3, largeur: 210, hauteur: 297, logo: false },
+};
+export const formatValide = (f) => (FORMATS[f] ? f : "actuel");
+// La feuille en cours (objet partagé, lu par toutes les fonctions ci-dessous) et son nombre de cases.
+export const FEUILLE = {};
+export let NB_CASES = 0;
+export function choisirFormat(id) {
+  const f = FORMATS[formatValide(id)];
+  Object.assign(FEUILLE, f);
+  FEUILLE.gx = f.cols > 1 ? Math.round(((f.largeur - f.ml - f.mr - f.cols * f.w) / (f.cols - 1)) * 1000) / 1000 : 0;
+  FEUILLE.gy = f.rows > 1 ? Math.round(((f.hauteur - f.mt - f.mb - f.rows * f.h) / (f.rows - 1)) * 1000) / 1000 : 0;
+  NB_CASES = f.cols * f.rows;
+  return FEUILLE;
+}
+choisirFormat("actuel");
+// Le logo n'est posé que sur le format qui a la place (étiquette carrée) ; format timbre : sans logo.
+export const logoDuFormat = (logo) => (FEUILLE.logo ? logo : null);
 
 // Coin haut-gauche de chaque case, en mm (case 0 = en haut à gauche, puis ligne par ligne).
 export function positions() {
@@ -127,7 +150,8 @@ function pied(p, expTxt, logo) {
   return `<div class="pied${exp ? " trait" : ""}"><div class="txt">${exp}${ref}</div>${img}</div>`;
 }
 
-export function contenuEtiquette(p, expTxt, logo, modele = "actuel") {
+export function contenuEtiquette(p, expTxt, logo0, modele = "actuel") {
+  const logo = logoDuFormat(logo0);
   if (modeleValide(modele) !== "actuel") return contenuStyle(p, expTxt, logo, modele);
   if (p.type === "exp") {
     const l = lignesExpediteur(p.txt ?? expTxt);
@@ -311,7 +335,8 @@ function couperLignes(doc, texte, largeur) {
 }
 
 // logo = { data: « data:image/jpeg;base64,… », w, h } (taille en pixels, pour garder ses proportions).
-export function feuillePdf(JsPDF, places, expTxt, logo, modele = "actuel") {
+export function feuillePdf(JsPDF, places, expTxt, logo0, modele = "actuel") {
+  const logo = logoDuFormat(logo0);
   const doc = new JsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
   doc.setProperties({ title: "Étiquettes d'adresse — Niv Création" });
   const pos = positions();
@@ -395,7 +420,7 @@ function texteEspace(doc, t, x, y, esp, droite) {
 }
 
 function dessinerStyle(doc, p, x, y, expTxt, logo, m) {
-  const W = FEUILLE.w, isExp = p.type === "exp";
+  const W = FEUILLE.w, HT = FEUILLE.h, isExp = p.type === "exp";
   const expL = lignesExpediteur(isExp ? (p.txt ?? expTxt) : expTxt).map(textePdf);
   const P = m === "ecrin" ? { t: 3.1, s: 3.4, b: 2.4 } : m === "bandeau" ? { t: 3, s: 3.2, b: 1.4 } : { t: 3.2, s: 3.2, b: 2.4 };
   const x0 = x + P.s, L = W - 2 * P.s;
@@ -420,7 +445,7 @@ function dessinerStyle(doc, p, x, y, expTxt, logo, m) {
   const toH = 4.6 * PT * 1.3 + (m === "bandeau" ? 0.8 : 0.9);
   const dl = { ecrin: meta.length ? cadreLogo(logo, 11, 6.1) : cadreLogo(logo, 13, 7.2), bandeau: cadreLogo(logo, 12, 6.7), sobre: cadreLogo(logo, 12, 6.7) }[m];
   const largPied = m === "bandeau" ? L : L - (dl ? dl.w + 1.5 : 0);
-  const bas = m === "bandeau" ? y + W - 9.4 - P.b : y + W - P.b;
+  const bas = m === "bandeau" ? y + HT - 9.4 - P.b : y + HT - P.b;
   let k = 1, A, B, footH;
   for (; k > 0.4; k -= 0.04) {
     A = couper(adr, k, L); B = couper(pied, k, largPied);
@@ -433,11 +458,11 @@ function dessinerStyle(doc, p, x, y, expTxt, logo, m) {
   // Décor
   doc.setLineCap("butt");
   if (m === "ecrin") {
-    doc.setDrawColor(...RGB.or); doc.setLineWidth(0.28); doc.roundedRect(x + 1.1, y + 1.1, W - 2.2, W - 2.2, 1.2, 1.2, "S");
-    doc.setDrawColor(...RGB.clair); doc.setLineWidth(0.12); doc.roundedRect(x + 1.75, y + 1.75, W - 3.5, W - 3.5, 0.8, 0.8, "S");
+    doc.setDrawColor(...RGB.or); doc.setLineWidth(0.28); doc.roundedRect(x + 1.1, y + 1.1, W - 2.2, HT - 2.2, 1.2, 1.2, "S");
+    doc.setDrawColor(...RGB.clair); doc.setLineWidth(0.12); doc.roundedRect(x + 1.75, y + 1.75, W - 3.5, HT - 3.5, 0.8, 0.8, "S");
   } else if (m === "bandeau") {
-    doc.setFillColor(...RGB.creme); doc.rect(x, y + W - 9.4, W, 9.4, "F");
-    doc.setDrawColor(...RGB.or); doc.setLineWidth(0.3); doc.line(x, y + W - 9.4, x + W, y + W - 9.4);
+    doc.setFillColor(...RGB.creme); doc.rect(x, y + HT - 9.4, W, 9.4, "F");
+    doc.setDrawColor(...RGB.or); doc.setLineWidth(0.3); doc.line(x, y + HT - 9.4, x + W, y + HT - 9.4);
   } else {
     doc.setFillColor(...RGB.or); doc.triangle(x, y, x + 5.2, y, x, y + 5.2, "F");
     doc.setDrawColor(...RGB.clair); doc.setLineWidth(0.3); doc.line(x + 1.33, y + 7, x + 7, y + 1.33);
@@ -464,7 +489,7 @@ function dessinerStyle(doc, p, x, y, expTxt, logo, m) {
       by += l.s * PT; doc.text(l.t, px, by); by += l.s * PT * 0.25;
     });
   };
-  const fond = y + W - P.b;
+  const fond = y + HT - P.b;
   if (m === "ecrin") {
     if (meta.length) {
       const h = Math.max(haute(B, 1.25), dl ? dl.h : 0);
@@ -480,7 +505,7 @@ function dessinerStyle(doc, p, x, y, expTxt, logo, m) {
     }
   } else if (m === "bandeau") {
     if (B.length) ecrirePied(B, x0, bas);
-    const by0 = y + W - 9.4, mid = by0 + 0.15 + (9.4 - 0.15) / 2;
+    const by0 = y + HT - 9.4, mid = by0 + 0.15 + (9.4 - 0.15) / 2;
     if (dl) poserLogo(doc, logo, dl, x + 2.6, mid - dl.h / 2);
     const xr = x + W - 2.6, lt = W - 5.2 - (dl ? dl.w + 1.5 : 0);
     doc.setFont("times", "italic"); doc.setFontSize(5.4);
