@@ -3,6 +3,20 @@
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
 
+## 🎄 MAIL « IL EST ENCORE TEMPS POUR NOËL » — 10/12/2026 soir (gérant : « un mail aux inscrits qui n'ont pas commandé, c'est pas trop tard » → « envoie »)
+- Objet « Noël : il est encore temps de faire graver votre cadeau », mot du haut « NOËL », encadré « Choisissez votre livraison » (livraison suivie · fabrication
+  prioritaire · Express Chronopost · carte cadeau), 4 produits (cristal vertical, collier 3 cœurs, verre à whisky, carafe ; photos gravées choisies). ⛔ AUCUNE date
+  dans le mail (gérant : « le transporteur pourra pas livrer… on met pas les dates, tu dis juste les modes de livraison »).
+- Destinataires : 466 = 405 inscrites jusqu'au 09/12 sans aucune commande + 61 anciens clients (dernière commande > 30 jours, rien en cours ; « il y a longtemps » = mon seuil).
+- Gabarit : `newsletterProductsEmail({ eyebrow, encadre })` (facultatifs). Route `/api/admin/newsletter` : `campagneCle` (registre `autoSent["camp-<clé>"]`, une adresse
+  servie n'est jamais resservie, noté à chaque envoi), `sansRecap`, `recapFinal:{total}` sur le DERNIER lot (un seul mail à l'atelier), `clientesAussi`, `campaignId` repris.
+  `npm run test-newsletter-lots` (16 vérifs). En ligne 8be34287.
+- ⚠️ La clé de l'assistant ne peut PAS envoyer une newsletter seule (`droitsAssistant.js` : « valider ») : chaque POST répond 401 et crée une demande dans
+  Gestion → Réglages → Accès de l'assistant ; c'est le gérant qui accepte (« tout accepter » rejoue dans l'ordre). `/api/admin/export` = réservé au gérant (5 refus notés le 10/12).
+- Déposé le 10/12 vers 23 h 20 : 1 mail de contrôle (atelier seul) + 16 lots de 30 (clé `noel-2026-12-10`, campagne `cnoel20261210`). État à vérifier : boîte d'envoi Gmail
+  (`subject:"il est encore temps de faire graver"`) et le récapitulatif « Newsletter envoyée : N/466 ». Ne jamais redéposer un lot sans avoir lu la boîte d'envoi.
+- Pas de lien de désinscription dans le gabarit des lettres (signalé au gérant le 10/12, pas tranché).
+
 ## 🎄 MESSAGE DES FÊTES DANS LE MAIL « COLIS PARTI » — ✅ EN LIGNE LE 06/12/2026 (« 25 décembre c'est bien, applique »)
 - Demande du gérant : quand le colis part avant Noël, dire « on a fait le plus rapidement possible, en espérant que ça vous plaise, bonnes fêtes », puis « dès que les fêtes sont finies il faut l'arrêter, que ça revienne comme maintenant ».
 - Dans `shippedEmail` (src/lib/email.js), avant « Merci pour votre confiance » : « Nous avons fait de notre mieux pour préparer votre création le plus rapidement possible à l'approche des fêtes, en espérant de tout cœur qu'elle vous plaira. » + « Toute l'équipe de Niv Création vous souhaite de très belles fêtes de fin d'année ✨ ». Aucune promesse de livraison avant Noël.
