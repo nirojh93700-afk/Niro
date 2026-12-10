@@ -100,7 +100,6 @@ Pour vérifier sa réponse : 1 verre 26 × 14 × 14 · 2 verres 26 × 27 × 14 (
 > – Flûte à champagne : hauteur 21,4 cm, diamètre 6,3 cm
 > – Verre à whisky 30 cl : hauteur 9,3 cm, diamètre 7,9 cm
 > – Verre à whisky 37 cl : hauteur 10 cm, diamètre 8,5 cm
-> – Grand verre à whisky 39 cl : hauteur 14,4 cm, diamètre 7 cm
 >
 > Boîtes qu'il me faut (tailles intérieures) :
 > 1) Boîte pour 1 verre (vin ou flûte) : 26 × 14 × 14 cm
