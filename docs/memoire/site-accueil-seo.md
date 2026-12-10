@@ -2,6 +2,17 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 🔴 MENU DU TÉLÉPHONE INVISIBLE SUR iPHONE — 10/12/2026, de 9 h 36 au soir (0 vente ce jour-là, 17 la veille)
+- Capture du gérant à 21 h 33 : la croix du menu est affichée (menu « ouvert ») mais rien ne s'affiche.
+- Cause : `.header{overflow-x:clip}` ajouté le matin avec le menu déroulant (commit cdcf9181). Sur Safari, couper un seul
+  axe coupe aussi l'autre : le menu du téléphone (`.nav.open`, posé SOUS l'en-tête) était coupé. Chrome ne le fait pas :
+  mes essais (Chromium seulement, pas de moteur Safari ici) passaient.
+- Corrigé : règle retirée. Sans elle, avant le chargement du JavaScript, un panneau peut dépasser de 29 à 56 px entre
+  901 et 1024 px de large pendant une fraction de seconde (`caler()` le replace ensuite).
+- ⛔ **Jamais `overflow: clip / hidden` sur `.header`** (le menu et la recherche s'ouvrent dessous). ⛔ **Tout changement
+  de l'en-tête ou du menu se vérifie sur le vrai iPhone du gérant AVANT de dire que c'est bon** : le lui demander.
+- Chiffres du 10/12 (Gestion › Visiteurs) : 180 visites, 4 ajouts au panier (38 la veille), 1 paiement commencé, 0 vente.
+
 ## ❓ MAQUETTE « QUESTIONS-RÉPONSES CRISTAL ET VERRES » (pour être cité par les IA) — 28/11/2026 (gérant : « oui » à l'audit IA puis « Ok » à la maquette) — ✅ ENREGISTRÉE TELLE QUELLE LE 28/11/2026 (« Enregistre ») = VERSION 1 de l'artifact, CELLE à reproduire au « applique », ne plus la modifier sans sa demande. RIEN en ligne
 - Constat du 28/11 : Google bloque les recherches automatiques (page « trafic exceptionnel »), Bing renvoie de faux résultats aux robots ; vu par Tavily : le site est bien lu (≈ 30 pages, 4,8/5 · 313 avis), sorti en 1er sur « Niv Création », mais ABSENT des recherches de produits (« bloc cristal photo 3D », « verre à whisky gravé » : Amazon, Etsy, Callie, Photogravia, Minacieli, YourSurprise). Accès réseau www.google.com, www.google.fr, www.bing.com, search.brave.com, www.perplexity.ai ajouté à l'environnement Default.
 - https://claude.ai/artifact/Jiix9Nn2Fgn44eYYU3mK5N · `python3 tools/maquettes/faq-ia.py <capture> <sortie>` (capture = HTML + 3 CSS de /boutique/cristal et /boutique/verres en ligne). Bloc « Vos questions » en bas de chaque page univers : cristal 8 questions (tailles en tableau, photo à envoyer, décor non gravé, gravure blanche, socle 14,90 / 19,90 €, texte +5 €, 3 à 5 jours ouvrés, entretien) · verres 7 (blanc mat givré, lave-vaisselle, prix de gravure verre 1 / suivants, photo ou logo, tableau des verres, fond du verre +7 €, livraison dès 60 €) + données FAQPage pour Google.
