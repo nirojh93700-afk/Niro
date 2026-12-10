@@ -1,5 +1,5 @@
 import { isAdmin, getBoxtalCreds } from "@/lib/stock";
-import { getSiteOrders } from "@/lib/firebase";
+import { getSiteOrders, listQuotes } from "@/lib/firebase";
 import { fichierBoxtal, codesDepuisBoxtal, avertissements, CATEGORIES } from "@/lib/boxtalFichier";
 
 export const dynamic = "force-dynamic";
@@ -49,6 +49,15 @@ export async function POST(req) {
   }
   const orders = (await getSiteOrders(500)).filter((o) => ids.has(String(o.id)));
   if (!orders.length) return Response.json({ error: "Commandes introuvables." }, { status: 404 });
+  // Commande sur devis : poids total des lignes du devis (en grammes), pour la colonne poids du fichier.
+  if (orders.some((o) => o.quoteNumber && !(o.items || []).some((it) => it?.slug))) {
+    const devis = (await listQuotes(500).catch(() => null)) || [];
+    for (const o of orders) {
+      const q = o.quoteNumber ? devis.find((x) => x.number === o.quoteNumber) : null;
+      const g = q ? (q.items || []).reduce((s, it) => s + (Number(it.weight) || 0) * (Number(it.qty) || 1), 0) : 0;
+      if (g > 0) o.poidsDevisG = g;
+    }
+  }
   const csv = fichierBoxtal(orders, codes);
   return Response.json({ ok: true, n: orders.length, avertissements: avertissements(orders), nom: `boxtal-${new Date().toISOString().slice(0, 10)}.csv`, csv });
 }

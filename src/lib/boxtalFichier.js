@@ -23,8 +23,20 @@ export const CATEGORIES = {
   cadeau: "Cadeaux, cadeaux entreprise",
 };
 
+// Commande sur devis (10/12/2026, 1OW5K3HB) : ses lignes n'ont pas de produit du site → la famille se lit dans le nom
+// de la ligne, et le poids vient du devis (order.poidsDevisG, ajouté par la route).
+const NOM_CAT = [[/cristal/i, "cristal"], [/verre|fl[uû]te|carafe|gobelet/i, "verres"], [/collier|bracelet|bague|pendentif|bijou|boucle/i, "bijoux"]];
+function categoriesDe(items) {
+  const cats = new Set();
+  for (const it of items || []) {
+    const c = getProductBySlug(it?.slug)?.category || (NOM_CAT.find(([re]) => re.test(String(it?.name || ""))) || [])[1];
+    if (c) cats.add(c);
+  }
+  return cats;
+}
+
 export function familleColis(items) {
-  const cats = new Set((items || []).map((it) => getProductBySlug(it.slug)?.category).filter(Boolean));
+  const cats = categoriesDe(items);
   if (cats.has("cristal") || cats.has("verres")) return "verre";
   if (cats.size && [...cats].every((c) => c === "bijoux")) return "bijou";
   return "cadeau";
@@ -32,7 +44,7 @@ export function familleColis(items) {
 
 // Mêmes dimensions que le panneau copier-coller (BoxtalCopie).
 export function dimensions(items) {
-  const cats = new Set((items || []).map((it) => getProductBySlug(it.slug)?.category).filter(Boolean));
+  const cats = categoriesDe(items);
   if (cats.has("cristal")) return { L: 25, l: 20, H: 15 };
   if (cats.has("verres")) return { L: 30, l: 20, H: 15 };
   if (cats.has("deco") || cats.has("mariage")) return { L: 30, l: 25, H: 10 };
@@ -48,6 +60,9 @@ export function poidsKg(items) {
   }
   return Math.max(0.1, Math.round((g / 1000) * 100) / 100);
 }
+
+// Boxtal attend le code chiffré de la catégorie (« 50180 ») ; son API renvoie « content:v1:50180 » (refusé à l'import le 10/12).
+export const codeCategorie = (c) => { const m = String(c ?? "").match(/(\d+)\s*$/); return m ? m[1] : String(c ?? ""); };
 
 // Code de point relais au format Boxtal xxxx-yy-zzzzz (Mondial Relay, Chrono Shop2Shop, Relais Colis, UPS).
 // Colissimo n'est pas dans la liste du modèle Boxtal : laissé vide (à choisir dans Boxtal).
@@ -68,14 +83,16 @@ const csv = (v) => `"${String(v ?? "").replace(/"/g, '""').replace(/[\r\n]+/g, "
 export function ligneBoxtal(order, codes) {
   const a = order?.shippingAddress || {};
   const n = nomLivraison(order);
-  const items = (order?.items || []).filter((it) => it?.slug);
+  const avecProduit = (order?.items || []).filter((it) => it?.slug);
+  const items = avecProduit.length ? avecProduit : (order?.items || []);
   const d = dimensions(items);
-  const desc = items.map((it) => `${it.quantity > 1 ? it.quantity + " x " : ""}${it.name || ""}`).join(", ").slice(0, 120) || "Cadeau personnalise grave";
+  const poids = avecProduit.length ? poidsKg(avecProduit) : Math.max(0.1, Math.round((Number(order?.poidsDevisG) || 200) / 10) / 100);
+  const desc = avecProduit.map((it) => `${it.quantity > 1 ? it.quantity + " x " : ""}${it.name || ""}`).join(", ").slice(0, 120) || "Cadeau personnalise grave";
   const valeur = Math.max(1, Math.round(Number(order?.subtotal ?? order?.total) || 1));
   return [
     n.prenom, n.nom, n.lieu || "", a.line1 || "", a.line2 || "", a.postal_code || "", a.city || "",
     String(a.country || "FR").toUpperCase(), "", order?.customerPhone || "", order?.customerEmail || "",
-    pointRelais(order), desc, codes[familleColis(items)] || "", poidsKg(items), d.L, d.l, d.H, valeur, order?.ref || "",
+    pointRelais(order), desc, codeCategorie(codes[familleColis(items)]), poids, d.L, d.l, d.H, valeur, order?.ref || "",
   ];
 }
 
