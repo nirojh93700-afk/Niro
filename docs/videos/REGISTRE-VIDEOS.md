@@ -1556,3 +1556,30 @@ Usage : `python -I tools/video/meilleures_ventes_102.py public <travail> <police
 > 👉 nivcreation.fr
 
 #nivcreation #meilleuresventes #cadeaupersonnalise #bijouxpersonnalises #ideecadeau
+
+**Vidéo 103 — Cadeau de dernière minute ?** — 10/12/2026 soir (gérant : « fais-moi une vidéo pour client de dernière minute, livraison rapide »), `tools/video/derniere_minute_103.py`, 17,6 s, vertical, sans son (mettre un son tendance dans l'appli).
+| Fichier | Format | Durée | Poids |
+|---|---|---|---|
+| `docs/videos/103-derniere-minute-1080x1920.mp4` | 1080 × 1920, 30 i/s, H.264 | 17,6 s | 4,2 Mo |
+| `docs/videos/103-derniere-minute-720x1280.mp4` | 720 × 1280, 30 i/s, H.264, crf 26, faststart | 17,6 s | 1,1 Mo |
+Même style que les 88-91 (accroche écrite dès 0,1 s, coupes de 1,8 s avec flash, barre de progression, carte de fin avec mosaïque). Textes = CGV article 5 bis
+relu le 10/12, rien de plus ; Livraison Express = mode de livraison au choix au moment de payer (aucun délai chiffré). Pas de prix, pas de date, jamais « livré avant Noël ».
+Plans (planche contact regardée, que des pièces gravées, différentes des 89-91) :
+Verre à whisky « Meilleur papa du monde » (accroche « Cadeau de dernière minute ? » · « Fabrication prioritaire, dans le panier ») ·
+Cristal photo 3D vertical, enfant et chat (« Gravé tout de suite. » · « Dès que vous avez payé ») ·
+Collier cœur & 2 plaques « Carolyne », « Marcelyne » (« Déposé en 2 jours. » · « Jours ouvrés, commande avant 18 h ») ·
+Cristal photo 3D horizontal, couple (« Samedi, dimanche ? » · « Prioritaire week-end : déposé lundi ») ·
+Collier cœur gravé « T+S · 07.13.2010 » (« Livraison Express » · « Au choix au moment de payer ») ·
+Bracelet cordon à plaque gravée, initiales (« La date exacte » · « Affichée avant de payer ») ·
+Verre à whisky « Le meilleur papa du monde », moustache (« En retard ? » · « L'option vous est remboursée ») ·
+fin : « Pressé ? Coche la Prioritaire » · « Délai du transporteur en plus · CGV art. 5 bis » · nivcreation.fr · « Gravé dans notre atelier, en France ».
+ÉCARTÉS : cristal-v-enfant-chien (flèches de carrousel sur la photo), tumblers et verres à cocktail « EXEMPLE » (badge), carafe « Whiskey 1892 » et
+verre « The Golden Anchor » (texte anglais), collier-coeur-grave-3/4, médaillon pivotant, bracelet-cordon-plaque-2 (vierges).
+Usage : `python3 tools/video/derniere_minute_103.py <polices> <sortie> 103 [--apercu]` (polices : PlayfairDisplay.ttf, Inter.ttf).
+
+**Vidéo 103 — Cadeau de dernière minute ?** (Verre à whisky gravé, Cristal photo 3D, Collier cœur & plaques, Collier cœur gravé, Bracelet cordon gravé)
+> ⏰ Un cadeau de dernière minute ? Coche la Fabrication prioritaire dans le panier : on grave tout de suite et ton colis est déposé en 2 jours ouvrés 🚀
+> 📅 La date exacte est affichée avant de payer, et la livraison Express est au choix au moment de payer. En retard de notre part ? L'option est remboursée 💛
+> 👉 nivcreation.fr
+
+#nivcreation #cadeaudederniereminute #cadeaunoel #cadeaupersonnalise #ideecadeau
