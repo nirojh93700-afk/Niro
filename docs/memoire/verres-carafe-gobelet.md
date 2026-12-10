@@ -506,6 +506,7 @@ n'est choisie**. Reproduire ensuite sur vin / flûte / whisky perso (même compo
 ## 📦 TAILLES DES BOÎTES DE VERRES À REDONNER (gérant, 10/12/2026 : « enregistre ça »)
 Tailles intérieures, verres couchés (fixées le 09/11, vérifiées le 01/12) :
 1. 1 verre à vin ou 1 flûte : **26 × 14 × 14 cm**
-2. 2 verres à vin ou 2 flûtes : **26 × 25 × 14 cm** (**26 × 27 × 14 cm** si les 2 verres à vin 47 cl doivent y aller)
+2. 2 verres à vin ou 2 flûtes : **26 × 25 × 14 cm**
 3. 2 verres à whisky : **18 × 22 × 12 cm** (un seul verre y va aussi)
+Le verre à vin 47 cl n'est PAS prévu dans les boîtes (gérant, 10/12 : « on oublie 47 cl pour les boîtes »).
 Quand il demande « les tailles des boîtes des verres » : donner CES trois lignes, rien d'autre (la note « boîte 2 verres 28 × 20 × 12, sans mousse » du 27/07 est ancienne).
