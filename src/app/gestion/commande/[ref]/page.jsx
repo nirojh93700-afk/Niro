@@ -41,7 +41,7 @@ import PrioBloc from "@/components/admin/PrioBloc";
 import BlocRetour from "@/components/admin/BlocRetour";
 import EcranAllume from "@/components/admin/EcranAllume";
 import { chargerAvecCache } from "@/components/admin/adminCache";
-import { useAdminBack } from "@/components/admin/adminBack";
+import { useAdminBack, peutRevenir, revenir } from "@/components/admin/adminBack";
 import { imprimerFiche } from "@/lib/impression";
 import { apparierSpec } from "@/lib/orderSpec";
 import { lignesProduction, vueProduction } from "@/lib/piecesCommande";
@@ -157,7 +157,8 @@ export default function FicheCommandePage() {
   // ouverte depuis « Par produit » (?depuis=par-produit) → retour à « Par produit », sinon la file de production.
   const [retour, setRetour] = useState({ href: "/gestion/commandes", label: "File de production" });
   useEffect(() => { try { if (new URLSearchParams(window.location.search).get("depuis") === "par-produit") setRetour({ href: "/gestion/par-produit", label: "Par produit" }); } catch { /* ignore */ } }, []);
-  useAdminBack(true, retour.label, useCallback(() => router.push(retour.href), [router, retour.href]));
+  // Flèche du haut (téléphone) : l'écran d'où l'on vient (Aperçus, Atelier, Par produit…), sinon la liste des commandes.
+  useAdminBack(true, peutRevenir() ? "Retour" : retour.label, useCallback(() => revenir(router, retour.href), [router, retour.href]));
 
   // Commande précédente / suivante dans l'ordre de traitement (J / K), parmi les actives, sinon toutes.
   const voisines = useMemo(() => {

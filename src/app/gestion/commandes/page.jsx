@@ -18,7 +18,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import Ic from "@/components/admin/IconesGestion";
 import CarteCommande from "@/components/admin/CarteCommande";
-import { chargerAvecCache } from "@/components/admin/adminCache";
+import { chargerAvecCache, marquerPerime } from "@/components/admin/adminCache";
 import FenetreConditionnement from "@/components/admin/Conditionnement";
 import { imprimerFiche } from "@/lib/impression";
 import { ACTIFS, FILTRES, TRIS, passeProvenance, choixProvenance, estActive, estPartie, estFinie, etatDelai, positions, passeFiltre, rechercheTexte, trier, statutInfo, estExpress, euro, dateFr, refDe, hrefFiche } from "@/lib/fileCommandes";
@@ -249,7 +249,7 @@ export default function FileProductionPage() {
           <button type="button" className="fq-btn" onClick={() => imprimerToutes(orders.filter((o) => !o.status || o.status === "a_preparer").sort((a, b) => (pos[a.id] || 0) - (pos[b.id] || 0)))} title="Fiches atelier de toutes les commandes à préparer"><Ic n="print" /> Tournée du jour</button>
           <Link className="fq-btn" href={etiquettesHref(orders.filter((o) => !o.status || o.status === "a_preparer"))}><Ic n="tag" /> Étiquettes du jour</Link>
           <Link className="fq-btn ghost" href="/gestion/atelier"><Ic n="pen" /> Atelier</Link>
-          <button type="button" className="fq-btn ghost" onClick={() => { load(key); montrer("Liste actualisée"); }}><Ic n="undo" /> Actualiser</button>
+          <button type="button" className="fq-btn ghost" onClick={() => { marquerPerime(); load(key); montrer("Liste actualisée"); }}><Ic n="undo" /> Actualiser</button>
           <button type="button" className="fq-ibtn" onClick={() => setHelp(true)} aria-label="Aide clavier">?</button>
         </div>
       </div>

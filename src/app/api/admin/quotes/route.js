@@ -6,6 +6,7 @@ import { nettoyerRef } from "@/lib/commandeLiee";
 import { LIGNE_FRAIS_RAJOUT, fraisRajout } from "@/lib/devisRajout";
 import { indexVariantes } from "@/lib/indexVariantes";
 import { erreurDevis, completerStock } from "@/lib/devisControle";
+import { jsonCompresse } from "@/lib/jsonCompresse";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +30,7 @@ const prixOuNull = (v) => (v === "" || v == null || !(parseFloat(v) >= 0) ? null
 export async function GET(req) {
   if (!(await isAdmin(req))) return Response.json({ error: "Accès refusé." }, { status: 401 });
   const quotes = await listQuotes(150);
-  return Response.json({ quotes: quotes || [], firebase: quotes !== null });
+  return jsonCompresse(req, { quotes: quotes || [], firebase: quotes !== null });
 }
 
 export async function POST(req) {

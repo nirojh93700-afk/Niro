@@ -1,4 +1,5 @@
 import { isAdmin, getReviews, moderateReview, addReview, updateReview } from "@/lib/stock";
+import { jsonCompresse } from "@/lib/jsonCompresse";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,7 @@ export async function GET(req) {
     for (const r of list) flat.push({ slug, ...r });
   }
   flat.sort((a, b) => (a.approved === b.approved ? 0 : a.approved ? 1 : -1) || (b.date || "").localeCompare(a.date || ""));
-  return Response.json({ reviews: flat });
+  return jsonCompresse(req, { reviews: flat });
 }
 
 // Approuver / supprimer / modifier / ajouter un avis.

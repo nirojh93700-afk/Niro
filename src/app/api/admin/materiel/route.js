@@ -5,6 +5,7 @@ import { getCatalogAdmin } from "@/lib/catalog";
 import { coutProduitsCommande } from "@/lib/coutLignes";
 import { MATERIEL_CATS, MATERIEL_KITS } from "@/lib/materielSeed";
 import { etiquetteEstimee as etiquetteBase, origineEtiquette } from "@/lib/etiquetteEnvoi";
+import { jsonCompresse } from "@/lib/jsonCompresse";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -52,7 +53,7 @@ export async function GET(req) {
       out.estimation = { ref: order.ref || "", encaisse: r2(encaisse), produit: r2(produit), produitIncomplet: manquants.length > 0, coutsManquants: manquants, etiquette: etiquetteEstimee(order, bySlug), etiquetteOrigine: origineEtiquette(order, (slug) => bySlug[slug]), stripe: stripe(encaisse) };
     }
   }
-  return Response.json(out);
+  return jsonCompresse(req, out);
 }
 
 export async function POST(req) {

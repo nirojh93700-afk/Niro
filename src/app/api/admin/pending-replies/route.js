@@ -1,6 +1,7 @@
 import { isAdmin, listPendingReplies, addInboxBlock, classerPendingSi } from "@/lib/stock";
 import { nettoyerMessagesATraiter } from "@/lib/inbox";
 import { cleBlocage, expediteurIgnore } from "@/lib/inboxFilter";
+import { jsonCompresse } from "@/lib/jsonCompresse";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,7 @@ export async function GET(req) {
     message: it.message, draft: it.draft || "", reason: it.reason || "",
     at: it.at, status: it.status, resolvedAt: it.resolvedAt || 0, resolvedVia: it.resolvedVia || "",
   }));
-  return Response.json({
+  return jsonCompresse(req, {
     pending: items.filter((i) => i.status === "pending"),
     recent: items.filter((i) => i.status !== "pending").slice(0, 20),
   });

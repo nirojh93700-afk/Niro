@@ -11,8 +11,48 @@
 // On garde les e-mails écrits depuis 30 jours avant la commande.
 // =============================================================================
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import MailBody from "@/components/admin/MailBody";
+
+// 🔴 Rapidité (10/12/2026, gérant : « admin est au ralenti ») : la page Atelier affiche ce bloc pour CHAQUE commande
+// → plus de 70 lectures de la boîte Gmail lancées d'un coup à chaque ouverture (30 s de réseau, et le serveur, qui
+// n'a que 2 machines, ne répondait plus au reste). Maintenant :
+//  · le bloc ne lit la boîte que lorsqu'il arrive à l'écran (ou tout de suite pour une fiche à imprimer) ;
+//  · 2 lectures à la fois au plus, les autres attendent leur tour ;
+//  · une adresse déjà lue depuis moins de 10 minutes n'est pas relue (même cliente sur plusieurs commandes).
+const MEMOIRE = new Map(); // email → { at, messages }
+const DUREE_MEMOIRE = 10 * 60 * 1000;
+const EN_COURS = new Map(); // email → promesse
+const FILE = [];
+let actifs = 0;
+function suivant() {
+  while (actifs < 2 && FILE.length) {
+    const tache = FILE.shift();
+    actifs += 1;
+    tache().finally(() => { actifs -= 1; suivant(); });
+  }
+}
+// urgent (fiche à imprimer) : la lecture part tout de suite, sans attendre son tour — l'impression n'attend que 8 s.
+function lireBoite(email, key, urgent = false) {
+  const m = MEMOIRE.get(email);
+  if (m && Date.now() - m.at < DUREE_MEMOIRE) return Promise.resolve(m.messages);
+  if (EN_COURS.has(email)) return EN_COURS.get(email);
+  const p = new Promise((resolve, reject) => {
+    const tache = async () => {
+      try {
+        const r = await fetch(`/api/admin/gmail?action=messages&email=${encodeURIComponent(email)}`, { headers: { "x-admin-key": key } });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.error || "Lecture impossible");
+        const messages = d.messages || [];
+        MEMOIRE.set(email, { at: Date.now(), messages });
+        resolve(messages);
+      } catch (e) { reject(e); }
+    };
+    if (urgent) tache(); else { FILE.push(tache); suivant(); }
+  }).finally(() => { EN_COURS.delete(email); });
+  EN_COURS.set(email, p);
+  return p;
+}
 
 const AVANT_COMMANDE = 30 * 24 * 3600 * 1000;
 
@@ -27,28 +67,36 @@ export default function MessagesEmail({ email, depuis, adminKey, print = false }
   const [etat, setEtat] = useState("chargement"); // chargement | ok | vide | erreur
   const [messages, setMessages] = useState([]);
 
+  // À l'écran seulement : le bloc attend d'être proche de la partie visible (fiche à imprimer : tout de suite).
+  const ancre = useRef(null);
+  const [visible, setVisible] = useState(Boolean(print));
+  useEffect(() => {
+    if (visible) return undefined;
+    const el = ancre.current;
+    if (!el || typeof IntersectionObserver === "undefined") { setVisible(true); return undefined; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setVisible(true); io.disconnect(); } }, { rootMargin: "500px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [visible]);
+
   useEffect(() => {
     const key = adminKeyFrom(adminKey);
-    if (!email || !key) { setEtat("vide"); return; }
+    if (!email || !key) { setEtat("vide"); return undefined; }
+    if (!visible) return undefined;
     let annule = false;
-    (async () => {
-      try {
-        const r = await fetch(`/api/admin/gmail?action=messages&email=${encodeURIComponent(email)}`, { headers: { "x-admin-key": key } });
-        const d = await r.json();
-        if (!r.ok) throw new Error(d.error || "Lecture impossible");
-        const limite = (Date.parse(depuis) || 0) - AVANT_COMMANDE;
-        const liste = (d.messages || []).filter((m) => !limite || (m.at || 0) >= limite);
-        if (annule) return;
-        setMessages(liste);
-        setEtat(liste.length ? "ok" : "vide");
-      } catch {
-        if (!annule) setEtat("erreur");
-      }
-    })();
+    lireBoite(String(email).trim().toLowerCase(), key, Boolean(print)).then((tous) => {
+      if (annule) return;
+      const limite = (Date.parse(depuis) || 0) - AVANT_COMMANDE;
+      const liste = tous.filter((m) => !limite || (m.at || 0) >= limite);
+      setMessages(liste);
+      setEtat(liste.length ? "ok" : "vide");
+    }).catch(() => { if (!annule) setEtat("erreur"); });
     return () => { annule = true; };
-  }, [email, depuis, adminKey]);
+  }, [email, depuis, adminKey, visible]);
 
   const titre = "✉️ Ce que la cliente a écrit par e-mail — à lire avant de graver";
+  // Pas encore à l'écran : un repère invisible, sans le marqueur d'attente de l'impression.
+  if (etat === "chargement" && !visible) return <span ref={ancre} aria-hidden style={{ display: "block", height: 1 }} />;
   if (etat === "chargement") return <p data-photos-chargement="1" style={{ fontSize: "0.85rem", color: "#888", margin: "8px 0" }}>{titre} — recherche dans la boîte mail…</p>;
   if (etat === "vide") return null;
   if (etat === "erreur") return print ? null : <p style={{ fontSize: "0.85rem", color: "#b4452f", margin: "8px 0" }}>{titre} — boîte mail injoignable, ouvrez les e-mails de la cliente dans Gmail.</p>;

@@ -42,12 +42,26 @@ export function viderCache() {
  * Affiche tout de suite la version connue (si elle existe) puis la version fraîche.
  * `onData(data, depuisCache)` est appelé 1 ou 2 fois. Renvoie { ok, status, data }.
  */
+// Rapidité de Gestion (10/12/2026, gérant : « admin est au ralenti ») : passer d'un écran à l'autre relançait à
+// chaque fois la lecture de TOUTES les commandes (2 s de serveur, 750 Ko). Une copie de moins de 20 s est
+// maintenant gardée telle quelle… sauf si un enregistrement a eu lieu depuis (changement de statut, note,
+// stock…) : `marquerPerime()` est appelé par le garde-réseau de Gestion (adminFetch.js) à chaque écriture.
+const FRAIS = 20 * 1000;
+let dernierChangement = 0;
+export function marquerPerime() { dernierChangement = Date.now(); }
+function ageFrais(url) {
+  const m = mem.get(url);
+  return Boolean(m && m.at > dernierChangement && Date.now() - m.at < FRAIS);
+}
+
 export async function chargerAvecCache(url, adminKey, onData, init = {}) {
   const connu = lireCache(url);
   if (connu != null) { try { onData(connu, true); } catch { /* ignore */ } }
+  if (connu != null && ageFrais(url) && !init.forcer) return { ok: true, status: 200, data: connu, frais: true };
   let r;
   try {
-    r = await fetch(url, { ...init, headers: { ...(init.headers || {}), "x-admin-key": adminKey } });
+    const { forcer: _f, ...reste } = init;
+    r = await fetch(url, { ...reste, headers: { ...(init.headers || {}), "x-admin-key": adminKey } });
   } catch (e) {
     return { ok: false, status: 0, data: connu, reseau: true, error: e };
   }

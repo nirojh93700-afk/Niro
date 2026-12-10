@@ -6,7 +6,8 @@ import { ongletDuChemin } from "./ongletsGestion";
 import AdminToast from "@/components/admin/AdminToast";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { lireAdminBack, sAbonnerAdminBack } from "@/components/admin/adminBack";
+import { lireAdminBack, sAbonnerAdminBack, noterEcran, peutRevenir, revenir, partagerCle, demanderCle } from "@/components/admin/adminBack";
+import { installerGardeReseau } from "@/components/admin/adminFetch";
 
 // =============================================================================
 // SQUELETTE DE GESTION — maquette « Gestion moderne » v3 appliquée le 30/10/2026
@@ -36,6 +37,8 @@ const ICONES = {
   menu: "M4 6h16M4 12h16M4 18h16",
   panel: "M4 4h16v16H4zM9 4v16",
   back: "M19 12H5M11 6l-6 6 6 6",
+  fwd: "M5 12h14M13 6l6 6-6 6",
+  win: "M14 4h6v6M20 4l-8 8M18 14v6H4V6h6",
   x: "M6 6l12 12M18 6 6 18",
   shop: "M3 9l2-5h14l2 5M3 9h18v3a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 14v7h14v-7",
   chev: "M9 6l6 6-6 6",
@@ -210,6 +213,21 @@ export default function AdminShell({ children }) {
   const [recherche, setRecherche] = useState(false); // recherche universelle (Ctrl+K)
   const [counts, setCounts] = useState({ prep: 0, unread: 0, replies: 0, reviews: 0, pros: 0, rachat: 0, envois: 0, prio: 0, apercus: 0 });
 
+  // 10/12/2026 — avant d'afficher un écran : le garde-réseau (lectures en double regroupées) est posé, et un nouvel
+  // onglet récupère le mot de passe auprès d'un onglet de Gestion déjà ouvert (300 ms au plus).
+  const [pret, setPret] = useState(false);
+  useEffect(() => {
+    installerGardeReseau();
+    let vivant = true;
+    demanderCle().finally(() => { if (vivant) setPret(true); });
+    const fermer = partagerCle();
+    return () => { vivant = false; fermer(); };
+  }, []);
+  // Suite des écrans ouverts (bouton « précédent »).
+  // (lu APRÈS l'affichage : le serveur ne connaît pas l'historique, le premier rendu doit être le même des deux côtés)
+  const [peutPrec, setPeutPrec] = useState(false);
+  useEffect(() => { noterEcran(path); setPeutPrec(peutRevenir()); }, [path]);
+
   useEffect(() => {
     const apply = () => setHash(typeof window !== "undefined" ? window.location.hash : "");
     apply();
@@ -242,9 +260,12 @@ export default function AdminShell({ children }) {
       const last = Number(sessionStorage.getItem("niv-inbox-sync") || 0);
       if (Date.now() - last > 5 * 60 * 1000) {
         sessionStorage.setItem("niv-inbox-sync", String(Date.now()));
-        fetch("/api/admin/inbox-sync", { method: "POST", ...H }).catch(() => {});
-        // Battement : tâches de fond (réponses des clientes dans les commandes…).
-        fetch("/api/heartbeat", { cache: "no-store" }).catch(() => {});
+        // 10/12/2026 : lancés 6 s APRÈS l'ouverture (ils prenaient 5 à 9 s de serveur pendant que l'écran chargeait).
+        setTimeout(() => {
+          fetch("/api/admin/inbox-sync", { method: "POST", ...H }).catch(() => {});
+          // Battement : tâches de fond (réponses des clientes dans les commandes…).
+          fetch("/api/heartbeat", { cache: "no-store" }).catch(() => {});
+        }, 6000);
       }
     } catch { /* stockage indisponible : on saute la synchro */ }
     try {
@@ -263,7 +284,7 @@ export default function AdminShell({ children }) {
     } catch { /* réseau : on garde les derniers chiffres */ }
   }, []);
   // Une fois au chargement puis toutes les 2 min — plus à chaque changement d'écran.
-  useEffect(() => { loadCounts(); const t = setInterval(loadCounts, 120000); return () => clearInterval(t); }, [loadCounts]);
+  useEffect(() => { if (!pret) return undefined; loadCounts(); const t = setInterval(loadCounts, 120000); return () => clearInterval(t); }, [loadCounts, pret]);
 
   const cur = currentId(path, hash);
   // Fiche d'une commande (/gestion/commande/<réf>, 04/11/2026) : écran hors menu, rangé sous « Commandes ».
@@ -301,7 +322,7 @@ export default function AdminShell({ children }) {
   const estRacine = TABS.some((t) => t.id === secId && PAR_ID[cur]?.href === t.href);
   const retour = back
     ? { label: back.label, go: back.fn }
-    : (!estRacine ? { label: meta.group || "Gestion", go: () => router.push("/gestion") } : null);
+    : (!estRacine ? { label: peutPrec ? "Retour" : (meta.group || "Gestion"), go: () => revenir(router, "/gestion") } : null);
 
   // 🔴 Corrigé le 02/10/2026 : sur /gestion, un lien vers un autre onglet (/gestion#avis…)
   // changeait l'adresse SANS prévenir la page — le routeur de Next ne déclenche pas
@@ -444,6 +465,10 @@ export default function AdminShell({ children }) {
           {retour
             ? <button type="button" className="ash-back" aria-label="Revenir" onClick={retour.go}><Ico n="back" /></button>
             : <button type="button" className="ash-burger" aria-label="Menu" onClick={() => setOpen((o) => !o)}><Ico n="menu" /></button>}
+          <div className="ash-hist" role="group" aria-label="Navigation">
+            <button type="button" className="ash-ibtn" onClick={() => window.history.back()} title="Écran précédent" aria-label="Écran précédent"><Ico n="back" /></button>
+            <button type="button" className="ash-ibtn" onClick={() => window.history.forward()} title="Écran suivant" aria-label="Écran suivant"><Ico n="fwd" /></button>
+          </div>
           <div className="ash-crumb">
             {meta.group && meta.group !== meta.text ? <><span className="ash-crumb-g">{meta.group}</span><span className="ash-crumb-sep">›</span></> : null}
             <span className="ash-crumb-t">{meta.text}</span>
@@ -454,6 +479,7 @@ export default function AdminShell({ children }) {
           </button>
           <div className="ash-top-actions">
             <button type="button" className="ash-ibtn ash-loupe" onClick={() => setRecherche(true)} aria-label="Rechercher"><Ico n="search" /></button>
+            <button type="button" className="ash-ibtn ash-win" onClick={() => window.open(window.location.href, "_blank")} title="Ouvrir cet écran dans une nouvelle fenêtre" aria-label="Ouvrir dans une nouvelle fenêtre"><Ico n="win" /></button>
             {ecran && cur !== "accueil" ? (
               <button type="button" className={`ash-ibtn ash-pin${epingle ? " on" : ""}`} onClick={() => togglePin(cur)} title={epingle ? "Retirer des raccourcis" : "Épingler dans les raccourcis"} aria-label={epingle ? "Retirer des raccourcis" : "Épingler dans les raccourcis"}>
                 <Ico n="pin" /><span>{epingle ? "Épinglé" : "Épingler"}</span>
@@ -481,7 +507,7 @@ export default function AdminShell({ children }) {
             ))}
           </nav>
         ) : null}
-        <main className="ash-content">{children}</main>
+        <main className="ash-content">{pret ? children : null}</main>
         <nav className="ash-tabs" aria-label="Navigation principale">
           {TABS.map((t) => {
             const n = t.badge ? cnt[t.badge] : 0;

@@ -16,6 +16,7 @@ import { journaliser } from "@/lib/journal";
 import { remettreEnStock, reprendreDuStock } from "@/lib/remiseStock";
 import { regrouperComplements } from "@/lib/commandeLiee";
 import { rattacherCommande, detacherCommande, suivreCommandeOrigine } from "@/lib/commandeLieeServeur";
+import { jsonCompresse } from "@/lib/jsonCompresse";
 
 export const dynamic = "force-dynamic";
 
@@ -55,7 +56,7 @@ export async function GET(req) {
   let idxPb = new Map();
   try { idxPb = indexProblemes(orders); } catch { idxPb = new Map(); }
   const surveiller = (o) => { try { const h = historiqueClient(o, idxPb); return h.length ? { ...o, clientASurveiller: h } : o; } catch { return o; } };
-  return Response.json({ orders: regrouperComplements(sansAncienHebergeur(orders.map((o) => { try { return surveiller(enrichir(detaillerCommande(o))); } catch { return o; } }))), firebase: true });
+  return jsonCompresse(req, { orders: regrouperComplements(sansAncienHebergeur(orders.map((o) => { try { return surveiller(enrichir(detaillerCommande(o))); } catch { return o; } }))), firebase: true });
 }
 
 // Met à jour le statut d'une commande (à préparer / expédiée).

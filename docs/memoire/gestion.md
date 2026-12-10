@@ -1536,3 +1536,24 @@
 - `/gestion/prioritaires` (`src/app/gestion/prioritaires/page.jsx`) : 1er onglet de Commandes « 🚀 Prioritaires » avec pastille = prioritaires à faire (`prio` dans `/api/admin/counts`, calcul `etatPrio`). Page : 3 chiffres (à faire, en retard, parties à temps), « À faire » (retard → dernier dépôt → ok → aperçu en pause, puis date), « Déjà parties » (à temps ou non), « Annulées ». Chaque carte ouvre la fiche. Lecture seule. CSS `.pr-*`.
 - Au passage : pastille des sous-menus de la barre latérale qui s'étirait (`.ash-sub .ash-badge` flex 0 0 auto).
 - Testé Chromium 390 / 1280 (vraies commandes) : 0 débordement, 0 erreur. Au 06/12 : 3 à faire (0PIUZKME Océane Durant, 1KKHA1DQ Berigel, 19LTCIJF Cornet, toutes avant mer. 9/12 19 h), 1 partie à temps (0M2TGRUX).
+
+## ⚡ GESTION PLUS RAPIDE + PRÉCÉDENT / SUIVANT + PLUSIEURS FENÊTRES — 10/12/2026 (gérant : « pourquoi admin est au ralenti… corrige », « revenir en arrière un par un », « ouvrir plusieurs pages »)
+- **Mesuré avant de corriger** (Playwright sur le site, `scratchpad/perf/probe.cjs`) : la page Atelier lançait plus de 70 lectures
+  de la boîte Gmail d'un coup (30 s de réseau, 2 machines serveur saturées → tout le reste ralentit) ; l'accueil demandait
+  3 fois le matériel et 2 fois les produits ; `/api/admin/orders` = 750 Ko NON compressés, 2 s de serveur, relu à chaque écran ;
+  la synchro de la boîte mail (5 à 9 s) partait pendant le chargement.
+- **Corrigé** : `MessagesEmail` ne lit la boîte que lorsque le bloc arrive à l'écran, 2 lectures à la fois, mémoire 10 min
+  (fiche à imprimer : tout de suite) · `adminFetch.js` (garde-réseau posé par AdminShell) : deux lectures identiques en même temps
+  n'en font qu'une ; une écriture marque la mémoire périmée (`marquerPerime`) · `adminCache.js` : une copie de moins de 20 s n'est
+  pas relue, sauf après un enregistrement ou « Actualiser » · `src/lib/jsonCompresse.js` : grosses lectures compressées
+  (orders, products, pending-replies, ventes-produits, materiel, reviews, quotes ; 737 Ko → 134 Ko) · synchro boîte mail et
+  battement lancés 6 s après l'ouverture.
+- **Navigation** : boutons ‹ › dans la barre du haut (ordinateur ; l'appli s'ouvre dans une fenêtre sans barre de navigation),
+  bouton « nouvelle fenêtre » ; sur téléphone la flèche du haut revient à l'écran d'AVANT (`revenir`, pile `niv-nav-pile`),
+  sinon à l'écran parent. Le retour du navigateur et la position dans la page marchaient déjà.
+- **Plusieurs onglets / fenêtres** : un nouvel onglet redemandait le mot de passe (clé en sessionStorage). Il la reçoit maintenant
+  d'un onglet de Gestion déjà ouvert (`partagerCle` / `demanderCle`, BroadcastChannel, 300 ms). Aucun autre onglet ouvert → mot de
+  passe demandé, comme avant. AdminShell n'affiche l'écran qu'une fois ce passage fait (`pret`).
+- ⛔ Dans AdminShell, ne rien lire du navigateur (historique, stockage) PENDANT le rendu : erreur React d'affichage (#425).
+  Le lire dans un effet (`peutPrec`).
+- Test : `scratchpad/perf/local.cjs` = nouveau code en local (`next start`) + lectures relayées vers le site, écritures bloquées.

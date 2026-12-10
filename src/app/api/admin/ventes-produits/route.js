@@ -6,6 +6,7 @@ import { getSiteOrders } from "@/lib/firebase";
 import { getCatalogAdmin } from "@/lib/catalog";
 import { detaillerCommande } from "@/lib/detailProduit";
 import { ventesDesCommandes } from "@/lib/ventesProduits";
+import { jsonCompresse } from "@/lib/jsonCompresse";
 
 export const dynamic = "force-dynamic";
 
@@ -27,5 +28,5 @@ export async function GET(req) {
     try { pairs = Array.isArray(o.stock) ? o.stock : JSON.parse(o.stock || "[]"); } catch { pairs = []; }
     if (Array.isArray(pairs) && pairs.length) devisStock.push({ statut: o.status || "", date: o.createdAt || "", pairs });
   }
-  return Response.json({ ok: true, ventes, devisStock, commandesLues: orders.length, at: new Date().toISOString() });
+  return jsonCompresse(req, { ok: true, ventes, devisStock, commandesLues: orders.length, at: new Date().toISOString() });
 }

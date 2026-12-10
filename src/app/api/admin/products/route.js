@@ -2,6 +2,7 @@ import { MP_BOITES } from "@/lib/marquePages";
 import { SOCLES } from "@/lib/socles";
 import { getStockMap, getImageOverrides, getPromos, isAdmin } from "@/lib/stock";
 import { getCatalogAdmin } from "@/lib/catalog";
+import { jsonCompresse } from "@/lib/jsonCompresse";
 
 export const dynamic = "force-dynamic";
 
@@ -102,5 +103,5 @@ export async function GET(req) {
         variantTitle: b.titre, image: b.image, price: b.prix, salePrice: null, stock: typeof map[b.stockId] === "number" ? map[b.stockId] : null, isOption: true });
     }
   }
-  return Response.json({ rows, catalog, editable });
+  return jsonCompresse(req, { rows, catalog, editable });
 }

@@ -355,7 +355,7 @@ export default function AtelierPage() {
                             <ApercuClient item={item} side={side} titre={false} />
                           ) : preview ? (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={preview} alt={`Gravure ${side} placée par le client`} style={{ width: "100%", borderRadius: 8, border: "1px solid #ddd", background: "#111" }} />
+                            <img loading="lazy" decoding="async" src={preview} alt={`Gravure ${side} placée par le client`} style={{ width: "100%", borderRadius: 8, border: "1px solid #ddd", background: "#111" }} />
                           ) : (
                             <div style={{ width: "100%", aspectRatio: "1", borderRadius: 8, border: "1px dashed #ccc", display: "flex", alignItems: "center", justifyContent: "center", color: "#aaa", fontSize: "0.8rem", textAlign: "center", padding: 8 }}>
                               Visuel non capturé<br />(commande antérieure)
@@ -374,7 +374,7 @@ export default function AtelierPage() {
                       <div key={ph.src} style={{ width: 160 }}>
                         <div style={{ fontSize: "0.8rem", fontWeight: 600, marginBottom: 4 }}>{ph.titre}{item.verre ? ` — verre ${item.verre}` : ""}</div>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={ph.src} alt={ph.titre} style={{ width: "100%", borderRadius: 8, border: "1px solid #ddd" }} />
+                        <img loading="lazy" decoding="async" src={ph.src} alt={ph.titre} style={{ width: "100%", borderRadius: 8, border: "1px solid #ddd" }} />
                         <a href={ph.src} download style={{ fontSize: "0.78rem", color: "var(--gold-dark)" }}>Télécharger</a>
                       </div>
                     ))}

@@ -7315,3 +7315,9 @@ body.impression-mesure .zone-impression.fp2 { display: flex !important; flex-dir
 .tv-mark:hover{background:#e9f7ee}
 .tv-mark[disabled],.tv-annule[disabled]{opacity:.5;cursor:wait}
 @media print{.tv{border-color:#000;background:#fff;color:#000}.tv-coche{background:#000}.tv-txt small{color:#000}.tv-annule,.tv-mark{display:none}}
+
+/* ===== Gestion : boutons précédent / suivant + nouvelle fenêtre (10/12/2026) ===== */
+.ash-hist { display: flex; gap: 6px; flex: none; }
+.ash-hist .ash-ibtn { padding: 0; width: 36px; }
+.ash-win { padding: 0; width: 36px; }
+@media (max-width: 900px) { .ash-hist, .ash-win { display: none; } }
