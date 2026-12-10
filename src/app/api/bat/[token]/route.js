@@ -1,4 +1,5 @@
 import { getBatThreadByToken, batCustomerMessage } from "@/lib/stock";
+import { updateSiteOrder } from "@/lib/firebase";
 import { sendEmail, emailLayout, escapeHtml, BRAND } from "@/lib/email";
 
 export const dynamic = "force-dynamic";
@@ -31,6 +32,10 @@ export async function POST(req, { params }) {
 
   const th = await batCustomerMessage(params.token, { text, decision });
   if (!th) return Response.json({ error: "Lien invalide." }, { status: 404 });
+  // Grand « APERÇU VALIDÉ » sur la commande (10/12/2026) : la cliente a cliqué « Je valide ».
+  if (decision === "valide" && th.orderId) {
+    try { await updateSiteOrder(th.orderId, { apercuValide: { at: Date.now(), par: "cliente" } }); } catch { /* jamais bloquant */ }
+  }
 
   // Notifie l'atelier (e-mail).
   const to = (process.env.CONTACT_EMAIL || BRAND.contact || "").trim();

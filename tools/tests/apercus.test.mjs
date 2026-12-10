@@ -41,5 +41,22 @@ t("puis la plus ancienne limite", g.a_envoyer[1].ref === "L1");
 t("urgence aujourd'hui (limite passée)", g.a_envoyer[1].urgence === "today");
 t("groupes", g.valide[0]?.ref === "V1" && g.relire[0]?.ref === "R1" && g.attente.map((x) => x.ref).sort().join() === "Q1,W1");
 t("devis sans image mais aperçu parti : gardé", g.attente.some((x) => x.ref === "Q1"));
+// Aperçu envoyé par « Écrire à ce client » (dossier `comms`) et grand « APERÇU VALIDÉ » sur la commande (10/12/2026).
+const mail = (ref, extra = {}) => ({ from: "nous", subject: `Votre commande ${ref} : l'aperçu`, photos: ["abcdefghij"], at: Date.parse("2026-12-09T15:00:00Z"), ...extra });
+const g2 = classerApercus([
+  cmd("D1", { ...photo, customerEmail: "d1@x.fr" }),
+  cmd("D2", { ...photo, customerEmail: "d2@x.fr" }),
+  cmd("D3", { ...photo, customerEmail: "d3@x.fr", apercuValide: { at: 5, par: "gerant" } }),
+  cmd("D4", { ...photo, customerEmail: "d4@x.fr" }), cmd("D5", { ...photo, customerEmail: "d4@x.fr" }),
+], {}, now, {
+  "d1@x.fr": { messages: [mail("D1")] },
+  "d2@x.fr": { messages: [mail("D2"), { from: "cliente", text: "C'est parfait", orderRef: "D2", at: Date.parse("2026-12-09T16:00:00Z") }] },
+  "d4@x.fr": { messages: [mail("??", { subject: "Bonjour" })] },
+});
+t("aperçu par e-mail → attente", g2.attente.some((x) => x.ref === "D1"));
+t("réponse après aperçu par e-mail → relire", g2.relire.some((x) => x.ref === "D2"));
+t("validé sur la commande → validés (même sans fil)", g2.valide.some((x) => x.ref === "D3" && x.apercuValide?.par === "gerant"));
+t("mail sans référence + 2 commandes en cours : ne compte pas", g2.a_envoyer.some((x) => x.ref === "D4") && g2.a_envoyer.some((x) => x.ref === "D5"));
+t("mail d'avant la commande ignoré", classerApercus([cmd("D6", { ...photo, customerEmail: "d6@x.fr" })], {}, now, { "d6@x.fr": { messages: [mail("D6", { at: 1 })] } }).a_envoyer.length === 1);
 console.log(ko ? `${ko} échec(s), ${ok} ok` : `✓ ${ok} vérifications`);
 process.exit(ko ? 1 : 0);

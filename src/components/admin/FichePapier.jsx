@@ -30,6 +30,7 @@ import { delaiCommande, jourFr } from "@/lib/delaiCommande";
 import { etatPrio } from "@/lib/prioritaire";
 import PhotosEmballage from "@/components/admin/PhotosEmballage";
 import { PhotosNoel } from "@/components/admin/OptionsVendues";
+import TamponValide from "@/components/admin/TamponValide";
 
 const heure = (iso) => {
   const d = new Date(iso || 0);
@@ -111,6 +112,7 @@ export default function FichePapier({ order }) {
         </div>
       </div>
 
+      <TamponValide order={order} taille="moyen" />
       {alertes.map((a, i) => <div key={i} className="fp2-al">⚠️ {a}</div>)}
 
       <div className={`fp2-grille${compact ? " g2" : ""}`}>

@@ -25,6 +25,7 @@ import { lienSuivi, numerosSuivi, joindreSuivis } from "@/lib/suiviColis";
 import { paysDeLaCommande } from "@/lib/paysLivraison";
 import { FLAGS, FLAG_PAR_ID, chipsDe, pastilleProvenance, modeDe, statutDe, statutInfo, estActive, estFinie, euro, ageDe, dateFr, refDe, hrefFiche, adresseLigne } from "@/lib/fileCommandes";
 import { nomAffiche } from "@/lib/nomLivraison";
+import TamponValide from "@/components/admin/TamponValide";
 
 const MODE_IC = { express: "bolt", relais: "pin", retrait: "user", domicile: "home" };
 
@@ -292,6 +293,7 @@ export default function CarteCommande({ o, aReglerGravure = 0, pos, inBoard = fa
         {mode.k === "relais" && o.relaisPoint ? <><span className="dot">·</span><span>{o.relaisPoint}</span></> : null}
         {pays.etranger ? <><span className="dot">·</span><b style={{ color: "var(--ash-bad)" }}>{pays.drapeau} {pays.nom}</b></> : null}
       </div>
+      <TamponValide order={o} taille="moyen" />
       {o.avisExpedition?.statut === "programme" || o.avisExpedition?.statut === "erreur" ? <AvisExpeditionProgramme o={o} petit /> : null}
       {aReglerGravure > 0 ? <Link href={`${fiche}#fc-articles`} className="fq-aregler" title="Contrôle avant gravure : texte sans fichier / police inconnue, image sans fichier, taille…">⛔ {aReglerGravure} chose{aReglerGravure > 1 ? "s" : ""} à régler avant de graver</Link> : null}
       {chips.length || venue ? <div className="fq-chips">{chips.map((c) => <Pill key={c.k} tone={c.tone} ic={{ prio: "bolt", express: "bolt", immediate: "bolt", pays: "flag", reponse: "mail", cadeau: "gift", dateimage: "alert", alerte: "alert", surmesure: "pen", emailfix: "mail", test: "tag" }[c.k]}>{c.lib}</Pill>)}{venue ? <span className="fq-pill line pv-src" title="D'où vient la cliente"><i style={{ background: venue.couleur }} />Venue de : <b>{venue.nom}</b>{venue.extra ? ` · ${venue.extra}` : ""}</span> : null}</div> : null}

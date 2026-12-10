@@ -52,16 +52,43 @@ export function etatFil(thread) {
   return "attente";
 }
 
+// Aperçus envoyés par « Écrire à ce client » (/api/admin/send-client-email) : ils ne passent pas par le fil Aperçu
+// mais sont rangés dans le dossier de la cliente (section `comms`, clé = e-mail) avec leur image (`photos`).
+// On les ajoute au fil de la commande (10/12/2026), avec les réponses de la cliente qui y sont rangées.
+const normEmail = (e) => String(e || "").trim().toLowerCase();
+export function filAvecDossier(order, thread, dossier, nbCommandesActives = 1) {
+  const base = Array.isArray(thread?.messages) ? thread.messages : [];
+  const debut = Date.parse(order?.createdAt || "") || 0;
+  const ref = String(order?.ref || "");
+  const enPlus = [];
+  for (const m of Array.isArray(dossier?.messages) ? dossier.messages : []) {
+    if (!m || (Number(m.at) || 0) < debut) continue;
+    const lie = (m.orderId && m.orderId === order.id) || (ref && (m.orderRef === ref || String(m.subject || "").includes(ref)));
+    // Un message sans référence ne compte que si la cliente n'a qu'une commande en cours.
+    if (!lie && (m.orderId || m.orderRef || nbCommandesActives > 1)) continue;
+    if (m.from === "nous" && Array.isArray(m.photos) && m.photos.length) enPlus.push({ from: "atelier", photos: m.photos, at: m.at });
+    else if (m.from === "cliente") enPlus.push({ from: "cliente", text: m.text || "", decision: m.decision || "", at: m.at });
+  }
+  return enPlus.length ? { ...(thread || {}), messages: [...base, ...enPlus] } : thread;
+}
+
 const estExpress = (o) => /express|chronopost/i.test(String(o?.shippingMethod || ""));
 
 // → { a_envoyer:[], relire:[], attente:[], valide:[] }, chaque entrée prête pour l'écran.
-export function classerApercus(orders, threads = {}, maintenant = Date.now()) {
+export function classerApercus(orders, threads = {}, maintenant = Date.now(), comms = {}) {
   const g = { a_envoyer: [], relire: [], attente: [], valide: [] };
   const auj = numJour(maintenant);
+  const actives = {};
+  for (const o of Array.isArray(orders) ? orders : []) {
+    if (o && !o.test && ACTIFS.has(o.status || "")) { const e = normEmail(o.customerEmail); actives[e] = (actives[e] || 0) + 1; }
+  }
   for (const o of Array.isArray(orders) ? orders : []) {
     if (!o || o.test || o.rattacheA?.id || !ACTIFS.has(o.status || "")) continue;
-    const th = threads?.[o.id] || null;
-    const etat = etatFil(th);
+    const e = normEmail(o.customerEmail);
+    const th = filAvecDossier(o, threads?.[o.id] || null, comms?.[e], actives[e] || 1);
+    // Grand « APERÇU VALIDÉ » posé sur la commande (cliente ou gérant) : prime sur le fil.
+    const valideLe = o.apercuValide && Number(o.apercuValide.at) > 0 ? o.apercuValide : null;
+    const etat = valideLe ? "valide" : etatFil(th);
     const pieces = piecesAvecPhoto(o);
     // Un aperçu déjà parti dans le fil suffit aussi (commande sur devis dont la photo est venue par e-mail).
     if (!pieces.length && etat === "a_envoyer") continue;
@@ -72,6 +99,7 @@ export function classerApercus(orders, threads = {}, maintenant = Date.now()) {
       createdAt: o.createdAt || "", express: estExpress(o), prio: Boolean(o.prioritaire),
       limite, limiteTxt: limite != null ? jourFr(limite) : "",
       urgence: limite == null ? "" : limite <= auj ? "today" : limite === auj + 1 ? "soon" : "",
+      apercuValide: valideLe,
       pieces: pieces.length ? pieces : [{ nom: (o.items?.[0]?.name) || "Article", variante: "", photo: "", apercu: "" }],
     });
   }

@@ -42,6 +42,7 @@ import PieceAUtiliser from "@/components/admin/PieceAUtiliser";
 import FichierAGraver from "@/components/admin/FichierAGraver";
 import EcranAllume from "@/components/admin/EcranAllume";
 import { isUrl, designFromSpec, sideConfig, sidesOf } from "@/lib/atelierCotes";
+import TamponValide from "@/components/admin/TamponValide";
 
 // Un article est un « verre gravé » si son produit est dans la catégorie verres
 // (ou, à défaut, si son identifiant commence par « verre »).
@@ -286,6 +287,7 @@ export default function AtelierPage() {
                     </span>
                   </div>
 
+                  <TamponValide order={o} taille="moyen" />
                   {/* Date écrite dans l'image non cochée / non lue (26/10/2026) : rappel, jamais un blocage. */}
                   {Array.isArray(o.alerteImage) && o.alerteImage.length && g.travaux.findIndex((t) => t.o.id === o.id) === idx ? (
                     <div style={{ background: "#fdecec", border: "2px solid #d64545", borderRadius: 8, padding: "8px 12px", margin: "0 0 10px", fontSize: "0.88rem" }}>

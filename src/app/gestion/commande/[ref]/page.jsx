@@ -14,6 +14,8 @@
 // Mêmes API qu'avant ; jamais de prompt / confirm ; la fiche papier (FichePapier +
 // imprimerFiche) et /gestion/fiches restent telles quelles.
 // =============================================================================
+import TamponValide from "@/components/admin/TamponValide";
+import { piecesAvecPhoto } from "@/lib/apercus";
 import BarriereErreur from "@/components/admin/BarriereErreur";
 import ResumeAGraver from "@/components/admin/ResumeAGraver";
 import AvisExpeditionProgramme from "@/components/admin/AvisExpeditionProgramme";
@@ -194,6 +196,11 @@ export default function FicheCommandePage() {
   const annotate = useCallback(async (patch, texte) => {
     setOrders((os) => os.map((x) => (x.id === o.id ? { ...x, ...patch } : x)));
     try { await api({ id: o.id, action: "annotate", ...patch }); montrer(texte || "Enregistré"); } catch (e) { montrer("Échec : " + e.message); }
+  }, [api, o, montrer]);
+  // Grand « APERÇU VALIDÉ » (10/12/2026) : posé ou retiré par le gérant.
+  const marquerValide = useCallback((v) => {
+    setOrders((os) => os.map((x) => (x.id === o.id ? { ...x, apercuValide: v ? { at: Date.now(), par: "gerant" } : null } : x)));
+    api({ id: o.id, action: "annotate", apercuValide: v }).then(() => montrer(v ? "Aperçu marqué validé" : "Validation retirée")).catch((e) => montrer("Échec : " + e.message));
   }, [api, o, montrer]);
   async function rembourser() {
     setBusy(true); setConfirm("");
@@ -378,6 +385,7 @@ export default function FicheCommandePage() {
       </div>
       {error ? <div className="notice" style={{ marginTop: 10 }}>{error}</div> : null}
 
+      {o.apercuValide || piecesAvecPhoto(o).length ? <TamponValide order={o} onChange={marquerValide} /> : null}
       {alertes.length ? <div className="fc-alerts">{alertes.map((a) => <div key={a.k} className={`fc-alert ${a.tone}`}><Ic n={a.ic} /><span>{a.txt}</span>{a.jump ? <button type="button" className="fc-btn sm act" onClick={() => document.getElementById(a.jump)?.scrollIntoView({ behavior: "smooth" })}>Voir</button> : null}</div>)}</div> : null}
 
       {o.prioritaire ? <PrioBloc o={o} busy={busy}

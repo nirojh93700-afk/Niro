@@ -118,6 +118,9 @@ export async function POST(req) {
     }
     // Gestion › Commandes › « Par produit » (03/12/2026) : pièces cochées « faites » (numéros des lignes de la commande).
     if (Array.isArray(body.piecesFaites)) patch.piecesFaites = [...new Set(body.piecesFaites.map((n) => Number(n)).filter((n) => Number.isInteger(n) && n >= 0 && n < 200))].sort((x, y) => x - y);
+    // Grand « APERÇU VALIDÉ » (10/12/2026) : posé ou retiré par le gérant ({ apercuValide: true | false }).
+    if (body.apercuValide === true) patch.apercuValide = { at: Date.now(), par: "gerant" };
+    if (body.apercuValide === false) patch.apercuValide = null;
     if (!Object.keys(patch).length) return Response.json({ error: "Rien à enregistrer." }, { status: 400 });
     const ok = await updateSiteOrder(id, patch);
     return Response.json({ ok, patch });

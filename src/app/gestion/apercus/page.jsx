@@ -10,12 +10,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import PageHead from "@/components/admin/PageHead";
+import TamponValide from "@/components/admin/TamponValide";
 
 const GROUPES = [
   { k: "a_envoyer", t: "À envoyer", sous: "Les express et les plus pressées d'abord.", bouton: "Envoyer l'aperçu", ouvert: true },
   { k: "relire", t: "Réponses à relire", sous: "La cliente a répondu après l'aperçu.", bouton: "Lire la réponse", ouvert: true },
   { k: "attente", t: "En attente de la cliente", sous: "Aperçu parti, pas encore de réponse.", bouton: "Voir le fil", ouvert: true },
-  { k: "valide", t: "Validés", sous: "Prêts à graver.", bouton: "Voir le fil", ouvert: false },
+  { k: "valide", t: "Validés", sous: "Prêts à graver.", bouton: "Voir le fil", ouvert: true },
 ];
 const ETAT = {
   relire: { c: "r", t: "La cliente a répondu après l'aperçu : à relire (validation ou modification)." },
@@ -24,8 +25,8 @@ const ETAT = {
 };
 const fiche = (ref) => `/gestion/commande/${encodeURIComponent(ref)}`;
 
-function Carte({ x, g }) {
-  const e = ETAT[g.k];
+function Carte({ x, g, onValide, occupe }) {
+  const e = g.k === "valide" ? null : ETAT[g.k];
   return (
     <article className="apx-card">
       <header>
@@ -36,7 +37,9 @@ function Carte({ x, g }) {
           {x.limiteTxt ? <span className={`apx-lim ${x.urgence}`}>À expédier avant {x.limiteTxt}</span> : null}
         </div>
       </header>
+      {g.k === "valide" ? <TamponValide order={x} onChange={(v) => onValide(x, v)} occupe={occupe} valideFil /> : null}
       {e ? <p className={`apx-etat ${e.c}`}>{e.t}</p> : null}
+      {g.k === "relire" || g.k === "attente" ? <TamponValide order={x} onChange={(v) => onValide(x, v)} occupe={occupe} /> : null}
       {x.pieces.map((p, i) => (
         <div className="apx-piece" key={i}>
           <p className="apx-pn">{p.nom}{p.variante ? <span> · {p.variante}</span> : null}</p>
@@ -60,15 +63,27 @@ export default function ApercusPage() {
   const [data, setData] = useState(null);
   const [err, setErr] = useState("");
 
-  useEffect(() => {
-    let k = "";
-    try { k = sessionStorage.getItem("niv-admin-key") || ""; } catch { /* navigation privée */ }
-    if (!k) { setErr("Mot de passe de Gestion demandé : ouvrez d'abord l'accueil de Gestion."); return; }
-    fetch("/api/admin/apercus", { headers: { "x-admin-key": k }, cache: "no-store" })
+  const [occupe, setOccupe] = useState("");
+  const cle = () => { try { return sessionStorage.getItem("niv-admin-key") || ""; } catch { return ""; } };
+  const charger = () => {
+    const k = cle();
+    if (!k) { setErr("Mot de passe de Gestion demandé : ouvrez d'abord l'accueil de Gestion."); return Promise.resolve(); }
+    return fetch("/api/admin/apercus", { headers: { "x-admin-key": k }, cache: "no-store" })
       .then((r) => r.json())
       .then((d) => { if (d?.ok) setData(d.groupes); else setErr(d?.error || "Lecture impossible."); })
       .catch(() => setErr("Lecture impossible (réseau)."));
-  }, []);
+  };
+  useEffect(() => { charger(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Poser ou retirer le grand « APERÇU VALIDÉ » sur la commande.
+  const onValide = async (x, v) => {
+    setOccupe(x.id);
+    try {
+      const r = await fetch("/api/admin/orders", { method: "POST", headers: { "content-type": "application/json", "x-admin-key": cle() }, body: JSON.stringify({ id: x.id, action: "annotate", apercuValide: v }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d?.ok) setErr(d?.error || "Enregistrement impossible.");
+      await charger();
+    } finally { setOccupe(""); }
+  };
 
   const n = (k) => (data?.[k] || []).length;
   return (
@@ -89,7 +104,7 @@ export default function ApercusPage() {
       {data ? GROUPES.map((g) => (
         <details className={`apx-grp g-${g.k}`} key={g.k} open={g.ouvert}>
           <summary><h2>{g.t} <span className="apx-n">{n(g.k)}</span></h2><p>{g.sous}</p></summary>
-          {n(g.k) ? <div className="apx-grid">{data[g.k].map((x) => <Carte key={x.id} x={x} g={g} />)}</div> : <p className="faint">Rien ici.</p>}
+          {n(g.k) ? <div className="apx-grid">{data[g.k].map((x) => <Carte key={x.id} x={x} g={g} onValide={onValide} occupe={occupe === x.id} />)}</div> : <p className="faint">Rien ici.</p>}
         </details>
       )) : null}
     </div>
