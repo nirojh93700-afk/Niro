@@ -19,6 +19,7 @@
   machine (rouge contour, bleu découpes à jour, noir gravure).
 - ⚠️ **PRIX = EXEMPLES de ma main, à fixer par lui** : 10 cartes 19,90 € · 25 = 39,90 € · 50 = 69,90 € · 100 = 119,90 € ; recto verso + 30 %. Recherche du 10/12 : aucune grille
   fiable trouvée pour des cartes en bois gravées (seul repère : 100 cartes en aluminium à graver 27,99 € chez LaserPecker, vierges).
+- ✅ v2 (10/12 soir, gérant : « pour le verso, il faut que ça soit payant ») : le verso était déjà à + 30 % ; il est maintenant écrit EN EUROS sur le bouton (« Recto verso + 12,00 € » pour 25 cartes, + 36,00 € pour 100), avec la phrase « Le recto est compris dans le prix. La gravure du verso est en supplément. » et une ligne « Gravure du verso » dans le résumé. Le montant reste un exemple : il doit donner le sien.
 - À valider par lui : les prix · le bois et son épaisseur (une carte demande 1 à 2 mm) · les 10 modèles et 6 motifs · la carte « support de téléphone » d'Atomm non reprise (principe
   pas compris) · cartes en métal noir / papier non reprises · aperçu à valider avant de graver un lot.
 - Vérifié Chromium 390 / 1280 (`scratchpad/carte/test.cjs`, 32 vérifications) : 0 débordement, 0 erreur JS, aucun texte hors de la carte sur les 10 modèles, totaux

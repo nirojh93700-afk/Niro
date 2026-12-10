@@ -208,6 +208,7 @@ __HEADER__
       <div id="lignesR"></div><button type="button" class="cdv-plus" id="plusR">+ Ajouter une ligne</button>
       <div class="cdv-cote" style="margin-top:18px">Recto seul ou recto verso ?</div>
       <div class="cdv-seg" id="faces"></div>
+      <p class="cdv-sub">Le recto est compris dans le prix. La gravure du verso est en supplément.</p>
       <div id="blocVerso" hidden>
         <div class="cdv-cote">Au verso <small>le nom en grand y est repris</small></div>
         <div id="lignesV"></div><button type="button" class="cdv-plus" id="plusV">+ Ajouter une ligne</button>
@@ -446,10 +447,11 @@ function dessiner(){
   const l=lienQR();$("qrMsg").textContent=!S.qr.trim()?"Laissez vide pour une carte sans QR code.":l?"✓ Le QR code est sur l'aperçu : scannez-le avec votre téléphone pour l'essayer.":"Ce lien n'est pas reconnu. Exemple : https://votre-site.fr";
   $("qrMsg").style.color=S.qr.trim()&&!l?"#b3261e":"";
   // résumé
-  const mod=D.modeles.find(m=>m.id===S.modele),lot=D.lots.find(x=>x.id===S.lot),px=prix();
+  const mod=D.modeles.find(m=>m.id===S.modele),lot=D.lots.find(x=>x.id===S.lot),px=prix(),sup=Math.round((Math.round(lot.prix*(1+D.versoPct)*10)/10-lot.prix)*100)/100;
+  const pv=$("faces").querySelector('[data-v="rv"] small');if(pv)pv.textContent="+ "+eur(sup);
   $("prixLead").textContent="dès "+eur(D.lots[0].prix)+" les "+D.lots[0].n+" cartes";
   const L=[["Modèle",mod.nom+(g.P?" (carte verticale)":"")],["Format","85,6 × 54 mm, bois clair"],["Nom en grand",S.titre.trim()||"à écrire"],
-    ["Faces",S.faces==="rv"?"recto verso":"recto seul"],["Logo",S.logo==="aucun"?"aucun":S.logo==="image"?(S.img?"votre logo":"logo à choisir"):"initiales "+(S.init||"").toUpperCase()],
+    ["Faces",S.faces==="rv"?"recto verso":"recto seul"],...(S.faces==="rv"?[["Gravure du verso","+ "+eur(sup)]]:[]),["Logo",S.logo==="aucun"?"aucun":S.logo==="image"?(S.img?"votre logo":"logo à choisir"):"initiales "+(S.init||"").toUpperCase()],
     ["QR code",l?"oui":"non"],["Écriture",police()[1]]];
   if(aj)L.push(["Motif ajouré",D.motifs.find(m=>m[0]===S.motif)[1]]);
   L.push(["Quantité",lot.n+" cartes"]);
