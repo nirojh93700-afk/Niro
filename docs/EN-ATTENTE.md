@@ -898,3 +898,6 @@ En attente de SA décision :
 - 10/12 (capture du gérant : menu du téléphone bloqué quand des rayons sont ouverts, « je peux plus descendre ») → corrigé dans la maquette (v2) :
   le menu ouvert défile dans l'écran (hauteur = écran moins l'en-tête), un seul univers ouvert à la fois, polices du site rétablies dans l'aperçu.
   ⚠️ Au « applique » : garder `max-height` + `overflow-y:auto` sur `.nav.open` (le menu est posé sous un en-tête collant : sans ça il dépasse l'écran).
+- 10/12 (gérant : « des petites photos à côté, dans le menu, pour montrer c'est quoi comme produit ») → v3 : chaque rayon du menu porte la photo
+  de sa première création (42 px, arrondie), sur ordinateur et sur téléphone. Corrigé aussi : `.nav.open{justify-content:flex-start}` (le menu du
+  téléphone est une colonne centrée : dès qu'il dépasse l'écran, le haut devenait inatteignable — c'était la vraie cause du blocage).

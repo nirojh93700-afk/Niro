@@ -76,30 +76,35 @@ src = re.sub(r'src="(/[^"]+)"', photo, src)
 def rayons(u):
     s = open(os.path.join(WORK, f"u-{u}.html"), encoding="utf-8").read()
     out = []
-    for m in re.finditer(r'<section class="ur[^"]*" id="(r-[^"]+)">(.{0,400})', s, flags=re.S):
+    for m in re.finditer(r'<section class="ur[^"]*" id="(r-[^"]+)">(.*?)(?=<section class="ur|</main>)', s, flags=re.S):
         t = re.search(r'<h[23][^>]*>(.*?)</h[23]>', m.group(2), flags=re.S)
         if not t: continue
         txt = html.unescape(re.sub(r"<[^>]+>", " ", t.group(1)))
         n = re.search(r"(\d+)\s+créations?", txt)
         nom = re.sub(r"\s*\d+\s+créations?\s*$", "", re.sub(r"\s+", " ", txt)).strip()
-        out.append({"id": m.group(1), "nom": nom, "n": int(n.group(1)) if n else 0})
+        # petite photo du rayon = la photo de sa première création
+        ph = re.search(r'<img class="uc-ph[^"]*" src="([^"]+)"', m.group(2))
+        fp = fichier(ph.group(1)) if ph else None
+        try: img = uri(fp, 112, 72) if fp else ""
+        except Exception: img = ""
+        out.append({"id": m.group(1), "nom": nom, "n": int(n.group(1)) if n else 0, "img": img})
     return out
 MENUS = {}
 for u in ["bijoux", "verres", "enfants", "mariage", "maison", "papeterie", "cadeaux"]:
     r = rayons(u)
     if len(r) >= 2:
-        MENUS[f"/boutique/{u}"] = [{"href": f"/boutique/{u}#{x['id']}", "nom": x["nom"], "n": x["n"]} for x in r]
+        MENUS[f"/boutique/{u}"] = [{"href": f"/boutique/{u}#{x['id']}", "nom": x["nom"], "n": x["n"], "img": x["img"]} for x in r]
 cr = rayons("cristal")
 if cr:
     cible = {"Blocs photo 3D": "/cristaux", "Cristaux déjà gravés": "/cristaux-graves"}
-    MENUS["/cristaux"] = [{"href": cible.get(x["nom"], f"/boutique/cristal#{x['id']}"), "nom": x["nom"], "n": x["n"]} for x in cr]
+    MENUS["/cristaux"] = [{"href": cible.get(x["nom"], f"/boutique/cristal#{x['id']}"), "nom": x["nom"], "n": x["n"], "img": x["img"]} for x in cr]
 
 NOTES = '''<div class="mq-bar" role="region" aria-label="Maquette">
   <div class="mq-in"><b>Maquette, rien n’est en ligne</b>
     <button type="button" class="mq-go" id="mqGo">Essayer le défilement doux</button>
     <button type="button" class="mq-more" id="mqMore" aria-expanded="false">Ce qui change</button></div>
   <ul class="mq-notes" id="mqNotes" hidden>
-    <li><b>1 · Menu déroulant</b> : sur ordinateur, passez la souris sur Bijoux, Verres, Bébé &amp; Enfant, Mariage, Maison, Papeterie ou Cristal : les rayons s’ouvrent dessous. Sur téléphone, ouvrez le menu (☰) et touchez la petite flèche à droite d’un univers : un seul s’ouvre à la fois, et le menu défile sous le doigt. Le logo et l’en-tête ne changent pas.</li>
+    <li><b>1 · Menu déroulant</b> : sur ordinateur, passez la souris sur Bijoux, Verres, Bébé &amp; Enfant, Mariage, Maison, Papeterie ou Cristal : les rayons s’ouvrent dessous, chacun avec une petite photo d’une de ses créations. Sur téléphone, ouvrez le menu (☰) et touchez la petite flèche à droite d’un univers : un seul s’ouvre à la fois, et le menu défile sous le doigt. Le logo et l’en-tête ne changent pas.</li>
     <li><b>2 · Retour en haut</b> : un bouton rond apparaît en bas à droite dès qu’on est descendu. Sur téléphone, il n’apparaît que lorsqu’on remonte la page, et s’efface seul au bout de 3 secondes.</li>
     <li><b>3 · Défilement doux</b> : la page glisse au lieu de sauter (bouton « retour en haut », liens « Voir les prix » des fiches, rayons du menu). Touchez « Essayer le défilement doux » ci-dessus.</li>
     <li><b>4 · Cartes qui s’inclinent</b> : sur ordinateur, les photos des produits suivent légèrement la souris. Rien sur téléphone.</li>
@@ -124,10 +129,14 @@ html{scroll-padding-top:150px}
 .nvd{position:relative;display:inline-flex;align-items:center}
 .nvd>a::after{content:"";display:inline-block;width:5px;height:5px;margin-left:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);opacity:.55;transition:transform .2s}
 .nvd-btn{display:none}
-.nvd-panel{position:absolute;top:calc(100% + 11px);left:50%;transform:translate(-50%,6px);min-width:236px;background:#fff;border:1px solid var(--line,#ece3d2);border-radius:14px;box-shadow:0 18px 40px rgba(60,45,15,.16);padding:8px;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:70;text-align:left}
+.nvd-panel{position:absolute;top:calc(100% + 11px);left:50%;transform:translate(-50%,6px);min-width:270px;background:#fff;border:1px solid var(--line,#ece3d2);border-radius:14px;box-shadow:0 18px 40px rgba(60,45,15,.16);padding:8px;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:70;text-align:left}
 .nvd-panel::before{content:"";position:absolute;left:0;right:0;top:-13px;height:13px}
 .nvd-panel a{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:9px 12px;border-radius:9px;font-size:.88rem;font-weight:500;color:var(--ink,#241a0c);white-space:nowrap}
 .nvd-panel a small{color:#9a8f7d;font-size:.76rem;font-weight:400}
+.nvd-panel a{align-items:center}
+.nvd-panel a img{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none;background:#f3ead8}
+.nvd-panel a span{flex:1;min-width:0}
+.nvd-panel a.nvd-all{padding-top:11px;padding-bottom:11px}
 .nvd-panel a:hover,.nvd-panel a:focus-visible{background:#f6efe0}
 .nvd-panel a.nvd-all{border-top:1px solid var(--line,#ece3d2);border-radius:0 0 9px 9px;margin-top:4px;color:#8a6a1f;font-weight:600}
 @media (min-width:901px){
@@ -145,7 +154,7 @@ html{scroll-padding-top:150px}
   .nvd-panel::before{display:none}
   .nvd.open .nvd-panel{display:block}
   .nvd-panel a{padding:10px 8px;white-space:normal}
-  .nav.open{flex-wrap:nowrap;max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:96px}
+  .nav.open{justify-content:flex-start;flex-wrap:nowrap;max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:96px}
   .nav.open>*{flex-shrink:0}
 }
 
@@ -191,13 +200,13 @@ if(nav)[].slice.call(nav.querySelectorAll('a')).forEach(function(a){
   var b=d.createElement('button');b.type='button';b.className='nvd-btn';b.setAttribute('aria-expanded','false');
   b.setAttribute('aria-label','Voir les rayons : '+a.textContent.trim());s.appendChild(b);
   var p=d.createElement('div');p.className='nvd-panel';
-  p.innerHTML=m.map(function(r){return '<a href="'+r.href+'"><span>'+r.nom+'</span><small>'+r.n+'</small></a>'}).join('')+
+  p.innerHTML=m.map(function(r){return '<a href="'+r.href+'">'+(r.img?'<img src="'+r.img+'" alt="" loading="lazy">':'')+'<span>'+r.nom+'</span><small>'+r.n+'</small></a>'}).join('')+
     '<a class="nvd-all" href="'+a.getAttribute('href')+'"><span>Tout voir</span><small>→</small></a>';
   s.appendChild(p);
   b.addEventListener('click',function(){var o=!s.classList.contains('open');
     nav.querySelectorAll('.nvd.open').forEach(function(x){x.classList.remove('open');x.querySelector('.nvd-btn').setAttribute('aria-expanded','false')});
     if(o){s.classList.add('open');b.setAttribute('aria-expanded','true');
-      setTimeout(function(){var r=s.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.bottom>n.bottom-90)nav.scrollTop+=r.bottom-n.bottom+100;else if(r.top<n.top)nav.scrollTop-=n.top-r.top+8},30)}});
+      setTimeout(function(){var r=s.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.bottom>n.bottom-90||r.top<n.top)nav.scrollTop+=r.top-n.top-10},30)}});
 });
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.activeElement&&d.activeElement.closest('.nvd'))d.activeElement.blur()});
 
