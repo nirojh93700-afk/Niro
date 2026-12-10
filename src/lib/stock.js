@@ -23,6 +23,7 @@ import { MESSAGE_TEMPLATES_SEED, AUTO_RULES_SEED } from "./messageTemplatesSeed"
 import { REVIEWS_SEED } from "./reviewsSeed";
 import { MATERIEL_SEED } from "./materielSeed";
 import { sansAncienHebergeur } from "./photosLocales";
+import { copieParesseuse } from "./copieParesseuse";
 import { trouverProspect, demandeStop, estAvisNonDistribution, PROSPECT_STATUTS } from "./prospects";
 
 const STORE_NAME = "niv-stock";
@@ -1296,28 +1297,51 @@ let catalogMemory = {};
 // toute écriture « lecture-modification-écriture » sensible (anti-doublon…),
 // sinon on repart d'une copie périmée et on écrase ce qu'un autre serveur a
 // écrit entre-temps (bug du 25/08/2026 : e-mail d'avis envoyé 3 fois).
+let fsLectureEnCours = null; // relecture de la base en cours (partagée par les lectures ordinaires)
+// Lit toutes les sections dans Firestore et les met en mémoire. Rend l'objet lu (à ne jamais modifier :
+// les appelants reçoivent une copie), ou null si la lecture a échoué.
+async function lireCatalogueFirestore(db) {
+  try {
+    const snap = await db.collection(FS_COLLECTION).get();
+    const data = {};
+    for (const doc of snap.docs) {
+      if (!doc.id.startsWith(FS_SECTION_PREFIX)) continue;
+      const section = doc.id.slice(FS_SECTION_PREFIX.length);
+      try {
+        const v = JSON.parse(doc.data()?.json || "null");
+        if (v !== null && v !== undefined) data[section] = v;
+      } catch {}
+    }
+    fsCache.catalog = data;
+    fsCache.catalogAt = Date.now();
+    return data;
+  } catch (e) {
+    console.error("Firestore lecture catalogue:", e.message);
+    return null;
+  }
+}
+
 async function getCatalogRaw(fresh = false) {
   if (useFirestore()) {
-    if (!fresh && fsCache.catalog && Date.now() - fsCache.catalogAt < FS_CACHE_TTL) return cacheCopy(fsCache.catalog);
+    // 10/12/2026 : on ne recopie plus toute la base à chaque lecture (38 copies complètes par fiche
+    // produit, ≈ 3 s) : chaque section n'est recopiée que si l'appelant la lit (copieParesseuse).
+    if (!fresh && fsCache.catalog && Date.now() - fsCache.catalogAt < FS_CACHE_TTL) return copieParesseuse(fsCache.catalog);
     const db = getFirestoreDb();
     if (!db) return catalogMemory;
+    // Mémoire périmée : UNE seule relecture de la base à la fois. Avant, chaque lecture arrivée pendant
+    // la relecture en lançait une autre (8 d'un coup pour une seule page). Une lecture « fresh » garde
+    // la sienne : elle doit voir ce qui a été écrit juste avant elle.
+    if (!fresh && fsLectureEnCours) {
+      const partagee = await fsLectureEnCours;
+      return partagee ? copieParesseuse(partagee) : catalogMemory;
+    }
+    const lecture = lireCatalogueFirestore(db);
+    if (!fresh) fsLectureEnCours = lecture;
     try {
-      const snap = await db.collection(FS_COLLECTION).get();
-      const data = {};
-      for (const doc of snap.docs) {
-        if (!doc.id.startsWith(FS_SECTION_PREFIX)) continue;
-        const section = doc.id.slice(FS_SECTION_PREFIX.length);
-        try {
-          const v = JSON.parse(doc.data()?.json || "null");
-          if (v !== null && v !== undefined) data[section] = v;
-        } catch {}
-      }
-      fsCache.catalog = cacheCopy(data);
-      fsCache.catalogAt = Date.now();
-      return data;
-    } catch (e) {
-      console.error("Firestore lecture catalogue:", e.message);
-      return catalogMemory;
+      const data = await lecture;
+      return data ? copieParesseuse(data) : catalogMemory;
+    } finally {
+      if (fsLectureEnCours === lecture) fsLectureEnCours = null;
     }
   }
   const store = await getStoreSafe();
@@ -3166,7 +3190,9 @@ async function persistCatalog(data, sections) {
         }
         await batch.commit();
         // Cache : on n'y recopie QUE les sections écrites (les autres gardent leur valeur à jour).
-        const maj = avant ? cacheCopy(avant) : {};
+        // Les sections en mémoire ne sont jamais modifiées sur place : on reprend les autres telles
+        // quelles (plus de copie de toute la base à chaque écriture).
+        const maj = avant ? { ...avant } : {};
         for (const section of cles) maj[section] = cacheCopy(data[section]);
         fsCache.catalog = avant ? maj : cacheCopy(data);
         fsCache.catalogAt = Date.now();

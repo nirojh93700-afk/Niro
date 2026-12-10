@@ -4,6 +4,18 @@
 
 # Guide agent — Boutique Niv Création
 
+## 🐢 SITE LENT : CHAQUE PAGE RECOPIAIT TOUTE LA BASE — 10/12/2026 (audit du gérant : « est-ce que tout fonctionne ? ») — correction PRÊTE EN LOCAL, pas en ligne tant qu'il n'a pas dit « pousse »
+- Mesuré en ligne le 10/12 soir : fiche produit 3 à 7 s seule, 10 à 12 s à 4 visiteurs en même temps, 503 et délais dépassés quand l'audit ouvrait 6 fiches à la fois. Copie locale sans base : 0,03 s.
+- Cause (comptée) : `getCatalogRaw` rendait `structuredClone` de TOUTE la base (toutes les sections : fils de messages, dossiers, statistiques…) à chaque appel ;
+  une fiche produit l'appelle 38 fois, l'accueil 20, un rayon 17, le panier 10, `/api/shipping-config` 1. Les temps en ligne suivent ce compte (≈ 85 ms par copie).
+- Correction : `src/lib/copieParesseuse.js` (une section n'est recopiée que si l'appelant la lit) utilisée par `getCatalogRaw` ; une seule relecture Firestore à la fois quand la
+  mémoire de 60 s est périmée (les lectures `fresh` gardent la leur) ; `persistCatalog` ne recopie plus toute la mémoire à chaque écriture. ⛔ Les sections de `fsCache.catalog`
+  ne se modifient jamais sur place (on remplace l'objet).
+- Tests : `npm run test-copie` (30 vérifs, fausse base Firestore en mémoire `tools/tests/faux-firebase.mjs` : mêmes résultats que l'ancien code sur 28, les 2 autres = la relecture unique).
+  Banc sur une base de 7,4 Mo : une fiche 1136 ms → 4 ms ; quatre fiches en même temps 4936 ms → 6 ms. Build + 53 jeux de tests + navigation locale 390 / 1280 : bon.
+- Après la mise en ligne : refaire les mêmes mesures (`curl -w %{time_total}` sur une fiche, puis 4 et 8 en même temps) et le dire au gérant.
+- Fausses alertes de `tools/audit-site.mjs` vues ce jour : le test de paiement prend un marque-page (à composer) ; « pas de bouton d'achat » sur le support téléphone (créateur, bouton posé par le navigateur).
+
 ## 1. Stack & déploiement
 - **Next.js 14** (App Router, JavaScript) + **Stripe** (paiement) + **Resend** (e-mails).
 - Hébergé sur **Netlify** : un `git push` sur la branche de déploiement déclenche
