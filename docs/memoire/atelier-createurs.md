@@ -2,6 +2,28 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## 🪪 MAQUETTE « CRÉEZ VOTRE CARTE DE VISITE EN BOIS » (générateur « Business Card Generator » d'Atomm) — 10/12/2026 soir — EN ATTENTE DE SON AVIS, RIEN en ligne
+- Gérant : lien https://www.atomm.com/creativetools/community/generator/business-card-generator/ puis « reprends l'analyse et fais la maquette ».
+- Maquette https://claude.ai/artifact/W2pWi8CNFGkNRxuu6e1LrF (version 1) · `python3 tools/maquettes/carte-visite.py <capture d'une fiche du site> <dossier css> node_modules/qrcode-generator/qrcode.js <sortie>`
+  (capture = `curl https://nivcreation.fr/produit/puzzle-photo-grave` + ses feuilles `/_next/static/css/*.css` ; sortie NON commitée). Classes « cdv- ».
+- Atomm (leur outil ouvert dans le navigateur le 10/12, hôte `business-card-generator.generator.atommapps.com` ajouté au réseau de « Default » sur son accord ;
+  `static-res.makextool.com` reste bloqué = leur script d'export, pas nécessaire) : carte 85,6 × 53,98 mm (mm ou pouces), marge 4 mm, coins 3 mm ; 12 modèles
+  (Lisière, Canopée, Écrin, Totem, Handy phone stand, Estampille, Orbite, Ruler, Silence, Tangente, Colonne, Index ; planches `docs/maquettes/assets/carte-visite/atomm-modeles-*.jpg`) ;
+  recto seul ou recto verso ; blocs Titre / Séparateur / Texte (avec icône) / QR code / Image ou logo, déplaçables, dupliqués, passés au dos ; logo : aucun, importé, initiales
+  (classiques ou entrelacées) ; 20 écritures ; matières bois, métal laqué, papier 250 / 300 g ; 11 motifs découpés (taille 5,5 mm, pont 0,65 mm, décalage) ; vues 2D / 3D / SVG.
+- Maquette (RIEN copié : modèles, motifs, icônes et QR code dessinés / calculés par la page) : ① 10 modèles (Fenêtre ajourée, Ruban, Écrin, Portrait, Cachet, Grand logo, Règle,
+  Arcs, Colonne, Épuré), vignettes dessinées avec les textes de la cliente ② nom en grand (32 car.) + jusqu'à 6 lignes par face (icône, texte 44 car., monter / descendre / retirer),
+  recto seul ou recto verso ③ logo : initiales (1 à 3, entrelacées ou classiques), logo importé (passé en « gravé »), aucun ④ QR code (lien, « https:// » ajouté tout seul, au recto
+  ou au verso) ⑤ 8 écritures du site + alignement ⑥ 6 motifs ajourés (losanges, alvéoles, ronds dégradés, triangles, lames, carreaux ; seulement des trous entiers, ponts 0,7 mm,
+  bois plein autour du logo) ⑦ lot ⑧ résumé, total, bouton grisé + « il manque… ». Aperçu collé sous l'en-tête sur téléphone, Recto / Verso / En relief. En bas : le fichier de la
+  machine (rouge contour, bleu découpes à jour, noir gravure).
+- ⚠️ **PRIX = EXEMPLES de ma main, à fixer par lui** : 10 cartes 19,90 € · 25 = 39,90 € · 50 = 69,90 € · 100 = 119,90 € ; recto verso + 30 %. Recherche du 10/12 : aucune grille
+  fiable trouvée pour des cartes en bois gravées (seul repère : 100 cartes en aluminium à graver 27,99 € chez LaserPecker, vierges).
+- À valider par lui : les prix · le bois et son épaisseur (une carte demande 1 à 2 mm) · les 10 modèles et 6 motifs · la carte « support de téléphone » d'Atomm non reprise (principe
+  pas compris) · cartes en métal noir / papier non reprises · aperçu à valider avant de graver un lot.
+- Vérifié Chromium 390 / 1280 (`scratchpad/carte/test.cjs`, 32 vérifications) : 0 débordement, 0 erreur JS, aucun texte hors de la carte sur les 10 modèles, totaux
+  (25 recto verso 51,90 € ; 100 recto verso 155,90 €), bouton grisé sans nom / lien faux / logo manquant. Pas essayé : vrai iPhone, QR code scanné, fichier dans xTool, découpe.
+
 ## 👆 MAQUETTE « SUPPORT, MAIN GUIDÉE » — 29/11/2026 nuit — EN ATTENTE DE SON AVIS, RIEN en ligne
 - Gérant, après la maquette du gobelet : « OK pouce, fais la même chose aussi pour les autres trucs … je cherche tout ce qu'on a mis en place sur le site ». Inventaire donné : support de téléphone ; 8 fiches verres + carafe (calques texte / photo / dessin déplaçables, 👆 fixe « Touchez et glissez… ») ; 6 fiches cristal (texte déplaçable, « ✋ Glissez le texte… » fixe). Rien à déplacer sur bijoux, musique, couverts, marque-pages, carnet. Puis : « Fais pour le téléphone » (= le support de téléphone).
 - Maquette https://claude.ai/artifact/CWW6gJMEBdsVARypYM3jXr (version 1), faite par `tools/maquettes/support-geste.py` à partir de la maquette enregistrée du support (artifact ARNf7BxbQxsTvkpJxgQKD7, lue avec Artifact read path index.html) : main 👆 qui fait glisser le 1er élément posé (4 aller-retour au plus, déplace seulement l'image — `transform` sur le `.sc-el` et `#poignee` —, pas l'état), « Glissez avec le doigt pour placer » (ordinateur : « Cliquez et faites glisser pour placer »), part au 1er toucher et ne revient plus ; la bulle « Touchez un texte… » existante se cache pendant la main ; poignée ✥ au coin du cadre choisi. Pas de rond doré (la taille se règle par les boutons). Bouton « Revoir la main » = maquette seulement.

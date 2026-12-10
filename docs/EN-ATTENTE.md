@@ -1,5 +1,9 @@
 # 📋 TOUT CE QUI EST EN ATTENTE — inventaire de reprise
 
+## 🪪 10/12 soir — Maquette « Créez votre carte de visite en bois » : EN ATTENTE DE SON AVIS, rien en ligne
+- https://claude.ai/artifact/W2pWi8CNFGkNRxuu6e1LrF (v1, `tools/maquettes/carte-visite.py`, détail `docs/memoire/atelier-createurs.md`). À lui de dire : les prix (exemples),
+  le bois et son épaisseur, les modèles et motifs à garder, aperçu à valider avant un lot.
+
 ## 🧩 26/11 soir — Outils de création sur l'accueil : MAQUETTE ENREGISTRÉE TELLE QUELLE (version 1), rien en ligne
 - https://claude.ai/artifact/DZxGyb4QekViN8WdzgjMZQ (v1, générateur `tools/maquettes/accueil-creations.py`) : bloc « Créez-le vous-même, nous le gravons » juste après les marque-pages, une carte par outil en ligne (support de téléphone, plaque et porte-clés musique). Enregistrée le 26/11 soir (« Enregistre ça la maquette ») : ne pas la modifier ni l'appliquer sans sa demande ; c'est lui qui dira « applique ».
 - **26/11 soir — Produit musique sur l'accueil : BLOC À LUI ENREGISTRÉ POUR APRÈS NOËL** (« Votre chanson, gravée sur du bois », clair, juste après les marque-pages, 3 gestes numérotés + 3 photos + « Créer la mienne ») = n° 3 de la maquette https://claude.ai/artifact/JVJBFVuxmMzuWjBUqNDfsE (version 1, générateur `tools/maquettes/accueil-musique.py`). Gérant : « juste dans le nouveau, et enregistre la maquette de bloc pour lui tout seul, on verra plus tard après Noël ». Ne pas l'appliquer ni le relancer : c'est LUI qui en reparle. La ligne dans le bloc de Noël (n° 2) n'est pas retenue. À lui faire préciser : « dans le nouveau » = le passer en TÊTE des dernières sorties, ou le laisser où il est (4ᵉ).
