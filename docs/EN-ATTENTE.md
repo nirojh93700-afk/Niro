@@ -901,3 +901,7 @@ En attente de SA décision :
 - 10/12 (gérant : « des petites photos à côté, dans le menu, pour montrer c'est quoi comme produit ») → v3 : chaque rayon du menu porte la photo
   de sa première création (42 px, arrondie), sur ordinateur et sur téléphone. Corrigé aussi : `.nav.open{justify-content:flex-start}` (le menu du
   téléphone est une colonne centrée : dès qu'il dépasse l'écran, le haut devenait inatteignable — c'était la vraie cause du blocage).
+
+- **Laura Beaumier (0DUSNNUT, 5 décorations de Noël en cristal) — 10/12/2026** : 2e changement de point relais demandé
+  (Locker 24/7 Laverie Speed Queen, 16 av. de Chambéry, Annecy). **Quand elle répond** : dire que le souci venait de notre côté
+  avec Mondial Relay (d'où les demandes répétées) et s'excuser de l'avoir dérangée (consigne du gérant). Noté aussi en alerte sur la commande.
