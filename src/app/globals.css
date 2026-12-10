@@ -7213,3 +7213,44 @@ body.impression-mesure .zone-impression.fp2 { display: flex !important; flex-dir
 }
 .xr-chips .xr-tout{display:none}
 @media (max-width:760px){.xr-chips .xr-tout{display:inline-flex}}
+
+/* ===== Animations du site (maquette « animations du site », en ligne le 10/12/2026) ===== */
+/* 3 · défilement doux (boutique seulement : Gestion inchangée). */
+@media (prefers-reduced-motion:no-preference){html:not(:has(.ash)){scroll-behavior:smooth}}
+
+/* 1 · menu déroulant des rayons (Header.jsx, composant Univers) */
+.nvd{position:relative;display:inline-flex;align-items:center}
+.nvd-btn{display:none}
+.header{overflow-x:clip}
+.nvd-panel{position:absolute;top:calc(100% + 11px);left:50%;transform:translate(calc(-50% + var(--dx,0px)),6px);min-width:270px;max-width:min(360px,calc(100vw - 24px));background:#fff;border:1px solid var(--line,#ece3d2);border-radius:14px;box-shadow:0 18px 40px rgba(60,45,15,.16);padding:8px;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:70;text-align:left;display:block}
+.nvd-panel::before{content:"";position:absolute;left:0;right:0;top:-13px;height:13px}
+.nav .nvd-panel a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 10px;border-radius:9px;font-size:.88rem;font-weight:500;color:var(--ink,#241a0c);white-space:nowrap}
+.nvd-panel a img,.nvd-panel .nvd-ph{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none;background:#f3ead8;display:block}
+.nvd-panel .nvd-nom{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nvd-panel a small{color:#9a8f7d;font-size:.76rem;font-weight:400;flex:none}
+.nvd-panel a:hover,.nvd-panel a:focus-visible{background:#f6efe0}
+.nav .nvd-panel a.nvd-all{border-top:1px solid var(--line,#ece3d2);border-radius:0 0 9px 9px;margin-top:4px;padding-top:11px;padding-bottom:11px;color:#8a6a1f;font-weight:600}
+@media (min-width:901px){
+  .nvd>a::after{content:"";display:inline-block;width:5px;height:5px;margin-left:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);opacity:.55;transition:transform .2s}
+  .nvd:not(.nvd-off):hover .nvd-panel,.nvd:not(.nvd-off):focus-within .nvd-panel{opacity:1;visibility:visible;transform:translate(calc(-50% + var(--dx,0px)),0)}
+  .nvd:not(.nvd-off):hover>a::after,.nvd:not(.nvd-off):focus-within>a::after{transform:translateY(-1px) rotate(225deg)}
+}
+@media (max-width:900px){
+  .nav.open{justify-content:flex-start;flex-wrap:nowrap;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:96px}
+  .nav.open>*{flex-shrink:0}
+  .nvd{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;width:100%}
+  .nvd>a{grid-column:2;text-align:center}
+  .nvd-btn{display:inline-flex;align-items:center;justify-content:center;grid-column:3;width:48px;height:40px;margin:-10px 0;border:0;background:none;color:var(--ink,#241a0c);cursor:pointer;border-radius:10px;padding:0}
+  .nvd-btn::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+  .nvd.open .nvd-btn::before{transform:translateY(2px) rotate(225deg)}
+  .nvd-panel{position:static;transform:none;opacity:1;visibility:visible;display:none;grid-column:1/-1;min-width:0;max-width:none;border:0;box-shadow:none;background:none;padding:6px 0 0 12px;border-left:2px solid #e2c67e;border-radius:0;margin-top:10px}
+  .nvd-panel::before{display:none}
+  .nvd.open .nvd-panel{display:block}
+  .nav .nvd-panel a{padding:9px 8px;white-space:normal}
+}
+
+/* 2 · bouton « revenir en haut » (RetourHaut.jsx), au-dessus du bouton « La boutique » */
+.btt{position:fixed;right:20px;bottom:78px;z-index:59;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold,#c9a24b);background:#fff;color:var(--ink,#241a0c);box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s ease,transform .3s ease}
+.btt.on{opacity:1;transform:none;pointer-events:auto}
+.btt:hover{background:#faf3e2}
+@media (prefers-reduced-motion:reduce){.btt{transition:none}}

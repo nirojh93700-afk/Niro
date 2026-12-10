@@ -15,6 +15,8 @@ import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import SiteGate from "@/components/SiteGate";
 import ShopButton from "@/components/ShopButton";
+import RetourHaut from "@/components/RetourHaut";
+import CartesInclinees from "@/components/CartesInclinees";
 import QuestionWidget from "@/components/QuestionWidget";
 import FlottantsAuto from "@/components/FlottantsAuto";
 import WelcomePopup from "@/components/WelcomePopup";
@@ -27,7 +29,8 @@ import { getSettings, getVisibilite } from "@/lib/stock";
 import { getCatalog } from "@/lib/catalog";
 import { vacationActive, vacationMessage, vacationGiftMessage } from "@/lib/vacation";
 import { CATEGORIES } from "@/lib/products";
-import { UNIVERS } from "@/lib/univers";
+import { UNIVERS, rangerCatalogue } from "@/lib/univers";
+import { vignette } from "@/lib/vignettes";
 import { LOGO_URL } from "@/lib/photosLocales";
 
 const display = localFont({
@@ -182,7 +185,26 @@ export default async function RootLayout({ children }) {
   try { visibilite = await getVisibilite(); } catch { /* jamais bloquant */ }
   const universCache = (id) => Boolean(visibilite.univers?.[id]);
   let menuCategories = UNIVERS.filter((u) => !universCache(u.id)).map((u) => ({ slug: u.id, label: u.nom, short: u.short }));
-  void CATEGORIES; void getCatalog;
+  void CATEGORIES;
+  // Menu déroulant des rayons (maquette « animations du site », mise en ligne le 10/12/2026) : les rayons de chaque
+  // univers, lus dans le catalogue EN DIRECT (rangerCatalogue : produits masqués et rayons vides déjà retirés),
+  // avec la petite photo de la première création du rayon. Seulement les univers qui ont au moins 2 rayons.
+  let menuRayons = {};
+  try {
+    const R = rangerCatalogue(await getCatalog());
+    const CIBLES_CRISTAL = { "Blocs photo 3D": "/cristaux", "Cristaux déjà gravés": "/cristaux-graves" };
+    for (const u of R.univers) {
+      const rs = u.rayons.filter((r) => !r.bientot && r.slugs.length);
+      if (rs.length < 2) continue;
+      menuRayons[u.id] = rs.map((r) => {
+        const c = r.slugs.map(R.carteDe).find((x) => x && x.image);
+        return {
+          href: (u.id === "cristal" && CIBLES_CRISTAL[r.nom]) || `/boutique/${u.id}#${r.id}`,
+          nom: r.nom, n: r.slugs.length, img: c ? vignette(c.image) : "",
+        };
+      });
+    }
+  } catch { menuRayons = {}; /* jamais bloquant : sans rayons, le menu reste comme avant */ }
 
   // Accès admin : un cookie correspondant au code d'accès débloque tout
   // (mode privé ET maintenance) — c'est ce qui te permet d'accéder à /gestion.
@@ -256,12 +278,14 @@ export default async function RootLayout({ children }) {
                 (on ne parle pas de vacances), masqué sur le panier. */}
             {vacMsg ? <BandeauDelai message={vacMsg} gift={vacGift} /> : null}
             <CartProvider>
-              <Header categories={menuCategories} cristal={!universCache("cristal")} />
+              <Header categories={menuCategories} cristal={!universCache("cristal")} rayons={menuRayons} />
               <main>{children}</main>
               <Footer masques={Object.keys(visibilite.univers || {})} />
               <CartDrawer />
               <FlottantsAuto />
               <ShopButton />
+              <RetourHaut />
+              <CartesInclinees />
               {settings.agents?.widget !== false ? <QuestionWidget /> : null}
               <WelcomePopup enabled={settings.welcome?.enabled} code={settings.welcome?.code} text={settings.welcome?.text} />
               <RefCapture />

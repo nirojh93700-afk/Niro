@@ -7,7 +7,43 @@ import { useCart } from "./CartContext";
 import { CATEGORIES } from "@/lib/products";
 import { LOGO_FICHIER } from "@/lib/photosLocales";
 
-export default function Header({ categories, cristal = true }) {
+// Menu déroulant des rayons (10/12/2026) : un univers du menu + ses rayons. Ordinateur : le panneau s'ouvre au
+// survol ou au clavier (CSS). Téléphone : une flèche à droite ouvre les rayons sous l'univers, un seul à la fois.
+// Les photos ne sont chargées qu'à la première ouverture (sinon 20 petites images sur chaque page).
+function Univers({ href, label, style, rayons, ouvert, onBasculer, onVu, vu }) {
+  const id = `nvd-${href.replace(/[^a-z0-9]/gi, "")}`;
+  // Après un clic, le panneau se referme (même si la souris est encore dessus) jusqu'à ce qu'elle reparte.
+  const [ferme, setFerme] = useState(false);
+  const fermer = (e) => { if (e.currentTarget.blur) e.currentTarget.blur(); setFerme(true); };
+  return (
+    <span className={`nvd${ouvert ? " open" : ""}${ferme ? " nvd-off" : ""}`} onMouseEnter={onVu} onFocus={onVu} onMouseLeave={() => setFerme(false)}>
+      <Link href={href} style={style} onClick={fermer}>{label}</Link>
+      <button
+        type="button"
+        className="nvd-btn"
+        aria-expanded={ouvert}
+        aria-controls={id}
+        aria-label={`${ouvert ? "Masquer" : "Voir"} les rayons : ${typeof label === "string" ? label : "Cristal Photo 3D"}`}
+        onClick={(e) => { e.stopPropagation(); onVu(); onBasculer(); }}
+      />
+      <span className="nvd-panel" id={id}>
+        {rayons.map((r) => (
+          <Link key={r.href} href={r.href} onClick={fermer}>
+            {r.img ? (vu
+              // eslint-disable-next-line @next/next/no-img-element
+              ? <img src={r.img} alt="" width="42" height="42" loading="lazy" decoding="async" />
+              : <span className="nvd-ph" aria-hidden="true" />) : null}
+            <span className="nvd-nom">{r.nom}</span>
+            <small>{r.n}</small>
+          </Link>
+        ))}
+        <Link href={href} className="nvd-all" onClick={fermer}><span className="nvd-nom">Tout voir</span><small aria-hidden="true">→</small></Link>
+      </span>
+    </span>
+  );
+}
+
+export default function Header({ categories, cristal = true, rayons = {} }) {
   const { count, setDrawerOpen, hydrated } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
   // Recherche dans l'en-tête (09/11/2026) : la loupe ouvre un champ, la recherche se fait sur /boutique?q=
@@ -31,9 +67,65 @@ export default function Header({ categories, cristal = true }) {
   // on retire la catégorie « Cristal » du menu pour ne pas l'avoir en double.
   const menuCats = (Array.isArray(categories) ? categories : CATEGORIES) // tableau vide = toutes les catégories masquées dans Gestion
     .filter((c) => c.slug !== "cristal");
+  // Menu déroulant : univers ouvert sur téléphone (un seul), univers déjà survolés (photos chargées).
+  const [ouvert, setOuvert] = useState("");
+  const [vus, setVus] = useState({});
+  const navRef = useRef(null);
+  const headerRef = useRef(null);
+  const voir = (k) => setVus((v) => (v[k] ? v : { ...v, [k]: true }));
+  const basculer = (k) => setOuvert((o) => (o === k ? "" : k));
+  // Menu du téléphone : il défile dans l'écran (hauteur = écran moins l'en-tête), sinon avec des rayons ouverts
+  // on ne pouvait plus descendre (capture du gérant, 10/12/2026).
+  useEffect(() => {
+    if (!menuOpen) { setOuvert(""); return undefined; }
+    const ajuster = () => {
+      const n = navRef.current, h = headerRef.current;
+      if (!n || !h) return;
+      n.style.maxHeight = `${Math.max(200, window.innerHeight - Math.max(0, h.getBoundingClientRect().bottom))}px`;
+    };
+    ajuster();
+    window.addEventListener("resize", ajuster);
+    window.addEventListener("scroll", ajuster, { passive: true });
+    return () => {
+      window.removeEventListener("resize", ajuster);
+      window.removeEventListener("scroll", ajuster);
+      if (navRef.current) navRef.current.style.maxHeight = "";
+    };
+  }, [menuOpen]);
+  // Ordinateur : un panneau centré sous un univers du bord droit (Cristal) sortirait de l'écran ; on le décale
+  // juste assez pour qu'il reste entier (12 px de marge).
+  useEffect(() => {
+    const caler = () => {
+      const n = navRef.current;
+      if (!n || window.innerWidth <= 900) return;
+      n.querySelectorAll(".nvd-panel").forEach((pn) => {
+        pn.style.setProperty("--dx", "0px");
+        const r = pn.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+        let dx = 0;
+        if (r.right > vw - 12) dx = vw - 12 - r.right;
+        if (r.left + dx < 12) dx = 12 - r.left;
+        pn.style.setProperty("--dx", `${Math.round(dx)}px`);
+      });
+    };
+    caler();
+    window.addEventListener("resize", caler);
+    return () => window.removeEventListener("resize", caler);
+  }, [rayons]);
+  // L'univers qu'on vient d'ouvrir reste visible en haut du menu.
+  useEffect(() => {
+    if (!ouvert || !navRef.current) return;
+    const n = navRef.current, el = n.querySelector(".nvd.open");
+    if (!el) return;
+    const r = el.getBoundingClientRect(), b = n.getBoundingClientRect();
+    if (r.bottom > b.bottom - 90 || r.top < b.top) n.scrollTop += r.top - b.top - 10;
+  }, [ouvert]);
+  const lien = (k, href, label, style) => (rayons[k] && rayons[k].length > 1 ? (
+    <Univers key={k} href={href} label={label} style={style} rayons={rayons[k]} ouvert={ouvert === k}
+      onBasculer={() => basculer(k)} onVu={() => voir(k)} vu={!!vus[k]} />
+  ) : <Link key={k} href={href} style={style}>{label}</Link>);
 
   return (
-    <header className="header header-centered">
+    <header className="header header-centered" ref={headerRef}>
       <div className="container header-top">
         {showBack && (
           <button className="header-back" onClick={() => router.back()} aria-label="Retour">
@@ -138,12 +230,10 @@ export default function Header({ categories, cristal = true }) {
         </form>
       )}
 
-      <nav className={`nav ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(false)}>
+      <nav ref={navRef} className={`nav ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(false)}>
         <Link href="/boutique">Boutique</Link>
-        {menuCats.map((c) => (
-          <Link key={c.slug} href={c.slug === "naissance" ? "/naissance" : c.slug === "cristal" ? "/cristaux" : `/boutique/${c.slug}`}>{c.short}</Link>
-        ))}
-        {cristal && <Link href="/cristaux" style={{ color: "#a5822f", fontWeight: 700 }}>💎 Cristal Photo 3D</Link>}
+        {menuCats.map((c) => lien(c.slug, c.slug === "naissance" ? "/naissance" : c.slug === "cristal" ? "/cristaux" : `/boutique/${c.slug}`, c.short))}
+        {cristal && lien("cristal", "/cristaux", "💎 Cristal Photo 3D", { color: "#a5822f", fontWeight: 700 })}
         <Link href="/offres" style={{ color: "#b4452f", fontWeight: 600 }}>Promotions</Link>
         <Link href="/offrir">Trouver un cadeau</Link>
         <Link href="/carte-cadeau">Carte cadeau</Link>

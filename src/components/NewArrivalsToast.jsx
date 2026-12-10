@@ -53,6 +53,7 @@ export default function NewArrivalsToast({ items = [] }) {
   return (
     <div
       aria-live="polite"
+      data-nouveaute-ouverte={open ? "" : undefined}
       style={{
         position: "fixed", zIndex: 60,
         // Toujours AU-DESSUS des boutons « Une question ? » / « La boutique » (11/11/2026 : sur un Fold ouvert

@@ -888,7 +888,7 @@ En attente de SA décision :
 - **Bracelet Homme Deux Rangs (15/11/2026)** : maquette https://claude.ai/artifact/LvBGWqpCsW2t19jokb7a5L ENREGISTRÉE le 15/11 (v2), 22,90 € net. Gravure offerte sur le rang plat en simili cuir (v2), 20 caractères à vérifier à l'essai. Simili cuir noir + plaque acier, 5 achetés à 3,23 €, stock 5, tous les emballages, mesures en français.
 - **Bracelet Homme Perles et Tresse (15/11/2026)** : maquette https://claude.ai/artifact/JZPLmUWUnpCYVh2hVJPB6N ENREGISTRÉE le 15/11 (v2). Barré 22,90 € → payé 20,61 € (−10 %, sa demande, v2). Perles noires + simili cuir + tresse, 5 achetés à 1,16 €, stock 5, gravure offerte sur le rang plat (20 caractères), tous les emballages. À lui demander : longueur.
 
-## ✨ Maquette « 4 animations du site » — 10/12/2026 (en attente de son avis, RIEN en ligne)
+## ✨ Maquette « 4 animations du site » — 10/12/2026 → ✅ EN LIGNE LE 10/12 (« Mets en ligne »), voir CLAUDE.md
 - Gérant (capture TikTok « 10 animations à demander à Claude Code ») → « Oui fais une maquette ». Artifact https://claude.ai/artifact/HY4TCNLoBiVnqByP4P2tDv,
   générateur `tools/maquettes/animations-site.py <dossier de travail>` (accueil en ligne capturé, HTML non versionné : 7 Mo).
 - Ajoutés : menu déroulant des rayons (survol sur ordinateur, flèche dans le menu du téléphone ; en-tête et logo intacts) · bouton « retour en haut »

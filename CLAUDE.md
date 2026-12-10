@@ -51,6 +51,17 @@
 - **« Vérifie / mets en ordre les commandes » = automatique** : `NIV_ADMIN_KEY=… npm run verif-commandes` (actives + parties depuis 14 jours : couleur, taille, lots, devis sans taille, tri Par produit, fichier à graver rangé dans la commande, oublis de l’atelier + liste des commandes à plusieurs produits), en disant pour chaque problème si c'est DÉJÀ PARTI ou à faire (03/12, `regles.md`). Dépôt à garder sous ~440 Mo, ne pas commiter les maquettes lourdes ni les vidéos.
 - Réseau bloqué = politique de l'environnement, jamais de contournement ; un artifact « maquette » se publie par l'outil Artifact.
 
+## ✨ Animations du site — en ligne le 10/12/2026 (« Mets en ligne », maquette https://claude.ai/artifact/HY4TCNLoBiVnqByP4P2tDv v3)
+- **Menu déroulant des rayons** (`Header.jsx`, composant `Univers`) : rayons lus en direct dans `layout.jsx` (`rangerCatalogue`, univers à 2 rayons
+  ou plus), petite photo = vignette de la 1re création du rayon (chargée à la 1re ouverture seulement). Ordinateur : survol / clavier, panneau
+  recalé pour rester dans l'écran (`--dx`), refermé après un clic. Téléphone : flèche à droite, un seul univers ouvert, le menu ☰ DÉFILE
+  (hauteur = écran moins l'en-tête, `justify-content:flex-start`) — sans ça il bloquait (capture du gérant). Liens `/boutique/<u>#r-<u>-<n>`.
+- **Retour en haut** (`RetourHaut.jsx`, `.btt`) : au-dessus de « La boutique » ; caché sur /gestion, /produit, devis, réponses ; caché quand
+  « Une question ? » ou la fenêtre Nouveauté est ouverte. Il mesure aussi la hauteur de l'en-tête (`--hdr-site` sur `<html>`) : les rayons
+  visés s'arrêtent sous l'en-tête et les barres collantes (`.mx .ur` scroll-margin, `univers-site.css`).
+- **Défilement doux** (boutique seulement, `html:not(:has(.ash))`) et **cartes qui s'inclinent** (`CartesInclinees.jsx`, souris seulement).
+- CSS : fin de `globals.css` (`.nvd-*`, `.btt`) et de `univers-site.css`. Ne jamais toucher `univers.css` (généré).
+
 ## En cours au 29/11/2026 (retirer quand c'est fini)
 - **Amandine** (amandinelauberni@gmail.com, verre à cocktail, image « Le boulanger » + « Je fais du pain, pas des miracles. Ressers-moi ce putain de verre ») : brouillon prêt (`scratchpad/amandine/mail-2026-11-28-2350.txt`), **pas envoyé**, il doit trancher (graver ce dessin ? le gros mot ?).
 - **Paquet** (surmaire@hotmail.fr) : devis **DEV-1574** (22,90 €, verre whisky 30 cl, Goku + « Nicolas ») envoyé le 29/11 à 10 h 50, code promo NON bloqué (gérant : « ne bloque pas pour le verre »). **Lucas Rual** : DEV-1573 (220,36 €) **payé** → commande **0B7EXJEW** (à préparer). **William Saal** (03ATVUQN, bracelet breloque) : réponse envoyée le 29/11 à 7 h 52 ; à expédier au plus tard le jeu. 03/12.
