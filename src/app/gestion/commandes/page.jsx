@@ -18,7 +18,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import Ic from "@/components/admin/IconesGestion";
 import CarteCommande from "@/components/admin/CarteCommande";
-import { chargerAvecCache, marquerPerime } from "@/components/admin/adminCache";
+import { chargerAvecCache, chargerCommandes, marquerPerime } from "@/components/admin/adminCache";
 import FenetreConditionnement from "@/components/admin/Conditionnement";
 import { imprimerFiche } from "@/lib/impression";
 import { ACTIFS, FILTRES, TRIS, passeProvenance, choixProvenance, estActive, estPartie, estFinie, etatDelai, positions, passeFiltre, rechercheTexte, trier, statutInfo, estExpress, euro, dateFr, refDe, hrefFiche } from "@/lib/fileCommandes";
@@ -35,6 +35,7 @@ export default function FileProductionPage() {
   const [keyInput, setKeyInput] = useState("");
   const [authed, setAuthed] = useState(false);
   const [orders, setOrders] = useState([]);
+  const [partiel, setPartiel] = useState(false); // première ouverture : commandes en cours d'abord, les expédiées arrivent juste après (10/12/2026)
   const [fichiersG, setFichiersG] = useState({}); // fichiers rangés dans les commandes → badge « à régler avant gravure » (04/12/2026)
   const [unread, setUnread] = useState([]);
   const [error, setError] = useState("");
@@ -59,7 +60,7 @@ export default function FileProductionPage() {
   const load = useCallback(async (adminKey) => {
     setError("");
     try {
-      const r = await chargerAvecCache("/api/admin/orders", adminKey, (d) => { setKey(adminKey); setAuthed(true); setOrders((d.orders || []).filter((o) => !o.test)); });
+      const r = await chargerCommandes(adminKey, (d) => { setKey(adminKey); setAuthed(true); setPartiel(Boolean(d.partiel)); setOrders((d.orders || []).filter((o) => !o.test)); });
       if (r.status === 401) { setError("Mot de passe incorrect."); setAuthed(false); return; }
       if (!r.ok) { if (!r.data) setError("Erreur de chargement."); return; }
       sessionStorage.setItem("niv-admin-key", adminKey);
@@ -261,7 +262,7 @@ export default function FileProductionPage() {
         <Kpi k="late" n={nLate} l="En retard" s="date limite dépassée" tone="bad" on={filters.has("late")} />
         <Kpi k="express" n={nExpress} l="Express" s="à graver en priorité" tone="bad" on={filters.has("express")} />
         <Kpi k="reponse" n={nRep} l="Réponses clientes" s="non lues" tone="info" on={filters.has("reponse")} />
-        <Kpi k="exp" n={nExp} l="Expédiées" s="à suivre" tone="" on={view === "exp"} />
+        <Kpi k="exp" n={partiel ? "…" : nExp} l="Expédiées" s={partiel ? "chargement" : "à suivre"} tone="" on={view === "exp"} />
       </div>
 
       <div className="fq-tools">
@@ -284,7 +285,7 @@ export default function FileProductionPage() {
         <div className="fq-board">
           <section className="fq-col"><h2 className="fq-col-h"><i className="prep" />À préparer<b>{prep.length}</b></h2><div className="fq-list">{liste(prep, true)}</div></section>
           <section className="fq-col"><h2 className="fq-col-h"><i className="fab" />En fabrication<b>{fab.length}</b></h2><div className="fq-list">{liste(fab, true)}</div></section>
-          <section className="fq-col"><h2 className="fq-col-h"><i className="exp" />Expédiées récentes<b>{expRecent.length}</b></h2><div className="fq-list">{liste(expRecent, true)}</div>{exp.length > expRecent.length ? <button type="button" className="fq-btn sm ghost" style={{ marginTop: 8 }} onClick={() => setView("exp")}>Voir les {exp.length} expédiées</button> : null}</section>
+          <section className="fq-col"><h2 className="fq-col-h"><i className="exp" />Expédiées récentes<b>{partiel ? "…" : expRecent.length}</b></h2><div className="fq-list">{partiel ? <div className="fq-empty">Chargement des commandes expédiées…</div> : liste(expRecent, true)}</div>{exp.length > expRecent.length ? <button type="button" className="fq-btn sm ghost" style={{ marginTop: 8 }} onClick={() => setView("exp")}>Voir les {exp.length} expédiées</button> : null}</section>
         </div>
       ) : view === "dead" ? (
         <>

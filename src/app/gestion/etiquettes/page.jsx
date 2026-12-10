@@ -14,7 +14,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import PageHead from "@/components/admin/PageHead";
-import { chargerAvecCache } from "@/components/admin/adminCache";
+import { chargerCommandes } from "@/components/admin/adminCache";
 import { FEUILLE, NB_CASES, FORMATS, formatValide, choisirFormat, positions, modeEnvoi, adresseCollee, travaux, etiquettesRetour, placer, contenuEtiquette, feuilleHtml, feuillePdf, EXPEDITEUR_DEFAUT, MODELES, modeleValide, cssModeles, resserrerEtiquettes } from "@/lib/etiquettes";
 import { nomAffiche } from "@/lib/nomLivraison";
 
@@ -99,7 +99,7 @@ export default function EtiquettesPage() {
   const load = useCallback(async (k) => {
     setErr("");
     try {
-      const r = await chargerAvecCache("/api/admin/orders", k, (d) => { setOrders(d.orders || []); setKey(k); setAuthed(true); });
+      const r = await chargerCommandes(k, (d) => { setOrders(d.orders || []); setKey(k); setAuthed(true); });
       if (r.status === 401) { setAuthed(false); setErr("Mot de passe incorrect."); return; }
       if (!r.ok && !r.data) { setErr("Les commandes n'ont pas pu être chargées. Réessayez."); return; }
       try { sessionStorage.setItem("niv-admin-key", k); } catch { /* ignore */ }

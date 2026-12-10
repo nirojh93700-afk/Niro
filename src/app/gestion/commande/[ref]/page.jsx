@@ -40,7 +40,7 @@ import DossierPreuve from "@/components/admin/DossierPreuve";
 import PrioBloc from "@/components/admin/PrioBloc";
 import BlocRetour from "@/components/admin/BlocRetour";
 import EcranAllume from "@/components/admin/EcranAllume";
-import { chargerAvecCache } from "@/components/admin/adminCache";
+import { chargerCommandes } from "@/components/admin/adminCache";
 import { useAdminBack, peutRevenir, revenir } from "@/components/admin/adminBack";
 import { imprimerFiche } from "@/lib/impression";
 import { apparierSpec } from "@/lib/orderSpec";
@@ -129,7 +129,12 @@ export default function FicheCommandePage() {
   const load = useCallback(async (k) => {
     setError("");
     try {
-      const r = await chargerAvecCache("/api/admin/orders", k, (d) => { setKey(k); setAuthed(true); setOrders(d.orders || []); setCharge(true); });
+      const r = await chargerCommandes(k, (d) => {
+        setKey(k); setAuthed(true); setOrders(d.orders || []);
+        // Liste partielle (commandes en cours seulement) : « introuvable » n'est dit qu'avec la liste complète.
+        const R = String(refParam || "").toUpperCase();
+        if (!d.partiel || (d.orders || []).some((x) => String(x.ref || "").toUpperCase() === R || x.id === refParam)) setCharge(true);
+      });
       if (r.status === 401) { setError("Mot de passe incorrect."); setAuthed(false); return; }
       if (!r.ok) { if (!r.data) setError("Erreur de chargement."); return; }
       sessionStorage.setItem("niv-admin-key", k);

@@ -1,7 +1,7 @@
 import { detaillerCommande } from "@/lib/detailProduit";
 import { indexProblemes, historiqueClient } from "@/lib/clientsASurveiller";
 import { isAdmin, getSettings, logOrderEmail, reverseCagnotteForOrder, getBatTousLesFils, deplacerCagnotte, getCommsAll, listPendingReplies } from "@/lib/stock";
-import { getSiteOrders, updateSiteOrder, deleteSiteOrder, getSiteOrder, listQuotes, storeCustomerUpload } from "@/lib/firebase";
+import { getSiteOrders, getSiteOrdersActives, updateSiteOrder, deleteSiteOrder, getSiteOrder, listQuotes, storeCustomerUpload } from "@/lib/firebase";
 import nodeCrypto from "crypto";
 import { PHOTOS_COLIS } from "@/lib/photosColis";
 import { devisDeLaCommande, imagesDuFil } from "@/lib/historiqueDevis";
@@ -25,14 +25,23 @@ export async function GET(req) {
   if (!(await isAdmin(req))) {
     return Response.json({ error: "Accès refusé." }, { status: 401 });
   }
-  const orders = await getSiteOrders(3000); // 300 avant le 08/12/2026 : la 301e commande aurait fait disparaître la plus ancienne
-  if (orders === null) {
-    return Response.json({ orders: [], firebase: false });
-  }
+  // Première ouverture de Gestion plus rapide (10/12/2026) :
+  // · `?actives=1` ne lit que les commandes EN COURS (à préparer, en gravure) : l'écran s'affiche avec elles,
+  //   la liste complète (expédiées, livrées…) arrive juste après par l'appel normal ;
+  // · les commandes et les autres données (devis, fils, dossiers) sont lues EN MÊME TEMPS, plus l'une après l'autre.
+  const actives = new URL(req.url).searchParams.get("actives") === "1";
+  const t0 = Date.now();
   // Historique (02/11/2026) : devis / factures liés et images échangées dans le fil de la commande.
   // + le dossier du site de chaque cliente (08/11/2026) : l'image qu'elle a envoyée par le formulaire / « Répondre »
   // et l'aperçu que l'atelier lui a envoyé sont là dès l'instant, sans attendre le rangement du fil.
-  const [quotes, fils, comms, attentes] = await Promise.all([listQuotes(400).catch(() => null), getBatTousLesFils().catch(() => ({})), getCommsAll().catch(() => ({})), listPendingReplies().catch(() => [])]);
+  const [orders, quotes, fils, comms, attentes] = await Promise.all([
+    actives ? getSiteOrdersActives() : getSiteOrders(3000), // 300 avant le 08/12/2026 : la 301e commande aurait fait disparaître la plus ancienne
+    listQuotes(400).catch(() => null), getBatTousLesFils().catch(() => ({})), getCommsAll().catch(() => ({})), listPendingReplies().catch(() => []),
+  ]);
+  if (orders === null) {
+    return Response.json({ orders: [], firebase: false });
+  }
+  const tLecture = Date.now() - t0;
   // Secours (16/11/2026, commande 1OIRDYI2) : la photo jointe au formulaire / à « Une question ? » est AUSSI gardée
   // avec la réponse préparée par l'agent (autre document de la base). Si le dossier de la cliente l'a perdue, elle
   // revient d'ici. Doublons retirés par imagesDuFil.
@@ -53,10 +62,11 @@ export async function GET(req) {
   // Produit exact de chaque ligne (taille du verre à vin, etc.) pour tous les écrans de Gestion (13/10/2026).
   // Compléments payés par devis (18/11/2026) : rangés sous leur commande d'origine, plus de deuxième carte.
   // Clients à surveiller (30/11/2026) : réclamations / remboursements déjà eus sur leurs AUTRES commandes.
+  // (liste partielle : l'index serait incomplet, l'alerte arrive avec la liste complète)
   let idxPb = new Map();
-  try { idxPb = indexProblemes(orders); } catch { idxPb = new Map(); }
+  if (!actives) { try { idxPb = indexProblemes(orders); } catch { idxPb = new Map(); } }
   const surveiller = (o) => { try { const h = historiqueClient(o, idxPb); return h.length ? { ...o, clientASurveiller: h } : o; } catch { return o; } };
-  return jsonCompresse(req, { orders: regrouperComplements(sansAncienHebergeur(orders.map((o) => { try { return surveiller(enrichir(detaillerCommande(o))); } catch { return o; } }))), firebase: true });
+  return jsonCompresse(req, { orders: regrouperComplements(sansAncienHebergeur(orders.map((o) => { try { return surveiller(enrichir(detaillerCommande(o))); } catch { return o; } }))), firebase: true, ...(actives ? { partiel: true } : {}) }, { headers: { "Server-Timing": `lecture;dur=${tLecture}, total;dur=${Date.now() - t0}` } });
 }
 
 // Met à jour le statut d'une commande (à préparer / expédiée).

@@ -1567,3 +1567,17 @@
   `src/components/admin/rechercheGestion.js` (`poserRecherche` / `useRechercheRecue`) transmet le mot à l'écran d'arrivée, déjà
   ouvert ou non. ⛔ Tout nouvel écran visé par la recherche doit appeler `useRechercheRecue`.
 - Test : `scratchpad/perf/rech.cjs` (7 cas, dont « déjà sur l'écran »).
+
+## Première ouverture de Gestion en deux temps (10/12/2026, « Vas-y nouveau possible »)
+- `GET /api/admin/orders?actives=1` (`getSiteOrdersActives` dans `firebase.js`) ne lit que les commandes à préparer / en
+  gravure et répond `partiel: true` ; l'appel normal lit maintenant commandes, devis, fils et dossiers EN MÊME TEMPS.
+  En-tête `Server-Timing` (lecture / total) pour mesurer en ligne.
+- `chargerCommandes(adminKey, onData)` (`adminCache.js`) : rien en mémoire → les commandes en cours s'affichent d'abord
+  (`data.partiel`), la liste complète suit ; déjà en mémoire → comme avant. La liste partielle n'est jamais gardée.
+- Branché sur : file de production (compteur et colonne « Expédiées » en attente « … »), fiche commande (« Aucune
+  commande » seulement avec la liste complète), Atelier, Étiquettes. ⛔ Pas sur l'accueil de Gestion ni le CRM
+  (leurs chiffres ont besoin de toutes les commandes).
+- Liste partielle : pas d'alerte « client à surveiller » (index incomplet), un complément rattaché à une commande déjà
+  expédiée peut apparaître une seconde en carte seule. Les deux se corrigent à l'arrivée de la liste complète.
+- Test : `scratchpad/perf/deuxtemps.cjs` (16 vérifications). Reste lent : le réveil du serveur (minInstances 0,
+  `apphosting.yaml`) ; le garder éveillé coûte chaque mois, décision du gérant.

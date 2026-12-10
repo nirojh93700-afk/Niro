@@ -28,7 +28,7 @@ import { optionsArticle, livraisonCommande, optionPourQuantite } from "@/lib/opt
 import { formatEuro } from "@/lib/format";
 import PhotosEmballage from "@/components/admin/PhotosEmballage";
 import { PhotosNoel } from "@/components/admin/OptionsVendues";
-import { chargerAvecCache } from "@/components/admin/adminCache";
+import { chargerCommandes } from "@/components/admin/adminCache";
 import FenetreConditionnement, { BlocConditionnement } from "@/components/admin/Conditionnement";
 import BoutonRate, { RatesCommande } from "@/components/admin/Rates";
 import VarBadge from "@/components/admin/VarBadge";
@@ -115,8 +115,8 @@ export default function AtelierPage() {
     setLoading(true); setError("");
     try {
       // Mémoire partagée (02/10/2026) : les commandes déjà vues s'affichent aussitôt.
-      const r = await chargerAvecCache("/api/admin/orders", adminKey, (data) => {
-        setAuthed(true);
+      const r = await chargerCommandes(adminKey, (data) => {
+        setAuthed(true); if (data.partiel) setLoading(false);
         // TOUTES les commandes à graver (bijoux, cristaux, verres…), les plus récentes
         // d'abord — plus seulement les verres.
         setOrders((data.orders || []).filter((o) => Array.isArray(o.spec) && o.spec.length));

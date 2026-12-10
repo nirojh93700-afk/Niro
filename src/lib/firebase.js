@@ -298,6 +298,21 @@ export async function getSiteOrders(max = 300) {
   }
 }
 
+// Commandes EN COURS seulement (à préparer, en gravure) — 10/12/2026, première ouverture de Gestion plus rapide :
+// une cinquantaine de commandes au lieu de toute la liste. Toute commande reçoit un statut à sa création
+// (« a_preparer ») ; une très ancienne sans statut arrive avec la liste complète, lue juste après.
+export async function getSiteOrdersActives() {
+  const a = getApp();
+  if (!a) return null;
+  try {
+    const snap = await admin.firestore().collection("siteOrders").where("status", "in", ["a_preparer", "en_gravure"]).get();
+    return snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((x, y) => String(y.createdAt || "").localeCompare(String(x.createdAt || "")));
+  } catch (e) {
+    console.error("Lecture commandes en cours Firebase:", e.message);
+    return null;
+  }
+}
+
 // Cherche une commande déjà enregistrée pour une session Stripe (anti-doublon).
 export async function findSiteOrderBySession(sessionId) {
   const a = getApp();

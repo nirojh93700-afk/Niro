@@ -71,3 +71,20 @@ export async function chargerAvecCache(url, adminKey, onData, init = {}) {
   try { onData(data, false); } catch { /* ignore */ }
   return { ok: true, status: r.status, data };
 }
+
+// Première ouverture de Gestion plus rapide (10/12/2026) : tant que la liste des commandes n'est pas en mémoire,
+// l'écran reçoit d'abord les commandes EN COURS (à préparer, en gravure : `/api/admin/orders?actives=1`, petite
+// lecture), puis la liste complète dès qu'elle arrive. `onData(data, depuisCache)` : `data.partiel === true` tant
+// que seules les commandes en cours sont là. La liste partielle n'est JAMAIS gardée en mémoire (un autre écran ne
+// peut pas la prendre pour la liste complète). Pour les écrans qui travaillent sur les commandes en cours (file de
+// production, fiche commande, atelier, étiquettes) ; les écrans de chiffres gardent `chargerAvecCache`.
+const URL_COMMANDES = "/api/admin/orders";
+export async function chargerCommandes(adminKey, onData, init = {}) {
+  if (lireCache(URL_COMMANDES) != null) return chargerAvecCache(URL_COMMANDES, adminKey, onData, init);
+  let complet = false;
+  fetch(URL_COMMANDES + "?actives=1", { headers: { "x-admin-key": adminKey } })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => { if (d && d.partiel && Array.isArray(d.orders) && !complet) { try { onData(d, false); } catch { /* ignore */ } } })
+    .catch(() => { /* la liste complète arrive de toute façon */ });
+  return chargerAvecCache(URL_COMMANDES, adminKey, (d, cache) => { complet = true; onData(d, cache); }, init);
+}
