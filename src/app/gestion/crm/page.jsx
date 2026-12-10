@@ -14,6 +14,7 @@ import Link from "next/link";
 import PageHead from "@/components/admin/PageHead";
 import { exportRows } from "@/lib/exportClients";
 import { chargerAvecCache } from "@/components/admin/adminCache";
+import { useRechercheRecue } from "@/components/admin/rechercheGestion";
 
 const euro = (n) => (Number(n) || 0).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
 const fmtDate = (iso) => (iso ? new Date(iso).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" }) : "");
@@ -118,6 +119,8 @@ export default function CrmPage() {
       if (q) setSearch(q);
     } catch { /* ignore */ }
   }, [load]);
+
+  useRechercheRecue(["/gestion/crm"], (q) => setSearch(q));
 
   // --- Construction des clients ---
   const valid = orders.filter((o) => o.status !== "annulee" && o.status !== "remboursee" && !o.test);

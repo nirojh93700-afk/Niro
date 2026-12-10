@@ -1557,3 +1557,13 @@
 - ⛔ Dans AdminShell, ne rien lire du navigateur (historique, stockage) PENDANT le rendu : erreur React d'affichage (#425).
   Le lire dans un effet (`peutPrec`).
 - Test : `scratchpad/perf/local.cjs` = nouveau code en local (`next start`) + lectures relayées vers le site, écritures bloquées.
+
+## 🔎 RECHERCHE DE GESTION QUI « N'OUVRE PAS » — CORRIGÉE LE 10/12/2026 (gérant : « quand je fais des recherches, ça fonctionne pas, ça ouvre pas des fois »)
+- Causes : ① une commande trouvée ouvrait la FILE de production filtrée (`/gestion/commandes?q=`) : une commande expédiée ou
+  livrée n'y est pas → écran vide ; ② déjà sur l'écran d'arrivée, rien ne bougeait (l'écran ne lit `?q=` qu'à l'ouverture) ;
+  ③ un produit ou un devis ouvrait la liste entière, sans rien montrer.
+- Maintenant : commande → sa fiche (`hrefFiche`) ; produit → Produits avec le nom dans la case de recherche (filtres remis à
+  « tout ») ; devis → Devis avec une NOUVELLE case de recherche (numéro, client, e-mail, article) ; cliente → Clientes.
+  `src/components/admin/rechercheGestion.js` (`poserRecherche` / `useRechercheRecue`) transmet le mot à l'écran d'arrivée, déjà
+  ouvert ou non. ⛔ Tout nouvel écran visé par la recherche doit appeler `useRechercheRecue`.
+- Test : `scratchpad/perf/rech.cjs` (7 cas, dont « déjà sur l'écran »).

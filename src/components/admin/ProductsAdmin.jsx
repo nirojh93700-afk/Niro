@@ -6,6 +6,7 @@ import { resolveCategories, resolveSubcategories } from "@/lib/taxonomy";
 import PhotoUpload, { UPLOAD_AVAILABLE } from "@/components/PhotoUpload";
 import Model3DUpload from "@/components/admin/Model3DUpload";
 import { MarginBox, EngravingBuilder, SeasonalFields, makeTierVariant } from "@/components/admin/ProductFormParts";
+import { useRechercheRecue } from "@/components/admin/rechercheGestion";
 
 
 // Regroupe les produits par catégorie, dans l'ordre des catégories (vivantes).
@@ -66,6 +67,8 @@ export default function ProductsAdmin({ adminKey, products, onReload, stockBySlu
   const [search, setSearch] = useState("");
   const [catFilter, setCatFilter] = useState("all");
   const [status, setStatus] = useState("all");
+  // Mot venu de la recherche de Gestion : filtre remis à « tout » pour que la fiche cherchée soit bien visible.
+  useRechercheRecue(["/gestion/produits"], (q) => { setSearch(q); setCatFilter("all"); setStatus("all"); });
   // Catégories vivantes (réglées dans « Catégories & ordre »), repli sur le code.
   const [cats, setCats] = useState(DEF_CATS);
   const [subsMap, setSubsMap] = useState(DEF_SUBS);

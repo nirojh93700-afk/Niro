@@ -5,6 +5,7 @@
 // cliente, un produit ou un devis (comme la recherche de Shopify). Lecture seule.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { chargerAvecCache } from "./adminCache";
+import { hrefFiche } from "@/lib/fileCommandes";
 
 const sansAccent = (t) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const euro = (n) => (Number(n) || 0).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
@@ -44,7 +45,7 @@ export default function RechercheUniverselle({ ouvert, onFermer, ecrans, onAller
       for (const o of orders) {
         const articles = (o.items || []).map((i) => i.name).join(" · ");
         if (ok(o.ref, o.customerName, o.customerEmail, articles)) {
-          out.push({ groupe: "Commandes", icone: "▣", titre: `#${o.ref || o.id?.slice(-6)} — ${o.customerName || o.customerEmail || "Cliente"}`, sous: `${STATUTS[o.status || "a_preparer"] || o.status} · ${euro(o.total)} · ${articles.slice(0, 70)}`, href: `/gestion/commandes?q=${encodeURIComponent(o.ref || "")}` });
+          out.push({ groupe: "Commandes", icone: "▣", titre: `#${o.ref || o.id?.slice(-6)} — ${o.customerName || o.customerEmail || "Cliente"}`, sous: `${STATUTS[o.status || "a_preparer"] || o.status} · ${euro(o.total)} · ${articles.slice(0, 70)}`, href: hrefFiche(o) });
         }
       }
       // Clientes (regroupées par adresse)
@@ -65,13 +66,13 @@ export default function RechercheUniverselle({ ouvert, onFermer, ecrans, onAller
         if (vus.has(r.productSlug)) continue;
         if (ok(r.productName, r.productSlug, r.category)) {
           vus.add(r.productSlug);
-          out.push({ groupe: "Produits", icone: "◧", titre: r.productName, sous: `${r.category || ""} · ${euro(r.salePrice || r.price)}`, href: "/gestion/produits" });
+          out.push({ groupe: "Produits", icone: "◧", titre: r.productName, sous: `${r.category || ""} · ${euro(r.salePrice || r.price)}`, href: `/gestion/produits?q=${encodeURIComponent(r.productName || "")}` });
         }
       }
       // Devis
       for (const d of donnees.quotes) {
-        if (ok(d.number, d.client?.name, d.client?.email, (d.items || []).map((i) => i.name).join(" "))) {
-          out.push({ groupe: "Devis", icone: "▥", titre: `${d.number || "Devis"} — ${d.client?.name || "Client"}`, sous: `${euro(d.total)} · ${d.status || ""}`, href: "/gestion/devis" });
+        if (ok(d.number, d.client?.name, d.client?.email, (d.items || []).map((i) => i.desc || i.name || "").join(" "))) {
+          out.push({ groupe: "Devis", icone: "▥", titre: `${d.number || "Devis"} — ${d.client?.name || "Client"}`, sous: `${euro(d.total)} · ${d.status || ""}`, href: `/gestion/devis?q=${encodeURIComponent(d.number || d.client?.name || "")}` });
         }
       }
     }

@@ -8,6 +8,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { lireAdminBack, sAbonnerAdminBack, noterEcran, peutRevenir, revenir, partagerCle, demanderCle } from "@/components/admin/adminBack";
 import { installerGardeReseau } from "@/components/admin/adminFetch";
+import { poserRecherche } from "@/components/admin/rechercheGestion";
 
 // =============================================================================
 // SQUELETTE DE GESTION — maquette « Gestion moderne » v3 appliquée le 30/10/2026
@@ -360,8 +361,21 @@ export default function AdminShell({ children }) {
   const ecrans = useMemo(() => ECRANS.map((e) => ({ id: e.id, text: e.t, href: e.href, group: e.group, icon: <Ico n={e.icon} className="ash-ico" /> })), []);
   function allerA(href) {
     setRecherche(false);
-    const onglet = !href.includes("#") && !href.includes("?") ? ongletDuChemin(href) : "";
-    if (onglet && window.__nivGestion) { window.dispatchEvent(new CustomEvent("niv-onglet", { detail: onglet })); return; }
+    // Résultat avec un mot à chercher (/gestion/produits?q=…) : le mot est transmis à l'écran d'arrivée,
+    // même s'il est déjà ouvert (10/12/2026 : « ça ouvre pas des fois »).
+    let chemin = href;
+    let q = "";
+    const iq = href.indexOf("?");
+    if (iq >= 0 && !href.includes("#")) {
+      chemin = href.slice(0, iq);
+      try { q = new URLSearchParams(href.slice(iq + 1)).get("q") || ""; } catch { q = ""; }
+    }
+    if (q) poserRecherche(chemin, q);
+    const onglet = !href.includes("#") && (q || iq < 0) ? ongletDuChemin(chemin) : "";
+    // L'adresse garde le mot cherché (un rechargement de la page retrouve la même recherche).
+    const noterAdresse = () => { try { if (q && window.location.pathname === chemin) window.history.replaceState(window.history.state, "", href); } catch { /* ignore */ } };
+    if (onglet && window.__nivGestion) { window.dispatchEvent(new CustomEvent("niv-onglet", { detail: onglet })); setTimeout(noterAdresse, 80); return; }
+    if (q && chemin === path) { noterAdresse(); return; } // déjà sur l'écran : il vient de recevoir le mot
     const i = href.indexOf("#");
     if (i >= 0 && href.slice(0, i) === path) { window.location.hash = href.slice(i); return; }
     router.push(href);

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { formatEuro } from "@/lib/format";
 import { products } from "@/lib/products";
+import { useRechercheRecue } from "@/components/admin/rechercheGestion";
 
 // Tous les articles du stock (un par variante) pour la liste « Retirer du stock ».
 // Articles du site : sert à retirer le stock ET à calculer la livraison comme sur le site (poids, lettre/colis, seuils offerts…).
@@ -53,6 +54,14 @@ const STATUS_LABEL = { envoye: "Envoyé", paye: "Payé ✓", facture: "Facture",
 
 export default function QuotesAdmin({ adminKey }) {
   const [quotes, setQuotes] = useState([]);
+  // Recherche dans la liste (10/12/2026) : numéro, client, e-mail ou article. Remplie aussi par la recherche de Gestion.
+  const [rech, setRech] = useState("");
+  const caseRech = useRef(null);
+  useRechercheRecue(["/gestion/devis"], (q) => { setRech(q); setTimeout(() => caseRech.current?.scrollIntoView({ block: "start", behavior: "smooth" }), 250); });
+  const norm = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const quotesVus = rech.trim()
+    ? quotes.filter((q) => norm([q.number, q.client?.name, q.client?.email, ...(q.items || []).map((i) => i.desc || i.name || "")].join(" ")).includes(norm(rech.trim())))
+    : quotes;
   const [firebase, setFirebase] = useState(true);
   const [msg, setMsg] = useState("");
   const [showForm, setShowForm] = useState(false);
@@ -295,7 +304,15 @@ export default function QuotesAdmin({ adminKey }) {
       {quotes.length === 0 && (
         <div className="admin-block"><p style={{ margin: 0, color: "var(--ink-soft)" }}>Aucun devis/facture pour le moment.</p></div>
       )}
-      {quotes.map((q) => (
+      {quotes.length > 0 ? (
+        <div ref={caseRech} className="admin-block" style={{ display: "flex", gap: 8, alignItems: "center", scrollMarginTop: 120 }}>
+          <input type="search" value={rech} onChange={(e) => setRech(e.target.value)} placeholder="Chercher un devis : numéro, client, e-mail, article…" aria-label="Chercher un devis" style={{ flex: 1, minWidth: 0, boxSizing: "border-box", padding: "9px 12px", border: "1px solid var(--line)", borderRadius: 8, font: "inherit" }} />
+          {rech ? <button type="button" className="filter-chip" onClick={() => setRech("")}>Tout afficher</button> : null}
+          <span style={{ color: "var(--ink-soft)", fontSize: "0.85rem", whiteSpace: "nowrap" }}>{quotesVus.length} sur {quotes.length}</span>
+        </div>
+      ) : null}
+      {quotes.length > 0 && quotesVus.length === 0 ? <div className="admin-block"><p style={{ margin: 0, color: "var(--ink-soft)" }}>Aucun devis ne correspond à « {rech} ».</p></div> : null}
+      {quotesVus.map((q) => (
         <div key={q.id} className="admin-block">
           <div className="admin-row" style={{ gridTemplateColumns: "1fr auto" }}>
             <span className="admin-variant">
