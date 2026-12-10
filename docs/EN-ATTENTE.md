@@ -887,3 +887,11 @@ En attente de SA décision :
 - **Bracelet Homme Maille Vénitienne (15/11/2026)** : maquette https://claude.ai/artifact/LVsbUVaeoAQG5wDqDBcbm8 ENREGISTRÉE le 15/11 (v2). 12,90 € net (son prix), NE SE GRAVE PAS (sa décision du 15/11). Doré et argenté, stock 5 chacun, tous les emballages, mesures en français. À lui demander : quantité achetée.
 - **Bracelet Homme Deux Rangs (15/11/2026)** : maquette https://claude.ai/artifact/LvBGWqpCsW2t19jokb7a5L ENREGISTRÉE le 15/11 (v2), 22,90 € net. Gravure offerte sur le rang plat en simili cuir (v2), 20 caractères à vérifier à l'essai. Simili cuir noir + plaque acier, 5 achetés à 3,23 €, stock 5, tous les emballages, mesures en français.
 - **Bracelet Homme Perles et Tresse (15/11/2026)** : maquette https://claude.ai/artifact/JZPLmUWUnpCYVh2hVJPB6N ENREGISTRÉE le 15/11 (v2). Barré 22,90 € → payé 20,61 € (−10 %, sa demande, v2). Perles noires + simili cuir + tresse, 5 achetés à 1,16 €, stock 5, gravure offerte sur le rang plat (20 caractères), tous les emballages. À lui demander : longueur.
+
+## ✨ Maquette « 4 animations du site » — 10/12/2026 (en attente de son avis, RIEN en ligne)
+- Gérant (capture TikTok « 10 animations à demander à Claude Code ») → « Oui fais une maquette ». Artifact https://claude.ai/artifact/HY4TCNLoBiVnqByP4P2tDv,
+  générateur `tools/maquettes/animations-site.py <dossier de travail>` (accueil en ligne capturé, HTML non versionné : 7 Mo).
+- Ajoutés : menu déroulant des rayons (survol sur ordinateur, flèche dans le menu du téléphone ; en-tête et logo intacts) · bouton « retour en haut »
+  (au-dessus de « La boutique » ; sur téléphone seulement quand on remonte, 3 s) · défilement doux · cartes produits qui s'inclinent (souris seulement).
+- Déjà sur le site : apparition au défilement, menu collant, retour au survol. Écartés : bouton magnétique, halo de souris, curseur personnalisé.
+- Au « applique » : `Header.jsx` (menu déroulant, rayons lus dans `rangerCatalogue`), un composant client pour le bouton et l'inclinaison, CSS dans `globals.css` / `univers-site.css`.
