@@ -4,6 +4,8 @@ import { quoteEmail } from "@/lib/email";
 import { sendClientMail } from "@/lib/clientMail";
 import { nettoyerRef } from "@/lib/commandeLiee";
 import { LIGNE_FRAIS_RAJOUT, fraisRajout } from "@/lib/devisRajout";
+import { indexVariantes } from "@/lib/indexVariantes";
+import { erreurDevis, completerStock } from "@/lib/devisControle";
 
 export const dynamic = "force-dynamic";
 
@@ -100,6 +102,11 @@ export async function POST(req) {
     if (!q) return Response.json({ error: "Document introuvable." }, { status: 404 });
     const to = (body.email || q.client?.email || "").trim();
     if (!to) return Response.json({ error: "Aucune adresse e-mail pour ce document." }, { status: 400 });
+    // Blocage (10/12/2026) : jamais un devis envoyé sans livraison calculable (anciens devis compris).
+    if (!q.portSeul) {
+      const err = erreurDevis({ type: q.type, rajout: q.rajout === true, items: q.items }, await indexVariantes());
+      if (err) return Response.json({ error: err }, { status: 400 });
+    }
     const link = `${siteOrigin(req)}/document/${body.id}`;
     const mail = quoteEmail(q, link);
     // Gmail en priorité (arrive vers toute adresse), Resend en secours.
@@ -134,6 +141,14 @@ export async function POST(req) {
   const portSeul = type === "devis" && !rajout && body.portSeul === true;
   if (portSeul && !nettoyerRef(body.commandeLiee)) return Response.json({ error: "Indique la commande dont ce devis règle la livraison." }, { status: 400 });
   if (portSeul && items.some((it) => !it.variantId && !it.weight)) return Response.json({ error: "Chaque ligne doit être rattachée à un produit ou avoir un poids." }, { status: 400 });
+  // Blocage (10/12/2026) : livraison calculable obligatoire, ligne de stock complétée depuis l'article du site.
+  const index = await indexVariantes();
+  if (!portSeul) {
+    const err = erreurDevis({ type, rajout, items }, index);
+    if (err) return Response.json({ error: err }, { status: 400 });
+  }
+  const itemsOk = completerStock(items, index);
+  items.splice(0, items.length, ...itemsOk);
   const total = Math.round(items.reduce((s, it) => s + it.qty * it.price, 0) * 100) / 100;
 
   const data = {
