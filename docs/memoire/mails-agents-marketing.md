@@ -16,6 +16,14 @@
 - Déposé le 10/12 vers 23 h 20 : 1 mail de contrôle (atelier seul) + 16 lots de 30 (clé `noel-2026-12-10`, campagne `cnoel20261210`). État à vérifier : boîte d'envoi Gmail
   (`subject:"il est encore temps de faire graver"`) et le récapitulatif « Newsletter envoyée : N/466 ». Ne jamais redéposer un lot sans avoir lu la boîte d'envoi.
 - Pas de lien de désinscription dans le gabarit des lettres (signalé au gérant le 10/12, pas tranché).
+- ⏰ **PROGRAMMÉE POUR LE VEN. 11/12 À 12 H (gérant, trois fois : « programme pour demain midi » → « mets en ligne »)**, en ligne b4550c7a : réglage
+  `settings.lettreProgrammee = { cle: "noel-2026-12-10", at: 1796986800000 }` (posé par /api/admin/settings ; `{cle:""}` = annuler). Un lot ACCEPTÉ par le gérant avant
+  l'heure est rangé (section `lettresProgrammees`), `runLettresProgrammees` (battement, verrou 1 min, un ou deux lots par passage) l'envoie à l'heure, puis UN récapitulatif.
+  Anti-doublon : un document par adresse créé une seule fois avant l'envoi (collection Firestore `envoisCampagne`, `reserverUnique` / `confirmerUnique` / `listerUniques`
+  dans firebase.js) ; le récapitulatif compte ces documents. `npm run test-newsletter-lots` (25 vérifs). Code d'envoi déplacé dans `src/lib/lettreEnvoi.js`.
+- Son écran montrait 16 demandes en attente (17 déposées) : celle qui manque n'est pas identifiée (contrôle ou un lot). Depuis un lien ouvert dans un autre navigateur,
+  l'écran dit « Réservé au gérant » : il doit passer par son application Gestion (Plus → Réglages → Sécurité → Accès de l'assistant).
+- ⛔ Leçons du soir : 17 dépôts = 17 notifications sur son téléphone (à éviter : un seul dépôt programmé la prochaine fois) ; un push de code d'envoi demande son mot « mets en ligne ».
 
 ## 🎄 MESSAGE DES FÊTES DANS LE MAIL « COLIS PARTI » — ✅ EN LIGNE LE 06/12/2026 (« 25 décembre c'est bien, applique »)
 - Demande du gérant : quand le colis part avant Noël, dire « on a fait le plus rapidement possible, en espérant que ça vous plaise, bonnes fêtes », puis « dès que les fêtes sont finies il faut l'arrêter, que ça revienne comme maintenant ».
