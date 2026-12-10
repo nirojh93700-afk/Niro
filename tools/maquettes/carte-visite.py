@@ -55,9 +55,11 @@ trust = main[a:z] if a >= 0 and z > a else ""
 QR = open(qrpath, encoding="utf-8").read().replace("</script", "<\\/script")
 
 DATA = {
-    # ⚠️ PRIX D'EXEMPLE, proposés par moi : à fixer par le gérant (temps de gravure et de découpe par carte à mesurer).
-    "lots": [{"id": "10", "n": 10, "prix": 19.9}, {"id": "25", "n": 25, "prix": 39.9}, {"id": "50", "n": 50, "prix": 69.9}, {"id": "100", "n": 100, "prix": 119.9}],
-    "versoPct": 0.3,  # recto verso : + 30 % (exemple)
+    # Prix conseillés par moi après le relevé du marché, acceptés par le gérant le 10/12/2026 (« oui mets ces prix dans la maquette ») :
+    # carte gravée 19,90 / 34,90 / 59,90 / 99,90 € · carte ajourée + 20 % (« aj ») · verso + 30 % du lot. À ajuster après chronométrage d'une carte.
+    "lots": [{"id": "10", "n": 10, "prix": 19.9, "aj": 23.9}, {"id": "25", "n": 25, "prix": 34.9, "aj": 41.9},
+             {"id": "50", "n": 50, "prix": 59.9, "aj": 71.9}, {"id": "100", "n": 100, "prix": 99.9, "aj": 119.9}],
+    "versoPct": 0.3,
     "polices": [["playfair", "Playfair Display", "'Playfair Display',Georgia,serif", 700], ["cinzel", "Cinzel", "Cinzel,serif", 600],
                 ["montserrat", "Montserrat", "Montserrat,sans-serif", 600], ["inter", "Inter", "Inter,sans-serif", 700],
                 ["great-vibes", "Great Vibes", "'Great Vibes',cursive", 400], ["allura", "Allura", "Allura,cursive", 400],
@@ -179,7 +181,7 @@ FONTS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&fam
 HTML = r"""<title>Carte de visite en bois</title>
 <link rel="stylesheet" href="__FONTS__">
 <style>__CSS__</style><style>__CSSMAQ__</style>
-<div class="cdv-bandeau"><b>Maquette — rien n'est en ligne.</b> « Créez votre carte de visite en bois », sur le modèle du générateur de cartes d'Atomm. Les prix sont des exemples.</div>
+<div class="cdv-bandeau"><b>Maquette — rien n'est en ligne.</b> « Créez votre carte de visite en bois », sur le modèle du générateur de cartes d'Atomm.</div>
 __HEADER__
 <main>
 <nav class="container" style="padding-top:14px;font-size:.84rem;color:var(--ink-soft)"><a href="#">Boutique</a> / <a href="#">Papeterie &amp; Bureau</a></nav>
@@ -200,6 +202,7 @@ __HEADER__
 
     <section class="cdv-step"><h3><span class="cdv-n">1</span>Choisissez un modèle</h3>
       <div class="cdv-grid" id="modeles"></div>
+      <p class="cdv-sub">Les quatre premiers modèles sont <b>ajourés</b> : leur motif est découpé dans le bois (+ 20 %).</p>
     </section>
 
     <section class="cdv-step"><h3><span class="cdv-n">2</span>Vos coordonnées</h3>
@@ -265,7 +268,7 @@ __HEADER__
   <div class="cdv-fichier" id="fichier"></div>
   <div class="cdv-faits" id="faits"></div>
   <div class="cdv-valider"><b>À valider par vous avant de construire :</b><ul>
-    <li><b>Les prix</b> : ceux de la maquette sont des exemples (lot de 10, 25, 50, 100 ; recto verso + 30 %). À fixer selon le temps de gravure et de découpe d'une carte.</li>
+    <li><b>Les prix</b> (retenus le 10/12) : carte gravée 19,90 € les 10, 34,90 € les 25, 59,90 € les 50, 99,90 € les 100 ; carte ajourée + 20 % ; verso + 30 %. À ajuster quand une carte gravée et une carte ajourée auront été chronométrées.</li>
     <li><b>Le bois et son épaisseur</b> : une carte de visite demande un bois fin (1 à 2 mm). Lequel avez-vous, ou lequel acheter ?</li>
     <li><b>Les 10 modèles et les 6 motifs</b> : dessinés pour cette maquette, à garder, renommer ou retirer.</li>
     <li><b>La carte « support de téléphone » d'Atomm</b> n'est pas reprise (je n'ai pas compris comment elle tient le téléphone) ; les cartes en métal noir et en papier non plus.</li>
@@ -432,7 +435,9 @@ function carte(id,cote,opt){
 }
 
 /* ---------- affichage ---------- */
-function prix(){const l=D.lots.find(x=>x.id===S.lot);return Math.round(l.prix*(S.faces==="rv"?1+D.versoPct:1)*10)/10;}
+const ajoure=()=>geo(S.modele,"recto").zones.length>0;
+const base=l=>ajoure()?l.aj:l.prix;
+function prix(){const l=D.lots.find(x=>x.id===S.lot);return Math.round(base(l)*(S.faces==="rv"?1+D.versoPct:1)*10)/10;}
 function dessiner(){
   if(S.faces==="recto")S.cote="recto";
   $("svg").outerHTML=carte(S.modele,S.cote,{attrs:'id="svg" aria-label="Aperçu de votre carte de visite"'});
@@ -447,13 +452,14 @@ function dessiner(){
   const l=lienQR();$("qrMsg").textContent=!S.qr.trim()?"Laissez vide pour une carte sans QR code.":l?"✓ Le QR code est sur l'aperçu : scannez-le avec votre téléphone pour l'essayer.":"Ce lien n'est pas reconnu. Exemple : https://votre-site.fr";
   $("qrMsg").style.color=S.qr.trim()&&!l?"#b3261e":"";
   // résumé
-  const mod=D.modeles.find(m=>m.id===S.modele),lot=D.lots.find(x=>x.id===S.lot),px=prix(),sup=Math.round((Math.round(lot.prix*(1+D.versoPct)*10)/10-lot.prix)*100)/100;
+  const mod=D.modeles.find(m=>m.id===S.modele),lot=D.lots.find(x=>x.id===S.lot),px=prix(),sup=Math.round((Math.round(base(lot)*(1+D.versoPct)*10)/10-base(lot))*100)/100;
+  $("lots").querySelectorAll("button").forEach(b=>{const l=D.lots.find(x=>x.id===b.dataset.v);b.querySelector("small").textContent=eur(base(l));});
   const pv=$("faces").querySelector('[data-v="rv"] small');if(pv)pv.textContent="+ "+eur(sup);
   $("prixLead").textContent="dès "+eur(D.lots[0].prix)+" les "+D.lots[0].n+" cartes";
   const L=[["Modèle",mod.nom+(g.P?" (carte verticale)":"")],["Format","85,6 × 54 mm, bois clair"],["Nom en grand",S.titre.trim()||"à écrire"],
     ["Faces",S.faces==="rv"?"recto verso":"recto seul"],...(S.faces==="rv"?[["Gravure du verso","+ "+eur(sup)]]:[]),["Logo",S.logo==="aucun"?"aucun":S.logo==="image"?(S.img?"votre logo":"logo à choisir"):"initiales "+(S.init||"").toUpperCase()],
     ["QR code",l?"oui":"non"],["Écriture",police()[1]]];
-  if(aj)L.push(["Motif ajouré",D.motifs.find(m=>m[0]===S.motif)[1]]);
+  if(aj)L.push(["Motif ajouré",D.motifs.find(m=>m[0]===S.motif)[1]+" (+ "+eur(Math.round((lot.aj-lot.prix)*100)/100)+")"]);
   L.push(["Quantité",lot.n+" cartes"]);
   $("resume").innerHTML=L.map(([a,b])=>`<li><span>${a}</span><span>${esc(b)}</span></li>`).join("");
   $("total").textContent=eur(px);

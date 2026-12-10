@@ -17,7 +17,12 @@
   ou au verso) ⑤ 8 écritures du site + alignement ⑥ 6 motifs ajourés (losanges, alvéoles, ronds dégradés, triangles, lames, carreaux ; seulement des trous entiers, ponts 0,7 mm,
   bois plein autour du logo) ⑦ lot ⑧ résumé, total, bouton grisé + « il manque… ». Aperçu collé sous l'en-tête sur téléphone, Recto / Verso / En relief. En bas : le fichier de la
   machine (rouge contour, bleu découpes à jour, noir gravure).
-- ⚠️ **PRIX = EXEMPLES de ma main, à fixer par lui** : 10 cartes 19,90 € · 25 = 39,90 € · 50 = 69,90 € · 100 = 119,90 € ; recto verso + 30 %. Recherche du 10/12 : aucune grille
+- ✅ **PRIX RETENUS LE 10/12/2026 SOIR = VERSION 3 de l'artifact** (gérant : « regarde sur Internet » → « tu me conseilles combien ? » → « oui mets ces prix dans la maquette ») :
+  **carte gravée 19,90 € les 10 · 34,90 € les 25 · 59,90 € les 50 · 99,90 € les 100** ; **carte ajourée + 20 %** (23,90 / 41,90 / 71,90 / 119,90 €, modèles Fenêtre, Ruban, Écrin, Portrait) ;
+  **verso + 30 % du lot** (arrondi à 10 centimes : 25 gravées recto verso = 45,40 €). Mon conseil, à ajuster quand il aura chronométré une carte gravée et une carte ajourée.
+  Marché relevé le 10/12 (extraits de recherche, fiches non ouvertes) : Mabouteille 70 € les 100 · Figura Sfondo 0,80 à 1,00 € HT la carte (contreplaqué 1,6 mm) · Noar dès 1,05 € ·
+  gravure-du-bois.fr 2,90 € la carte (tilleul 2 mm) · Etsy : recto 2,48 £ / recto verso 3,30 £ par 50 (+ 33 %), placage 20 $ / 25 $ les 50 (+ 25 %), 100 cartes découpées et gravées 174 $.
+- (ancien) prix d'exemple de la v1 : 10 cartes 19,90 € · 25 = 39,90 € · 50 = 69,90 € · 100 = 119,90 € ; recto verso + 30 %. Recherche du 10/12 : aucune grille
   fiable trouvée pour des cartes en bois gravées (seul repère : 100 cartes en aluminium à graver 27,99 € chez LaserPecker, vierges).
 - ✅ v2 (10/12 soir, gérant : « pour le verso, il faut que ça soit payant ») : le verso était déjà à + 30 % ; il est maintenant écrit EN EUROS sur le bouton (« Recto verso + 12,00 € » pour 25 cartes, + 36,00 € pour 100), avec la phrase « Le recto est compris dans le prix. La gravure du verso est en supplément. » et une ligne « Gravure du verso » dans le résumé. Le montant reste un exemple : il doit donner le sien.
 - À valider par lui : les prix · le bois et son épaisseur (une carte demande 1 à 2 mm) · les 10 modèles et 6 motifs · la carte « support de téléphone » d'Atomm non reprise (principe

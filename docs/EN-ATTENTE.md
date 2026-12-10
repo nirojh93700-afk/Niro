@@ -1,7 +1,7 @@
 # 📋 TOUT CE QUI EST EN ATTENTE — inventaire de reprise
 
 ## 🪪 10/12 soir — Maquette « Créez votre carte de visite en bois » : EN ATTENTE DE SON AVIS, rien en ligne
-- https://claude.ai/artifact/W2pWi8CNFGkNRxuu6e1LrF (v1, `tools/maquettes/carte-visite.py`, détail `docs/memoire/atelier-createurs.md`). À lui de dire : les prix (exemples),
+- https://claude.ai/artifact/W2pWi8CNFGkNRxuu6e1LrF (v3, `tools/maquettes/carte-visite.py`, détail `docs/memoire/atelier-createurs.md`). Prix retenus le 10/12 (gravée 19,90 / 34,90 / 59,90 / 99,90 € ; ajourée + 20 % ; verso + 30 %). À lui de dire :
   le bois et son épaisseur, les modèles et motifs à garder, aperçu à valider avant un lot.
 
 ## 🧩 26/11 soir — Outils de création sur l'accueil : MAQUETTE ENREGISTRÉE TELLE QUELLE (version 1), rien en ligne
