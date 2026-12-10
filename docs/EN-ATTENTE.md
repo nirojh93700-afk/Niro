@@ -895,3 +895,6 @@ En attente de SA décision :
   (au-dessus de « La boutique » ; sur téléphone seulement quand on remonte, 3 s) · défilement doux · cartes produits qui s'inclinent (souris seulement).
 - Déjà sur le site : apparition au défilement, menu collant, retour au survol. Écartés : bouton magnétique, halo de souris, curseur personnalisé.
 - Au « applique » : `Header.jsx` (menu déroulant, rayons lus dans `rangerCatalogue`), un composant client pour le bouton et l'inclinaison, CSS dans `globals.css` / `univers-site.css`.
+- 10/12 (capture du gérant : menu du téléphone bloqué quand des rayons sont ouverts, « je peux plus descendre ») → corrigé dans la maquette (v2) :
+  le menu ouvert défile dans l'écran (hauteur = écran moins l'en-tête), un seul univers ouvert à la fois, polices du site rétablies dans l'aperçu.
+  ⚠️ Au « applique » : garder `max-height` + `overflow-y:auto` sur `.nav.open` (le menu est posé sous un en-tête collant : sans ça il dépasse l'écran).

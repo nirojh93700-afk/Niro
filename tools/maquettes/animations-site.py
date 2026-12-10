@@ -99,7 +99,7 @@ NOTES = '''<div class="mq-bar" role="region" aria-label="Maquette">
     <button type="button" class="mq-go" id="mqGo">Essayer le défilement doux</button>
     <button type="button" class="mq-more" id="mqMore" aria-expanded="false">Ce qui change</button></div>
   <ul class="mq-notes" id="mqNotes" hidden>
-    <li><b>1 · Menu déroulant</b> : sur ordinateur, passez la souris sur Bijoux, Verres, Bébé &amp; Enfant, Mariage, Maison, Papeterie ou Cristal : les rayons s’ouvrent dessous. Sur téléphone, ouvrez le menu (☰) et touchez la petite flèche à droite d’un univers. Le logo et l’en-tête ne changent pas.</li>
+    <li><b>1 · Menu déroulant</b> : sur ordinateur, passez la souris sur Bijoux, Verres, Bébé &amp; Enfant, Mariage, Maison, Papeterie ou Cristal : les rayons s’ouvrent dessous. Sur téléphone, ouvrez le menu (☰) et touchez la petite flèche à droite d’un univers : un seul s’ouvre à la fois, et le menu défile sous le doigt. Le logo et l’en-tête ne changent pas.</li>
     <li><b>2 · Retour en haut</b> : un bouton rond apparaît en bas à droite dès qu’on est descendu. Sur téléphone, il n’apparaît que lorsqu’on remonte la page, et s’efface seul au bout de 3 secondes.</li>
     <li><b>3 · Défilement doux</b> : la page glisse au lieu de sauter (bouton « retour en haut », liens « Voir les prix » des fiches, rayons du menu). Touchez « Essayer le défilement doux » ci-dessus.</li>
     <li><b>4 · Cartes qui s’inclinent</b> : sur ordinateur, les photos des produits suivent légèrement la souris. Rien sur téléphone.</li>
@@ -145,6 +145,8 @@ html{scroll-padding-top:150px}
   .nvd-panel::before{display:none}
   .nvd.open .nvd-panel{display:block}
   .nvd-panel a{padding:10px 8px;white-space:normal}
+  .nav.open{flex-wrap:nowrap;max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:96px}
+  .nav.open>*{flex-shrink:0}
 }
 
 /* 2 · retour en haut (au-dessus du bouton « La boutique ») */
@@ -177,7 +179,10 @@ d.querySelectorAll('.rv').forEach(function(x){io.observe(x)});
 
 /* menu du téléphone (comme sur le site) */
 var nav=d.querySelector('.nav'),tg=d.querySelector('.menu-toggle');
-if(tg&&nav)tg.addEventListener('click',function(){nav.classList.toggle('open')});
+var hdr=d.querySelector('.header');
+function hauteurMenu(){if(nav&&hdr&&nav.classList.contains('open'))nav.style.maxHeight=Math.max(200,w.innerHeight-Math.max(0,hdr.getBoundingClientRect().bottom))+'px'}
+if(tg&&nav)tg.addEventListener('click',function(){nav.classList.toggle('open');hauteurMenu()});
+w.addEventListener('resize',hauteurMenu);w.addEventListener('scroll',hauteurMenu,{passive:true});
 
 /* 1 · menu déroulant */
 if(nav)[].slice.call(nav.querySelectorAll('a')).forEach(function(a){
@@ -189,7 +194,10 @@ if(nav)[].slice.call(nav.querySelectorAll('a')).forEach(function(a){
   p.innerHTML=m.map(function(r){return '<a href="'+r.href+'"><span>'+r.nom+'</span><small>'+r.n+'</small></a>'}).join('')+
     '<a class="nvd-all" href="'+a.getAttribute('href')+'"><span>Tout voir</span><small>→</small></a>';
   s.appendChild(p);
-  b.addEventListener('click',function(){var o=s.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  b.addEventListener('click',function(){var o=!s.classList.contains('open');
+    nav.querySelectorAll('.nvd.open').forEach(function(x){x.classList.remove('open');x.querySelector('.nvd-btn').setAttribute('aria-expanded','false')});
+    if(o){s.classList.add('open');b.setAttribute('aria-expanded','true');
+      setTimeout(function(){var r=s.getBoundingClientRect(),n=nav.getBoundingClientRect();if(r.bottom>n.bottom-90)nav.scrollTop+=r.bottom-n.bottom+100;else if(r.top<n.top)nav.scrollTop-=n.top-r.top+8},30)}});
 });
 d.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.activeElement&&d.activeElement.closest('.nvd'))d.activeElement.blur()});
 
@@ -238,7 +246,7 @@ head = re.search(r"<head>(.*?)</head>", page, flags=re.S).group(1)
 head = re.sub(r"<meta[^>]+>", "", head); head = re.sub(r"<link[^>]+>", "", head)
 body = re.search(r"<body[^>]*>(.*)</body>", page, flags=re.S).group(1)
 cls = re.search(r'<html[^>]*class="([^"]*)"', page)
-frag = head + f'<div class="{cls.group(1) if cls else ""}" style="display:contents">' + body + "</div>"
+frag = head + f'<script>document.documentElement.className+=" {cls.group(1) if cls else ""}"</script>' + body
 open(os.path.join(OUT, "animations-site.fragment.html"), "w", encoding="utf-8").write(frag)
 print("ok", len(page) // 1024, "Ko ·", len(vus), "photos ·", len(manque), "manquantes", manque[:5])
 print("menus :", {k: [r["nom"] for r in v] for k, v in MENUS.items()})
