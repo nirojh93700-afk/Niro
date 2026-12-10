@@ -2,7 +2,26 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
-## 🗺️ GÉNÉRATEUR ATOMM « CLASSIC MAP GENERATOR » (plan de ville en bois) — ANALYSÉ LE 10/12/2026 SOIR, MAQUETTE PAS ENCORE FAITE (source des plans bloquée)
+## 🗺️ MAQUETTE « CRÉEZ VOTRE PLAN DE VILLE EN BOIS » (générateur « Classic Map Generator » d'Atomm) — 10/12/2026 soir — EN ATTENTE DE SON AVIS, RIEN en ligne
+- Gérant : « Fais la maquette ». Maquette https://claude.ai/artifact/TREamHb2QXWnEJBNeDjEFg (version 1) · `python3 tools/maquettes/plan-ville.py <capture d'une fiche du site> <dossier css> <dossier des villes> <sortie>`
+  (sortie 2,2 Mo NON commitée). Classes « pdv- ». Aperçu = un canvas (couche « bois » percée par l'eau, posée sur le fond de couleur avec son ombre = le relief).
+- **Plans = données libres d'OpenStreetMap**, par les tuiles d'OpenFreeMap (`tiles.openfreemap.org`, ajouté au réseau sur son accord ; `overpass-api.de` ne passe pas) :
+  `node tools/maquettes/plan-ville/tuiles.mjs <nom> <lat> <lon> 4` (dans un dossier où `npm i @mapbox/vector-tile@1.3.1 pbf@3.2.1` est fait ; tuiles z14 téléchargées par curl) →
+  `ville-<nom>.json` (routes en 3 classes : autoroute / primaire · secondaire / tertiaire · rues ; eau en polygones ; pas de 3 m ; 125 à 190 Ko par ville, 8 km de côté).
+  Six villes faites : Paris, Lyon, Marseille, Bordeaux, Toulouse, Nantes (planche `docs/maquettes/assets/plan-ville/maquette-six-villes.jpg`).
+  ⚠️ Remplir l'eau en « nonzero » (les morceaux de deux tuiles se recouvrent : en « evenodd » il restait des bandes de bois dans la mer). Mention obligatoire :
+  « © les contributeurs d'OpenStreetMap » (elle est sous le bouton du panier).
+- Contenu : ① le lieu (6 villes d'exemple ; sur le site : recherche de n'importe quelle ville ou adresse), ce qu'on voit (toute la ville 6 km / le centre 4,2 km / le quartier 2,6 km),
+  le plan se glisse au doigt, cœur gravé au milieu en option ② forme : rectangle, arrondi, arche, rond, cœur ③ taille : Petit 14 × 19 cm, Grand 20 × 27 cm (rond / cœur 14 ou 20 cm)
+  ④ textes : en grand (22 car., le nom de la ville par défaut) et en petit (34 car., les coordonnées du centre par défaut, mises à jour quand on glisse), 8 écritures du site
+  ⑤ couleur du fond = l'eau (bleu nuit, bleu clair, noir, brun foncé) ⑥ résumé, total. En bas : les deux pièces de l'atelier (plan : contour rouge, eau en bleu, gravure noire ; fond).
+- ⚠️ **PRIX = EXEMPLES de ma main** : Petit 39,90 €, Grand 59,90 €. Aucun relevé de marché fait.
+- À valider par lui : les prix · la fabrication (deux épaisseurs plan + fond de couleur, ou un seul bois gravé ; bois, épaisseur, fond peint / teinté / acrylique) · les tailles ·
+  les petits morceaux flottants (îles, quais) à retirer ou relier avant la découpe (à prévoir dans l'outil de Gestion) · la recherche d'adresse sur le site (il faudra un service de
+  recherche de lieux, à choisir).
+- Vérifié Chromium 390 / 1280 (`scratchpad/carteMap/test.cjs`, 22 vérifications) : 0 débordement, 0 erreur JS, 6 villes et 5 formes dessinées, glisser change les coordonnées, zoom,
+  résumé, total, fichier de l'atelier. Pas essayé : vrai iPhone (glisser au doigt), découpe réelle, plus de six villes.
+## (historique) 🗺️ GÉNÉRATEUR ATOMM « CLASSIC MAP GENERATOR » — analyse du 10/12/2026 soir
 - Gérant : « Enregistre » (la maquette carte de visite) + lien https://www.atomm.com/creativetools/generator/classic-map-generator/ .
 - Leur outil (ouvert le 10/12, sur www.atomm.com directement ; fond de carte = tuiles `maptiler-proxy.atomm.com/mt/tiles/v3/…pbf`, hôte ajouté à « Default » ; capture
   `docs/maquettes/assets/plan-ville/atomm-outil.png`) : on cherche une ville ou un lieu (ou « me localiser »), on déplace et on zoome la carte derrière un cadre ; formes Rect,
