@@ -20,6 +20,7 @@ import { runGestionnaireStock } from "@/lib/gestionnaireStock";
 import { syncRemboursementsStripe } from "@/lib/remboursementsStripe";
 import { faireSauvegarde, heureDeLaSauvegarde } from "@/lib/sauvegarde";
 import { setJobNote } from "@/lib/stock";
+import { runLettresProgrammees } from "@/lib/lettreEnvoi";
 
 const MIN = 60000;
 
@@ -34,6 +35,10 @@ export function siteAutoriseAEnvoyer() {
 export async function maybeRunJobs() {
   const out = {};
   if (!siteAutoriseAEnvoyer()) return { skipped: "ancien site : aucune tâche automatique" };
+  // Lettre programmée (10/12/2026) : à l'heure dite, les lots acceptés par le gérant partent, un ou deux par passage.
+  try {
+    if (await claimJob("lettresProgrammees", 1 * MIN)) { const r = await runLettresProgrammees(); if (!r.rien) out.lettresProgrammees = r; }
+  } catch { /* jamais bloquant */ }
   // Mails « votre colis est parti » programmés à une heure choisie (04/12/2026) : vérifiés chaque minute.
   try {
     if (await claimJob("avisExpedition", 1 * MIN)) { const r = await runAvisExpedition(); if (r.length) out.avisExpedition = r; }

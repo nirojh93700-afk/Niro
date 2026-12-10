@@ -261,6 +261,40 @@ export async function claimSiteOrder(sessionId) {
   }
 }
 
+// Réservation « une seule fois » (envoi d'une campagne par lots : une adresse = un document { cle, email, envoye }).
+// `create()` échoue si le document existe déjà, côté base : deux serveurs ne peuvent pas réserver la même adresse.
+// Sans base (poste de développement) : on laisse passer.
+const idDoc = (id) => String(id).replace(/\//g, "_");
+export async function reserverUnique(collection, id, data = {}) {
+  const a = getApp();
+  if (!a || !id) return true;
+  try {
+    await admin.firestore().collection(collection).doc(idDoc(id)).create({ ...data, envoye: false, at: new Date().toISOString() });
+    return true;
+  } catch (e) {
+    if (e.code === 6 || /ALREADY_EXISTS/i.test(e.message || "")) return false;
+    console.error("Réservation unique:", e.message);
+    return false; // dans le doute, on n'envoie pas (jamais de doublon)
+  }
+}
+export async function confirmerUnique(collection, id) {
+  const a = getApp();
+  if (!a || !id) return;
+  try { await admin.firestore().collection(collection).doc(idDoc(id)).set({ envoye: true, envoyeAt: new Date().toISOString() }, { merge: true }); } catch (e) { console.error("Confirmation d'envoi:", e.message); }
+}
+export async function libererUnique(collection, id) {
+  const a = getApp();
+  if (!a || !id) return;
+  try { await admin.firestore().collection(collection).doc(idDoc(id)).delete(); } catch { /* jamais bloquant */ }
+}
+/** Tous les documents d'une campagne : [{ email, envoye }]. */
+export async function listerUniques(collection, cle) {
+  const a = getApp();
+  if (!a || !cle) return [];
+  const snap = await admin.firestore().collection(collection).where("cle", "==", cle).get();
+  return snap.docs.map((d) => d.data());
+}
+
 export async function recordSiteOrder(order, claimedDocId = "") {
   const a = getApp();
   if (!a) return false;

@@ -2115,6 +2115,19 @@ export async function hasAutoSent(ruleId, orderId) {
   return Boolean(data.autoSent?.[ruleId]?.[orderId]);
 }
 
+// Lettres programmées (section « lettresProgrammees » : { [clé]: { lots:[{id, signature, corps, fait, enCoursAt, resultat}], recapEnvoye } }).
+export async function lireLettresProgrammees() {
+  const data = await getCatalogRaw(true);
+  return data.lettresProgrammees && typeof data.lettresProgrammees === "object" ? data.lettresProgrammees : {};
+}
+export async function modifierLettresProgrammees(fn) {
+  const data = await getCatalogRaw(true);
+  const cur = data.lettresProgrammees && typeof data.lettresProgrammees === "object" ? data.lettresProgrammees : {};
+  data.lettresProgrammees = fn(cur) || cur;
+  await persistCatalog(data, ["lettresProgrammees"]);
+  return data.lettresProgrammees;
+}
+
 // Toutes les clés déjà servies d'une règle (campagne e-mail envoyée par lots : qui l'a déjà reçue). Lecture FRAÎCHE.
 export async function getAutoSentMap(ruleId) {
   const data = await getCatalogRaw(true);
@@ -2880,6 +2893,8 @@ export async function getSettings(fresh = false) {
     // 🎁 Cadeau dans chaque colis, indépendant du mode vacances (voir
     // cadeauColisActif dans src/lib/vacation.js). Éteint tant qu'il n'est pas coché.
     cadeauColis: { enabled: false, text: "", until: "", ...(s.cadeauColis || {}) },
+    // Lettre programmée (10/12/2026) : les lots de la campagne `cle` acceptés avant `at` (ms) partent à cette heure-là.
+    lettreProgrammee: { cle: String(s.lettreProgrammee?.cle || ""), at: Number(s.lettreProgrammee?.at) || 0 },
     // 🚀 Fabrication prioritaire (02/12/2026) : deux interrupteurs séparés, allumés tant que le gérant ne les éteint pas
     // (Gestion › Réglages). Voir src/lib/prioritaire.js.
     prioritaire: { semaine: s.prioritaire?.semaine !== false, weekend: s.prioritaire?.weekend !== false },

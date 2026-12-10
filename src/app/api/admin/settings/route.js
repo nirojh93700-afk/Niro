@@ -56,6 +56,10 @@ export async function POST(req) {
     };
   }
   // 🎁 Cadeau dans chaque colis (indépendant du mode vacances).
+  // Heure d'envoi d'une lettre déposée par lots (les lots restent soumis au feu vert du gérant) ; { cle:"" } = annuler.
+  if (body.lettreProgrammee && typeof body.lettreProgrammee === "object") {
+    patch.lettreProgrammee = { cle: String(body.lettreProgrammee.cle || "").replace(/[^a-zA-Z0-9-]/g, "").slice(0, 40), at: Math.max(0, Number(body.lettreProgrammee.at) || 0) };
+  }
   if (body.cadeauColis && typeof body.cadeauColis === "object") {
     patch.cadeauColis = {
       enabled: Boolean(body.cadeauColis.enabled),

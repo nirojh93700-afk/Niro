@@ -58,5 +58,45 @@ v("part à toutes les inscrites, avec son récapitulatif", r.sent === 10 && boit
 r = await appel({ subject: "Sélection", intro: "x", productSlugs: ["collier-3coeurs"], recipients: ["ancienne@test.fr", "i0@test.fr"] });
 v("sans « clientesAussi », une non-inscrite n'est pas servie", r.total === 1 && r.sent === 1, JSON.stringify(r));
 
+console.log("6. Lettre programmée : les lots acceptés attendent l'heure, puis partent tout seuls");
+{
+  const S = await import("../../src/lib/stock.js");
+  const { runLettresProgrammees } = await import("../../src/lib/lettreEnvoi.js");
+  fausse.docs["siteConfig/catalog__subscribers"] = doc(Array.from({ length: 9 }, (_, i) => ({ email: `p${i}@test.fr`, date: "" })));
+  const vraiMaintenant = Date.now; let decalage = 0; Date.now = () => vraiMaintenant() + decalage;
+  const heure = Date.now() + 3600e3; // dans une heure
+  await S.setSettings({ lettreProgrammee: { cle: "noel-prog", at: heure } });
+  boite.envois.length = 0;
+  const prog = { ...base, campagneCle: "noel-prog", campaignId: "cprog1" };
+  const lots = [["p0@test.fr", "p1@test.fr", "p2@test.fr"], ["p3@test.fr", "p4@test.fr", "p5@test.fr"], ["p6@test.fr", "p7@test.fr", "p8@test.fr"]];
+  let r1 = await appel({ ...prog, recipients: lots[0] }); await appel({ ...prog, recipients: lots[1] });
+  await appel({ ...prog, recipients: lots[1] }); // le même lot accepté deux fois
+  await appel({ ...prog, recipients: lots[2], recapFinal: { total: 9 } });
+  v("lots acceptés avant l'heure : rangés, rien ne part", r1.programme === true && boite.envois.length === 0, JSON.stringify(r1));
+  v("le même lot rangé deux fois ne compte qu'une fois", (await S.lireLettresProgrammees())["noel-prog"].lots.length === 3);
+  await runLettresProgrammees();
+  v("avant l'heure, la tâche n'envoie rien", boite.envois.length === 0);
+  decalage = 2 * 3600e3; // l'heure est passée
+  await Promise.all([runLettresProgrammees({ budgetMs: 1 }), runLettresProgrammees({ budgetMs: 1 })]); // deux serveurs en même temps
+  v("deux passages en même temps : aucune adresse servie deux fois", new Set(clients()).size === clients().length && clients().length >= 3, clients().join(","));
+  for (let i = 0; i < 6; i++) await runLettresProgrammees({ budgetMs: 1 });
+  v("tous les lots sont partis, une fois par adresse", clients().length === 9 && new Set(clients()).size === 9, String(clients().length));
+  v("UN seul récapitulatif, 9 sur 9", recaps().length === 1 && /9\/9/.test(recaps()[0].subject), recaps().map((m) => m.subject).join(" | "));
+  await runLettresProgrammees(); await runLettresProgrammees();
+  v("les passages suivants n'envoient plus rien", clients().length === 9 && recaps().length === 1);
+  // Annulation : réglage effacé avant l'heure → rien ne part, même l'heure passée.
+  decalage = 0; boite.envois.length = 0;
+  await S.setSettings({ lettreProgrammee: { cle: "noel-annule", at: Date.now() + 3600e3 } });
+  await appel({ ...base, campagneCle: "noel-annule", recipients: ["p0@test.fr", "p1@test.fr"] });
+  await S.setSettings({ lettreProgrammee: { cle: "", at: 0 } });
+  decalage = 2 * 3600e3; await runLettresProgrammees();
+  v("réglage effacé : la lettre rangée ne part pas", boite.envois.length === 0, String(boite.envois.length));
+  // Lot accepté APRÈS l'heure : il part tout de suite (comportement habituel).
+  await S.setSettings({ lettreProgrammee: { cle: "noel-tard", at: Date.now() - 1000 } });
+  const r2 = await appel({ ...base, campagneCle: "noel-tard", recipients: ["p0@test.fr"] });
+  v("lot accepté après l'heure : envoyé tout de suite", r2.sent === 1 && !r2.programme, JSON.stringify(r2));
+  Date.now = vraiMaintenant;
+}
+
 console.log(`\n${ok} vérifications justes, ${ko} fausse(s)`);
 process.exit(ko ? 1 : 0);
