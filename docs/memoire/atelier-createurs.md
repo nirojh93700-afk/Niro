@@ -2,7 +2,7 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
-## 🪪 MAQUETTE « CRÉEZ VOTRE CARTE DE VISITE EN BOIS » (générateur « Business Card Generator » d'Atomm) — 10/12/2026 soir — EN ATTENTE DE SON AVIS, RIEN en ligne
+## 🪪 MAQUETTE « CRÉEZ VOTRE CARTE DE VISITE EN BOIS » (générateur « Business Card Generator » d'Atomm) — 10/12/2026 soir — ✅ ENREGISTRÉE TELLE QUELLE LE 10/12/2026 SOIR (« Enregistre ») = VERSION 3 de l'artifact, CELLE à reproduire au « applique », ne plus la modifier sans sa demande. RIEN en ligne
 - Gérant : lien https://www.atomm.com/creativetools/community/generator/business-card-generator/ puis « reprends l'analyse et fais la maquette ».
 - Maquette https://claude.ai/artifact/W2pWi8CNFGkNRxuu6e1LrF (version 1) · `python3 tools/maquettes/carte-visite.py <capture d'une fiche du site> <dossier css> node_modules/qrcode-generator/qrcode.js <sortie>`
   (capture = `curl https://nivcreation.fr/produit/puzzle-photo-grave` + ses feuilles `/_next/static/css/*.css` ; sortie NON commitée). Classes « cdv- ».
