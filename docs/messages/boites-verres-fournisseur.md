@@ -144,3 +144,24 @@ Pour vérifier sa réponse : 1 verre 26 × 14 × 14 · 2 verres 26 × 27 × 14 (
 >
 > Merci de m'indiquer le prix, la quantité minimum et le délai.
 > Niv Création
+
+## ✅ VERSION ANGLAISE DU « JUSTE MILIEU » (10/12/2026)
+> Hello,
+>
+> I would like 3 rigid gift boxes with foam inserts, with the glasses lying flat inside.
+>
+> For wine and champagne, I use the same box: I put either a wine glass or a champagne flute in it. So the box must be made for the wine glass (the bigger one); the flute will fit too.
+>
+> 1) Box for 1 wine glass or 1 flute: 26 × 14 × 14 cm
+> 2) Box for 2 wine glasses or 2 flutes: 26 × 25 × 14 cm
+> 3) Box for 1 or 2 whisky glasses: 18 × 22 × 12 cm
+>
+> Size of my glasses:
+> – wine glass: 22 cm high, 8.2 cm diameter
+> – champagne flute: 21.4 cm high, 6.3 cm diameter
+> – whisky glass: 9.3 cm high, 7.9 cm diameter
+>
+> The foam must hold the glasses well so they don't move. If the boxes are a little bigger, that's fine.
+>
+> Please let me know the price, the minimum quantity and the lead time.
+> Niv Création
