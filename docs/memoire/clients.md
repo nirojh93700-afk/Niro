@@ -2,6 +2,12 @@
 
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
+## Relevé du soir du 10/12/2026
+- **Maxime Salas** (madmax13120@gmail.com, DEV-1607 payé → **0OZHI7PP**, 47,82 €) : 2 bracelets cordon à plaque NOIR / BOUCLE NOIRE, « Team Teuteu ♡ » à l'extérieur, « M » et « E » à l'intérieur, écriture n° 1 Playfair (sa réponse de 15 h 58). Il a demandé deux fois un délai ; réponse envoyée à 15 h 56 (ordre d'arrivée, « dans les délais annoncés »). Limite d'expédition : vendredi 18/12.
+- **Catherine Aubry** (1XAUIGMH) : redemande le délai le 10/12 à 15 h 48 (« je n'ai pas vu le délai annoncé »), pas de réponse du gérant. Limite : mardi 15/12.
+- **Laura Beaumier** (0DUSNNUT) et **Anne Letan** (1VNMS9RW) : dernier jour d'expédition le 10/12, pas parties.
+- Journée du 10/12 : une seule commande (devis), 0 vente de la boutique → menu invisible sur iPhone de 9 h 36 à 21 h 48 (voir `site-accueil-seo.md`).
+
 ## 📋 DEVIS ENVOYÉS LE 08/12/2026 (vers 12 h 20, « Envoie » du gérant, par /api/reply, via Gmail, aucun rebond)
 - **Lou** (louprl01@gmail.com) : **DEV-1602 = 41,90 €** (lot de 2 verres à vin 36 cl 33,90 + drapeau au dos des deux verres 5 € + textes 3 €, prix du gérant « pour les deux »). Mail avec l'image du texte dans les 8 écritures du site, elle choisit un numéro. DEV-1599 (44,90 €, jamais envoyé) à supprimer par le gérant.
 - **Véronique Lima** (veronique03000@gmail.com) : **DEV-1600 = 20,90 €** (pièce laiton + coureur 14,90 + texte recto 3 + texte verso 3). Excuses pour le retard depuis le 4/12 ; « gravée, sans relief profond comme sur votre photo ». ⚠️ Diamètre de la pièce toujours inconnu (le mail dit « textes lisibles »).
