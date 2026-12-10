@@ -578,3 +578,12 @@ Romuald demandait un cristal en forme de cœur ; pas en vente sur le site → j'
 - (10/12) Mal compris puis corrigé par le gérant : la livraison d'un devis suit les MÊMES règles que la boutique (bijoux offerts dès 45 €) — PAS « jamais gratuit ».
 - (10/12) ✅ **BLOCAGE CODÉ** (`src/lib/devisControle.js`, `npm run test-devis-controle`) : Gestion refuse de CRÉER et d'ENVOYER un devis dont la livraison ne peut pas être calculée (article non relié au site et sans poids, article supprimé du site). La ligne de stock est complétée toute seule depuis l'article choisi. Rajout, facture, « frais de livraison seuls » et ligne Livraison saisie à la main : non concernés.
 - (10/12, gérant : « tu dois jamais envoyer de mail sans demander les produits en détail que le client veut ») ⛔ Avant tout devis ou mail qui engage une commande : avoir TOUS les détails du produit voulu par le client (couleur, taille, modèle, quantité, textes, faces, emballage). S'il en manque un, le mail DEMANDE ce détail d'abord ; pas de devis tant qu'il manque (cas Maxime : devis payé sans la couleur des bracelets).
+
+## ✍️ TEXTE À GRAVER : ÉCRITURE + PLACE TOUJOURS DEMANDÉES — 10/12/2026 (commande 1OW5K3HB, Romuald Botte)
+> Gérant : « la prochaine fois il faut que tu vérifies tout ça pour les commandes, même quand tu fais les devis, la police,
+> les textes en haut en bas ». Le devis DEV-1587 portait « Texte gravé : « Canelle&Caramel » » sans écriture ni emplacement ;
+> l'aperçu validé ne montrait pas le texte → au moment de graver, personne ne savait.
+- Pour CHAQUE texte à graver (commande, devis, sur mesure, aperçu) : vérifier qu'on a **l'écriture** (n° parmi les 8, planche
+  `maxime/polices.cjs` avec le texte du client) ET **la place** (en haut / en bas / face / fond…). Sinon la demander AVANT le devis.
+- Écrire les deux dans la ligne du devis (« Texte gravé en bas, écriture n° 1 Playfair : « … » ») et dans l'alerte interne.
+- Un aperçu envoyé au client doit montrer le texte à sa place, pas seulement la photo.
