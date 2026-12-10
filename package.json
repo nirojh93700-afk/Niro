@@ -30,6 +30,7 @@
     "test-stock-meta": "node tools/tests/stock-meta.mjs",
     "test-reachat": "node tools/tests/reachat.mjs",
     "test-copie": "node --import ./tools/tests/faux-firestore-register.mjs tools/tests/copieParesseuse.test.mjs",
+    "test-newsletter-lots": "node --import ./tools/tests/newsletter-lots-register.mjs tools/tests/newsletter-lots.test.mjs",
     "test-materiel": "node --import ./tools/alias-register.mjs tools/tests/materiel.test.mjs",
     "test-commande-liee": "node tools/tests/commande-liee.mjs",
     "audit-photos": "node --import ./tools/alias-register.mjs tools/audit-photos.mjs",

@@ -30,3 +30,7 @@ const db = {
 };
 export function getFirestoreDb() { return db; }
 export function getStorageBucketSafe() { return null; }
+// Commandes du site (collection « siteOrders ») lues dans la fausse base.
+export async function getSiteOrders() {
+  return Object.entries(fausse.docs).filter(([k]) => k.startsWith("siteOrders/")).map(([k, v]) => ({ id: k.slice(11), ...JSON.parse(JSON.stringify(v)) }));
+}

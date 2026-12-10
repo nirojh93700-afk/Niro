@@ -261,11 +261,18 @@ export async function getLoginsAll() {
 // images (faux positifs) et une cliente qui bloque les images n'est pas comptée
 // (faux négatifs). Les CLICS, eux, sont fiables.
 // =============================================================================
-export async function startEmailCampaign(id, { subject = "", recipients = [] } = {}) {
+export async function startEmailCampaign(id, { subject = "", recipients = [], ajouter = false } = {}) {
   const cid = String(id || "").trim();
   if (!cid) return null;
   const data = await getCatalogRaw(true);
   data.emailStats = data.emailStats || {};
+  // Campagne envoyée par lots : les lots suivants AJOUTENT leurs destinataires (ouvertures et clics gardés).
+  if (ajouter && data.emailStats[cid]) {
+    const c = data.emailStats[cid];
+    c.recipients = [...new Set([...(c.recipients || []), ...(recipients || []).map(normEmail).filter(validEmail)])].slice(0, 2000);
+    await persistCatalog(data, ["emailStats"]);
+    return cid;
+  }
   data.emailStats[cid] = {
     subject: String(subject || "").slice(0, 200),
     at: Date.now(),
@@ -2106,6 +2113,12 @@ export async function markScheduledSent(id, { ok, error } = {}) {
 export async function hasAutoSent(ruleId, orderId) {
   const data = await getCatalogRaw(true); // lecture FRAÎCHE : un cache périmé = e-mail en double
   return Boolean(data.autoSent?.[ruleId]?.[orderId]);
+}
+
+// Toutes les clés déjà servies d'une règle (campagne e-mail envoyée par lots : qui l'a déjà reçue). Lecture FRAÎCHE.
+export async function getAutoSentMap(ruleId) {
+  const data = await getCatalogRaw(true);
+  return { ...(data.autoSent?.[ruleId] || {}) };
 }
 
 export async function markAutoSent(ruleId, orderId) {

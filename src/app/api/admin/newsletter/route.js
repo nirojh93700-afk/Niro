@@ -1,4 +1,5 @@
-import { isAdmin, removeSubscriber, getSubscribers, getSubscribersDetailed, getBirthdays, getGmailCreds, startEmailCampaign } from "@/lib/stock";
+import { isAdmin, removeSubscriber, getSubscribers, getSubscribersDetailed, getBirthdays, getGmailCreds, startEmailCampaign, getAutoSentMap, markAutoSent } from "@/lib/stock";
+import { getSiteOrders } from "@/lib/firebase";
 import { addTracking } from "@/lib/emailTrack";
 import { BRAND, emailLayout, escapeHtml, newsletterProductsEmail } from "@/lib/email";
 import { sendClientMail } from "@/lib/clientMail";
@@ -51,8 +52,30 @@ export async function POST(req) {
   // Audit 08/12/2026 : la relance « celles qui n'ont pas ouvert » reprenait les destinataires figés le jour de la
   // campagne → une cliente désinscrite depuis la recevait. Une sélection ne garde que les inscrites ACTUELLES.
   const inscrites = new Set((allSubs || []).map((e) => String(e || "").trim().toLowerCase()));
-  const subs = (picked && picked.length) ? [...new Set(picked)].filter((e) => inscrites.has(e)) : allSubs;
+  // `clientesAussi` : une sélection peut aussi viser d'anciennes clientes non inscrites (adresse d'une vraie commande,
+  // ni annulée ni remboursée) ; l'adresse de l'atelier est toujours acceptée (envoi de contrôle).
+  let clientes = new Set();
+  if (picked && picked.length && body?.clientesAussi === true) {
+    try {
+      const orders = await getSiteOrders(3000);
+      clientes = new Set((orders || []).filter((o) => !["annulee", "remboursee"].includes(o?.status) && !o?.test).map((o) => String(o?.customerEmail || "").trim().toLowerCase()).filter(Boolean));
+    } catch { clientes = new Set(); }
+  }
+  const atelier = String(BRAND.contact || "").trim().toLowerCase();
+  let subs = (picked && picked.length) ? [...new Set(picked)].filter((e) => inscrites.has(e) || clientes.has(e) || e === atelier) : allSubs;
   if (!subs.length) return Response.json({ error: "Aucun destinataire." }, { status: 400 });
+  // Anti-doublon d'une campagne envoyée par lots : avec `campagneCle`, une adresse déjà servie pour cette clé n'est
+  // JAMAIS resservie (registre relu en frais avant le lot, complété après CHAQUE envoi réussi).
+  const cle = String(body?.campagneCle || "").replace(/[^a-zA-Z0-9-]/g, "").slice(0, 40);
+  const regle = cle ? `camp-${cle}` : "";
+  let dejaServies = 0;
+  if (regle) {
+    const deja = await getAutoSentMap(regle);
+    const avant = subs.length;
+    subs = subs.filter((e) => !deja[e]);
+    dejaServies = avant - subs.length;
+  }
+  const sansRecap = body?.sansRecap === true;
 
   let html;
   if (slugs.length) {
@@ -69,7 +92,12 @@ export async function POST(req) {
       cta: p.personalizable === false ? "Découvrir" : "Personnaliser", // un produit non gravé ne se « personnalise » pas
     }));
     if (!products.length) return Response.json({ error: "Aucun produit valide sélectionné." }, { status: 400 });
-    ({ html } = newsletterProductsEmail({ subject, intro, heading: String(body?.heading || "").trim(), products }));
+    // Facultatifs : petit mot au-dessus du titre et encadré (dates limites, carte cadeau). Texte seul, liens du site seulement.
+    const txt = (v, n) => String(v || "").trim().slice(0, n);
+    const enc = body?.encadre && typeof body.encadre === "object" ? body.encadre : null;
+    const lien = enc?.lien && String(enc.lien.url || "").startsWith("/") ? { label: txt(enc.lien.label, 60), url: txt(enc.lien.url, 120) } : null;
+    const encadre = enc ? { titre: txt(enc.titre, 80), lignes: (Array.isArray(enc.lignes) ? enc.lignes : []).slice(0, 4).map((l) => ({ fort: txt(l?.fort, 80), texte: txt(l?.texte, 140) })), lien } : null;
+    ({ html } = newsletterProductsEmail({ subject, intro, heading: String(body?.heading || "").trim(), products, eyebrow: txt(body?.eyebrow, 30), encadre }));
   } else {
     if (!message) return Response.json({ error: "Écris un message ou choisis des produits." }, { status: 400 });
     const bodyHtml = `<div style="white-space:pre-line;font-size:15px;line-height:1.6;">${escapeHtml(message)}</div>
@@ -85,8 +113,9 @@ export async function POST(req) {
   // on envoie quand même : les statistiques ne doivent jamais bloquer un envoi.
   let campaignId = "";
   try {
-    campaignId = `c${Date.now().toString(36)}`;
-    await startEmailCampaign(campaignId, { subject, recipients: subs });
+    const repris = /^c[a-z0-9]{4,20}$/.test(String(body?.campaignId || "")) ? String(body.campaignId) : "";
+    campaignId = repris || `c${Date.now().toString(36)}`;
+    if (subs.length) await startEmailCampaign(campaignId, { subject, recipients: subs, ajouter: Boolean(repris) });
   } catch { campaignId = ""; }
 
   let sent = 0, failed = 0;
@@ -102,18 +131,26 @@ export async function POST(req) {
     // portent son jeton, sinon on ne saurait pas QUI a ouvert ou cliqué.
     const perso = campaignId ? addTracking(html, campaignId, to) : html;
     try {
+      let parti = false;
       if (gmailToken) {
         await gmailSendHtml(gmailToken, { to, subject, html: perso, bcc: "" });
-        sent++;
+        parti = true;
       } else {
         const r = await sendClientMail({ to, subject, html: perso, bcc: "" });
-        if (r?.ok) sent++; else { failed++; echecs.push(to); }
+        parti = Boolean(r?.ok);
       }
+      if (parti) {
+        sent++;
+        // Noté AUSSITÔT : un lot coupé en route ne ressert jamais une adresse déjà servie.
+        if (regle) { try { await markAutoSent(regle, to); } catch { /* l'envoi est fait ; au pire l'adresse sera signalée à vérifier */ } }
+      } else { failed++; echecs.push(to); }
     } catch { failed++; echecs.push(to); }
   }
+  // Campagne par lots : les adresses en échec sont gardées pour le récapitulatif final.
+  if (regle) { for (const e of echecs) { try { await markAutoSent(`${regle}-echecs`, e); } catch { /* jamais bloquant */ } } }
   // UN SEUL récapitulatif au gérant à la fin (27/10/2026, gérant : « je reçois pas 30 accusés… un accusé en disant tout est
   // envoyé ou pas »). Aucune copie par destinataire (bcc vide ci-dessus). Un envoi de test à une seule adresse n'en fait pas.
-  if (subs.length > 1) {
+  if (subs.length > 1 && !sansRecap) {
     try {
       const recap = `<p style="margin:0 0 12px;">Campagne « ${escapeHtml(subject)} » :</p>
         <p style="margin:0 0 12px;font-size:18px;"><strong>${failed ? "⚠️" : "✓"} ${sent} envoyé${sent > 1 ? "s" : ""} sur ${subs.length}</strong>${failed ? ` · ${failed} échec${failed > 1 ? "s" : ""}` : " — tout est parti."}</p>
@@ -122,7 +159,22 @@ export async function POST(req) {
       await sendClientMail({ to: BRAND.contact, subject: `${failed ? "⚠️" : "✓"} Newsletter envoyée : ${sent}/${subs.length}`, html: emailLayout({ heading: "Récapitulatif d'envoi", bodyHtml: recap }), bcc: "" });
     } catch { /* le récapitulatif ne doit jamais faire échouer la campagne */ }
   }
-  return Response.json({ ok: true, sent, total: subs.length, failed, campaignId });
+  // DERNIER lot d'une campagne par lots (10/12/2026, gérant : « je veux pas 405 accusés de réception, tu m'envoies un à la
+  // fin pour dire tout est bien passé ou pas ») : UN seul mail à l'atelier, compté sur le registre de TOUTE la campagne.
+  const totalCampagne = Math.max(0, Number(body?.recapFinal?.total) || 0);
+  if (regle && totalCampagne) {
+    try {
+      const servies = Object.keys(await getAutoSentMap(regle));
+      const ratees = Object.keys(await getAutoSentMap(`${regle}-echecs`)).filter((e) => !servies.includes(e));
+      const manque = Math.max(0, totalCampagne - servies.length);
+      const recap = `<p style="margin:0 0 12px;">Campagne « ${escapeHtml(subject)} » :</p>
+        <p style="margin:0 0 12px;font-size:18px;"><strong>${manque ? "⚠️" : "✓"} ${servies.length} envoyé${servies.length > 1 ? "s" : ""} sur ${totalCampagne}</strong>${manque ? ` · ${manque} non servi${manque > 1 ? "s" : ""}` : " — tout est parti, une seule fois par adresse."}</p>
+        ${ratees.length ? `<p style="margin:0 0 6px;">Adresses en échec :</p><ul style="margin:0 0 12px;">${ratees.slice(0, 80).map((e) => `<li>${escapeHtml(e)}</li>`).join("")}</ul>` : ""}
+        <p style="margin:0;color:#7a7268;">Ouvertures et clics : Gestion → Marketing → Newsletter.</p>`;
+      await sendClientMail({ to: BRAND.contact, subject: `${manque ? "⚠️" : "✓"} Newsletter envoyée : ${servies.length}/${totalCampagne}`, html: emailLayout({ heading: "Récapitulatif d'envoi", bodyHtml: recap }), bcc: "" });
+    } catch { /* le récapitulatif ne doit jamais faire échouer la campagne */ }
+  }
+  return Response.json({ ok: true, sent, total: subs.length, failed, campaignId, dejaServies, echecs });
 }
 
 // Désinscription d'une adresse (demande de la personne) : DELETE { email }.

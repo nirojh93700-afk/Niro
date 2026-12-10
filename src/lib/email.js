@@ -133,13 +133,28 @@ export function cashbackReminderEmail({ firstName = "", balance = 0, daysLeft = 
 
 // E-mail newsletter « Nouveautés » — professionnel, avec cartes produits (photo,
 // nom, prix, bouton). `products` = [{ name, tagline, price, image, url }].
-export function newsletterProductsEmail({ subject, intro, heading, products = [] }) {
+// Facultatifs (mail de Noël du 10/12/2026) : `eyebrow` = le petit mot au-dessus du titre (« Nouveautés » par
+// défaut) ; `encadre` = { titre, lignes: [{ fort, texte }], lien: { label, url } } posé sous l'introduction
+// (dates limites de commande, carte cadeau…). Sans eux, le mail est exactement celui d'avant.
+export function newsletterProductsEmail({ subject, intro, heading, products = [], eyebrow = "", encadre = null }) {
   const site = BRAND.siteUrl;
   const abs = (u) => (u && u.toString().startsWith("/") ? site + u : u);
   const H = escapeHtml(heading || "De nouvelles créations viennent d'arriver");
   const introHtml = intro
     ? `<p style="margin:0 auto;max-width:440px;font-size:15px;line-height:1.6;color:#5c5344;">${escapeHtml(intro)}</p>`
     : "";
+  const E = escapeHtml(String(eyebrow || "").trim() || "Nouveautés");
+  const lignes = Array.isArray(encadre?.lignes) ? encadre.lignes.filter((l) => l && (l.fort || l.texte)).slice(0, 4) : [];
+  const encadreHtml = lignes.length ? `
+    <tr><td style="padding:16px 30px 0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#faf6ee;border:1px solid #e6d7b8;border-radius:12px;">
+        <tr><td style="padding:16px 18px 14px;text-align:center;">
+          ${encadre.titre ? `<div style="font-family:Georgia,serif;font-size:17px;color:#241a0c;margin-bottom:10px;">${escapeHtml(encadre.titre)}</div>` : ""}
+          ${lignes.map((l) => `<div style="font-size:14px;line-height:1.5;color:#5c5344;padding:5px 0;"><strong style="color:#241a0c;">${escapeHtml(l.fort || "")}</strong>${l.fort && l.texte ? "<br>" : ""}${escapeHtml(l.texte || "")}</div>`).join("")}
+          ${encadre.lien?.url ? `<div style="padding-top:8px;"><a href="${abs(encadre.lien.url)}" style="color:#a98935;font-size:14px;font-weight:bold;">${escapeHtml(encadre.lien.label || "En savoir plus")} →</a></div>` : ""}
+        </td></tr>
+      </table>
+    </td></tr>` : "";
   const card = (p) => `
       <td width="50%" style="padding:6px;width:50%;" valign="top">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #ece0c4;border-radius:12px;overflow:hidden;">
@@ -164,10 +179,10 @@ export function newsletterProductsEmail({ subject, intro, heading, products = []
       <div style="font-family:Georgia,serif;font-size:13px;letter-spacing:6px;color:${BRAND.gold};margin-top:6px;">CRÉATION</div>
     </td></tr>
     <tr><td style="padding:30px 30px 6px;text-align:center;">
-      <div style="font-size:12px;letter-spacing:3px;color:#c9a24b;text-transform:uppercase;margin-bottom:8px;">✦ Nouveautés ✦</div>
+      <div style="font-size:12px;letter-spacing:3px;color:#c9a24b;text-transform:uppercase;margin-bottom:8px;">✦ ${E} ✦</div>
       <h1 style="margin:0 0 12px;font-family:Georgia,serif;font-weight:normal;font-size:26px;color:#241a0c;">${H}</h1>
       ${introHtml}
-    </td></tr>
+    </td></tr>${encadreHtml}
     <tr><td style="padding:18px 10px 6px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed;width:100%;">${rows}</table></td></tr>
     <tr><td style="padding:14px 30px 30px;text-align:center;">
       <a href="${site}/boutique" style="display:inline-block;background:${BRAND.gold};color:#241a0c;text-decoration:none;padding:14px 34px;border-radius:9px;font-weight:bold;font-size:15px;">Découvrir toute la boutique →</a>
