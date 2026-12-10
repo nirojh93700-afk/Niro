@@ -87,3 +87,25 @@ Lot de 4 verres = 2 boîtes de 2. Peser chaque boîte et mettre à jour le poids
 > Exact sizes (height × widest diameter): wine 36 cl 22 × 8.2 cm · wine 47 cl 22.1 × 9.8 cm · flute 21 cl 21.4 × 6.3 cm · whisky 30 cl 9.3 × 7.9 cm · crystal tumbler 37 cl 10 × 8.5 cm · tall crystal tumbler 39 cl 14.4 × 7 cm.
 > The glasses must not move or touch each other: foam insert or padded satin lining. Rigid, sturdy boxes (hard cardboard, magnetic closure) with my logo, like in the photo. Could you suggest the right size for each box, with the price, minimum quantity and weight? Thank you!
 Pour vérifier sa réponse : 1 verre 26 × 14 × 14 · 2 verres 26 × 27 × 14 (47 cl compris) · whisky 18 × 22 × 12.
+
+## ✅ MESSAGE DU 10/12/2026 (gérant : boîte 1 verre + boîte 2 verres, vin ou flûte dans la même boîte, mousse, « un peu plus grand ce n'est pas grave »)
+> Bonjour,
+>
+> Je voudrais 2 modèles de boîtes cadeaux pour mes verres. Ce qui est très important : une boîte pour 1 verre et une boîte pour 2 verres.
+>
+> Dans la même boîte, je dois pouvoir mettre soit un verre à vin, soit une flûte à champagne. Les verres sont couchés dans la boîte. La boîte est donc calculée sur le plus grand des deux (le verre à vin) : la flûte, plus fine, y rentre aussi.
+>
+> Tailles de mes verres :
+> – Verre à vin : hauteur 22 cm, diamètre 8,2 cm
+> – Flûte à champagne : hauteur 21,4 cm, diamètre 6,3 cm
+>
+> Boîtes qu'il me faut (tailles intérieures) :
+> 1) Boîte pour 1 verre (vin ou flûte) : 26 × 14 × 14 cm
+> 2) Boîte pour 2 verres (vin ou flûte) : 26 × 25 × 14 cm
+> Si c'est un peu plus grand, ce n'est pas grave.
+>
+> À l'intérieur : une mousse creusée pour caler chaque verre, qui tienne aussi bien un verre à vin qu'une flûte. Les verres ne doivent pas bouger ni se toucher. Boîtes rigides et solides, avec mon logo.
+>
+> Merci de m'indiquer le prix, la quantité minimum, le poids de chaque boîte et le délai.
+>
+> Niv Création
