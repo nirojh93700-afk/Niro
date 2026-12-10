@@ -71,6 +71,8 @@ const SECTIONS = [
   { id: "commandes", t: "Commandes", ic: "orders", badge: "prep", tabs: [
     // 06/12/2026 (gérant : « une catégorie où il y a les commandes prioritaires, le paiement 9,90 » → « Applique »).
     { id: "prioritaires", t: "🚀 Prioritaires", href: "/gestion/prioritaires", badge: "prio" },
+    // 10/12/2026 (gérant : « une page qui regroupe tous les aperçus à envoyer » → maquette → « Pousse la maquette »).
+    { id: "apercus", t: "Aperçus à envoyer", href: "/gestion/apercus", badge: "apercus" },
     { id: "g-fab", t: "À fabriquer", pages: [
       { id: "file", t: "Par commande", href: "/gestion/commandes", badge: "prep" },
       { id: "par-produit", t: "Par produit", href: "/gestion/par-produit" },
@@ -206,7 +208,7 @@ export default function AdminShell({ children }) {
   const [recents, setRecents] = useState([]);
   const [filtre, setFiltre] = useState(""); // recherche d'écran dans le menu (téléphone)
   const [recherche, setRecherche] = useState(false); // recherche universelle (Ctrl+K)
-  const [counts, setCounts] = useState({ prep: 0, unread: 0, replies: 0, reviews: 0, pros: 0, rachat: 0, envois: 0, prio: 0 });
+  const [counts, setCounts] = useState({ prep: 0, unread: 0, replies: 0, reviews: 0, pros: 0, rachat: 0, envois: 0, prio: 0, apercus: 0 });
 
   useEffect(() => {
     const apply = () => setHash(typeof window !== "undefined" ? window.location.hash : "");
@@ -249,7 +251,7 @@ export default function AdminShell({ children }) {
       const r = await fetch("/api/admin/counts", H);
       if (!r.ok) return;
       const c = await r.json();
-      setCounts({ prep: c.prep || 0, unread: c.unread || 0, replies: c.replies || 0, reviews: c.reviews || 0, pros: c.pros || 0, rachat: c.rachat || 0, envois: c.envois || 0, prio: c.prio || 0 });
+      setCounts({ prep: c.prep || 0, unread: c.unread || 0, replies: c.replies || 0, reviews: c.reviews || 0, pros: c.pros || 0, rachat: c.rachat || 0, envois: c.envois || 0, prio: c.prio || 0, apercus: c.apercus || 0 });
       // Chiffre sur l'icône « Niv Admin » (15/11/2026) : commandes à préparer, ou messages, selon Réglages › Notifications.
       try {
         if (navigator.setAppBadge) {

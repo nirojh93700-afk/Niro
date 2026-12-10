@@ -449,3 +449,13 @@
 - Panier : phrase « Point relais offert dès 70 € — plus que X € » / « offert pour votre commande », et « Offert » sur chaque point relais (`RelaisPicker` prop `offert`,
   article du panier `relaisDes`). Textes des fiches, CGV, accueil (carafe), agent : « livraison offerte en point relais dès 70 € (livraison à domicile payante) ».
   Titres « Lot de 4 — livraison offerte » → « Lot de 4 » (identifiants gardés). `npm run test-relais-verres` (46 vérifs).
+
+## 🖼️ GESTION → COMMANDES → « APERÇUS À ENVOYER » — ✅ EN LIGNE LE 10/12/2026 (« Pousse la maquette »)
+> Maquette https://claude.ai/artifact/Nk3zSePWqjMDneE5vTx21K reproduite. `/gestion/apercus` (menu Commandes, pastille = nombre à envoyer,
+> aussi dans `/api/admin/counts` → `apercus`). Commandes en cours (à préparer / en gravure, hors test et rattachées) avec une photo ou un
+> logo de la cliente (champs de réglages `/api/img/…`, carnet / musique / support encodés compris ; devis : ligne « photo / logo / dessin »,
+> sauf « modèle » du site ; ou un aperçu déjà parti dans le fil), en 4 groupes : à envoyer · réponses à relire · en attente de la cliente ·
+> validés. Classement par `src/lib/apercus.js` (`npm run test-apercus`) sur la section `bat` lue directement (jamais la route
+> `/api/admin/bat?orderId=`, qui synchronise Gmail) : une réponse de la cliente après le dernier aperçu = « à relire » (le statut stocké
+> `modif_demandee` ne suffit pas). Lecture seule : les boutons ouvrent la fiche commande sur `#fc-messages` (la fiche défile maintenant
+> jusqu'à l'ancre). CSS `.apx-*` en fin de `globals.css`.

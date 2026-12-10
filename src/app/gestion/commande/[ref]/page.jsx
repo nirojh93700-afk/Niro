@@ -148,6 +148,8 @@ export default function FicheCommandePage() {
       || null;
   }, [orders, refParam]);
   useEffect(() => { if (o) { setNote(o.adminNote || ""); setGeste(o.alerteInterne || ""); document.title = `#${refDe(o)} · ${nomAffiche(o)} — Gestion`; } }, [o?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Arrivée par un lien vers une partie de la fiche (#fc-messages depuis « Aperçus à envoyer », 10/12/2026).
+  useEffect(() => { if (!o) return; let h = ""; try { h = window.location.hash.slice(1); } catch { /* ignore */ } if (!h) return; const t = setTimeout(() => { try { document.getElementById(h)?.scrollIntoView({ block: "start" }); } catch { /* ignore */ } }, 400); return () => clearTimeout(t); }, [o?.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (o && autoPrint.current) { autoPrint.current = false; setPapier(true); setTimeout(() => imprimerFiche(), 600); } }, [o]);
   // Retour là d'où l'on vient (03/12/2026, gérant : « j'aimerais bien que je retourne où j'étais ») :
   // ouverte depuis « Par produit » (?depuis=par-produit) → retour à « Par produit », sinon la file de production.

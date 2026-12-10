@@ -1,4 +1,5 @@
-import { isAdmin, getAdminCountsData, getSettings } from "@/lib/stock";
+import { isAdmin, getAdminCountsData, getSettings, getBatTousLesFils } from "@/lib/stock";
+import { classerApercus } from "@/lib/apercus";
 import { reglageTelephone } from "@/lib/notifTelephone";
 import { getSiteOrders } from "@/lib/firebase";
 import { calculReachat } from "@/lib/reachatServeur";
@@ -31,9 +32,12 @@ export async function GET(req) {
   const prep = (orders || []).filter((x) => !x.test && !x.rattacheA?.id && (!x.status || x.status === "a_preparer")).length;
   // 🚀 Prioritaires à faire (06/12/2026) : option payée, pas encore partie ni annulée.
   const prio = (orders || []).filter((x) => !x.test && !x.rattacheA?.id && x.prioritaire && !["parti", "annulee"].includes(etatPrio(x)?.etat || "annulee")).length;
+  // Aperçus à envoyer (10/12/2026) : commandes avec une photo de la cliente, sans aperçu parti.
+  let apercus = 0;
+  try { apercus = classerApercus(orders || [], (await getBatTousLesFils()) || {}).a_envoyer.length; } catch { /* jamais bloquant */ }
   let badge = "prep";
   try { badge = reglageTelephone((await getSettings())?.notifications).badge; } catch { /* défaut */ }
-  const data = { prep, prio, ...c, rachat: await nbRachat(), badge };
+  const data = { prep, prio, apercus, ...c, rachat: await nbRachat(), badge };
   memo = { at: Date.now(), data };
   return Response.json(data);
 }

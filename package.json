@@ -65,7 +65,8 @@
     "test-taille-section": "node tools/tests/taille-section.test.mjs",
     "test-gravure-offerte": "node --import ./tools/alias-register.mjs tools/tests/gravure-deja-offerte.test.mjs",
     "test-acces-assistant": "node --import ./tools/alias-register.mjs tools/tests/acces-assistant.test.mjs",
-    "test-devis-controle": "node --import ./tools/alias-register.mjs tools/tests/devis-controle.mjs"
+    "test-devis-controle": "node --import ./tools/alias-register.mjs tools/tests/devis-controle.mjs",
+    "test-apercus": "node --import ./tools/alias-register.mjs tools/tests/apercus.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.100.1",
