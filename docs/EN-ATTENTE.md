@@ -1,7 +1,7 @@
 # 📋 TOUT CE QUI EST EN ATTENTE — inventaire de reprise
 
 ## 🗺️ 10/12 soir — Maquette « Créez votre plan de ville en bois » : EN ATTENTE DE SON AVIS, rien en ligne
-- https://claude.ai/artifact/TREamHb2QXWnEJBNeDjEFg (v2 = 4 planches comme Atomm, 11/12, `tools/maquettes/plan-ville.py`, détail `docs/memoire/atelier-createurs.md`). À lui de dire : les prix (exemples : Petit 39,90 €,
+- https://claude.ai/artifact/TREamHb2QXWnEJBNeDjEFg (v3 ENREGISTRÉE le 11/12 : 4 planches comme Atomm, Petit 59,90 €, Grand 89,90 €, `tools/maquettes/plan-ville.py`, détail `docs/memoire/atelier-createurs.md`). À lui de dire : les prix (exemples : Petit 39,90 €,
   Grand 59,90 €), la fabrication (deux épaisseurs ou un seul bois gravé, quel bois, quel fond), les tailles.
 
 ## 🪪 10/12 soir — Maquette « Créez votre carte de visite en bois » : ✅ ENREGISTRÉE TELLE QUELLE (version 3), rien en ligne

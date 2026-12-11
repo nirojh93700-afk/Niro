@@ -63,7 +63,7 @@ for cle, nom in NOMS:
 DATA = {
     "villes": VILLES,
     # ⚠️ PRIX D'EXEMPLE, de ma main : à fixer par le gérant (temps de découpe et de gravure à mesurer).
-    "tailles": [{"id": "p", "nom": "Petit", "w": 140, "h": 190, "d": 140, "prix": 39.9}, {"id": "g", "nom": "Grand", "w": 200, "h": 270, "d": 200, "prix": 59.9}],
+    "tailles": [{"id": "p", "nom": "Petit", "w": 140, "h": 190, "d": 140, "prix": 59.9}, {"id": "g", "nom": "Grand", "w": 200, "h": 270, "d": 200, "prix": 89.9}],
     "formes": [["rect", "Rectangle"], ["arrondi", "Arrondi"], ["arche", "Arche"], ["rond", "Rond"], ["coeur", "Cœur"]],
     "fonds": [["#1f3a56", "Bleu nuit"], ["#5d8fb0", "Bleu clair"], ["#1c1a18", "Noir"], ["#5a3a22", "Brun foncé"]],
     "polices": [["montserrat", "Montserrat", "Montserrat,sans-serif", 600], ["playfair", "Playfair Display", "'Playfair Display',Georgia,serif", 700],
@@ -170,7 +170,7 @@ FONTS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&fam
 HTML = r"""<title>Plan de ville en bois</title>
 <link rel="stylesheet" href="__FONTS__">
 <style>__CSS__</style><style>__CSSMAQ__</style>
-<div class="pdv-bandeau"><b>Maquette — rien n'est en ligne.</b> « Créez votre plan de ville en bois », sur le modèle du générateur de plans d'Atomm. Six villes d'exemple ; les prix sont des exemples.</div>
+<div class="pdv-bandeau"><b>Maquette — rien n'est en ligne.</b> « Créez votre plan de ville en bois », sur le modèle du générateur de plans d'Atomm. Six villes d'exemple.</div>
 __HEADER__
 <main>
 <nav class="container" style="padding-top:14px;font-size:.84rem;color:var(--ink-soft)"><a href="#">Boutique</a> / <a href="#">Maison &amp; Déco</a></nav>
@@ -237,7 +237,7 @@ __HEADER__
   <div class="pdv-fichier"><figure><figcaption>Planche 1 — le fond (l'eau)</figcaption><canvas id="fp1"></canvas><small>Pleine, dans la couleur choisie. Tout en dessous.</small></figure><figure><figcaption>Planche 2 — la terre</figcaption><canvas id="fp2"></canvas><small>L'eau est découpée, les petites rues sont gravées.</small></figure><figure><figcaption>Planche 3 — les grandes routes</figcaption><canvas id="fp3"></canvas><small>Découpées en dentelle, tenues par le tour.</small></figure><figure><figcaption>Planche 4 — le cadre</figcaption><canvas id="fp4"></canvas><small>Le tour, la bande du bas et les textes gravés. Tout au-dessus.</small></figure></div>
   <div class="pdv-faits" id="faits"></div>
   <div class="pdv-valider"><b>À valider par vous avant de construire :</b><ul>
-    <li><b>Les prix</b> : ceux de la maquette sont des exemples (Petit 39,90 €, Grand 59,90 €). À fixer selon le temps de découpe et de gravure.</li>
+    <li><b>Les prix</b> : Petit 59,90 €, Grand 89,90 € (validés le 11/12, au niveau du marché). Les deux lignes de texte sont comprises dans ce prix : à confirmer, ou à passer en supplément.</li>
     <li><b>La fabrication</b> : quatre planches collées, comme l'outil d'Atomm (fond, terre, grandes routes, cadre). Quel bois, quelle épaisseur, et le fond : peint, teinté ou acrylique ?</li>
     <li><b>Les grandes routes</b> : une route qui ne touche ni le tour ni une autre route tombe à la découpe. L'outil de Gestion devra la retirer ou la relier.</li>
     <li><b>Les tailles</b> : 14 × 19 cm et 20 × 27 cm, choisies pour tenir dans vos planches A4. À confirmer.</li>
