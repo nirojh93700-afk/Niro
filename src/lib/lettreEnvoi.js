@@ -180,6 +180,22 @@ export async function envoyerRecapCampagne(cle, subject, total) {
   return sendClientMail({ to: BRAND.contact, subject: `${manque ? "⚠️" : "✓"} Newsletter envoyée : ${servies.length}/${total}`, html: emailLayout({ heading: "Récapitulatif d'envoi", bodyHtml: recap }), bcc: "" });
 }
 
+// Correction du texte d'une lettre déjà acceptée et rangée (11/12/2026, gérant : « au lieu de dire la date de dépôt, dis la
+// date d'envoi ») : le réglage `lettreProgrammee.remplacements` = [{ de, par }] s'applique au moment de l'envoi, sur l'objet,
+// le titre, l'introduction, le message et l'encadré. Rien d'autre n'est touché (destinataires, produits, images).
+export function appliquerRemplacements(corps, remplacements) {
+  const R = (Array.isArray(remplacements) ? remplacements : []).filter((x) => x && typeof x.de === "string" && x.de && typeof x.par === "string");
+  if (!R.length) return corps;
+  const fix = (t) => (typeof t === "string" ? R.reduce((acc, x) => acc.split(x.de).join(x.par), t) : t);
+  const c = { ...corps };
+  for (const k of ["subject", "heading", "intro", "message", "eyebrow"]) c[k] = fix(c[k]);
+  if (c.encadre && typeof c.encadre === "object") {
+    c.encadre = { ...c.encadre, titre: fix(c.encadre.titre), lignes: (c.encadre.lignes || []).map((l) => ({ ...l, fort: fix(l?.fort), texte: fix(l?.texte) })) };
+    if (c.encadre.lien) c.encadre.lien = { ...c.encadre.lien, label: fix(c.encadre.lien.label) };
+  }
+  return c;
+}
+
 /** Tâche du battement : envoie, à l'heure dite, les lots rangés (un ou deux par passage), puis UN récapitulatif. */
 export async function runLettresProgrammees({ budgetMs = 35000 } = {}) {
   const debut = Date.now();
@@ -203,7 +219,7 @@ export async function runLettresProgrammees({ budgetMs = 35000 } = {}) {
       await modifierLettresProgrammees((q) => { const l = (q[cle]?.lots || []).find((x) => x.id === lot.id); if (l && !l.fait && !(l.enCoursAt && Date.now() - l.enCoursAt < 10 * 60000)) { l.enCoursAt = Date.now(); pris = true; } return q; });
       if (!pris) continue;
       let r = null;
-      try { r = await envoyerLettre({ ...lot.corps, sansRecap: true, recapFinal: null }, { programmable: false }); } catch (e) { r = { status: 500, json: { error: String(e?.message || e) } }; }
+      try { r = await envoyerLettre(appliquerRemplacements({ ...lot.corps, sansRecap: true, recapFinal: null }, prog.remplacements), { programmable: false }); } catch (e) { r = { status: 500, json: { error: String(e?.message || e) } }; }
       const ok = r?.status === 200;
       await modifierLettresProgrammees((q) => { const l = (q[cle]?.lots || []).find((x) => x.id === lot.id); if (l) { l.fait = ok; l.enCoursAt = ok ? 0 : Date.now(); l.resultat = ok ? { sent: r.json.sent, failed: r.json.failed, deja: r.json.dejaServies } : { erreur: String(r?.json?.error || r?.status).slice(0, 200) }; } return q; });
       lotsFaits++;

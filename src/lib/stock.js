@@ -2894,7 +2894,7 @@ export async function getSettings(fresh = false) {
     // cadeauColisActif dans src/lib/vacation.js). Éteint tant qu'il n'est pas coché.
     cadeauColis: { enabled: false, text: "", until: "", ...(s.cadeauColis || {}) },
     // Lettre programmée (10/12/2026) : les lots de la campagne `cle` acceptés avant `at` (ms) partent à cette heure-là.
-    lettreProgrammee: { cle: String(s.lettreProgrammee?.cle || ""), at: Number(s.lettreProgrammee?.at) || 0 },
+    lettreProgrammee: { cle: String(s.lettreProgrammee?.cle || ""), at: Number(s.lettreProgrammee?.at) || 0, remplacements: Array.isArray(s.lettreProgrammee?.remplacements) ? s.lettreProgrammee.remplacements : [] },
     // 🚀 Fabrication prioritaire (02/12/2026) : deux interrupteurs séparés, allumés tant que le gérant ne les éteint pas
     // (Gestion › Réglages). Voir src/lib/prioritaire.js.
     prioritaire: { semaine: s.prioritaire?.semaine !== false, weekend: s.prioritaire?.weekend !== false },

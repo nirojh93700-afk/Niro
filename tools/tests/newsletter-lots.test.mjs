@@ -95,6 +95,15 @@ console.log("6. Lettre programmée : les lots acceptés attendent l'heure, puis 
   await S.setSettings({ lettreProgrammee: { cle: "noel-tard", at: Date.now() - 1000 } });
   const r2 = await appel({ ...base, campagneCle: "noel-tard", recipients: ["p0@test.fr"] });
   v("lot accepté après l'heure : envoyé tout de suite", r2.sent === 1 && !r2.programme, JSON.stringify(r2));
+  // Texte corrigé après acceptation : appliqué à l'envoi, le reste intact.
+  decalage = 0; boite.envois.length = 0;
+  const avecTexte = { ...base, encadre: { titre: "Choisissez votre livraison", lignes: [{ fort: "Fabrication prioritaire", texte: "à cocher dans le panier : la date de dépôt s'affiche avant de payer" }] } };
+  await S.setSettings({ lettreProgrammee: { cle: "noel-texte", at: Date.now() + 3600e3 } });
+  await appel({ ...avecTexte, campagneCle: "noel-texte", recipients: ["p0@test.fr", "p1@test.fr"] });
+  await S.setSettings({ lettreProgrammee: { cle: "noel-texte", at: Date.now() + 3600e3, remplacements: [{ de: "la date de dépôt", par: "la date d'envoi" }] } });
+  decalage = 2 * 3600e3; await runLettresProgrammees({ budgetMs: 1 }); await runLettresProgrammees({ budgetMs: 1 });
+  const h = boite.envois.filter((m) => m.to !== BRAND.contact).map((m) => m.html);
+  v("texte corrigé à l'envoi : « date d'envoi », plus de « date de dépôt »", h.length === 2 && h.every((x) => x.includes("la date d&#39;envoi") || x.includes("la date d'envoi")) && h.every((x) => !x.includes("date de dépôt")), String(h.length));
   Date.now = vraiMaintenant;
 }
 
