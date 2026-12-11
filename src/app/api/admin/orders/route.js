@@ -140,6 +140,32 @@ export async function POST(req) {
   // 🖼️ Remplacer la photo d'un verre par une photo envoyée ensuite par le client (02/12/2026, 0TUJIYRI :
   // « remplace l'ancien par les nouveaux qu'elle nous a envoyés »). { action:"photoVerre", id, ligne, verre, src }
   // src = /api/img/<id> déjà rangée. L'ancienne photo est gardée dans `photosRemplacees` (rien n'est perdu).
+  // ✏️ Corriger une faute dans le texte à graver (11/12/2026, 16LXFECK : la cliente a écrit « SAULEMENT » puis demandé
+  // « SEULEMENT »). { action:"corrigerTexte", id, de, par } : remplace `de` par `par` dans les réglages (spec, tous les
+  // textes, à toute profondeur) ET dans le détail des articles, pour que le tableau « À graver », la fiche imprimée et le
+  // fichier de gravure disent la même chose. Rien d'autre ne change ; l'ancien texte est gardé dans `correctionsTexte`.
+  if (id && body?.action === "corrigerTexte") {
+    const order = await getSiteOrder(id);
+    const de = String(body.de || "");
+    const par = String(body.par || "");
+    if (!order) return Response.json({ ok: false, error: "Commande introuvable." }, { status: 404 });
+    if (de.trim().length < 2 || de.length > 200 || par.length > 200) return Response.json({ ok: false, error: "Texte à corriger invalide." }, { status: 400 });
+    let n = 0;
+    const remplacer = (v) => {
+      if (typeof v === "string") { if (!v.includes(de)) return v; n += v.split(de).length - 1; return v.split(de).join(par); }
+      if (Array.isArray(v)) return v.map(remplacer);
+      if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, remplacer(x)]));
+      return v;
+    };
+    const spec = remplacer(Array.isArray(order.spec) ? order.spec : []);
+    const items = (Array.isArray(order.items) ? order.items : []).map((it) => ({ ...it, ...(typeof it.details === "string" ? { details: remplacer(it.details) } : {}), ...(typeof it.personalization === "string" ? { personalization: remplacer(it.personalization) } : {}) }));
+    if (!n) return Response.json({ ok: false, error: `« ${de} » n'apparaît pas dans le texte à graver.` }, { status: 400 });
+    const correctionsTexte = [...(order.correctionsTexte || []), { at: Date.now(), de, par, n }];
+    const ok = await updateSiteOrder(id, { spec, items, correctionsTexte });
+    journaliser({ type: "commande", cible: id, label: `#${order.ref || id} : texte à graver corrigé`, avant: de, apres: par }).catch(() => {});
+    return Response.json({ ok, remplacements: n });
+  }
+
   if (id && body?.action === "photoVerre") {
     const order = await getSiteOrder(id);
     const src = String(body.src || "");
