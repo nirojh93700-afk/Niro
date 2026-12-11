@@ -443,3 +443,9 @@
 - (10/12) **Maxime** a payé DEV-1607 → commande **0OZHI7PP** (47,82 €, port 0 : devis sans variantId, mais livraison bijoux offerte dès 45 € de toute façon), domicile 107 av. Pierre et Marie Curie, 13340 Rognac (« Jumbo lavage »). Couleur des 2 bracelets inconnue ; stock non décompté.
 - (10/12 après-midi) **Maxime** (0OZHI7PP) : couleur = **noir / boucle noire** pour les 2 (stock retiré 5 → 3, alerte interne posée). Demandait le délai → répondu ~15 h 50 (ordre d'arrivée, dans les délais, suivi par e-mail) + image des 8 écritures avec « Team Teuteu ♡ / M · E » (/api/img/j3qsz0IsdMn4b0Do0s36) : il doit répondre avec le numéro de l'écriture.
 - (10/12) **Catherine Aubry** (1XAUIGMH, carafe « • Thomas • 1996 ») demandait une date d'envoi → répondu ~15 h 40 (ordre d'arrivée, dans les délais, suivi par e-mail). Limite d'expédition mar. 15/12.
+- (11/12) **Marie Gouache-Carré** (1RAVVMVX, carnet marron épuisé) : a demandé à voir le marron (18 h 26) puis **annule** à 21 h 35 (« je vais annuler ma commande »). Note « NE PAS GRAVER » posée. Au gérant : rembourser 23,21 € et refuser la demande BALOCHE5.
+- (11/12) **Nathalie Bloquert** (15IPI3NL) : « Ok pour le gris » (20 h 30) → commande corrigée en **gris** (Gestion), code **BLOQUERT5** (5 €, 1 fois, 90 jours) validé par le gérant, testé au panier, envoyé à 21 h 10. Stock non corrigé (marron retiré au paiement).
+- (11/12) **Léane Bizot** (1KC9OWWQ, cristal) : remboursement de 40 % = **37,40 €** fait par le gérant (19 h 36, Stripe re_3UXP7E0So3AjxkUO14tvVqpx), mail envoyé ~20 h 05. Elle garde le cristal.
+- (11/12) **Valentin Dieu** (0KXAOGXK, carafe) : aperçu validé (« c'est magnifique merciii », 6 h 10).
+- (11/12) **Thierry Barbero** (1KUYITVI, barbero.thierry@gmail.com) : nom vide sur la commande, « BARBERO » seul à la livraison.
+- (11/12) **La Poste** dossier LPL-95784855 (timbres Z0148927694) : remboursement refusé (PDF ouvert).
