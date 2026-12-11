@@ -25,6 +25,8 @@
   l'écran dit « Réservé au gérant » : il doit passer par son application Gestion (Plus → Réglages → Sécurité → Accès de l'assistant).
 - ⛔ Leçons du soir : 17 dépôts = 17 notifications sur son téléphone (à éviter : un seul dépôt programmé la prochaine fois) ; un push de code d'envoi demande son mot « mets en ligne ».
 
+- ✅ **MAIL DE NOËL PARTI LE VENDREDI 11/12/2026 À MIDI** (programmé, clé `noel-2026-12-10`) : 1er mail 12 h 01 min 23, dernier vers 12 h 12, accusé unique « Newsletter envoyée : 466/466 » reçu à 12 h 12. Boîte d'envoi comptée page par page : **466 messages pour 466 adresses = aucun doublon**. Texte relu sur un exemplaire (« la date d'envoi s'affiche avant de payer »). 10 adresses mortes (avis « Adresse introuvable » de Google) dans l'heure. Le battement a tourné par mes visites `/api/heartbeat` (une par minute) : 7 passages de 27 à 82 s. Rien redéposé.
+
 ## 🎄 MESSAGE DES FÊTES DANS LE MAIL « COLIS PARTI » — ✅ EN LIGNE LE 06/12/2026 (« 25 décembre c'est bien, applique »)
 - Demande du gérant : quand le colis part avant Noël, dire « on a fait le plus rapidement possible, en espérant que ça vous plaise, bonnes fêtes », puis « dès que les fêtes sont finies il faut l'arrêter, que ça revienne comme maintenant ».
 - Dans `shippedEmail` (src/lib/email.js), avant « Merci pour votre confiance » : « Nous avons fait de notre mieux pour préparer votre création le plus rapidement possible à l'approche des fêtes, en espérant de tout cœur qu'elle vous plaira. » + « Toute l'équipe de Niv Création vous souhaite de très belles fêtes de fin d'année ✨ ». Aucune promesse de livraison avant Noël.
