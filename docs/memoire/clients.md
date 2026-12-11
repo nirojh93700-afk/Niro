@@ -87,6 +87,8 @@
 - Gérant : « il nous a renvoyé un mail pour dire de corriger » → alerte rouge posée dans la commande (alerteInterne) + étiquette « appel ».
 - ✅ Mail rassurant ENVOYÉ le 04/12 à 23 h 30 (« Envoie ») : correction prise en compte, carnet pas encore gravé, phrase gravée « SEULEMENT ». Rien dit sur l'appel (décision du gérant). Aucun rebond.
 
+- 🔴 **11/12/2026 : la correction n'avait été faite QUE dans l'alerte** ; le texte enregistré disait encore « SAULEMENT ». Le gérant avait déjà gravé (sans faute grâce à l'alerte). Outil `corrigerTexte` ajouté et mis en ligne le 11/12 pour corriger le texte dans la commande. Règle : une demande de correction du client se corrige TOUT DE SUITE dans la commande.
+
 ## 📋 RELEVÉ DU 04/12/2026 SOIR (rapport `docs/rapports/rapport-2026-12-04.md`)
 - **Evelyne** (eollie92@aol.com, formulaire du 03/12 22 h 20, fiche bracelet homme cuir & plaque) : cherche un bracelet « similaire » à sa photo `/api/img/LBoLa2s68BaJRET5qiHq` — **sans réponse**.
 - **Véronique Lima** (veronique03000@gmail.com) : pièce ronde laiton « 42,195 km de bonheur » + coureur / verso « Je suis avec toi à chaque km » — attend la décision du gérant (dessin, diamètre, prix).
