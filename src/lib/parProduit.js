@@ -69,10 +69,27 @@ const RANG = { late: 0, today: 1, week: 2, later: 3, none: 5 };
 export const ACTIVE = (o) => o && !o.test && (!o.status || o.status === "a_preparer" || o.status === "en_gravure");
 
 /** Toutes les pièces à faire : { id, ref, ligne, client, statut, fam, produit, qte, gravure, extras, photo, rang, delai, lim, k, fait } */
+// Mode de livraison d'une commande, en court, pour la liste « Par produit » (11/12/2026, gérant :
+// « mets dans les listes ces livraisons à domicile ou au point relais »). `detail` = le point relais complet (infobulle).
+export function envoiCourt(o) {
+  const m = String(o?.shippingMethod || "").trim();
+  const relais = String(o?.relaisPoint || "").trim();
+  if (/retrait|main propre/i.test(m) || o?.status === "remise_main_propre") return { k: "retrait", t: "🤝 Retrait", detail: m };
+  if (/express|chrono/i.test(m)) return { k: "express", t: "⚡ Express Chronopost", detail: m };
+  if (relais || /relais/i.test(m)) {
+    const reseau = /colissimo/i.test(m + relais) ? "Colissimo" : /mondial/i.test(m + relais) ? "Mondial Relay" : /relais colis/i.test(m + relais) ? "Relais Colis" : /ups/i.test(m + relais) ? "UPS" : "";
+    return { k: "relais", t: `📍 Relais${reseau ? ` ${reseau}` : ""}`, detail: relais || m };
+  }
+  if (/lettre/i.test(m)) return { k: "domicile", t: "✉️ Lettre suivie", detail: m };
+  if (/domicile/i.test(m)) return { k: "domicile", t: `🏠 Domicile${/europe/i.test(m) ? " (Europe)" : ""}`, detail: m };
+  return { k: "inconnu", t: "❓ Non indiquée", detail: m };
+}
+
 export function piecesAFaire(orders, maintenant = Date.now()) {
   const pieces = [];
   for (const o of (orders || []).filter(ACTIVE)) {
     const e = etatDelai(o, maintenant);
+    const envoi = envoiCourt(o);
     const faites = new Set(o.piecesFaites || []);
     let last = null;
     // Lignes à fabriquer (04/12/2026) : celles de la commande + d'un complément payé (2e verre ajouté après coup,
@@ -123,6 +140,7 @@ export function piecesAFaire(orders, maintenant = Date.now()) {
         delai: e.d ? `${e.k === "late" ? "En retard" : "Avant le"} ${jourFr(e.d.limite)}` : "",
         lim: lim || 9e15, k: e.k,
         fait: faites.has(ligne),
+        envoi,
       };
       pieces.push(pc); last = pc;
     });

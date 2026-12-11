@@ -7323,3 +7323,14 @@ body.impression-mesure .zone-impression.fp2 { display: flex !important; flex-dir
 .ash-hist .ash-ibtn { padding: 0; width: 36px; }
 .ash-win { padding: 0; width: 36px; }
 @media (max-width: 900px) { .ash-hist, .ash-win { display: none; } }
+
+/* Par produit : mode de livraison sous le nom du client, sur chaque ligne (11/12/2026) */
+.pp-row{grid-template-columns:22px 34px 92px minmax(130px,190px) minmax(0,1fr) auto auto auto}
+.pp-row .pp-cl{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;overflow:visible}
+.pp-cln{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-env{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pp-env-domicile{background:#eef3ea;color:#3f5b34}
+.pp-env-relais{background:#fdf0e1;color:#8a4f12}
+.pp-env-express{background:#fbe4e4;color:#9b1c1c;font-weight:700}
+.pp-env-retrait{background:#efe9f7;color:#5a3d82}
+.pp-env-inconnu{background:#f1f1f1;color:#666}
