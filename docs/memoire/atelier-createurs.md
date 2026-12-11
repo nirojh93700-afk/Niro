@@ -16,6 +16,13 @@
   ④ textes : en grand (22 car., le nom de la ville par défaut) et en petit (34 car., les coordonnées du centre par défaut, mises à jour quand on glisse), 8 écritures du site
   ⑤ couleur du fond = l'eau (bleu nuit, bleu clair, noir, brun foncé) ⑥ résumé, total. En bas : les deux pièces de l'atelier (plan : contour rouge, eau en bleu, gravure noire ; fond).
 - ⚠️ **PRIX = EXEMPLES de ma main** : Petit 39,90 €, Grand 59,90 €. Aucun relevé de marché fait.
+- 🔴 **11/12 : MA MAQUETTE N'A QUE 2 PLANCHES, ATOMM EN A 4** (gérant : « vérifie sur le site qu'on a analysé, y a pas que 2 planches »). Vérifié dans leur outil (vue Export + 3D,
+  captures `docs/maquettes/assets/plan-ville/atomm-export-4-planches.png` et `atomm-3d-4-planches.png`) : ① Base (water) = planche pleine ; ② Land = planche avec l'eau DÉCOUPÉE
+  et les petites rues GRAVÉES ; ③ Major roads = les grandes routes DÉCOUPÉES en dentelle, posées par-dessus ; ④ Frame = le cadre (anneau) avec la bande du bas et les textes gravés.
+  4 planches empilées = 3 collages. Maquette à REFAIRE en 4 planches.
+- 11/12 : relevé de prix fait (Etsy, extraits de recherche) : 30 à 70 $ en entrée, 100 à 135 $ au milieu, 106 € une carte découpée en bouleau, 140 à 300 € avec époxy. Conseil donné :
+  Petit 44,90 €, Grand 69,90 € (pas validé). ⚠️ Machine F2 Ultra UV = zone 200 × 200 mm : le Grand 20 × 27 cm NE RENTRE PAS (proposé : 18 × 18 cm, pas validé). La recherche d'adresse
+  ne peut pas marcher dans une maquette (pas d'appel extérieur) : six villes préparées ; il veut voir « une adresse, par exemple chez moi » → attendre l'adresse.
 - À valider par lui : les prix · la fabrication (deux épaisseurs plan + fond de couleur, ou un seul bois gravé ; bois, épaisseur, fond peint / teinté / acrylique) · les tailles ·
   les petits morceaux flottants (îles, quais) à retirer ou relier avant la découpe (à prévoir dans l'outil de Gestion) · la recherche d'adresse sur le site (il faudra un service de
   recherche de lieux, à choisir).
