@@ -15,6 +15,11 @@
   rayon « Bureau » (supports téléphone gravé / ajouré, 4 porte-stylos), retiré de « Petits cadeaux » (7 : clés USB, porte-clés, pièce). Adresse
   `/boutique/papeterie` inchangée. La déco de Noël en cristal reste dans Cristal (Maison & Déco refusé : « juste pour le 1 »). Pied de page : lien « Papeterie & Bureau » ajouté dans la colonne Boutique (13/11, « Oui »).
 
+## 📓 CARNETS MARRON ÉPUISÉS — 11/12/2026
+- Stock relevé le 11/12 : marron 0, noir 0, gris 18 ; 7 commandes marron à faire (1PP8OIAZ, 1Q8DHDEJ, 0FRZCYGY, 15IPI3NL, 1RAVVMVX, 01XO2UTD, 16LXFECK) + 1 gris (0W9SHOO8).
+- Dépannage étudié : Mlife A5 ligné marron (Amazon, 13,99 €, 200 pages, 100 g, PU rigide, élastique, boucle stylo) = le plus proche, marron un peu plus FONCÉ ; Lonely Oak (160 pages, caramel) écarté ; Action n° 2558402 (1,79 €) noir seulement. Essai de gravure à faire avant de graver pour une cliente.
+- ✉️ 11/12 ~16 h 25 : mail envoyé (son « Envoie ») à la cliente de **1RAVVMVX** (Baloche) : gris (photo) ou marron un peu plus foncé, et « si aucune de ces deux couleurs ne vous convient, nous vous remboursons intégralement votre commande (23,21 €) ». Note interne « ne pas graver avant sa réponse » posée. Le même mail préparé pour 0FRZCYGY n'est PAS parti (le gérant a changé de commande).
+
 ## 📓 CARNET A5 GRAVÉ + ONGLET « PAPETERIE » — ✅ EN LIGNE LE 07/11/2026 (gérant : maquette https://claude.ai/artifact/8LUUWhWoLbd9hJZ9smto4s → « Papeterie avec le carnet »)
 - L'univers « Marque-pages » devient **« Papeterie »** (`src/lib/univers.js`, id `papeterie`) : marque-pages en bois, en métal, **Carnets** ;
   `/boutique/marque-pages` redirige vers `/boutique/papeterie` (next.config.js). Générateur de la maquette : `tools/maquettes/papeterie.py`.
