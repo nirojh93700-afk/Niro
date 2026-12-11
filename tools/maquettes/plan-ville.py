@@ -3,8 +3,9 @@
 
 Gérant : lien du générateur Atomm « Classic Map Generator » puis « fais la maquette ».
 Repris d'Atomm (leur outil ouvert dans le navigateur le 10/12) : un plan de ville dans un cadre, qu'on déplace et qu'on
-zoome ; l'eau est découpée à jour (on voit le fond), les rues sont gravées ; plusieurs formes ; le nom de la ville et ses
-coordonnées en bas.
+zoome ; QUATRE planches collées (vérifié le 11/12 dans leur vue Export) : ① le fond (l'eau), pleine ; ② la terre, eau découpée à
+jour et petites rues gravées ; ③ les grandes routes, découpées en dentelle ; ④ le cadre, avec la bande du bas et les textes
+gravés ; plusieurs formes ; le nom de la ville et ses coordonnées en bas.
 RIEN n'est copié d'Atomm : les plans viennent des données libres d'OpenStreetMap (tuiles OpenFreeMap), récupérées et
 simplifiées par scratchpad/carteMap/tuiles.mjs (un fichier ville-<nom>.json par ville) ; le dessin est fait par la page.
 Mention obligatoire : « © les contributeurs d'OpenStreetMap ».
@@ -132,8 +133,8 @@ flex-direction:column;align-items:center;gap:5px;font-size:.8rem;font-weight:600
 .pdv-atelier{margin:34px auto 0;padding:18px clamp(16px,4vw,40px) 26px;border-top:3px solid #2b2620;background:#faf7f0}
 .pdv-atelier h2{font-size:1.15rem;margin:0 0 4px}
 .pdv-atelier p{font-size:.86rem;color:var(--ink-soft);margin:0 0 10px;max-width:72ch}
-.pdv-fichier{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.pdv-fichier figure{margin:0;min-width:0;text-align:center}.pdv-fichier figcaption{font-size:.78rem;font-weight:600;margin-bottom:6px;text-align:left}
+.pdv-fichier{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.pdv-fichier figure{margin:0;min-width:0;text-align:center}.pdv-fichier small{display:block;font-size:.74rem;color:var(--ink-soft);margin-top:4px;text-align:left}.pdv-fichier figcaption{font-size:.78rem;font-weight:600;margin-bottom:6px;text-align:left}
 .pdv-fichier canvas{max-width:100%;height:auto;max-height:420px}
 .pdv-faits{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .pdv-faits span{font-size:.78rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;overflow-wrap:anywhere;max-width:100%}
@@ -147,14 +148,14 @@ flex-direction:column;align-items:center;gap:5px;font-size:.8rem;font-weight:600
 DESC = """<div class="product-desc"><p><strong>Le plan de votre ville, découpé et gravé dans le bois : la ville où vous vous êtes rencontrés, où vous vous êtes mariés, où vous avez grandi.</strong></p>
 <p>Choisissez le lieu, placez-le dans le cadre, écrivez un nom et une date : le plan se dessine sous vos yeux. Les fleuves et la mer sont découpés à jour, les rues sont gravées une à une.</p>
 <h3>Comment il est fait</h3>
-<ul><li>Deux épaisseurs de bois : un fond de couleur, et le plan par-dessus.</li>
-<li>L'eau est découpée : on voit le fond à travers, avec un vrai relief.</li>
+<ul><li>Quatre épaisseurs de bois : le fond de couleur, la terre, les grandes routes et le cadre.</li>
+<li>L'eau est découpée : on voit le fond à travers. Les grandes routes sont découpées et posées par-dessus, en relief.</li>
 <li>Les grandes avenues et les petites rues sont gravées au laser.</li></ul>
 <h3>Dimensions</h3>
 <ul><li>Petit : 14 × 19 cm. Grand : 20 × 27 cm (rond et cœur : 14 ou 20 cm de large).</li></ul></div>
 <div class="info-accordion"><details><summary>📏 Taille &amp; Matériaux</summary><div class="info-body">Taille &amp; Matériaux
 - Petit : 14 × 19 cm. Grand : 20 × 27 cm. Rond et cœur : 14 ou 20 cm de large.
-- Deux épaisseurs de bois collées, plan découpé et gravé au laser dans notre atelier en France.</div></details>
+- Quatre épaisseurs de bois collées, découpées et gravées au laser dans notre atelier en France.</div></details>
 <details><summary>✨ Personnalisation &amp; Entretien</summary><div class="info-body">Personnalisation &amp; Entretien
 - Le lieu, le cadrage, la forme, le texte, l'écriture et la couleur du fond sont à votre choix.
 - Le plan est celui que vous voyez sur l'aperçu, vérifié par notre atelier avant la gravure.
@@ -182,7 +183,7 @@ __HEADER__
       <span class="pdv-ex" id="exTag">👆 Glissez le plan pour choisir l'endroit</span>
       <div class="pdv-zoom"><button type="button" id="zMoins" aria-label="Voir plus large">−</button><button type="button" id="zPlus" aria-label="Voir de plus près">+</button></div>
     </div>
-    <div class="pdv-note">L'eau est <b>découpée à jour</b> : on voit le fond de couleur à travers. Les rues sont <b>gravées</b> dans le bois.</div>
+    <div class="pdv-note">L'eau est <b>découpée à jour</b> : on voit le fond de couleur à travers. Les grandes routes sont <b>découpées</b> et posées en relief, les petites rues sont <b>gravées</b>.</div>
   </div>
   <div class="product-info">
     <h1>Plan de ville en bois, découpé et gravé : créez le vôtre</h1>
@@ -231,13 +232,14 @@ __HEADER__
 </div>
 
 <section class="pdv-atelier">
-  <h2>Pour l'atelier : les deux pièces à fabriquer</h2>
-  <p>Ce que Gestion fabriquerait à partir de cette commande : <b style="color:#c62828">rouge</b> = contour à découper, <b style="color:#1565c0">bleu</b> = eau à découper à jour (toute la zone bleue tombe), <b>noir</b> = à graver. Le fond se découpe seul dans le bois teinté ou peint, puis se colle sous le plan.</p>
-  <div class="pdv-fichier"><figure><figcaption>Pièce 1 — le plan (dessus)</figcaption><canvas id="fDessus"></canvas></figure><figure><figcaption>Pièce 2 — le fond de couleur</figcaption><canvas id="fFond"></canvas></figure></div>
+  <h2>Pour l'atelier : les quatre planches à fabriquer</h2>
+  <p>Ce que Gestion fabriquerait à partir de cette commande : <b style="color:#c62828">rouge</b> = contour à découper, <b style="color:#1565c0">bleu</b> = eau à découper à jour (toute la zone bleue tombe), <b>noir</b> = à graver. Les quatre planches se collent l'une sur l'autre dans cet ordre, de la 1 (dessous) à la 4 (dessus) : trois collages.</p>
+  <div class="pdv-fichier"><figure><figcaption>Planche 1 — le fond (l'eau)</figcaption><canvas id="fp1"></canvas><small>Pleine, dans la couleur choisie. Tout en dessous.</small></figure><figure><figcaption>Planche 2 — la terre</figcaption><canvas id="fp2"></canvas><small>L'eau est découpée, les petites rues sont gravées.</small></figure><figure><figcaption>Planche 3 — les grandes routes</figcaption><canvas id="fp3"></canvas><small>Découpées en dentelle, tenues par le tour.</small></figure><figure><figcaption>Planche 4 — le cadre</figcaption><canvas id="fp4"></canvas><small>Le tour, la bande du bas et les textes gravés. Tout au-dessus.</small></figure></div>
   <div class="pdv-faits" id="faits"></div>
   <div class="pdv-valider"><b>À valider par vous avant de construire :</b><ul>
     <li><b>Les prix</b> : ceux de la maquette sont des exemples (Petit 39,90 €, Grand 59,90 €). À fixer selon le temps de découpe et de gravure.</li>
-    <li><b>La fabrication</b> : deux épaisseurs (plan + fond de couleur), ou un seul bois gravé sans découpe de l'eau ? Quel bois, quelle épaisseur, et le fond : peint, teinté ou acrylique ?</li>
+    <li><b>La fabrication</b> : quatre planches collées, comme l'outil d'Atomm (fond, terre, grandes routes, cadre). Quel bois, quelle épaisseur, et le fond : peint, teinté ou acrylique ?</li>
+    <li><b>Les grandes routes</b> : une route qui ne touche ni le tour ni une autre route tombe à la découpe. L'outil de Gestion devra la retirer ou la relier.</li>
     <li><b>Les tailles</b> : 14 × 19 cm et 20 × 27 cm, choisies pour tenir dans vos planches A4. À confirmer.</li>
     <li><b>Les petits morceaux</b> : une île ou un bout de quai trop petit doit être retiré ou relié avant la découpe (Atomm le fait tout seul). À prévoir dans l'outil de Gestion.</li>
     <li><b>Sur le site</b>, la cliente cherchera n'importe quelle ville ou adresse ; la maquette n'a que six villes d'exemple. La mention « © les contributeurs d'OpenStreetMap » est obligatoire sur la fiche.</li>
@@ -250,7 +252,7 @@ __FOOTER__
 const D=__DATA__, $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const eur=n=>n.toFixed(2).replace(".",",")+" €";
-const BOIS="#e9cfa0", BOIS2="#dcbd86", ENC="#4a2a14", ENC2="#7a5230";
+const BOIS="#edd5a9", BOIS2="#e0c391", TERRE="#d9bb88", TERRE2="#ccab75", ENC="#4a2a14", ENC2="#7a5230", RT=1.5; // RT : largeur des grandes routes découpées, en mm
 const S={ville:"paris",cx:0,cy:0,zoom:"moyen",forme:"rect",taille:"p",titre:"PARIS",sous:"",police:"montserrat",fond:"#1f3a56",coeur:false,vue:"face",touche:false,sousAuto:true};
 
 /* ---------- données : chemins prêts à dessiner, en « pas » de 3 m, origine au centre de la ville ---------- */
@@ -287,48 +289,57 @@ function texteCentre(ctx,t,x,y,px,fam,poids,esp,max){
   if(w>max){const k=max/w;px*=k;esp*=k;ctx.font=`${poids} ${px}px ${fam}`;return texteCentre(ctx,t,x,y,px,fam,poids,esp,1e9);}
   let cx=x-w/2;ctx.textAlign="left";ctx.textBaseline="alphabetic";[...t].forEach((c,i)=>{ctx.fillText(c,cx,y);cx+=ws[i]+esp;});
 }
-function dessiner(cv,mode,pxMax){ // mode : apercu · dessus · fond
-  const g=geo(),v=ville(),P=chemins(v),M=mode==="apercu"?5:3,dpr=Math.min(window.devicePixelRatio||1,2);
+function dessiner(cv,mode,pxMax){ // mode : apercu · p1 fond (eau) · p2 terre · p3 grandes routes · p4 cadre
+  const g=geo(),v=ville(),P=chemins(v),ap=mode==="apercu",M=ap?5:3,dpr=Math.min(window.devicePixelRatio||1,2);
   const k=Math.min(pxMax/(g.W+2*M),pxMax*1.25/(g.H+2*M))*dpr; // px par mm
   cv.width=Math.round((g.W+2*M)*k);cv.height=Math.round((g.H+2*M)*k);cv.style.width=cv.width/dpr+"px";cv.style.height=cv.height/dpr+"px";
-  const ctx=cv.getContext("2d"),fi=mode!=="apercu";
-  const base=c=>{c.setTransform(k,0,0,k,M*k,M*k);};
-  if(mode==="fond"){ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);base(ctx);forme(ctx,g.f,0,0,g.W,g.H,g.c*1.6);ctx.fillStyle=S.fond;ctx.globalAlpha=.25;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle="#c62828";ctx.lineWidth=.5;ctx.stroke();return g;}
-  // couche « bois » : plaque pleine, rues gravées, eau percée
-  const o=fi?ctx:(tmp.width=cv.width,tmp.height=cv.height,tmp.getContext("2d"));
-  o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,cv.width,cv.height);if(fi){o.fillStyle="#fff";o.fillRect(0,0,cv.width,cv.height);}
-  base(o);
-  forme(o,g.f,0,0,g.W,g.H,g.c*1.6);
-  if(fi){o.strokeStyle="#c62828";o.lineWidth=.5;o.stroke();}
-  else{const gr=o.createLinearGradient(0,0,g.W,g.H);gr.addColorStop(0,BOIS);gr.addColorStop(1,BOIS2);o.fillStyle=gr;o.fill();
-    o.save();o.clip();o.globalAlpha=.07;o.strokeStyle="#6b4423";o.lineWidth=.35;for(let y=1.5;y<g.H;y+=2.3){o.beginPath();o.moveTo(0,y);o.bezierCurveTo(g.W*.3,y+1.2*Math.sin(y),g.W*.7,y-1.1*Math.cos(y*.7),g.W,y+.6);o.stroke();}o.restore();}
-  // fenêtre du plan
-  const w=g.win,s=w.w/(largeurVue()/v.pas); // mm par pas
-  o.save();forme(o,g.f,w.x,w.y,w.w,w.h,g.c);o.clip();
-  if(g.ligne){o.beginPath();o.rect(0,0,g.W,g.ligne);o.clip();}
+  const ctx=cv.getContext("2d"),base=c=>{c.setTransform(k,0,0,k,M*k,M*k);};
+  const w=g.win,s=w.w/(largeurVue()/v.pas),L=x=>x/s; // s : mm par pas · L : largeur en mm → en pas
   const hVis=(g.ligne?g.ligne-w.y:w.h),mx=w.x+w.w/2,my=w.y+hVis/2;
-  o.translate(mx,my);o.scale(s,s);o.translate(-S.cx,-S.cy);
-  const L=x=>x/s; // largeur en mm → en pas
-  o.lineCap="round";o.lineJoin="round";
-  o.strokeStyle=fi?"#111":ENC2;o.lineWidth=L(0.22);o.stroke(P.r[2]);
-  if(fi){o.fillStyle=o.strokeStyle="#9cc3ee";o.lineWidth=2;o.fill(P.eau,"nonzero");o.stroke(P.eau);}
-  else{o.globalCompositeOperation="destination-out";o.lineWidth=2;o.fill(P.eau,"nonzero");o.stroke(P.eau);o.globalCompositeOperation="source-over";
-    o.strokeStyle=BOIS;o.lineWidth=L(1.7);o.stroke(P.r[0]);o.lineWidth=L(1.2);o.stroke(P.r[1]);} // ponts : le bois reste sous les grandes voies
-  o.strokeStyle=fi?"#111":ENC;o.lineWidth=L(0.42);o.stroke(P.r[1]);o.lineWidth=L(0.8);o.stroke(P.r[0]);
-  o.restore();
-  // cœur au milieu
-  if(S.coeur){const t=Math.max(5,g.W*0.045);o.save();o.translate(mx-t/2,my-t*0.55);forme(o,"coeur",0,0,t,t*0.94,0);o.fillStyle=fi?"#111":"#8c1f1f";o.fill();if(!fi){o.strokeStyle=BOIS;o.lineWidth=.5;o.stroke();}o.restore();}
-  // filet intérieur et textes
-  o.save();o.strokeStyle=fi?"#111":ENC;o.lineWidth=.3;forme(o,g.f,w.x,w.y,w.w,w.h,g.c);o.stroke();if(g.ligne){o.clip();o.beginPath();o.moveTo(0,g.ligne);o.lineTo(g.W,g.ligne);o.stroke();}o.restore();
-  const [,,fam,poids]=police();o.fillStyle=fi?"#111":ENC;
-  const script=/vibes|allura|pacifico/i.test(fam),ti=S.titre.trim(),so=S.sous.trim();
-  if(ti)texteCentre(o,ti,g.W/2,g.ty+(so?0:g.T*0.3),g.T*(script?1.25:1),fam,poids,script?0:g.T*0.16,g.tw);
-  if(so)texteCentre(o,so,g.W/2,g.sy,g.Sz,"Inter,sans-serif",600,g.Sz*0.12,g.sw);
-  if(fi)return g;
-  // fond de couleur + la couche bois posée dessus, avec son ombre (le relief)
-  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);base(ctx);
+  const ext=c=>forme(c,g.f,0,0,g.W,g.H,g.c*1.6);
+  const zone=c=>{forme(c,g.f,w.x,w.y,w.w,w.h,g.c);c.clip();if(g.ligne){c.beginPath();c.rect(-M,-M,g.W+2*M,g.ligne+M);c.clip();}}; // la fenêtre du plan
+  const carte=c=>{c.translate(mx,my);c.scale(s,s);c.translate(-S.cx,-S.cy);c.lineCap="round";c.lineJoin="round";};
+  const neuf=t=>{t.width=cv.width;t.height=cv.height;const o=t.getContext("2d");o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,t.width,t.height);base(o);return o;};
+  const plein=(o,a,b2,veines)=>{ext(o);if(b2){const gr=o.createLinearGradient(0,0,g.W,g.H);gr.addColorStop(0,a);gr.addColorStop(1,b2);o.fillStyle=gr;}else o.fillStyle=a;o.fill();
+    if(veines){o.save();o.clip();o.globalAlpha=.07;o.strokeStyle="#6b4423";o.lineWidth=.35;for(let y=1.5;y<g.H;y+=2.3){o.beginPath();o.moveTo(0,y);o.bezierCurveTo(g.W*.3,y+1.2*Math.sin(y),g.W*.7,y-1.1*Math.cos(y*.7),g.W,y+.6);o.stroke();}o.restore();}};
+  const vider=o=>{o.save();zone(o);o.globalCompositeOperation="destination-out";o.fillStyle="#000";o.fillRect(-M,-M,g.W+2*M,g.H+2*M);o.restore();}; // retire la fenêtre : il reste l'anneau
+  /* ② la terre : planche pleine, petites rues gravées, eau découpée à jour */
+  const terre=(o,fi)=>{
+    if(fi){ext(o);o.fillStyle="#fff";o.fill();}else plein(o,TERRE,TERRE2,true);
+    o.save();zone(o);carte(o);
+    o.strokeStyle=fi?"#111":ENC2;o.lineWidth=L(0.22);o.stroke(P.r[2]);o.strokeStyle=fi?"#111":ENC;o.lineWidth=L(0.42);o.stroke(P.r[1]);
+    if(fi){o.fillStyle=o.strokeStyle="#9cc3ee";o.lineWidth=2;o.fill(P.eau,"nonzero");o.stroke(P.eau);}
+    else{o.globalCompositeOperation="destination-out";o.lineWidth=2;o.fill(P.eau,"nonzero");o.stroke(P.eau);}
+    o.restore();
+    if(S.coeur){const t=Math.max(5,g.W*0.045);o.save();o.translate(mx-t/2,my-t*0.55);forme(o,"coeur",0,0,t,t*0.94,0);o.fillStyle=fi?"#111":"#8c1f1f";o.fill();o.restore();}
+    if(fi){ext(o);o.strokeStyle="#c62828";o.lineWidth=.5;o.stroke();}
+  };
+  /* ③ les grandes routes : découpées en dentelle, tenues par un anneau caché sous le cadre */
+  const routes=(o,c1,c2)=>{plein(o,c1,c2,false);vider(o);o.save();zone(o);carte(o);o.strokeStyle=c1;o.lineWidth=L(RT);o.stroke(P.r[0]);o.restore();};
+  /* ④ le cadre : l'anneau du tour, la bande du bas et les textes gravés */
+  const anneau=(o,c1,c2)=>{plein(o,c1,c2,!!c2);vider(o);};
+  const textes=(o,fi)=>{const [,,fam,poids]=police();o.fillStyle=fi?"#111":ENC;
+    const script=/vibes|allura|pacifico/i.test(fam),ti=S.titre.trim(),so=S.sous.trim();
+    if(ti)texteCentre(o,ti,g.W/2,g.ty+(so?0:g.T*0.3),g.T*(script?1.25:1),fam,poids,script?0:g.T*0.16,g.tw);
+    if(so)texteCentre(o,so,g.W/2,g.sy,g.Sz,"Inter,sans-serif",600,g.Sz*0.12,g.sw);};
+  /* une pièce de l'atelier : la silhouette en rouge (le contour à découper), puis la même en clair par-dessus */
+  const piece=fn=>{const d=Math.max(1,.3*k);ctx.setTransform(1,0,0,1,0,0);
+    fn(neuf(tmp),"#c62828");for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.drawImage(tmp,Math.cos(a)*d,Math.sin(a)*d);}
+    fn(neuf(tmp),"#fbf3e4");ctx.drawImage(tmp,0,0);base(ctx);};
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+  if(!ap){ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);base(ctx);
+    if(mode==="p1"){ext(ctx);ctx.fillStyle=S.fond;ctx.globalAlpha=.25;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle="#c62828";ctx.lineWidth=.5;ctx.stroke();}
+    else if(mode==="p2")terre(ctx,true);
+    else if(mode==="p3")piece((o,c)=>routes(o,c,null));
+    else{piece((o,c)=>anneau(o,c,null));textes(ctx,true);}
+    return g;}
+  // aperçu : les quatre planches empilées, chacune avec son ombre (le relief)
+  base(ctx);
   ctx.save();ctx.shadowColor="rgba(50,32,10,.38)";ctx.shadowBlur=3*k;ctx.shadowOffsetY=1.6*k;forme(ctx,g.f,0.2,0.2,g.W-0.4,g.H-0.4,g.c*1.6);ctx.fillStyle=S.fond;ctx.fill();ctx.restore();
-  ctx.setTransform(1,0,0,1,0,0);ctx.save();ctx.shadowColor="rgba(0,0,0,.55)";ctx.shadowBlur=1.1*k;ctx.shadowOffsetX=.35*k;ctx.shadowOffsetY=.55*k;ctx.drawImage(tmp,0,0);ctx.restore();
+  const poser=(fn,fl,dx,dy,al)=>{fn(neuf(tmp));ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.shadowColor=`rgba(0,0,0,${al})`;ctx.shadowBlur=fl*k;ctx.shadowOffsetX=dx*k;ctx.shadowOffsetY=dy*k;ctx.drawImage(tmp,0,0);ctx.restore();};
+  poser(o=>terre(o,false),1.1,.35,.55,.55);
+  poser(o=>routes(o,BOIS,BOIS2),.7,.3,.5,.6);
+  poser(o=>{anneau(o,BOIS,BOIS2);textes(o,false);},1.4,.45,.75,.55);
   return g;
 }
 function borner(){const v=ville(),g=geo(),s=g.win.w/(largeurVue()/v.pas),dx=g.win.w/2/s,dy=g.win.h/2/s,mx=Math.max(0,v.lim-dx),my=Math.max(0,v.lim-dy);S.cx=Math.max(-mx,Math.min(mx,S.cx));S.cy=Math.max(-my,Math.min(my,S.cy));}
@@ -348,8 +359,8 @@ function tout(){
   if(S.coeur)L.push(["Cœur gravé","au milieu du plan"]);
   $("resume").innerHTML=L.map(([a,b])=>`<li><span>${a}</span><span>${esc(b)}</span></li>`).join("");
   $("total").textContent=eur(t.prix);$("manque").textContent="";
-  clearTimeout(tout.t);tout.t=setTimeout(()=>{dessiner($("fDessus"),"dessus",340);dessiner($("fFond"),"fond",340);
-    $("faits").innerHTML=[`Plaque ${cm(g.W)} × ${cm(g.H)} cm`,`${Math.round(largeurVue()/100)/10} km de ville sur ${cm(g.win.w)} cm`.replace(".",","),`centre : ${coord()}`,"2 pièces : plan + fond"].map(x=>`<span>${x}</span>`).join("");},250);
+  clearTimeout(tout.t);tout.t=setTimeout(()=>{["p1","p2","p3","p4"].forEach(m=>dessiner($("f"+m),m,250));
+    $("faits").innerHTML=[`Plaque ${cm(g.W)} × ${cm(g.H)} cm`,`${Math.round(largeurVue()/100)/10} km de ville sur ${cm(g.win.w)} cm`.replace(".",","),`centre : ${coord()}`,"4 planches à coller (3 collages)"].map(x=>`<span>${x}</span>`).join("");},250);
 }
 function seg(id,items,cle,fn,rendu){
   $(id).innerHTML=items.map(o=>`<button type="button" data-v="${o[0]}" aria-pressed="${S[cle]===o[0]}">${rendu?rendu(o):o[1]}</button>`).join("");

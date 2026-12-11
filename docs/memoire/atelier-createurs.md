@@ -3,7 +3,7 @@
 > Mémoire rangée le 29/11/2026 (sortie de CLAUDE.md, texte d'origine intact). Sommaire et règles : CLAUDE.md.
 
 ## 🗺️ MAQUETTE « CRÉEZ VOTRE PLAN DE VILLE EN BOIS » (générateur « Classic Map Generator » d'Atomm) — 10/12/2026 soir — EN ATTENTE DE SON AVIS, RIEN en ligne
-- Gérant : « Fais la maquette ». Maquette https://claude.ai/artifact/TREamHb2QXWnEJBNeDjEFg (version 1) · `python3 tools/maquettes/plan-ville.py <capture d'une fiche du site> <dossier css> <dossier des villes> <sortie>`
+- Gérant : « Fais la maquette ». Maquette https://claude.ai/artifact/TREamHb2QXWnEJBNeDjEFg (version 2 = 4 planches, 11/12) · `python3 tools/maquettes/plan-ville.py <capture d'une fiche du site> <dossier css> <dossier des villes> <sortie>`
   (sortie 2,2 Mo NON commitée). Classes « pdv- ». Aperçu = un canvas (couche « bois » percée par l'eau, posée sur le fond de couleur avec son ombre = le relief).
 - **Plans = données libres d'OpenStreetMap**, par les tuiles d'OpenFreeMap (`tiles.openfreemap.org`, ajouté au réseau sur son accord ; `overpass-api.de` ne passe pas) :
   `node tools/maquettes/plan-ville/tuiles.mjs <nom> <lat> <lon> 4` (dans un dossier où `npm i @mapbox/vector-tile@1.3.1 pbf@3.2.1` est fait ; tuiles z14 téléchargées par curl) →
@@ -19,7 +19,8 @@
 - 🔴 **11/12 : MA MAQUETTE N'A QUE 2 PLANCHES, ATOMM EN A 4** (gérant : « vérifie sur le site qu'on a analysé, y a pas que 2 planches »). Vérifié dans leur outil (vue Export + 3D,
   captures `docs/maquettes/assets/plan-ville/atomm-export-4-planches.png` et `atomm-3d-4-planches.png`) : ① Base (water) = planche pleine ; ② Land = planche avec l'eau DÉCOUPÉE
   et les petites rues GRAVÉES ; ③ Major roads = les grandes routes DÉCOUPÉES en dentelle, posées par-dessus ; ④ Frame = le cadre (anneau) avec la bande du bas et les textes gravés.
-  4 planches empilées = 3 collages. Maquette à REFAIRE en 4 planches.
+  4 planches empilées = 3 collages.
+- ✅ **v2 (11/12, 11 h 58) : maquette REFAITE en 4 planches**, même artifact (version 2). `dessiner()` empile fond (couleur choisie) → terre (eau percée, rues `P.r[1]` et `P.r[2]` gravées) → grandes routes `P.r[0]` découpées (largeur `RT` = 1,5 mm, tenues par un anneau caché sous le cadre) → cadre (tour + bande du bas + textes). Atelier : 4 dessins `fp1` à `fp4` (rouge = découpe, bleu = eau à jour, noir = gravure). Test `scratchpad/carteMap/test.cjs` 390 / 1280 : tout bon. À prévoir à la construction : une grande route qui ne touche ni le tour ni une autre route tombe à la découpe (la retirer ou la relier).
 - 11/12 : relevé de prix fait (Etsy, extraits de recherche) : 30 à 70 $ en entrée, 100 à 135 $ au milieu, 106 € une carte découpée en bouleau, 140 à 300 € avec époxy. Conseil donné :
   Petit 44,90 €, Grand 69,90 € (pas validé). ⚠️ Machine F2 Ultra UV = zone 200 × 200 mm : le Grand 20 × 27 cm NE RENTRE PAS (proposé : 18 × 18 cm, pas validé). La recherche d'adresse
   ne peut pas marcher dans une maquette (pas d'appel extérieur) : six villes préparées ; il veut voir « une adresse, par exemple chez moi » → attendre l'adresse.
