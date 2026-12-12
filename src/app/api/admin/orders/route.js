@@ -184,7 +184,9 @@ export async function POST(req) {
     if (si >= 0) spec[si] = { ...spec[si], ...nouvSpec, fields: { ...(spec[si].fields || {}), ...champs } };
     else spec.push(nouvSpec);
     const produitsRemplaces = [...(order.produitsRemplaces || []), { at: Date.now(), ligne: li, avant: { name: ancien.name, slug: ancien.slug, variantId: ancien.variantId, details: ancien.details }, apres: { name: p.name, slug: p.slug, variantId: v?.id } }];
-    const ok = await updateSiteOrder(id, { items, spec, produitsRemplaces });
+    // Firestore refuse toute valeur « undefined » (ex. une ancienne ligne sans variantId) : on les retire avant d'écrire.
+    const propre = (x) => JSON.parse(JSON.stringify(x));
+    const ok = await updateSiteOrder(id, propre({ items, spec, produitsRemplaces }));
     journaliser({ type: "commande", cible: id, label: `#${order.ref || id} : produit remplacé`, avant: ancien.name, apres: p.name }).catch(() => {});
     return Response.json({ ok, ligne: items[li], spec: si >= 0 ? spec[si] : nouvSpec });
   }
