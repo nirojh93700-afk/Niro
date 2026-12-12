@@ -156,6 +156,39 @@ export async function POST(req) {
     return Response.json({ ok, ligne: li, detail });
   }
 
+  // 🔁 Remplacer le produit d'une ligne (12/12/2026, 0KLTLBQX : la cliente accepte le Bracelet Homme Deux Rangs à la place
+  // du Perles et Tresse qui ne se grave pas — gérant : « tu corriges correctement dans les commandes, le nom »).
+  // { action:"remplacerProduit", id, ligne, slug, variantId?, champs?:{texte, police…}, note? } : la ligne prend le nom,
+  // l'identifiant, la photo et la variante du nouveau produit ; ses réglages (spec) aussi, avec les champs donnés.
+  // Prix payé, quantité et emballage inchangés. L'ancienne ligne est gardée dans `produitsRemplaces`.
+  if (id && body?.action === "remplacerProduit") {
+    const order = await getSiteOrder(id);
+    if (!order) return Response.json({ ok: false, error: "Commande introuvable." }, { status: 404 });
+    const { getProductBySlug } = await import("@/lib/products");
+    const p = getProductBySlug(String(body.slug || ""));
+    if (!p) return Response.json({ ok: false, error: "Produit inconnu." }, { status: 400 });
+    const v = (p.variants || []).find((x) => x.id === body.variantId) || (p.variants || [])[0];
+    const items = Array.isArray(order.items) ? order.items.map((it) => ({ ...it })) : [];
+    const li = Number(body.ligne);
+    if (!Number.isInteger(li) || li < 0 || li >= items.length) return Response.json({ ok: false, error: "Ligne inconnue." }, { status: 400 });
+    const ancien = { ...items[li] };
+    const champs = body.champs && typeof body.champs === "object" ? Object.fromEntries(Object.entries(body.champs).map(([k, x]) => [String(k).slice(0, 40), String(x ?? "").slice(0, 200)])) : {};
+    const note = String(body.note || "").trim().slice(0, 200);
+    const emballage = String(ancien.details || "").match(/Emballage\s*:[^—]*/)?.[0]?.trim() || "";
+    const textes = Object.entries(champs).filter(([k, x]) => x && k !== "police").map(([, x]) => `« ${x} »`).join(" · ");
+    const details = [v?.title || "", textes ? `Gravure : ${textes}` : "", note, emballage].filter(Boolean).join(" — ");
+    items[li] = { ...ancien, name: p.name, slug: p.slug, variantId: v?.id || p.slug, image: v?.image || p.images?.[0] || ancien.image, imageProduit: v?.image || p.images?.[0] || ancien.imageProduit, details, variantDetail: v?.title || "" };
+    const spec = Array.isArray(order.spec) ? order.spec.map((s) => ({ ...s })) : [];
+    const si = spec.findIndex((s) => s && s.slug === ancien.slug);
+    const nouvSpec = { slug: p.slug, name: p.name, variantTitle: v?.title || "", variantId: v?.id || p.slug, fields: champs, personalization: details };
+    if (si >= 0) spec[si] = { ...spec[si], ...nouvSpec, fields: { ...(spec[si].fields || {}), ...champs } };
+    else spec.push(nouvSpec);
+    const produitsRemplaces = [...(order.produitsRemplaces || []), { at: Date.now(), ligne: li, avant: { name: ancien.name, slug: ancien.slug, variantId: ancien.variantId, details: ancien.details }, apres: { name: p.name, slug: p.slug, variantId: v?.id } }];
+    const ok = await updateSiteOrder(id, { items, spec, produitsRemplaces });
+    journaliser({ type: "commande", cible: id, label: `#${order.ref || id} : produit remplacé`, avant: ancien.name, apres: p.name }).catch(() => {});
+    return Response.json({ ok, ligne: items[li], spec: si >= 0 ? spec[si] : nouvSpec });
+  }
+
   // 🖼️ Remplacer la photo d'un verre par une photo envoyée ensuite par le client (02/12/2026, 0TUJIYRI :
   // « remplace l'ancien par les nouveaux qu'elle nous a envoyés »). { action:"photoVerre", id, ligne, verre, src }
   // src = /api/img/<id> déjà rangée. L'ancienne photo est gardée dans `photosRemplacees` (rien n'est perdu).
