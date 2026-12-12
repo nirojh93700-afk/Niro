@@ -510,3 +510,10 @@ Tailles intérieures, verres couchés (fixées le 09/11, vérifiées le 01/12) :
 3. 2 verres à whisky : **18 × 22 × 12 cm** (un seul verre y va aussi)
 Le verre à vin 47 cl n'est PAS prévu dans les boîtes (gérant, 10/12 : « on oublie 47 cl pour les boîtes »).
 Quand il demande « les tailles des boîtes des verres » : donner CES trois lignes, rien d'autre (la note « boîte 2 verres 28 × 20 × 12, sans mousse » du 27/07 est ancienne).
+
+## ✉️ APERÇU D'UN VERRE : TOUJOURS DIRE QUE LA GRAVURE EST GIVRÉE (gérant, 12/12/2026 : « oublie pas de dire que c'est givré, garde ce message pour les verres »)
+- Tout mail d'aperçu pour un verre, une flûte, une carafe ou tout objet en verre contient la phrase :
+  « Il s'agit d'un aperçu à l'écran : sur le verre, la gravure ressort en blanc givré, et non en noir comme ci-dessus.
+  Une fois gravé, le rendu réel est plus fin et plus net. »
+- Raison : l'aperçu montré est la capture du logiciel de gravure (dessin noir sur blanc) ; la cliente ne doit pas croire que le verre sera gravé en noir.
+- Oublié le 12/12 dans l'aperçu d'Alicia Cadet (14HFIVPE, envoyé à 11 h 10).
