@@ -74,23 +74,42 @@ export default function ParProduitPage() {
   const ordersFam = useMemo(() => { const ids = new Set(L.map((x) => x.id)); return (orders || []).filter((o) => ids.has(o.id)); }, [L, orders]);
   const selList = (orders || []).filter((o) => sel.has(o.id));
   const aCommencer = selList.filter((o) => !o.status || o.status === "a_preparer");
+  const enFab = selList.filter((o) => o.status === "en_gravure");
+  const piecesDe = (id) => pieces.filter((x) => x.id === id).map((x) => x.ligne);
+  const nonGravees = selList.filter((o) => piecesDe(o.id).some((l) => !(o.piecesFaites || []).includes(l)));
+  const gravees = selList.filter((o) => piecesDe(o.id).some((l) => (o.piecesFaites || []).includes(l)));
   const toutesCochees = ordersFam.length > 0 && ordersFam.every((o) => sel.has(o.id));
   const basculer = (id) => { setConfirmer(false); setSel((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; }); };
   // « Tout cocher » ne fait QUE cocher : rien n'est lancé.
   const toutCocherCommandes = () => { setConfirmer(false); setSel(toutesCochees ? new Set() : new Set(ordersFam.map((o) => o.id))); };
   const etiquettesHref = `/gestion/etiquettes?ids=${selList.map((o) => encodeURIComponent(o.id)).join(",")}`;
 
-  async function commencer() {
+  // Plusieurs choix sur les commandes cochées (12/12/2026, gérant : « quand je coche, il faut que j'aie plusieurs choix »).
+  // Aucun e-mail ne part d'ici : l'expédition (numéro de suivi, mail au client) reste dans l'onglet Expédition.
+  async function changerStatut(liste, statut, libelle) {
     setBusy(true); let ok = 0;
-    for (const o of aCommencer) {
+    for (const o of liste) {
       try {
-        const r = await fetch("/api/admin/orders", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-key": key }, body: JSON.stringify({ id: o.id, status: "en_gravure" }) });
-        if (r.ok) { ok += 1; setOrders((os) => os.map((x) => (x.id === o.id ? { ...x, status: "en_gravure" } : x))); }
+        const r = await fetch("/api/admin/orders", { method: "POST", headers: { "Content-Type": "application/json", "x-admin-key": key }, body: JSON.stringify({ id: o.id, status: statut }) });
+        if (r.ok) { ok += 1; setOrders((os) => os.map((x) => (x.id === o.id ? { ...x, status: statut } : x))); }
       } catch { /* on continue avec les autres */ }
     }
     setBusy(false); setConfirmer(false); setSel(new Set());
-    montrer(ok === aCommencer.length ? `${pl(ok, "commande")} en fabrication` : `${ok} sur ${aCommencer.length} commandes passées en fabrication (réessayez pour les autres)`);
+    montrer(ok === liste.length ? `${pl(ok, "commande")} ${libelle}` : `${ok} sur ${liste.length} commandes ${libelle} (réessayez pour les autres)`);
   }
+  async function marquerCommandes(liste, fait) {
+    setBusy(true);
+    for (const o of liste) await marquer(o.id, piecesDe(o.id), fait);
+    setBusy(false); setConfirmer(false); setSel(new Set());
+    montrer(`${pl(liste.length, "commande")} ${fait ? "marquée(s) « Gravée »" : "remise(s) à graver"}`);
+  }
+  const ACTIONS = {
+    fabrication: { liste: aCommencer, oui: (n) => `✓ Oui, ${pl(n, "commande")} en fabrication`, faire: () => changerStatut(aCommencer, "en_gravure", "en fabrication") },
+    preparer: { liste: enFab, oui: (n) => `✓ Oui, remettre ${pl(n, "commande")} « À préparer »`, faire: () => changerStatut(enFab, "a_preparer", "remise(s) « À préparer »") },
+    gravee: { liste: nonGravees, oui: (n) => `✓ Oui, ${pl(n, "commande")} gravée(s)`, faire: () => marquerCommandes(nonGravees, true) },
+    agraver: { liste: gravees, oui: (n) => `✓ Oui, remettre ${pl(n, "commande")} à graver`, faire: () => marquerCommandes(gravees, false) },
+  };
+  const action = confirmer ? ACTIONS[confirmer] : null;
 
   // Cocher / décocher des pièces d'une même commande, puis enregistrer (et la case « Gravée » de la fiche).
   async function marquer(id, lignes, fait) {
@@ -153,7 +172,7 @@ export default function ParProduitPage() {
               <DossierGravureJour orders={ordersFam} sideConfig={sideConfig} sidesOf={sidesOf} adminKey={key} label="⬇ Fichiers à graver (zip)" className="fq-btn" nomZip={`gravure-${famC || "tout"}`} />
             </div>
           </div>
-          <div className="pp-note"><b>Choisir</b> (à droite de chaque ligne) : cochez les commandes sur lesquelles vous voulez agir, puis utilisez le bandeau du bas (mettre en préparation, étiquettes d&apos;adresse). Rien ne part sur une commande que vous n&apos;avez pas choisie. La case de gauche, elle, sert à dire qu&apos;une pièce est <b>gravée</b> : quand toutes les pièces d&apos;une commande sont faites, la commande est marquée <b>« Gravée »</b> dans sa fiche.</div>
+          <div className="pp-note"><b>Choisir</b> (à droite de chaque ligne) : cochez les commandes sur lesquelles vous voulez agir, puis choisissez dans le bandeau du bas : en fabrication, marquer gravées, remettre « À préparer », remettre à graver, étiquettes d&apos;adresse, expédition. Rien ne part sur une commande que vous n&apos;avez pas choisie. La case de gauche, elle, sert à dire qu&apos;une pièce est <b>gravée</b> : quand toutes les pièces d&apos;une commande sont faites, la commande est marquée <b>« Gravée »</b> dans sa fiche.</div>
 
           {groupes.map(([prod, l]) => {
             const q = nbPieces(l); const nc = nbCommandes(l);
@@ -191,15 +210,19 @@ export default function ParProduitPage() {
       {sel.size ? (
         <div className="pp-selbar" role="region" aria-label="Actions sur les commandes choisies">
           <span className="pp-selbar-n"><b>{sel.size}</b> commande{sel.size > 1 ? "s" : ""} sélectionnée{sel.size > 1 ? "s" : ""}<small>{selList.map((o) => `#${o.ref || o.id}`).join(" · ")}{aCommencer.length < sel.size ? ` — dont ${sel.size - aCommencer.length} déjà en fabrication` : ""}</small></span>
-          {confirmer ? (
+          {action ? (
             <>
-              <button type="button" className="fq-btn pp-go" disabled={busy} onClick={commencer}>{busy ? "En cours…" : `✓ Oui, ${pl(aCommencer.length, "commande")} en préparation`}</button>
+              <button type="button" className="fq-btn pp-go" disabled={busy} onClick={action.faire}>{busy ? "En cours…" : action.oui(action.liste.length)}</button>
               <button type="button" className="fq-btn" onClick={() => setConfirmer(false)}>Annuler</button>
             </>
           ) : (
             <>
-              <button type="button" className="fq-btn pp-go" onClick={() => (aCommencer.length ? setConfirmer(true) : montrer("Les commandes choisies sont déjà en fabrication"))}>▶ Mettre en préparation{aCommencer.length && aCommencer.length < sel.size ? ` (${aCommencer.length})` : ""}</button>
-              <Link className="fq-btn" href={etiquettesHref}>🏷 Imprimer les étiquettes d&apos;adresse</Link>
+              <button type="button" className="fq-btn pp-go" disabled={!aCommencer.length} title={aCommencer.length ? "" : "Déjà en fabrication"} onClick={() => setConfirmer("fabrication")}>▶ En fabrication{aCommencer.length && aCommencer.length < sel.size ? ` (${aCommencer.length})` : ""}</button>
+              <button type="button" className="fq-btn" disabled={!nonGravees.length} title={nonGravees.length ? "" : "Déjà gravées"} onClick={() => setConfirmer("gravee")}>✓ Marquer gravées{nonGravees.length && nonGravees.length < sel.size ? ` (${nonGravees.length})` : ""}</button>
+              <button type="button" className="fq-btn" disabled={!enFab.length} title={enFab.length ? "" : "Aucune n'est en fabrication"} onClick={() => setConfirmer("preparer")}>↩ Remettre « À préparer »{enFab.length && enFab.length < sel.size ? ` (${enFab.length})` : ""}</button>
+              <button type="button" className="fq-btn" disabled={!gravees.length} title={gravees.length ? "" : "Aucune pièce gravée"} onClick={() => setConfirmer("agraver")}>↺ Remettre à graver{gravees.length && gravees.length < sel.size ? ` (${gravees.length})` : ""}</button>
+              <Link className="fq-btn" href={etiquettesHref}>🏷 Étiquettes d&apos;adresse</Link>
+              <Link className="fq-btn" href="/gestion/expedition">🚚 Aller à l&apos;expédition</Link>
               <button type="button" className="fq-btn" onClick={() => { setSel(new Set()); setConfirmer(false); }}>✕ Tout désélectionner</button>
             </>
           )}
