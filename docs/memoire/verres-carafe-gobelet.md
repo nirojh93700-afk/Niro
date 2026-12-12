@@ -513,8 +513,10 @@ Quand il demande « les tailles des boîtes des verres » : donner CES trois lig
 
 ## ✉️ APERÇU D'UN VERRE : TOUJOURS DIRE QUE LA GRAVURE EST GIVRÉE (gérant, 12/12/2026 : « oublie pas de dire que c'est givré, garde ce message pour les verres »)
 - Tout mail d'aperçu pour un verre, une flûte, une carafe ou tout objet en verre contient la phrase :
-  « Sur le verre, la gravure a un rendu blanc givré. » (courte, comme les autres sites ; gérant 12/12 : « t'as pas
-  besoin » d'en dire plus — pas d'explication sur le noir).
+  « Sur le verre, la gravure a un rendu blanc givré. » (courte, comme les autres sites ; pas d'explication sur le noir).
+- ⛔ **TOUT mail d'aperçu (verre, bois, cristal…) garde AUSSI la phrase « Il s'agit d'un aperçu à l'écran : une fois gravé,
+  le rendu réel est plus fin et plus net. »** (gérant, 12/12 : « tu dis que c'est un rendu, l'image vient de l'écran,
+  comme tu faisais avant »). Oubliée dans l'aperçu de M. Barbero (1KUYITVI, 11 h 17) en raccourcissant la phrase du givré.
 - Raison : l'aperçu montré est la capture du logiciel de gravure (dessin noir sur blanc) ; la cliente ne doit pas croire que le verre sera gravé en noir.
 - Oublié le 12/12 dans l'aperçu d'Alicia Cadet (14HFIVPE, envoyé à 11 h 10).
 - **Recadrage de l'aperçu (gérant, 12/12/2026 : « recadre, envoie que l'image, tout ce qui est ordinateur tu l'enlèves »)** :
