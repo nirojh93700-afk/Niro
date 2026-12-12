@@ -519,5 +519,5 @@ Quand il demande « les tailles des boîtes des verres » : donner CES trois lig
 - Oublié le 12/12 dans l'aperçu d'Alicia Cadet (14HFIVPE, envoyé à 11 h 10).
 - **Recadrage de l'aperçu (gérant, 12/12/2026 : « recadre, envoie que l'image, tout ce qui est ordinateur tu l'enlèves »)** :
   la photo de l'écran est recadrée À L'INTÉRIEUR du cadre de sélection du logiciel (plus de traits bleus, de poignées, de
-  règles, de barre du Mac), passée en noir et blanc, et le fond de l'écran (moirage, reflets) est blanchi : on n'envoie
-  que le dessin, sur fond blanc. Script modèle : `scratchpad/barbero/crop.py` (coordonnées du cadre à ajuster à chaque photo).
+  règles, de barre du Mac). ⛔ **On RECADRE SEULEMENT : on ne modifie pas la photo** (pas de noir et blanc, pas de
+  contraste, pas de fond blanchi — gérant, 12/12 : « modifie pas la photo »). Script modèle : `scratchpad/barbero/crop.py`.
