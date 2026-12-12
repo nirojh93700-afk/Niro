@@ -137,6 +137,25 @@ export async function POST(req) {
     return Response.json({ ok, patch });
   }
 
+  // 🎨 Écrire la couleur / le détail sur une ligne de commande (12/12/2026, 0OZHI7PP, commande sur devis : « quel
+  // bracelet a choisi ? t'as juste mis bracelet cordon à plaque gravée, quelle couleur ? »). Les lignes d'un devis
+  // n'ont que leur nom : { action:"detailLigne", id, ligne, detail } écrit `variantDetail` sur la ligne, affiché à
+  // côté du nom dans « Produits de la commande », l'atelier et la fiche imprimée. L'ancien détail est gardé.
+  if (id && body?.action === "detailLigne") {
+    const order = await getSiteOrder(id);
+    if (!order) return Response.json({ ok: false, error: "Commande introuvable." }, { status: 404 });
+    const items = Array.isArray(order.items) ? order.items.map((it) => ({ ...it })) : [];
+    const li = Number(body.ligne);
+    const detail = String(body.detail || "").replace(/\s+/g, " ").trim().slice(0, 200);
+    if (!Number.isInteger(li) || li < 0 || li >= items.length) return Response.json({ ok: false, error: "Ligne inconnue." }, { status: 400 });
+    const avant = items[li].variantDetail || "";
+    items[li].variantDetail = detail;
+    if (!String(items[li].details || "").trim()) items[li].details = detail;
+    const ok = await updateSiteOrder(id, { items });
+    journaliser({ type: "commande", cible: id, label: `#${order.ref || id} : détail de la ligne « ${items[li].name} »`, avant, apres: detail }).catch(() => {});
+    return Response.json({ ok, ligne: li, detail });
+  }
+
   // 🖼️ Remplacer la photo d'un verre par une photo envoyée ensuite par le client (02/12/2026, 0TUJIYRI :
   // « remplace l'ancien par les nouveaux qu'elle nous a envoyés »). { action:"photoVerre", id, ligne, verre, src }
   // src = /api/img/<id> déjà rangée. L'ancienne photo est gardée dans `photosRemplacees` (rien n'est perdu).
