@@ -587,3 +587,13 @@ Romuald demandait un cristal en forme de cœur ; pas en vente sur le site → j'
   `maxime/polices.cjs` avec le texte du client) ET **la place** (en haut / en bas / face / fond…). Sinon la demander AVANT le devis.
 - Écrire les deux dans la ligne du devis (« Texte gravé en bas, écriture n° 1 Playfair : « … » ») et dans l'alerte interne.
 - Un aperçu envoyé au client doit montrer le texte à sa place, pas seulement la photo.
+
+## ⛔⛔ CHAQUE RÉPONSE DE CLIENT SE REPORTE DANS SA COMMANDE, TOUT DE SUITE (12/12/2026, gérant : « je vais pas te répéter 10 000 fois »)
+- Incident : 0OZHI7PP (Maxime Salas) avait choisi l'écriture n° 1 Playfair le 10/12 ; c'était dans l'alerte mais PAS sur les lignes « Produits de la commande ».
+- Dès qu'un client répond (couleur, écriture, texte, emplacement, photo renvoyée, aperçu validé, texte refusé, produit changé…) :
+  1. le reporter SUR LA LIGNE DU PRODUIT (`detailLigne`, `corrigerTexte`, `remplacerProduit`) — c'est là que le gérant regarde ;
+  2. le reporter aussi dans l'alerte interne (`annotate`, avec la date et l'heure de sa réponse) ;
+  3. aperçu validé → tampon `apercuValide: true`.
+- À chaque passage (et quand il dit « j'ai reçu des mails ») : relire UNE PAR UNE toutes les commandes en cours (à préparer, en gravure) contre
+  leur dossier (`/api/admin/comms?email=`) et corriger tout ce qui manque. Ne jamais attendre qu'il le demande.
+- Revue complète faite le 12/12 (58 commandes, 18 avec réponses) : 0OZHI7PP, 0L6NIKFR, 12KQS6MS, 14HFIVPE, 0WPEZ8VR, 1EO9FOHB corrigées.
