@@ -513,7 +513,7 @@ Quand il demande « les tailles des boîtes des verres » : donner CES trois lig
 
 ## ✉️ APERÇU D'UN VERRE : TOUJOURS DIRE QUE LA GRAVURE EST GIVRÉE (gérant, 12/12/2026 : « oublie pas de dire que c'est givré, garde ce message pour les verres »)
 - Tout mail d'aperçu pour un verre, une flûte, une carafe ou tout objet en verre contient la phrase :
-  « Il s'agit d'un aperçu à l'écran : sur le verre, la gravure ressort en blanc givré, et non en noir comme ci-dessus.
-  Une fois gravé, le rendu réel est plus fin et plus net. »
+  « Il s'agit d'un aperçu à l'écran. Sur le verre, la gravure ne peut pas être noire : tout ce qui apparaît en noir
+  sur cet aperçu sera gravé en blanc givré. Une fois gravé, le rendu réel est plus fin et plus net. »
 - Raison : l'aperçu montré est la capture du logiciel de gravure (dessin noir sur blanc) ; la cliente ne doit pas croire que le verre sera gravé en noir.
 - Oublié le 12/12 dans l'aperçu d'Alicia Cadet (14HFIVPE, envoyé à 11 h 10).
