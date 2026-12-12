@@ -161,6 +161,15 @@ export async function POST(req) {
   // { action:"remplacerProduit", id, ligne, slug, variantId?, champs?:{texte, police…}, note? } : la ligne prend le nom,
   // l'identifiant, la photo et la variante du nouveau produit ; ses réglages (spec) aussi, avec les champs donnés.
   // Prix payé, quantité et emballage inchangés. L'ancienne ligne est gardée dans `produitsRemplaces`.
+  // 🧾 Commande sur devis → rangée comme une commande normale (12/12/2026, 0OZHI7PP) : produit du catalogue,
+  // option, gravures face par face, écriture. Lignes d'origine gardées dans `itemsDevis`.
+  if (id && body?.action === "devisEnCommande") {
+    const { convertirDevisEnCommande } = await import("@/lib/devisCommandeServeur");
+    const r = await convertirDevisEnCommande(id);
+    if (r.change) journaliser({ type: "commande", cible: id, label: `#${id} : devis rangé comme une commande` }).catch(() => {});
+    return Response.json(r, { status: r.ok ? 200 : 404 });
+  }
+
   if (id && body?.action === "remplacerProduit") {
     const order = await getSiteOrder(id);
     if (!order) return Response.json({ ok: false, error: "Commande introuvable." }, { status: 404 });

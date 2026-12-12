@@ -1589,3 +1589,13 @@
 - Commande sur DEVIS : écrire la couleur DANS le nom de la ligne au moment du devis (ex. « Bracelet cordon à plaque gravée —
   Noir / boucle noire », comme DEV-1596). Si le client choisit après : action `detailLigne` {id, ligne, detail}
   (ajoutée le 12/12) dès sa réponse.
+
+## 🧾 COMMANDES SUR DEVIS RANGÉES COMME DES COMMANDES NORMALES — 12/12/2026 (gérant : « pour tous les devis, il faut que ça ressemble à des commandes normales »)
+- `src/lib/devisCommande.js` (`devisVersCommande`, pur) + `src/lib/devisCommandeServeur.js` (`convertirDevisEnCommande`) : chaque pièce du devis
+  → son PRODUIT du catalogue (nom, option/couleur), ses lignes de gravure → `spec[].gravuresDevis` (face, quoi, valeur, précision), l'écriture → `fields.police`.
+  `consignesGravure` affiche ces gravures face par face (tableau « À graver », récap « Produits de la commande », fiche papier).
+- Prudence : le texte n'est EXTRAIT que s'il est sans ambiguïté (un seul « … », aucun prix) ; sinon la phrase exacte du devis est gardée.
+- Automatique au paiement d'un devis (webhook Stripe, sauf devis payé avec le panier ou devis « port seul ») ; à la main : `POST /api/admin/orders {id, action:"devisEnCommande"}`.
+- Les lignes d'origine du devis restent dans `itemsDevis`. ⚠️ Après conversion, les numéros de ligne (`detailLigne`, `corrigerTexte`…) sont ceux des NOUVELLES lignes.
+- Rédiger les futurs devis proprement : une ligne produit (« Bracelet cordon à plaque gravée — Noir / boucle noire »), puis une ligne par gravure
+  (« Gravure « Team Teuteu ♡ » sur la face extérieure », « Texte au verso : « … » — écriture Great Vibes »).

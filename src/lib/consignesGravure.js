@@ -220,9 +220,33 @@ function consignesGobelet(produit, champs) {
   return { general, faces: blocs.map(({ cle, ...f }) => f), autres, placement: [] };
 }
 
+// Commande sur DEVIS rangée comme une commande normale (12/12/2026, src/lib/devisCommande.js) : chaque gravure
+// du devis, face par face, avec l'écriture choisie.
+function consignesDevis(item) {
+  const general = [];
+  const autres = [];
+  const faces = new Map();
+  let aDuTexte = false;
+  for (const g of item.gravuresDevis || []) {
+    const v = `${g.valeur || ""}${g.precision ? ` (${g.precision})` : ""}`.trim();
+    if (!v) continue;
+    const texte = /^(texte|prénom|date|initiale)/i.test(g.quoi || "");
+    if (texte) aDuTexte = true;
+    const ligne = { k: g.quoi || "Gravure", v, texte };
+    if (g.face) { if (!faces.has(g.face)) faces.set(g.face, []); faces.get(g.face).push(ligne); }
+    else autres.push(ligne);
+  }
+  const police = String(item?.fields?.police || "").trim();
+  if (aDuTexte) general.push({ k: "Police", v: police ? (getFontLabel(police) || police) : `${getFontLabel("playfair")} (non précisée dans le devis : police proposée)` });
+  const liste = [...faces.entries()].map(([nom, lignes]) => ({ nom, lignes, vide: lignes.length === 0 }));
+  if (liste.length === 1) autres.unshift(...liste[0].lignes.map((l) => ({ ...l, k: `${liste[0].nom} · ${l.k}` })));
+  return { general, faces: liste.length > 1 ? liste : [], autres, placement: [] };
+}
+
 export function consignesGravure(item) {
   const produit = getProductBySlug(item?.slug);
   const champs = item?.fields || {};
+  if (Array.isArray(item?.gravuresDevis) && item.gravuresDevis.length) return consignesDevis(item);
   if (produit?.marquePages && champs.mp && typeof champs.mp === "object") return consignesMarquePages(produit, champs.mp, champs);
   if (produit?.gobeletParcours && champs.mode) return consignesGobelet(produit, champs);
   if (produit?.carnet && champs.cn && typeof champs.cn === "object") return consignesCarnet(produit, champs.cn, item);

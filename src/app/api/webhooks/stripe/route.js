@@ -938,6 +938,13 @@ ${escapeHtml(formatAddress(shipping) || formatAddress(customer))}</p>
 
     // Devis « complète la commande n° … » (18/11/2026) : le paiement se range sous la commande d'origine,
     // plus de deuxième carte dans la file. Jamais bloquant.
+    // Commande sur devis → rangée comme une commande normale (produit, option, gravures, écriture), 12/12/2026.
+    if (quote && !orderSpec && newOrderId && typeof newOrderId === "string" && !quote.portSeul) {
+      try {
+        const { convertirDevisEnCommande } = await import("@/lib/devisCommandeServeur");
+        await convertirDevisEnCommande(newOrderId);
+      } catch (e) { console.error("Devis → commande:", e.message); }
+    }
     if (quote?.commandeLiee && newOrderId && typeof newOrderId === "string") {
       try {
         const lien = await rattacherCommande(newOrderId, quote.commandeLiee);
