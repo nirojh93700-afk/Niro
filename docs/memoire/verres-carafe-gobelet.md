@@ -517,3 +517,7 @@ Quand il demande « les tailles des boîtes des verres » : donner CES trois lig
   sur cet aperçu sera gravé en blanc givré. Une fois gravé, le rendu réel est plus fin et plus net. »
 - Raison : l'aperçu montré est la capture du logiciel de gravure (dessin noir sur blanc) ; la cliente ne doit pas croire que le verre sera gravé en noir.
 - Oublié le 12/12 dans l'aperçu d'Alicia Cadet (14HFIVPE, envoyé à 11 h 10).
+- **Recadrage de l'aperçu (gérant, 12/12/2026 : « recadre, envoie que l'image, tout ce qui est ordinateur tu l'enlèves »)** :
+  la photo de l'écran est recadrée À L'INTÉRIEUR du cadre de sélection du logiciel (plus de traits bleus, de poignées, de
+  règles, de barre du Mac), passée en noir et blanc, et le fond de l'écran (moirage, reflets) est blanchi : on n'envoie
+  que le dessin, sur fond blanc. Script modèle : `scratchpad/barbero/crop.py` (coordonnées du cadre à ajuster à chaque photo).
