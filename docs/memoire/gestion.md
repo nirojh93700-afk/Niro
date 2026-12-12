@@ -1581,3 +1581,11 @@
   expédiée peut apparaître une seconde en carte seule. Les deux se corrigent à l'arrivée de la liste complète.
 - Test : `scratchpad/perf/deuxtemps.cjs` (16 vérifications). Reste lent : le réveil du serveur (minInstances 0,
   `apphosting.yaml`) ; le garder éveillé coûte chaque mois, décision du gérant.
+
+## 🎨 COULEUR ET DÉTAILS TOUJOURS SUR LA LIGNE DU PRODUIT (gérant, 12/12/2026, 0OZHI7PP : « je vais pas passer une heure à chercher
+## quelle couleur… il faut que ça soit au même endroit les détails »)
+- La couleur, la taille, le modèle se lisent À CÔTÉ DU NOM du produit (« Produits de la commande », atelier, fiche imprimée),
+  jamais seulement dans l'alerte ou la note. Commande normale : c'est automatique (variantDetail).
+- Commande sur DEVIS : écrire la couleur DANS le nom de la ligne au moment du devis (ex. « Bracelet cordon à plaque gravée —
+  Noir / boucle noire », comme DEV-1596). Si le client choisit après : action `detailLigne` {id, ligne, detail}
+  (ajoutée le 12/12) dès sa réponse.
